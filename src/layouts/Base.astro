@@ -1,5 +1,13 @@
 ---
 const { title, boot } = Astro.props
+const screen = boot?.screen || 'search'
+const courseHref = boot?.slug ? `/c/${boot.slug}` : '/'
+const modeLabel =
+  screen === 'mock'
+    ? 'Mock exam'
+    : boot?.mode === 'week' && boot?.week
+      ? `Week ${boot.week}`
+      : 'Practice'
 ---
 <!doctype html>
 <html lang="en">
@@ -12,27 +20,59 @@ const { title, boot } = Astro.props
     <link rel="stylesheet" href="/paper.css" />
   </head>
   <body>
-    <a class="skip" href="#app">Skip to content</a>
-    <header class="top">
-      <div class="m">
-        <svg width="28" height="22" viewBox="0 0 28 22" aria-hidden="true">
-          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M3 3v16M9 3v16M15 3v16M21 3v16" />
-          </g>
-        </svg>
-      </div>
-      <div class="b" style="display:flex;justify-content:space-between;align-items:center">
-        <a class="brand" href="/">Repeats</a>
-        <a href="/backup">Backup</a>
-      </div>
-      <div class="s"></div>
-    </header>
-    <slot />
+    <a class="skip" href="#main">Skip to content</a>
+    <div id="app">
+      <header class="bar">
+        {screen === 'practice' || screen === 'mock' ? (
+          <>
+            <a class="gb icon" href={courseHref} aria-label="Back to the course">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+            </a>
+            <span class="ttl">{modeLabel}</span>
+          </>
+        ) : screen === 'course' || screen === 'result' ? (
+          <>
+            <a class="brand desk-only" href="/">
+              <span class="logo">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6" /></svg>
+              </span>
+              Repeats
+            </a>
+            <a class="gb phone-only" href="/">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              Courses
+            </a>
+            <span class="grow phone-only"></span>
+            <a class="gb desk-only" href="/">All courses</a>
+            <a class="gb" href="/backup">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Backup
+            </a>
+          </>
+        ) : (
+          <>
+            <a class="brand" href="/">
+              <span class="logo">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6" /></svg>
+              </span>
+              Repeats
+            </a>
+            <a class="gb" href="/backup">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Backup
+            </a>
+          </>
+        )}
+      </header>
+      <slot />
+      <footer class="foot">
+        <div class="in">
+          Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no sign-in, no ads.{' '}
+          <a class="lk" href="/upload">Send a saved assignment page</a>.
+        </div>
+      </footer>
+    </div>
     <script id="repeats-boot" type="application/json" set:html={JSON.stringify(boot)} />
     <script type="module" src="/build/app.js"></script>
-    <p class="foot">
-      Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats adds no lessons. Free, no sign-in, no ads.
-      <a href="/upload">Send a saved assignment page</a>.
-    </p>
   </body>
 </html>

@@ -14,16 +14,9 @@ if (!course) throw new Error('missing course')
   title={`Week ${week} · ${course.title} · Repeats`}
   boot={{ screen: 'practice', courseId: course.courseId, slug, mode: 'week', week: Number(week) }}
 >
-  <main id="app">
-    <div class="sheet">
-      <div class="line">
-        <div class="m"></div>
-        <div class="b">
-          <p><a href={`/c/${slug}`}>{course.title}</a></p>
-          <h1>Week {week}</h1>
-          <p class="pencil">Practice loads in the browser.</p>
-        </div>
-      </div>
-    </div>
+  <main id="main" class="pg narrow">
+    <h1>Week {week}</h1>
+    <p class="credit">{course.title}</p>
+    <p class="s14 mu">Practice loads in the browser.</p>
   </main>
 </Base>
