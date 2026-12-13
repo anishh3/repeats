@@ -1,0 +1,69 @@
+Enrolled across all runs (nptel.ac.in/courses/<id>, read 13 Dec 2026); archived-assignment courses only
+rank id title enrolled registered
+1 106105191 Programming In Java 898192 221639
+2 106106145 Programming, Data Structures And Algorithms Using Python 800323 135463
+3 106106182 The Joy of Computing using Python 774496 241513
+4 106105171 Problem Solving through Programming in C 546521 126633
+5 106106179 Data Science for Engineers 352790 65279
+6 106106131 Design and analysis of algorithms 299285 36977
+7 106105151 Programming in C++ 284809 21220
+8 106106156 Introduction to Modern Application Development 237463 13777
+9 106101208 An Introduction to Programming Through C++ 140719 8227
+10 106106127 Programming, Data Structures and Algorithms using C 110602 6425
+11 106106158 AI:Constraint Satisfaction 67033 3324
+12 108101091 Basic Electronics 63955 3830
+13 109104093 Brief Introduction to Psychology 53900 11716
+14 109104105 Introduction to Psychology 52449 13784
+15 111101115 Basic Linear Algebra 50176 5144
+16 108106165 A Brief introduction of Micro - Sensors 44874 2420
+17 108104087 Electromagnetic Theory 36756 2862
+18 106105157 Fundamental Algorithms: Design and Analysis 36647 7094
+19 110107144 Financial Management For Managers 34034 5951
+20 104101121 Basics in Inorganic Chemistry 31518 4142
+21 106104135 Fundamentals of Database Systems 30847 2159
+22 109105118 Great Experiments in Psychology 27986 6034
+23 105105157 Sustainable Engineering Concepts and Life Cycle Analysis 25172 8801
+24 106102132 Operating System 20510 152
+25 110106072 Introduction to Data Analytics 20101 1481
+26 106105220 GPU Architectures and Programming 19812 1952
+27 117105131 Satellite communication 18602 755
+28 117106116 Networks and systems 18575 559
+29 101104063 Engineering Thermodynamics 17900 1095
+30 112106186 Foundation of Computational Fluid Dynamics 17197 1097
+31 106107155 Introduction To Cryptology 15998 815
+32 112107212 Introduction To Mechanical Vibration 15552 1265
+33 106105160 Wireless Ad Hoc and Sensor Networks 15505 2602
+34 110105073 Strategic Communication for Sustainable Development 15180 6812
+35 110104065 Managing Services 14685 4349
+36 110104063 Strategy: An Introduction to Game Theory 14493 1021
+37 109106129 Business English Communication 12136 1389
+38 110105039 Six Sigma 11381 979
+39 117104118 Principles of Signal Estimation for MIMO/ OFDM Wireless Communication 10373 775
+40 112104211 Principles of Vibration Control 9942 704
+41 108105118 Architectural Design of Digital Integrated Circuits 8969 364
+42 115108104 Control System Design 8698 223
+43 103106123 Applied Time-Series Analysis 7346 230
+44 104105085 Co-Ordination Chemistry (Chemistry Of Transition Elements) 6895 1914
+45 111104085 Basic Calculus for Engineers, Scientists and Economists 6720 221
+46 117104117 Probability and Random Variables/ Processes for Wireless Communications 6624 470
+47 102103056 Introduction To Dynamical Models In Biology 5513 1393
+48 109106084 Literary Theory and Literary Criticism 5133 484
+49 102101049 Proteins and Gel-Based Proteomics 4228 809
+50 113104073 Fundamentals of Material Processing - I 4163 372
+51 109106059 Indian Philosophy 3519 78
+52 104104080 Chemical Applications of Symmetry and Group Theory 3489 344
+53 112107209 Engineering Economic Analysis 3009 213
+54 104106121 Quantitative Methods in Chemistry 2698 38
+55 113104074 Heat Treatment and Surface Hardening - I 2377 124
+56 112104194 Basics of Noise and its Measurements 2061 57
+57 115101092 Quantum Information and Computing 2051 74
+58 103106120 Introduction to Statistical Hypothesis Testing 1966 68
+59 102101050 Mass spectrometry based proteomics 1849 268
+60 112108211 Compliant Mechanisms: Principles and Design 1796 58
+61 105106145 Sustainable River Basin Management 1787 81
+62 112106190 Introduction to boundary layers 1778 26
+63 101104064 Aircraft Dynamic Stability & Design Stability Augmentation System 1648 76
+64 103105124 Adiabatic Two Phase Flow and Flow Boiling in Microchannel 1427 62
+65 109107115 Time value of money Concepts and Calculations 959 45
+66 103101127 Introduction to evolutionary dynamics 366 11
+67 111105099 Modeling Transport Phenomena of Microparticles 287 4

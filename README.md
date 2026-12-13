@@ -36,7 +36,7 @@ Add the course to `courses.json` first (with its run codes). Pages whose due dat
 
 ## Launch set
 
-Courses are taken in order of learners enrolled across all runs (the "Enrolled across all runs" figure on each course page at nptel.ac.in/courses/<courseId>, read on 13 Dec 2026), among the courses whose assignment PDFs are in the public archive. A course is skipped when fewer than about 30 of its questions fit the exam format. Rank is among those archived courses; the full ranking is in the task evidence.
+Courses are taken in order of learners enrolled across all runs (the "Enrolled across all runs" figure on each course page at nptel.ac.in/courses/<courseId>, read on 13 Dec 2026), among the courses whose assignment PDFs are in the public archive. A course is skipped when fewer than 20 of its questions fit the exam format (Brief Introduction to Psychology, with 25, is in; Basic Electronics, with 17, is out). Rank is among those archived courses; the full ranking is in `docs/enrolment-ranking.txt`.
 
 | Rank | Course | Id | Enrolled | Questions |
 | --- | --- | --- | --- | --- |
@@ -66,7 +66,7 @@ Skipped although ranked higher than the last launch course:
 ## Limits
 
 - Answers are read from the printed "Accepted Answers:" lines by a program (`verification: machine-verified`); no person has re-checked each one. Conflicting copies of a question are dropped.
-- Questions whose stem or options are pictures only are skipped. Image-only courses (Java, C++) and courses with non-four-option questions (Chemistry) yield nothing.
+- Questions whose stem or options are pictures only are skipped. Image-only courses (Java gives 1 usable question, C++ none) and courses with non-four-option questions (Chemistry) yield almost nothing.
 - For Data Science for Engineers and Design and analysis of algorithms, `archive.nptel.ac.in` no longer serves the PDFs; `sourceUrl` still names NPTEL's address and the file is readable only from the Wayback Machine copy. Other courses' links resolve.
 - The archive holds one run per course, so cross-run repeats are not yet present in the data; the merge is tested on a relabelled stand-in.
 - Importing saved HTML is tested only on a hand-written stand-in page.
