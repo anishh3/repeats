@@ -20,6 +20,7 @@ import {
   type QuestionRecord,
 } from '../lib/modes'
 import { parseSavedAssignmentHtml, parseSavedAssignmentText } from '../lib/parse-upload'
+import { fromMarkdown } from '../lib/markdown'
 
 const KEY = 'repeats-progress'
 const MOCK_N = 50
@@ -93,10 +94,12 @@ function formatDay(iso: string): string {
 }
 
 function rich(text: string): string {
-  return text
+  const held = text.replace(/\\`/g, '\u0000')
+  return fromMarkdown(held)
     .replace(/[&<>]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'))
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\n/g, '<br>')
+    .replaceAll('\u0000', '`')
 }
 
 function Line(props: { mark?: preact.ComponentChildren; children: preact.ComponentChildren; side?: preact.ComponentChildren }) {
@@ -669,10 +672,10 @@ function rowDate(course: CourseFile): string {
 function acceptedLabel(question: BankQuestion): string {
   if (question.type === 'single' || question.type === 'multiple') {
     const ids = new Set(question.accepted as string[])
-    return question.options.filter((o) => ids.has(o.id)).map((o) => o.text).join('; ')
+    return question.options.filter((o) => ids.has(o.id)).map((o) => fromMarkdown(o.text)).join('; ')
   }
   return (question.accepted as Array<{ text?: string; value?: number; min?: number; max?: number }>)
-    .map((a) => a.text || (a.value !== undefined ? String(a.value) : `${a.min}–${a.max}`))
+    .map((a) => fromMarkdown(a.text || (a.value !== undefined ? String(a.value) : `${a.min}–${a.max}`)))
     .join('; ')
 }
 
@@ -1062,7 +1065,7 @@ function Result(props: { boot: Boot; progress: ProgressFile }) {
           if (!q) return null
           return (
             <p data-accepted>
-              <span class="question">{q.stem}</span>
+              <span class="question">{fromMarkdown(q.stem)}</span>
               <br />
               Accepted answer: {acceptedLabel(q)}
             </p>
