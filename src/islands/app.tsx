@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { get, set } from 'idb-keyval'
 import { decodeQrChunks, emptyProgress, encodeQrChunks, mergeProgress, packBackup, unpackBackup, type ProgressFile } from '../lib/backup'
 import { slugsFor } from '../lib/slug'
@@ -146,7 +146,8 @@ function ScreenBar(props: { boot: Boot }) {
   if (screen === 'result') return <CourseBar backHref={courseHref} backLabel="Course" />
   if (screen === 'backup') return <BackupBar />
   if (screen === 'practice' || screen === 'mock') {
-    const label = screen === 'mock' ? 'Mock exam' : modeTitle(mode || 'repeated', week)
+    const resolved = screen === 'practice' ? modeFrom(props.boot) : { mode: 'mock', week: undefined }
+    const label = screen === 'mock' ? 'Mock exam' : modeTitle(resolved.mode, resolved.week)
     return (
       <header class="bar">
         <a class="gb icon" href={courseHref} aria-label="Back to the course">
@@ -163,7 +164,7 @@ function ScreenBar(props: { boot: Boot }) {
 
 function BottomSheet(props: { label: string; onClose: () => void; children: preact.ComponentChildren }) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current
     if (!dialog) return
     const opener = document.activeElement as HTMLElement | null
@@ -185,7 +186,12 @@ function BottomSheet(props: { label: string; onClose: () => void; children: prea
         props.onClose()
       }}
       onClick={(e) => {
-        if (e.target === ref.current) props.onClose()
+        const dialog = ref.current
+        if (!dialog || (e.clientX === 0 && e.clientY === 0)) return
+        const rect = dialog.getBoundingClientRect()
+        if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+          props.onClose()
+        }
       }}
     >
       <span class="grab" />
