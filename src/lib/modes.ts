@@ -117,13 +117,12 @@ export function weekTriedCount(
 }
 
 export type UpNextMode = 'daily' | 'weak' | 'repeated'
-export type UpNextStrategy = 'smart' | 'daily'
 
 export type UpNext = {
-  mode: UpNextMode | null
+  mode: UpNextMode
   heading: string
   body: string
-  button: string | null
+  button: string
 }
 
 function formatWeeks(weeks: number[]): string {
@@ -136,7 +135,6 @@ export function upNext(
   questions: BankQuestion[],
   records: Record<string, QuestionRecord | undefined>,
   now: Date,
-  strategy: UpNextStrategy = 'smart',
 ): UpNext {
   const due = dueQuestions(questions, records, now).length
   if (due > 0) {
@@ -146,22 +144,6 @@ export function upNext(
       body: 'Questions you missed come back at growing gaps. The last pass lands 2 days before your exam.',
       button: 'Start daily review',
     }
-  }
-  if (strategy === 'daily') {
-    const anyTried = questions.some((q) => (records[q.id]?.attempts.length ?? 0) > 0)
-    return anyTried
-      ? {
-          mode: null,
-          heading: 'Nothing is due today',
-          body: 'Questions you miss come back here on their day. Pick a way to practise below.',
-          button: null,
-        }
-      : {
-          mode: null,
-          heading: 'Nothing to review yet',
-          body: 'Answer a few questions below. Any you miss come back here.',
-          button: null,
-        }
   }
   const weeks = weeksIn(questions)
   const weak = weakWeekNumbers(questions, records, weeks)

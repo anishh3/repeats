@@ -40,7 +40,7 @@ test('upNext picks daily review when questions are due', () => {
   const now = new Date('2026-12-13T12:00:00.000Z')
   const questions = [question('q1', 1, 1), question('q2', 1, 1)]
   const records = { q1: record(false, '2026-12-13T10:00:00.000Z') }
-  const next = upNext(questions, records, now, 'smart')
+  const next = upNext(questions, records, now)
   assert.equal(next.mode, 'daily')
   assert.equal(next.button, 'Start daily review')
   assert.match(next.heading, /^1 question is due/)
@@ -54,7 +54,7 @@ test('upNext suggests weak weeks when nothing is due and a week is under 60%', (
     q2: record(false, '2026-12-20T10:00:00.000Z'),
     q3: record(false, '2026-12-20T10:00:00.000Z'),
   }
-  const next = upNext(questions, records, now, 'smart')
+  const next = upNext(questions, records, now)
   assert.equal(next.mode, 'weak')
   assert.equal(next.button, 'Practise weak weeks')
   assert.equal(next.heading, 'Week 1 and 3 are under 60%')
@@ -64,23 +64,9 @@ test('upNext suggests weak weeks when nothing is due and a week is under 60%', (
 test('upNext suggests most repeated when nothing is due and no week is weak', () => {
   const now = new Date('2026-12-13T12:00:00.000Z')
   const questions = [question('q1', 1, 1), question('q2', 1, 2)]
-  const next = upNext(questions, {}, now, 'smart')
+  const next = upNext(questions, {}, now)
   assert.equal(next.mode, 'repeated')
   assert.equal(next.button, 'Start practising')
   assert.equal(next.heading, 'Start with the most repeated questions')
   assert.doesNotMatch(next.heading + next.body, /0 due/i)
-})
-
-test('upNext in daily strategy says nothing is due without a button', () => {
-  const now = new Date('2026-12-13T12:00:00.000Z')
-  const questions = [question('q1', 1, 1)]
-  const fresh = upNext(questions, {}, now, 'daily')
-  assert.equal(fresh.mode, null)
-  assert.equal(fresh.button, null)
-  assert.equal(fresh.heading, 'Nothing to review yet')
-
-  const tried = upNext(questions, { q1: record(true, '2026-12-20T10:00:00.000Z') }, now, 'daily')
-  assert.equal(tried.mode, null)
-  assert.equal(tried.button, null)
-  assert.equal(tried.heading, 'Nothing is due today')
 })

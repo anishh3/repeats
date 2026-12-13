@@ -336,10 +336,10 @@ p { margin: 0; }
 .st .v small { font-size: 15px; font-weight: 400; color: var(--mu); }
 .st .ed {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 40px;
-  height: 40px;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 10px;
   background: none;
@@ -351,7 +351,7 @@ p { margin: 0; }
 .st .set {
   margin-top: auto;
   align-self: flex-start;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   font-size: 15px;
 }
@@ -692,16 +692,7 @@ p { margin: 0; }
 .mnav .btn { padding: 0 12px; }
 
 /* Bottom sheets */
-.scrim {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: rgba(5, 8, 20, 0.55);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-.sheet-dialog {
+dialog.sheet-dialog {
   width: 100%;
   max-width: 560px;
   background: var(--bg);
@@ -715,6 +706,10 @@ p { margin: 0; }
   overflow: auto;
   border: 1px solid var(--ln);
   border-bottom: 0;
+  margin: auto auto 0;
+}
+dialog.sheet-dialog::backdrop {
+  background: rgba(5, 8, 20, 0.55);
 }
 .sheet-dialog .grab {
   width: 40px;
@@ -836,6 +831,7 @@ p { margin: 0; }
 }
 .lad div + div, .sum div + div { border-top: 1px solid var(--ln); }
 .lad .you { background: var(--prs); font-weight: 700; }
+.result-side { display: flex; flex-direction: column; gap: 14px; }
 .sum div > :last-child, .lad div > :last-child { white-space: nowrap; flex-shrink: 0; }
 .sum .ok { color: var(--gn); font-weight: 700; }
 .sum .no { color: var(--rd); font-weight: 700; }
@@ -894,12 +890,12 @@ p { margin: 0; }
   width: 100%;
 }
 
-.desk-only { display: none; }
-.phone-only { display: inline-flex; }
+@media (max-width: 899px) {
+  .desk-only { display: none !important; }
+}
 
 @media (min-width: 900px) {
-  .desk-only { display: inline-flex; }
-  .phone-only { display: none; }
+  .phone-only { display: none !important; }
   .bar { padding: 0 24px; }
   .pg { padding: 28px 32px 36px; gap: 28px; }
   h1 { font-size: 32px; }

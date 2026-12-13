@@ -29,6 +29,11 @@ const modeLabel =
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </a>
             <span class="ttl">{modeLabel}</span>
+            <a class="gb desk-only" href="/">All courses</a>
+            <a class="gb desk-only" href="/backup">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Backup
+            </a>
           </>
         ) : screen === 'course' || screen === 'result' ? (
           <>
@@ -38,15 +43,22 @@ const modeLabel =
               </span>
               Repeats
             </a>
-            <a class="gb phone-only" href="/">
+            <a class="gb phone-only" href={screen === 'result' ? courseHref : '/'}>
               <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-              Courses
+              {screen === 'result' ? 'Course' : 'Courses'}
             </a>
-            <span class="grow phone-only"></span>
+            <span class="grow phone-only" />
             <a class="gb desk-only" href="/">All courses</a>
             <a class="gb" href="/backup">
               <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
               Backup
+            </a>
+          </>
+        ) : screen === 'backup' ? (
+          <>
+            <a class="gb" href="/">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              Courses
             </a>
           </>
         ) : (
