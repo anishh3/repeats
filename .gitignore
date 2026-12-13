@@ -2,3 +2,7 @@
 candidates.json
 items.json
 __pycache__/
+node_modules/
+dist/
+.astro/
+public/build/

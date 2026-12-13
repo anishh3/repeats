@@ -1,0 +1,23 @@
+---
+import Base from '../../../layouts/Base.astro'
+import { courseBySlug, loadCourses } from '../../../lib/catalog'
+export function getStaticPaths() {
+  return loadCourses().map((course) => ({ params: { slug: course.slug } }))
+}
+const { slug } = Astro.params
+const course = courseBySlug(slug)
+if (!course) throw new Error('missing course')
+---
+<Base title={`Practice · ${course.title} · Repeats`} boot={{ screen: 'practice', courseId: course.courseId, slug }}>
+  <main id="app">
+    <div class="sheet">
+      <div class="line">
+        <div class="m"></div>
+        <div class="b">
+          <p><a href={`/c/${slug}`}>{course.title}</a></p>
+          <h1>Practice</h1>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>

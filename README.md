@@ -71,6 +71,23 @@ Skipped although ranked higher than the last launch course:
 - The archive holds one run per course, so cross-run repeats are not yet present in the data; the merge is tested on a relabelled stand-in.
 - Importing saved HTML is tested only on a hand-written stand-in page.
 
+## Revision site
+
+Repeats is the static practice site in this repository. It asks NPTEL's assignment questions back. It does not teach.
+
+```
+npm install
+npm test
+npm run build
+npm exec astro preview
+```
+
+A first visit loads the page, one stylesheet, one script, the typeface, the icon and one course file. Progress stays in the browser. A backup file or a QR code moves it, and a restore keeps the newer record of each question.
+
+The mock's exam mark is a floor: the course share (65% unless a course is set otherwise) times the mock accuracy times 100, with every other exam question counted as 0, then scaled to 75. The student's own weekly assignment marks out of 25 are added. That 65% is the share of exam questions taken from assignments. It is not the 75-mark exam weight.
+
+`api/report.js` and `api/upload.js` open a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the forms say the queue is not set up, and they never write `data/`.
+
 ## Licence
 
 Code: MIT (`LICENSE`). Data under `data/` and the NPTEL material in `tests/fixtures/`: CC BY-NC-SA 4.0 (`LICENSE-DATA`); each question carries a credit line naming course, instructor, institute and NPTEL.

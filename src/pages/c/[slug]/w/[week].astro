@@ -1,0 +1,29 @@
+---
+import Base from '../../../../layouts/Base.astro'
+import { courseBySlug, loadCourses, weeksFor } from '../../../../lib/catalog'
+export function getStaticPaths() {
+  return loadCourses().flatMap((course) =>
+    weeksFor(course.courseId).map((week) => ({ params: { slug: course.slug, week: String(week) } })),
+  )
+}
+const { slug, week } = Astro.params
+const course = courseBySlug(slug)
+if (!course) throw new Error('missing course')
+---
+<Base
+  title={`Week ${week} · ${course.title} · Repeats`}
+  boot={{ screen: 'practice', courseId: course.courseId, slug, mode: 'week', week: Number(week) }}
+>
+  <main id="app">
+    <div class="sheet">
+      <div class="line">
+        <div class="m"></div>
+        <div class="b">
+          <p><a href={`/c/${slug}`}>{course.title}</a></p>
+          <h1>Week {week}</h1>
+          <p class="pencil">Practice loads in the browser.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+</Base>
