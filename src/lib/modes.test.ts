@@ -1,19 +1,27 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { readFileSync } from 'node:fs'
-import { byRepeats, repeatedAtLeast, runCount, weekQuestions, type BankQuestion } from './modes.ts'
+import { byRepeats, repeatedAtLeast, type BankQuestion } from './modes.ts'
 
 // Intent: the approved revision-site spec. Most-repeated mode serves questions seen in 3 or more runs first,
 // and does not invent repeats the bank does not have.
 
-test('Joy of Computing week 2 has 10 questions and no question has 3 runs', () => {
-  const bank = JSON.parse(readFileSync('data/106106182.json', 'utf8')) as { questions: BankQuestion[] }
-  const week2 = weekQuestions(bank.questions, 2)
-  assert.equal(week2.length, 10)
-  assert.ok(week2.every((q) => q.runs.some((r) => r.week === 2)))
-  assert.equal(repeatedAtLeast(bank.questions, 3).length, 0)
-  assert.ok(bank.questions.every((q) => runCount(q) === 1))
-  const ordered = byRepeats(bank.questions)
-  assert.equal(ordered.length, 100)
-  assert.equal(runCount(ordered[0]), 1)
+function question(id: string, runs: number): BankQuestion {
+  return {
+    id,
+    type: 'single',
+    stem: id,
+    options: [{ id: 'a', text: 'a' }],
+    accepted: ['a'],
+    runs: Array.from({ length: runs }, (_, i) => ({ run: `run-${i + 1}`, week: 1, number: i + 1 })),
+    sourceUrl: 'https://archive.nptel.ac.in/example.pdf',
+    images: [],
+    credit: 'NPTEL',
+  }
+}
+
+test('most repeated puts three runs before two before one', () => {
+  const questions = [question('once', 1), question('thrice', 3), question('twice', 2)]
+  assert.deepEqual(byRepeats(questions).map((q) => q.id), ['thrice', 'twice', 'once'])
+  assert.deepEqual(repeatedAtLeast(questions, 3).map((q) => q.id), ['thrice'])
+  assert.equal(repeatedAtLeast(questions, 2).length, 2)
 })

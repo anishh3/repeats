@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { decodeQrChunks, encodeQrChunks, mergeProgress, type ProgressFile } from './backup.ts'
+import { decodeQrChunks, encodeQrChunks, mergeProgress, packBackup, unpackBackup, type ProgressFile } from './backup.ts'
 
 // Intent: the approved revision-site spec. Restore keeps the newer record of each question.
 
@@ -46,10 +46,14 @@ test('restore keeps the newer attempt on each question', () => {
   assert.equal(merged.courses['106106182'].questions.q2.updatedAt, '2026-03-03T00:00:00.000Z')
 })
 
-test('a backup splits into numbered codes and joins back', () => {
+test('a backup splits into numbered codes and joins back', async () => {
   const json = JSON.stringify({ app: 'repeats', note: 'x'.repeat(1500) })
   const chunks = encodeQrChunks(json)
   assert.ok(chunks.length > 1)
   assert.equal(decodeQrChunks(chunks), json)
   assert.throws(() => decodeQrChunks(chunks.slice(0, 1)))
+  const packed = await packBackup(json)
+  assert.ok(packed.length < json.length)
+  assert.equal(await unpackBackup(packed), json)
+  assert.equal(await unpackBackup(json), json)
 })

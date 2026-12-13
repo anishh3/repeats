@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useState } from 'preact/hooks'
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { get, set } from 'idb-keyval'
-import { decodeQrChunks, emptyProgress, encodeQrChunks, mergeProgress, type ProgressFile } from '../lib/backup'
+import { decodeQrChunks, emptyProgress, encodeQrChunks, mergeProgress, packBackup, unpackBackup, type ProgressFile } from '../lib/backup'
+import { slugsFor } from '../lib/slug'
 import { isCorrect, round1, scoreMock, ASSIGNMENT_MINIMUM, EXAM_MINIMUM, BANDS } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
 import { shuffle, hashSeed } from '../lib/shuffle'
@@ -45,8 +46,11 @@ type IndexCourse = {
   slug?: string
 }
 
-function slugify(title: string): string {
-  return title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+function localDay(iso: string): string {
+  const date = new Date(iso)
+  const month = String(date.getMonth() + 1).padStart(2, '0')
+  const day = String(date.getDate()).padStart(2, '0')
+  return `${date.getFullYear()}-${month}-${day}`
 }
 
 async function loadProgress(): Promise<ProgressFile> {
@@ -138,13 +142,15 @@ function weekClass(accuracy: number | null): string {
 
 export function App(props: { boot: Boot }) {
   const [progress, setProgress] = useState<ProgressFile | null>(null)
+  const [progressError, setProgressError] = useState('')
   useEffect(() => {
-    loadProgress().then(setProgress)
+    loadProgress().then(setProgress).catch(() => setProgressError('Your progress could not be read on this phone.'))
   }, [])
+  if (progressError) return <p class="sheet">{progressError}</p>
   if (!progress) return <p class="sheet pencil">Loading your progress.</p>
   const update = (next: ProgressFile) => {
     setProgress({ ...next, courses: { ...next.courses } })
-    void saveProgress(next)
+    return saveProgress(next)
   }
   const screen = props.boot.screen
   if (screen === 'search') return <Search progress={progress} />
@@ -160,10 +166,18 @@ export function App(props: { boot: Boot }) {
 function Search(props: { progress: ProgressFile }) {
   const [courses, setCourses] = useState<IndexCourse[] | null>(null)
   const [query, setQuery] = useState('')
+  const [loadError, setLoadError] = useState('')
   useEffect(() => {
     fetch('/data/index.json')
-      .then((r) => r.json())
-      .then((data) => setCourses(data.courses.map((c: IndexCourse) => ({ ...c, slug: slugify(c.title) }))))
+      .then((r) => {
+        if (!r.ok) throw new Error('missing')
+        return r.json()
+      })
+      .then((data) => {
+        const slugs = slugsFor(data.courses)
+        setCourses(data.courses.map((c: IndexCourse) => ({ ...c, slug: slugs.get(c.courseId) || '' })))
+      })
+      .catch(() => setLoadError('The course list could not be loaded.'))
   }, [])
   const q = query.trim().toLowerCase()
   const matched = (courses || []).filter((course) => {
@@ -204,10 +218,11 @@ function Search(props: { progress: ProgressFile }) {
       <Line>
         <h2>All courses</h2>
         <p class="pencil">Accepted answers were read from NPTEL's assignment pages.</p>
-        {courses === null && <p>Loading courses.</p>}
+        {loadError && <p>{loadError}</p>}
+        {courses === null && !loadError && <p>Loading courses.</p>}
         {courses !== null && matched.length === 0 && (
           <p data-empty>
-            No course matches that. If you have a saved assignment page, <a href="/upload">send it for the review queue</a>.
+            No course matches that. If you have a saved assignment page, <a href={q ? `/upload?q=${encodeURIComponent(q)}` : '/upload'}>send it for the review queue</a>.
           </p>
         )}
         {rest.map((course) => (
@@ -440,21 +455,27 @@ function modeFrom(boot: Boot): { mode: string; week?: number } {
   return { mode: params.get('mode') || 'repeated', week: Number(params.get('week') || 0) || undefined }
 }
 
-function Practice(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressFile) => void }) {
-  const { course } = useCourse(props.boot.courseId || '')
+function Practice(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressFile) => void | Promise<void> }) {
+  const { course, failed } = useCourse(props.boot.courseId || '')
   const { mode, week } = modeFrom(props.boot)
   const [index, setIndex] = useState(0)
   const [picked, setPicked] = useState<string[]>([])
   const [checked, setChecked] = useState(false)
   const [show, setShow] = useState(false)
   const [seed] = useState(() => hashSeed(`${props.boot.courseId}:${mode}:${week}:${Date.now()}`))
-  const courseRow = course ? props.progress.courses[course.courseId] : undefined
-  const records = courseRow?.questions || {}
-  const missedIds = ((courseRow?.lastMock as { missedIds?: string[] } | null)?.missedIds) || []
-  const queue = useMemo(() => (course ? orderQueue(queueFor(course, records, mode, week, missedIds), mode, seed) : []), [course, mode, week, seed, props.progress])
-  if (!course) return <p class="sheet">Loading questions.</p>
-  const row = props.progress.courses[course.courseId]
+  const [queue, setQueue] = useState<BankQuestion[] | null>(null)
+  const [results, setResults] = useState<Record<string, boolean>>({})
+  useEffect(() => {
+    if (!course || queue) return
+    // Taken once. Rebuilding after an answer drops that question and shows the next one as already checked.
+    const row = props.progress.courses[course.courseId]
+    const missedIds = ((row?.lastMock as { missedIds?: string[] } | null)?.missedIds) || []
+    setQueue(orderQueue(queueFor(course, row?.questions || {}, mode, week, missedIds), mode, seed))
+  }, [course])
+  if (failed) return <p class="sheet">The questions could not be loaded.</p>
+  if (!course || !queue) return <p class="sheet">Loading questions.</p>
   const title = modeTitle(mode, week)
+  const records = props.progress.courses[course.courseId]?.questions || {}
   if (queue.length === 0) {
     return (
       <div class="sheet" data-ready="practice" data-mode={mode}>
@@ -467,8 +488,7 @@ function Practice(props: { boot: Boot; progress: ProgressFile; update: (p: Progr
     )
   }
   if (index >= queue.length) {
-    const answered = queue.filter((q) => records[q.id]?.attempts.at(-1)?.mode === mode)
-    const right = answered.filter((q) => records[q.id]?.attempts.at(-1)?.correct).length
+    const right = queue.filter((q) => results[q.id]).length
     return (
       <div class="sheet" data-ready="practice" data-summary>
         <Line>
@@ -546,7 +566,7 @@ function Practice(props: { boot: Boot; progress: ProgressFile; update: (p: Progr
               </details>
             )}
             {mode === 'daily' && records[question.id]?.fsrs && (
-              <p class="pencil">Next review {formatDay(records[question.id].fsrs!.due.slice(0, 10))}.</p>
+              <p class="pencil">Next review {formatDay(localDay(records[question.id].fsrs!.due))}.</p>
             )}
             <p class="pencil">
               {question.runs[0]?.run}, week {question.runs[0]?.week}, question {question.runs[0]?.number}.{' '}
@@ -586,6 +606,7 @@ function Practice(props: { boot: Boot; progress: ProgressFile; update: (p: Progr
       fsrs,
     }
     props.update(next)
+    setResults({ ...results, [question.id]: ok })
     if (mode === 'recall') {
       setIndex(index + 1)
       setShow(false)
@@ -716,30 +737,57 @@ type Draft = {
   index: number
 }
 
-function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressFile) => void }) {
-  const { course } = useCourse(props.boot.courseId || '')
+function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressFile) => void | Promise<void> }) {
+  const { course, failed } = useCourse(props.boot.courseId || '')
   const [draft, setDraft] = useState<Draft | null>(null)
   const [now, setNow] = useState(Date.now())
   const [confirming, setConfirming] = useState(false)
   const [palette, setPalette] = useState(false)
+  const started = useRef(false)
+  const finishing = useRef(false)
+  const submitRef = useRef<() => void>(() => {})
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
     return () => clearInterval(timer)
   }, [])
   useEffect(() => {
-    if (!course || draft) return
+    if (!course || started.current) return
+    started.current = true
+    const saved = props.progress.courses[course.courseId]?.mockDraft as Draft | undefined
+    if (saved?.ids?.length) {
+      setDraft(saved)
+      return
+    }
     const ids = shuffle(course.questions, hashSeed(course.courseId + String(Date.now()))).slice(0, MOCK_N).map((q) => q.id)
-    setDraft({ startedAt: new Date().toISOString(), ids, answers: {}, marked: [], seen: [ids[0]], index: 0 })
+    const next = { startedAt: new Date().toISOString(), ids, answers: {}, marked: [], seen: [ids[0]], index: 0 }
+    setDraft(next)
+    const file = props.progress
+    const item = ensure(file, course.courseId)
+    item.mockDraft = next
+    item.mockDraftAt = next.startedAt
+    void props.update(file)
   }, [course])
+  useEffect(() => {
+    if (!draft) return
+    if (MOCK_MS - (Date.now() - new Date(draft.startedAt).getTime()) <= 0) submitRef.current()
+  }, [now, draft])
+  if (failed) return <p class="sheet">The questions could not be loaded.</p>
   if (!course || !draft) return <p class="sheet">Loading the mock.</p>
   const left = Math.max(0, MOCK_MS - (now - new Date(draft.startedAt).getTime()))
   const question = course.questions.find((q) => q.id === draft.ids[draft.index])!
   const options = shuffle(question.options, hashSeed(draft.startedAt + question.id))
   const answered = Object.keys(draft.answers).length
   function patch(next: Draft) {
+    const file = props.progress
+    const item = ensure(file, course.courseId)
+    item.mockDraft = next
+    item.mockDraftAt = new Date().toISOString()
+    void props.update(file)
     setDraft(next)
   }
-  function submit() {
+  async function submit() {
+    if (finishing.current) return
+    finishing.current = true
     const pickedRight = draft.ids.filter((id) => {
       const q = course.questions.find((item) => item.id === id)!
       return isCorrect(q, draft.answers[id] || [])
@@ -768,9 +816,17 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
         fsrs: scheduleAnswer(prev?.fsrs || null, false, stamp, item.examDate),
       }
     }
-    props.update(next)
+    item.mockDraft = null
+    item.mockDraftAt = null
+    try {
+      await props.update(next)
+    } catch {
+      finishing.current = false
+      return
+    }
     location.href = `/c/${props.boot.slug}/result`
   }
+  submitRef.current = () => { void submit() }
   const clock = formatLeft(left)
   return (
     <div class="sheet" data-ready="mock">
@@ -787,6 +843,9 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
       >
         <p class="phone-only"><strong>{clock} left</strong> · {answered} of {draft.ids.length} answered</p>
         <p class="question" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
+        {question.images.map((src) => (
+          <img class="figure" src={`/${src}`} alt="Figure from the NPTEL assignment" />
+        ))}
         {options.map((option) => {
           const on = (draft.answers[question.id] || []).includes(option.id)
           return (
@@ -794,7 +853,9 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
               class={on ? 'option picked' : 'option'}
               type="button"
               data-option={option.id}
+              disabled={left === 0}
               onClick={() => {
+                if (left === 0) return
                 const answers = { ...draft.answers, [question.id]: [option.id] }
                 patch({ ...draft, answers, seen: [...new Set([...draft.seen, question.id])] })
               }}
@@ -817,9 +878,9 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
             {draft.marked.includes(question.id) ? 'Marked for review' : 'Mark for review'}
           </button>
         </p>
-        <div class="dock-phone">
+        <div class="nav-row">
           <button type="button" onClick={() => patch(jump(draft, draft.index - 1))}>Previous</button>
-          <button type="button" onClick={() => setPalette(true)}>All {draft.ids.length}</button>
+          <button class="phone-only" type="button" onClick={() => setPalette(true)}>All {draft.ids.length}</button>
           <button class="primary" type="button" data-action="save-next" onClick={() => patch(jump(draft, draft.index + 1))}>Save and next</button>
         </div>
         {palette && (
@@ -837,7 +898,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
             </p>
           </div>
         )}
-        {left === 0 && <p>Time is up. Submit to see the floor score.</p>}
+        {left === 0 && <p>Time is up. Submitting the mock.</p>}
       </Line>
     </div>
   )
@@ -880,7 +941,7 @@ function formatLeft(ms: number): string {
 }
 
 function Result(props: { boot: Boot; progress: ProgressFile }) {
-  const { course } = useCourse(props.boot.courseId || '')
+  const { course, failed } = useCourse(props.boot.courseId || '')
   const row = props.progress.courses[props.boot.courseId || '']
   const last = row?.lastMock as {
     correct: number
@@ -890,6 +951,7 @@ function Result(props: { boot: Boot; progress: ProgressFile }) {
     missedIds: string[]
     at: string
   } | null
+  if (failed) return <p class="sheet">The questions could not be loaded.</p>
   if (!course) return <p class="sheet">Loading.</p>
   if (!last) {
     return (
@@ -939,7 +1001,13 @@ function Result(props: { boot: Boot; progress: ProgressFile }) {
         {last.missedIds.slice(0, 8).map((id) => {
           const q = course.questions.find((item) => item.id === id)
           if (!q) return null
-          return <p data-accepted>Accepted answer: {acceptedLabel(q)}</p>
+          return (
+            <p data-accepted>
+              <span class="question">{q.stem}</span>
+              <br />
+              Accepted answer: {acceptedLabel(q)}
+            </p>
+          )
         })}
       </Line>
       <Line side={
@@ -979,13 +1047,21 @@ function ladderRows(total: number): { mark: string; name: string; note: string; 
 function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => void }) {
   const [saved, setSaved] = useState('')
   const [codes, setCodes] = useState<string[]>([])
+  const [qrOpen, setQrOpen] = useState(false)
   const [note, setNote] = useState('')
   const json = useMemo(() => JSON.stringify(props.progress), [props.progress])
   async function showCodes() {
-    const chunks = encodeQrChunks(json)
-    const QR = await import('qrcode')
-    const drawn = await Promise.all(chunks.map((chunk) => QR.toString(chunk, { type: 'svg', margin: 1, errorCorrectionLevel: 'L' })))
-    setCodes(drawn)
+    if (qrOpen) {
+      setQrOpen(false)
+      return
+    }
+    if (codes.length === 0) {
+      const chunks = encodeQrChunks(await packBackup(json))
+      const QR = await import('qrcode')
+      const drawn = await Promise.all(chunks.map((chunk) => QR.toString(chunk, { type: 'svg', margin: 1, errorCorrectionLevel: 'L' })))
+      setCodes(drawn)
+    }
+    setQrOpen(true)
   }
   function saveFile() {
     const day = new Date().toISOString().slice(0, 10)
@@ -1003,10 +1079,14 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
     setSaved(`Backup file saved: ${name}, ${Math.max(1, Math.round(blob.size / 1024))} KB`)
   }
   async function restoreText(text: string) {
-    const incoming = JSON.parse(text) as ProgressFile
-    if (incoming.app !== 'repeats' || incoming.version !== 1) throw new Error('not-a-repeats-backup')
-    props.update(mergeProgress(props.progress, incoming))
-    setNote('Restored. Each question kept its newer record.')
+    try {
+      const incoming = JSON.parse(await unpackBackup(text.trim())) as ProgressFile
+      if (incoming.app !== 'repeats' || incoming.version !== 1) throw new Error('not-a-repeats-backup')
+      props.update(mergeProgress(props.progress, incoming))
+      setNote('Restored. Each question kept its newer record.')
+    } catch {
+      setNote('That backup could not be read. Nothing was changed.')
+    }
   }
   return (
     <div class="sheet" data-ready="backup">
@@ -1016,11 +1096,11 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
       >
         <h1>Backup and restore</h1>
         <p class="note">Your progress is kept only in this browser. Clearing browser data, or switching phones, loses it unless you have a backup.</p>
-        <p>{props.progress.lastBackupAt ? `Last backup: ${formatDay(props.progress.lastBackupAt.slice(0, 10))}` : 'No backup saved from this phone yet.'}</p>
+        <p>{props.progress.lastBackupAt ? `Last backup: ${formatDay(localDay(props.progress.lastBackupAt))}` : 'No backup saved from this phone yet.'}</p>
         <p><button class="primary" type="button" data-action="save-backup" onClick={saveFile}>Save backup file</button></p>
         {saved && <p data-saved>{saved}</p>}
-        <p><button type="button" data-action="show-qr" onClick={showCodes}>{codes.length ? 'Hide QR code' : 'Show QR code'}</button></p>
-        {codes.map((svg, i) => (
+        <p><button type="button" data-action="show-qr" onClick={showCodes}>{qrOpen ? 'Hide QR code' : 'Show QR code'}</button></p>
+        {qrOpen && codes.map((svg, i) => (
           <figure class="qr">
             <div dangerouslySetInnerHTML={{ __html: svg }} />
             <figcaption>{codes.length > 1 ? `Code ${i + 1} of ${codes.length}` : 'One code'}</figcaption>
@@ -1060,6 +1140,7 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
 function Upload() {
   const [parsed, setParsed] = useState<{ refused: boolean; questions: { stem: string; acceptedText: string }[]; reason: string | null } | null>(null)
   const [title, setTitle] = useState('')
+  const [courseName, setCourseName] = useState(() => new URLSearchParams(location.search).get('q') || '')
   const [sent, setSent] = useState('')
   return (
     <div class="sheet" data-ready="upload">
@@ -1088,14 +1169,21 @@ function Upload() {
         {parsed?.refused && <p data-refused>No accepted answers on that page, so it was not sent.</p>}
         {parsed && !parsed.refused && (
           <p>
+            <label class="field" for="course-name">Course name or run code</label>
+            <input id="course-name" name="course-name" type="text" required value={courseName} onInput={(e) => setCourseName((e.target as HTMLInputElement).value)} />
             <button
               class="primary"
               type="button"
+              disabled={!courseName.trim()}
               onClick={async () => {
+                if (!courseName.trim()) {
+                  setSent('Name the course or its run code so the review queue can route the page.')
+                  return
+                }
                 const response = await fetch('/api/upload', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ pageTitle: title, questions: parsed.questions }),
+                  body: JSON.stringify({ courseId: courseName.trim(), pageTitle: title, questions: parsed.questions }),
                 }).catch(() => null)
                 setSent(response && response.ok ? 'Sent to the review queue.' : 'The review queue is not set up on this copy. Nothing was added to the question bank.')
               }}

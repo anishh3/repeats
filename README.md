@@ -84,7 +84,7 @@ npm exec astro preview
 
 A first visit loads the page, one stylesheet, one script, the typeface, the icon and one course file. Progress stays in the browser. A backup file or a QR code moves it, and a restore keeps the newer record of each question.
 
-The mock's exam mark is a floor: the course share (65% unless a course is set otherwise) times the mock accuracy times 100, with every other exam question counted as 0, then scaled to 75. The student's own weekly assignment marks out of 25 are added. That 65% is the share of exam questions taken from assignments. It is not the 75-mark exam weight.
+The mock's exam mark is a floor: 65% times the mock accuracy times 100, with every other exam question counted as 0, then scaled to 75. The student's own weekly assignment marks out of 25 are added. That 65% is the share of exam questions taken from assignments. It is not the 75-mark exam weight.
 
 `api/report.js` and `api/upload.js` open a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the forms say the queue is not set up, and they never write `data/`.
 

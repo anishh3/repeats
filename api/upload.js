@@ -1,8 +1,13 @@
-import { uploadIssue, postIssue } from './issue.js'
+import { guardRequest, postIssue, uploadIssue } from './issue.js'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method' })
+    return
+  }
+  const blocked = guardRequest(req)
+  if (blocked) {
+    res.status(blocked.status).json(blocked.body)
     return
   }
   const body = req.body || {}

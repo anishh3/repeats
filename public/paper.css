@@ -184,10 +184,11 @@ textarea { min-height: 96px; }
   .side { display: block; }
   .dock-phone { display: none; }
 }
-.dock-phone {
+.dock-phone, .nav-row {
   background: var(--paper);
   padding: 12px 0;
 }
+.nav-row { display: flex; gap: 8px; flex-wrap: wrap; }
 .dock-phone .b { display: flex; gap: 8px; }
 button, .button {
   min-height: 48px;

@@ -9,6 +9,8 @@ export type CourseRecord = {
   questions: Record<string, QuestionRecord>
   lastMock: unknown | null
   lastMockAt: string | null
+  mockDraft?: unknown
+  mockDraftAt?: string | null
 }
 
 export type ProgressFile = {
@@ -62,6 +64,8 @@ export function mergeProgress(local: ProgressFile, incoming: ProgressFile): Prog
       openedAt: later(a.openedAt || null, b.openedAt || null),
       lastMock: mockFromB ? b.lastMock : a.lastMock,
       lastMockAt: later(a.lastMockAt, b.lastMockAt),
+      mockDraft: (b.mockDraftAt || '') >= (a.mockDraftAt || '') ? b.mockDraft ?? null : a.mockDraft ?? null,
+      mockDraftAt: later(a.mockDraftAt || null, b.mockDraftAt || null),
     }
   }
   return {
@@ -79,6 +83,34 @@ export function encodeQrChunks(json: string): string[] {
   const parts: string[] = []
   for (let i = 0; i < json.length; i += QR_CHUNK) parts.push(json.slice(i, i + QR_CHUNK))
   return parts.map((part, i) => `repeats:${i + 1}/${parts.length}:${part}`)
+}
+
+export async function packBackup(json: string): Promise<string> {
+  const packed = await squeeze(new TextEncoder().encode(json), 'deflate-raw')
+  return `z:${toBase64(packed)}`
+}
+
+export async function unpackBackup(text: string): Promise<string> {
+  if (!text.startsWith('z:')) return text
+  const bytes = await squeeze(fromBase64(text.slice(2)), 'inflate-raw')
+  return new TextDecoder().decode(bytes)
+}
+
+async function squeeze(bytes: Uint8Array, format: 'deflate-raw' | 'inflate-raw'): Promise<Uint8Array> {
+  const codec = format === 'deflate-raw' ? new CompressionStream('deflate-raw') : new DecompressionStream('deflate-raw')
+  const stream = new Blob([bytes]).stream().pipeThrough(codec)
+  return new Uint8Array(await new Response(stream).arrayBuffer())
+}
+
+function toBase64(bytes: Uint8Array): string {
+  let raw = ''
+  for (let i = 0; i < bytes.length; i += 0x8000) raw += String.fromCharCode(...bytes.subarray(i, i + 0x8000))
+  return btoa(raw)
+}
+
+function fromBase64(text: string): Uint8Array {
+  const raw = atob(text)
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0))
 }
 
 export function decodeQrChunks(chunks: string[]): string {

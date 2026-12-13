@@ -51,14 +51,16 @@ export function fromStored(card: StoredCard): Card {
 
 export function examLatest(examDate: string): Date {
   const [y, m, d] = examDate.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d - 2, 23, 59, 59, 999))
+  return new Date(y, m - 1, d - 2, 23, 59, 59, 999)
 }
 
 // FSRS does not know the exam date. A review that would land after the exam
-// is pulled back so the last pass is on or before the day two days prior.
-export function capDue(due: Date, examDate: string | null): Date {
+// is pulled back to the end of the student's local day, two days before it.
+// Once that day has passed, the date is left alone so old answers are not all due at once.
+export function capDue(due: Date, examDate: string | null, now = new Date()): Date {
   if (!examDate) return due
   const latest = examLatest(examDate)
+  if (latest.getTime() < now.getTime()) return due
   return due.getTime() > latest.getTime() ? latest : due
 }
 
@@ -71,7 +73,7 @@ export function scheduleAnswer(
   const current = card ? fromStored(card) : createEmptyCard(now)
   const grade: Grade = knewIt ? Rating.Good : Rating.Again
   const next = scheduler.next(current, now, grade)
-  const due = capDue(next.card.due, examDate)
+  const due = capDue(next.card.due, examDate, now)
   return toStored({ ...next.card, due })
 }
 

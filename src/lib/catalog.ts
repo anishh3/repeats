@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { slugify } from './slug'
+import { slugsFor } from './slug'
 
 export type CourseEntry = {
   courseId: string
@@ -17,7 +17,8 @@ export type CourseEntry = {
 
 export function loadCourses(): CourseEntry[] {
   const index = JSON.parse(readFileSync('data/index.json', 'utf8')) as { courses: Omit<CourseEntry, 'slug'>[] }
-  return index.courses.map((course) => ({ ...course, slug: slugify(course.title) }))
+  const slugs = slugsFor(index.courses)
+  return index.courses.map((course) => ({ ...course, slug: slugs.get(course.courseId) || '' }))
 }
 
 export function courseBySlug(slug: string): CourseEntry | undefined {
