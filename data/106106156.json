@@ -1,0 +1,1776 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106106156",
+ "title": "Introduction to Modern Application Development",
+ "instructor": "Prof. Gaurav Raina, Tanmai Gopal",
+ "institute": "IIT Madras",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "q41b16b7b1a691b0e87fe",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following statements are true:",
+   "options": [
+    {
+     "id": "a",
+     "text": "A webapp is a software that lets you access websites"
+    },
+    {
+     "id": "b",
+     "text": "A webapp is defined as a software that can be downloaded from the web"
+    },
+    {
+     "id": "c",
+     "text": "A webapp is a tool which helps us build websites"
+    },
+    {
+     "id": "d",
+     "text": "A webapp is a software we can use in a web browser"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcac334289cef17fcf63f",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Shared hosting is better than dedicated hosting because -",
+   "options": [
+    {
+     "id": "a",
+     "text": "It has better performance"
+    },
+    {
+     "id": "b",
+     "text": "It typically comes with a dedicated IP"
+    },
+    {
+     "id": "c",
+     "text": "It offers users more control over their server"
+    },
+    {
+     "id": "d",
+     "text": "Shared hosting is cheaper, but not better"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7d8396560d33e109fbf8",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following cannot act as a web server host?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Your laptop"
+    },
+    {
+     "id": "b",
+     "text": "A virtual computer on the cloud (like AWS)"
+    },
+    {
+     "id": "c",
+     "text": "Your TV"
+    },
+    {
+     "id": "d",
+     "text": "Your smartphone"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 1,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2f3c6b9f6fd8bab9756e",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which factor does NOT influence the performance of a webapp?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The browser used to open the webapp by your users"
+    },
+    {
+     "id": "b",
+     "text": "The quality of the network between client and server"
+    },
+    {
+     "id": "c",
+     "text": "The hardware configuration of the server"
+    },
+    {
+     "id": "d",
+     "text": "The browser that you used while testing and deploying your webapp"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 1,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4d78990e64cd28a33a5f",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following statements is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "“abc.com” and “abc.in” do not share the same domain name"
+    },
+    {
+     "id": "b",
+     "text": "“abc.com” and “abc.in” are different resources of the same webapp"
+    },
+    {
+     "id": "c",
+     "text": "“abc.com” and “abc.in” have the same application owner"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q83b8b01b82c30c0ab97a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which HTML tag is used to create a hyperlink",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\<a\\>"
+    },
+    {
+     "id": "b",
+     "text": "\\<href\\>"
+    },
+    {
+     "id": "c",
+     "text": "\\<hr\\>"
+    },
+    {
+     "id": "d",
+     "text": "\\<link\\>"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 2,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc122ef971b3a97566b3f",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Opening www.imad.tech on a browser fetches",
+   "options": [
+    {
+     "id": "a",
+     "text": "We can't be sure"
+    },
+    {
+     "id": "b",
+     "text": "The robots.txt file on the server"
+    },
+    {
+     "id": "c",
+     "text": "The resource mapped to path ‘/’ on the server"
+    },
+    {
+     "id": "d",
+     "text": "The resource mapped to path ‘imad’ on the server"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 2,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qee46ae248b255f0309d6",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What is the main reason the internet is moving towards IPv6?",
+   "options": [
+    {
+     "id": "a",
+     "text": "IPv4 addresses will run out"
+    },
+    {
+     "id": "b",
+     "text": "IPv4 is slower than IPv6"
+    },
+    {
+     "id": "c",
+     "text": "IPv6 is more secure"
+    },
+    {
+     "id": "d",
+     "text": "IPv6 is cheaper"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6e2e8800648713bd8db5",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "How many ports does a computer have?",
+   "options": [
+    {
+     "id": "a",
+     "text": "As many as we need"
+    },
+    {
+     "id": "b",
+     "text": "65536"
+    },
+    {
+     "id": "c",
+     "text": "65535"
+    },
+    {
+     "id": "d",
+     "text": "8080"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 2,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcccc905109f940ea5ccf",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following does not improve database write times?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Normalising data to reduce amount of data to be written"
+    },
+    {
+     "id": "b",
+     "text": "Using transactions for every database operation"
+    },
+    {
+     "id": "c",
+     "text": "Removing unnecessary constraints"
+    },
+    {
+     "id": "d",
+     "text": "Using a hard disk with faster write speeds"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-03",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q508dd45447dc79c12bcf",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "A SQL database view",
+   "options": [
+    {
+     "id": "a",
+     "text": "Contains data not stored in the database tables"
+    },
+    {
+     "id": "b",
+     "text": "Is not computed using a SQL query"
+    },
+    {
+     "id": "c",
+     "text": "Is computed using a SQL query"
+    },
+    {
+     "id": "d",
+     "text": "Is a way to improve the read time of a table in a database"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 3,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-03",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfd074f7173fbdc7473c2",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "A database index",
+   "options": [
+    {
+     "id": "a",
+     "text": "Doesn't increase database size"
+    },
+    {
+     "id": "b",
+     "text": "Decreases database size"
+    },
+    {
+     "id": "c",
+     "text": "Doesn't affect database size"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 3,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-03",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0e1b1b45b2203a536a0a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following code will create an index named stu\\_sub on the columns roll\\_no and subject of the stu\\_subjects table?",
+   "options": [
+    {
+     "id": "a",
+     "text": "create index stu\\_sub from stu\\_subjects(roll\\_no, subject);"
+    },
+    {
+     "id": "b",
+     "text": "create index stu\\_subjects on stu\\_sub(roll\\_no, subject);"
+    },
+    {
+     "id": "c",
+     "text": "create index stu\\_sub on stu\\_subjects(roll\\_no, subject);"
+    },
+    {
+     "id": "d",
+     "text": "create index stu\\_sub on stu\\_subject(roll\\_no, subject);"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 3,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-03",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q147f4c9d113d93208aa4",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "XSS exploits vulnerability in the",
+   "options": [
+    {
+     "id": "a",
+     "text": "network"
+    },
+    {
+     "id": "b",
+     "text": "app source code"
+    },
+    {
+     "id": "c",
+     "text": "browser"
+    },
+    {
+     "id": "d",
+     "text": "web server host"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6745433f0a980c5a4dcd",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of these are good places to keep the database credentials?",
+   "options": [
+    {
+     "id": "a",
+     "text": "In a separate file on your web server host"
+    },
+    {
+     "id": "b",
+     "text": "In a separate file in your source code"
+    },
+    {
+     "id": "c",
+     "text": "In your database"
+    },
+    {
+     "id": "d",
+     "text": "None of the above. They should not be stored."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q83961e9ffcd4d73bf982",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "How many cookies can you save for your webapp on a browser?",
+   "options": [
+    {
+     "id": "a",
+     "text": "100"
+    },
+    {
+     "id": "b",
+     "text": "50"
+    },
+    {
+     "id": "c",
+     "text": "Depends on the browser"
+    },
+    {
+     "id": "d",
+     "text": "None of the above."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 4,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q00a1583c2b22951be861",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of these is a good candidate for a user's session-id",
+   "options": [
+    {
+     "id": "a",
+     "text": "User's hashed password"
+    },
+    {
+     "id": "b",
+     "text": "A newly generated random string every time the user logs in"
+    },
+    {
+     "id": "c",
+     "text": "A fixed random string saved in the user database"
+    },
+    {
+     "id": "d",
+     "text": "User's password"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 4,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5697d6bb4fbe3724a874",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "How many threads are created by AsyncTask in Android?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only one"
+    },
+    {
+     "id": "b",
+     "text": "Two"
+    },
+    {
+     "id": "c",
+     "text": "AsyncTask doesn't have threads"
+    },
+    {
+     "id": "d",
+     "text": "None of the above."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q29eb5f29711b7b4ce511",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What is an HTTP client class in Android?",
+   "options": [
+    {
+     "id": "a",
+     "text": "httprequest(get/post) and returns response from server"
+    },
+    {
+     "id": "b",
+     "text": "Cookies management"
+    },
+    {
+     "id": "c",
+     "text": "Authentication management"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdfca150f34e88a4260c5",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What is AndroidManifest.xml?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It has information about layout in an application"
+    },
+    {
+     "id": "b",
+     "text": "It has information about activities in an application"
+    },
+    {
+     "id": "c",
+     "text": "It has all the information about an application"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q28d7cb8252a8b470c1f1",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Do all components in Android run on the same thread?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is based on the number of components because activity, service, receiver and content provider will create a thread by default internally"
+    },
+    {
+     "id": "b",
+     "text": "Each application can have one process and one main thread created by default by the system"
+    },
+    {
+     "id": "c",
+     "text": "Process or application by default will not have any thread"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q717e326d37c9b461b1d7",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "You can shut down an Activity by calling its \\_\\_\\_\\_\\_\\_ method",
+   "options": [
+    {
+     "id": "a",
+     "text": "onDestroy()"
+    },
+    {
+     "id": "b",
+     "text": "finishActivity()"
+    },
+    {
+     "id": "c",
+     "text": "finish()"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf1230d99f00a2a97959c",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which component in not activated by an Intent?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Activity"
+    },
+    {
+     "id": "b",
+     "text": "Services"
+    },
+    {
+     "id": "c",
+     "text": "ContentProvider"
+    },
+    {
+     "id": "d",
+     "text": "BroadcastReceiver"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb07f9d25bbfc9e5bef2a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What is the file format that Android uses to distribute and install apps?",
+   "options": [
+    {
+     "id": "a",
+     "text": "APK"
+    },
+    {
+     "id": "b",
+     "text": "IPA"
+    },
+    {
+     "id": "c",
+     "text": "EXE"
+    },
+    {
+     "id": "d",
+     "text": "RAR"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdafc75dcd295b7ecf191",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What is the first method called in the Activity Lifecycle of Android?",
+   "options": [
+    {
+     "id": "a",
+     "text": "onStart()"
+    },
+    {
+     "id": "b",
+     "text": "onCreate()"
+    },
+    {
+     "id": "c",
+     "text": "onResume()"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q672d464bedea1da9a0a7",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What method gets called as the first indication that the user is leaving your activity?",
+   "options": [
+    {
+     "id": "a",
+     "text": "onPause()"
+    },
+    {
+     "id": "b",
+     "text": "onStop()"
+    },
+    {
+     "id": "c",
+     "text": "onDestroy()"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcdbd0ea5aeda13853b7e",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What are the common methods of backing up your data?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Exporting the entire database into one large file"
+    },
+    {
+     "id": "b",
+     "text": "Replicating data from one DBMS instance to another"
+    },
+    {
+     "id": "c",
+     "text": "Both of the above"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q75d42a14cb66c1c335f5",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What do you mean by database performance?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Time taken to connect to the database"
+    },
+    {
+     "id": "b",
+     "text": "Time required by the DBMS to write to or read from the database"
+    },
+    {
+     "id": "c",
+     "text": "Both of the above"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q370c89ab748874708a0e",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Why are APIs becoming very important for businesses?",
+   "options": [
+    {
+     "id": "a",
+     "text": "APIs can only exchange JSON data"
+    },
+    {
+     "id": "b",
+     "text": "APIs can expose extremely specific data or functionality that can become part of another application"
+    },
+    {
+     "id": "c",
+     "text": "APIs help you interact with systems through a fixed UI interface"
+    },
+    {
+     "id": "d",
+     "text": "APIs have zero failures"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5eaeab88577cdb8c813a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following are functions of the App Delegate:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Creating a window where the app content is drawn"
+    },
+    {
+     "id": "b",
+     "text": "Creating core app objects"
+    },
+    {
+     "id": "c",
+     "text": "Both of the above"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0d53aeee664ff2c5a863",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What does the UI Application Main function do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Loads the user interface"
+    },
+    {
+     "id": "b",
+     "text": "Starts the run loop"
+    },
+    {
+     "id": "c",
+     "text": "Neither 1 nor 2"
+    },
+    {
+     "id": "d",
+     "text": "Both 1 and 2"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd70f13dbfb3da98619e3",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What architecture do iOS frameworks use:",
+   "options": [
+    {
+     "id": "a",
+     "text": "MVVM"
+    },
+    {
+     "id": "b",
+     "text": "MVC"
+    },
+    {
+     "id": "c",
+     "text": "MVP"
+    },
+    {
+     "id": "d",
+     "text": "VIPER"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe1ffbffd7010bbfa709a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which layer is the Foundation Framework a part of:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cocoa Touch"
+    },
+    {
+     "id": "b",
+     "text": "Core Service"
+    },
+    {
+     "id": "c",
+     "text": "Media"
+    },
+    {
+     "id": "d",
+     "text": "Core OS"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 6,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q228bb5fce879c8c7b0b6",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following commands is used to delete a remote branch:",
+   "options": [
+    {
+     "id": "a",
+     "text": "git branch -D \\<branch\\> && git push origin \\<branch\\>"
+    },
+    {
+     "id": "b",
+     "text": "git push origin :\\<branch\\>"
+    },
+    {
+     "id": "c",
+     "text": "git branch -d \\<branch\\>"
+    },
+    {
+     "id": "d",
+     "text": "git branch -D \\<branch\\>"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd8caccfb03687927b05f",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which of the following git commands is used to output the list of commits made on current branch:",
+   "options": [
+    {
+     "id": "a",
+     "text": "git ls-tree"
+    },
+    {
+     "id": "b",
+     "text": "git status"
+    },
+    {
+     "id": "c",
+     "text": "git commit list"
+    },
+    {
+     "id": "d",
+     "text": "git log"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc1c60956b820fa67f153",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Adding the line \"src/\\*.txt\" to the .gitignore file of a git project ensures:",
+   "options": [
+    {
+     "id": "a",
+     "text": "All .txt files in src folder which are not already being tracked will not be tracked by git"
+    },
+    {
+     "id": "b",
+     "text": "All .txt files in src folder and its subdirectories will now not be tracked by git"
+    },
+    {
+     "id": "c",
+     "text": "All .txt files in src folder will now not be tracked by git"
+    },
+    {
+     "id": "d",
+     "text": "All .txt files will now not be tracked by git"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1e3d3df023573d07ea2a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "Which flag for the \"git commit\" command is used to make a change to a commit just made in git:",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\--update"
+    },
+    {
+     "id": "b",
+     "text": "\\--change"
+    },
+    {
+     "id": "c",
+     "text": "\\--amend"
+    },
+    {
+     "id": "d",
+     "text": "\\--modify"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q514d6e6ce562ada29efe",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "The \"git stash\" command:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Is used to recover deleted files from a project"
+    },
+    {
+     "id": "b",
+     "text": "Is used to recover deleted commits from a branch"
+    },
+    {
+     "id": "c",
+     "text": "Is used to save uncommitted changes in files for later"
+    },
+    {
+     "id": "d",
+     "text": "Is used to delete uncommitted changes in files"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q58a3b541ec59e7a98966",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "The \"git fetch\" command:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pulls updates from remote for all branches and applies them on all local branches"
+    },
+    {
+     "id": "b",
+     "text": "Pulls updates from remote for all branches but does not apply them on local branches"
+    },
+    {
+     "id": "c",
+     "text": "Pulls updates from remote for current branch and applies them on local branch"
+    },
+    {
+     "id": "d",
+     "text": "Pulls updates from remote for current branch but does not apply them on local branch"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q133bce979b95244d8318",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "When can you NOT have an app design where the browser/app directly makes a 3rd party service call for some data instead of your own application server?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The 3rd party service charges based on number of requests made to it"
+    },
+    {
+     "id": "b",
+     "text": "The browser/app is expected to run on a low bandwidth network"
+    },
+    {
+     "id": "c",
+     "text": "The data requires a step of user authorization before being returned to the app"
+    },
+    {
+     "id": "d",
+     "text": "The 3rd party service is provided by a competitor company"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 8,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-04-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qaf9929f4dc5af9de1fb3",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "A web server that provides access to different microservices is also known as:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Client"
+    },
+    {
+     "id": "b",
+     "text": "Host"
+    },
+    {
+     "id": "c",
+     "text": "API Gateway"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 8,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-04-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5feafb1f93804b61eeda",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "The architecture where all the code is developed and deployed together is called:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Client - Server architecture"
+    },
+    {
+     "id": "b",
+     "text": "Monolithic architecture"
+    },
+    {
+     "id": "c",
+     "text": "Microservice architecture"
+    },
+    {
+     "id": "d",
+     "text": "Cloud architecture"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 8,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-04-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

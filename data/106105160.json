@@ -1,0 +1,3036 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106105160",
+ "title": "Wireless Adhoc And Sensor Networks",
+ "instructor": "Prof. Sudip Misra",
+ "institute": "IIT Kharagpur",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "q995e8f4461ca0c63cac9",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "A wireless network without a centralized access point may be:",
+   "options": [
+    {
+     "id": "a",
+     "text": "An infrastructure network"
+    },
+    {
+     "id": "b",
+     "text": "An ad hoc network"
+    },
+    {
+     "id": "c",
+     "text": "All of these"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8071bb9a62d10f52d19f",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which of the following technologies enable wireless ad-hoc networking",
+   "options": [
+    {
+     "id": "a",
+     "text": "ZigBee"
+    },
+    {
+     "id": "b",
+     "text": "4G(LTE)"
+    },
+    {
+     "id": "c",
+     "text": "All of the above"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q065f2e34d86ef31f7c3e",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The self-properties of self-organization networks are known by the acronym",
+   "options": [
+    {
+     "id": "a",
+     "text": "Self-POT"
+    },
+    {
+     "id": "b",
+     "text": "Self-CHOP"
+    },
+    {
+     "id": "c",
+     "text": "Self-CHAP"
+    },
+    {
+     "id": "d",
+     "text": "Self-COAT"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7f6a8f0d081cd368dc61",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The main source of power consumption in wireless sensor networks is due to",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sensing"
+    },
+    {
+     "id": "b",
+     "text": "Transmitting"
+    },
+    {
+     "id": "c",
+     "text": "Processing"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q87f3cec0b1fda6de3c4b",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Throughput in wireless ad hoc networks with N nodes decreases at a rate of",
+   "options": [
+    {
+     "id": "a",
+     "text": "√N"
+    },
+    {
+     "id": "b",
+     "text": "N^2"
+    },
+    {
+     "id": "c",
+     "text": "N^3"
+    },
+    {
+     "id": "d",
+     "text": "2N"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q60d0252e8dd9af918508",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In Sprite, a selfish node may save a receipt but does not forward the message. What is the countermeasure for this selfish action?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The CCS charges the sender an extra amount of credit"
+    },
+    {
+     "id": "b",
+     "text": "The CCS gives more credit to a node that forwards a message than the node which does not"
+    },
+    {
+     "id": "c",
+     "text": "The credit of each node is multiplied by a fraction r, where r \\< 1"
+    },
+    {
+     "id": "d",
+     "text": "The non-forwarding node is charged with an extra amount of credit"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1889a9c4ef94845fc2d2",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The nodes which are unable to perform an operation because of either power failure or environmental events are termed as",
+   "options": [
+    {
+     "id": "a",
+     "text": "Selfish node"
+    },
+    {
+     "id": "b",
+     "text": "Failed nodes"
+    },
+    {
+     "id": "c",
+     "text": "Dead node"
+    },
+    {
+     "id": "d",
+     "text": "Malicious node"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbc9a72f95c2bd1a9eaf9",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The types of reputations used in the CORE are",
+   "options": [
+    {
+     "id": "a",
+     "text": "Objective, direct, and functional"
+    },
+    {
+     "id": "b",
+     "text": "Subjective, indirect, and functional"
+    },
+    {
+     "id": "c",
+     "text": "Subjective, indirect, and non-functional"
+    },
+    {
+     "id": "d",
+     "text": "Subjective, direct, and non-functional"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qeb5cbd11c169112488d3",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Sprite is a system based on credit, which is used to provide \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ for mobile nodes to cooperate and report actions honestly.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Penalty"
+    },
+    {
+     "id": "b",
+     "text": "Bit coin"
+    },
+    {
+     "id": "c",
+     "text": "Incentives"
+    },
+    {
+     "id": "d",
+     "text": "Acknowledge"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q381ca503f3a7fb39fda8",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "RTS/CTS period is called",
+   "options": [
+    {
+     "id": "a",
+     "text": "Waiting period"
+    },
+    {
+     "id": "b",
+     "text": "Contention period"
+    },
+    {
+     "id": "c",
+     "text": "Running period"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc3337aee095e1e427d59",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Existing MAC protocols cannot be used in MANETs because of --",
+   "options": [
+    {
+     "id": "a",
+     "text": "Resource constrained nodes"
+    },
+    {
+     "id": "b",
+     "text": "Limited bandwidth"
+    },
+    {
+     "id": "c",
+     "text": "Lack of centralized control"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf53889fbc15cb45e1d92",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "FPRP is a –",
+   "options": [
+    {
+     "id": "a",
+     "text": "Synchronous and contention based protocol"
+    },
+    {
+     "id": "b",
+     "text": "Asynchronous and contention based protocol"
+    },
+    {
+     "id": "c",
+     "text": "Contention based protocol without reservation mechanism"
+    },
+    {
+     "id": "d",
+     "text": "Contention based Protocols with scheduling mechanism"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q137f261869912091c320",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In MACAW, Data Sending (DS) frame is of size",
+   "options": [
+    {
+     "id": "a",
+     "text": "120 Bytes"
+    },
+    {
+     "id": "b",
+     "text": "30 Bytes"
+    },
+    {
+     "id": "c",
+     "text": "23 Byte"
+    },
+    {
+     "id": "d",
+     "text": "35 Byte"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q24bcc50b34c059830f5d",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which is a hybrid routing protocol:",
+   "options": [
+    {
+     "id": "a",
+     "text": "DSR"
+    },
+    {
+     "id": "b",
+     "text": "AODV"
+    },
+    {
+     "id": "c",
+     "text": "ZRP"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q582772417daf7248045c",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "An example of mesh-based routing protocol is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "QAMNET"
+    },
+    {
+     "id": "b",
+     "text": "QMR"
+    },
+    {
+     "id": "c",
+     "text": "ODMRP"
+    },
+    {
+     "id": "d",
+     "text": "All the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5093c85d01b98a312346",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "When a group of nodes are required to contact, which type of the following routing is useful?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Multicast"
+    },
+    {
+     "id": "b",
+     "text": "Unicast"
+    },
+    {
+     "id": "c",
+     "text": "Broadcast"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8f311c9cd8f3d4747e9f",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Join query and join reply are used by which of the following multicast routing protocol?",
+   "options": [
+    {
+     "id": "a",
+     "text": "ODMRP"
+    },
+    {
+     "id": "b",
+     "text": "QAMNET QMR ZMR"
+    },
+    {
+     "id": "c",
+     "text": "QMR"
+    },
+    {
+     "id": "d",
+     "text": "ZMR"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8cb7b3a20ac15efd28e4",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The routing scheme which use both the mask and destination address as 0.0.0.0 is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Network-specific"
+    },
+    {
+     "id": "b",
+     "text": "Default"
+    },
+    {
+     "id": "c",
+     "text": "Host-specific"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 2,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qce9cd151e4f606ee4481",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In TCP-ELFN, CWND = 1 causes No significant change, because –",
+   "options": [
+    {
+     "id": "a",
+     "text": "Optimal window is relatively small"
+    },
+    {
+     "id": "b",
+     "text": "It is similar to No change"
+    },
+    {
+     "id": "c",
+     "text": "Default value of RTO is small"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfbaf603a0665b1b34477",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Stochastic mobility models are",
+   "options": [
+    {
+     "id": "a",
+     "text": "Less complex"
+    },
+    {
+     "id": "b",
+     "text": "Highly diversified"
+    },
+    {
+     "id": "c",
+     "text": "Hard to realize"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6ee81b8c9de211d1287a",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "For testing the performance of the ad-hoc network, most accurate approach is",
+   "options": [
+    {
+     "id": "a",
+     "text": "Simulated"
+    },
+    {
+     "id": "b",
+     "text": "Analytics"
+    },
+    {
+     "id": "c",
+     "text": "Test bed"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q573c7f666fade8b166bb",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Complexity is a measure of the \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ required to produce the traces for the simulation.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Driver"
+    },
+    {
+     "id": "b",
+     "text": "Electricity"
+    },
+    {
+     "id": "c",
+     "text": "Computational resources"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbd5e5a6978f77a081c20",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "When ATCP encounters 3 duplicate ACKs, it puts TCP in \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Active mode"
+    },
+    {
+     "id": "b",
+     "text": "Persist mode"
+    },
+    {
+     "id": "c",
+     "text": "Idle mode"
+    },
+    {
+     "id": "d",
+     "text": "Waiting mode"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q28392b17f192f4913620",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "When ATCP is in the lossy state, reception of an ECN or ICMP message will move ATCP into which of the following state?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Free"
+    },
+    {
+     "id": "b",
+     "text": "Congested"
+    },
+    {
+     "id": "c",
+     "text": "Forward"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0f0ea0ff68e7cb74f72a",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "After receiving 3 duplicate ACKs, following incident occurs --",
+   "options": [
+    {
+     "id": "a",
+     "text": "ATCP puts TCP into persist mode"
+    },
+    {
+     "id": "b",
+     "text": "ATCP into loss state"
+    },
+    {
+     "id": "c",
+     "text": "ATCP into congested state"
+    },
+    {
+     "id": "d",
+     "text": "ATCP puts TCP into persist mode and ATCP into loss state"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6d06ce74b2641e38ee30",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In TCP-F, when a routing agent detects the disruption of a route, it explicitly sends a \\_\\_\\_\\_\\_\\_\\_\\_\\_ packet to the sender.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Route Failure Notification"
+    },
+    {
+     "id": "b",
+     "text": "Route Formations Notification"
+    },
+    {
+     "id": "c",
+     "text": "Route Disruption Notification"
+    },
+    {
+     "id": "d",
+     "text": "Transmission Success Notification"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0805b26873d06dd07ef0",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In TCP-BuS, to avoid timeout events during the route re-construction (RRC) phase, the timeout values for buffered packets from source to PN will be",
+   "options": [
+    {
+     "id": "a",
+     "text": "Set to one"
+    },
+    {
+     "id": "b",
+     "text": "Doubled"
+    },
+    {
+     "id": "c",
+     "text": "Same"
+    },
+    {
+     "id": "d",
+     "text": "Half"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 3,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3ea2b0cff5edb37248d3",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "UAV-SDN aims to achieve –",
+   "options": [
+    {
+     "id": "a",
+     "text": "Autonomous UAV control"
+    },
+    {
+     "id": "b",
+     "text": "Remote UAV control"
+    },
+    {
+     "id": "c",
+     "text": "Remote control and configuration of network of UAVs"
+    },
+    {
+     "id": "d",
+     "text": "Swarm of UAVs"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc5d5c9aafb3431c6db91",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "What does the presence function in a time-varying graph indicate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Whether or not a given node was present at a given location at a given time instant"
+    },
+    {
+     "id": "b",
+     "text": "Whether or not it belongs to the cut set"
+    },
+    {
+     "id": "c",
+     "text": "Characterizes a node via which all communication must pass"
+    },
+    {
+     "id": "d",
+     "text": "Whether or not a given edge was present at a given time instant"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd3c388f027d59ef5ed31",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "What does a Protocol Translation Unit do?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Allows two different routing protocols to communicate"
+    },
+    {
+     "id": "b",
+     "text": "Allows devices with heterogeneous MAC layers to communicate"
+    },
+    {
+     "id": "c",
+     "text": "Provides backward compatibility to older versions of a given protocol"
+    },
+    {
+     "id": "d",
+     "text": "Collects messages from highly mobile nodes similar to throwboxes"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q063549e1b486fe9752fb",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which is not a typical requirement for reputation/trust management schemes for OMNs, in general?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Tamper-proof hardware"
+    },
+    {
+     "id": "b",
+     "text": "Huge network bandwidth"
+    },
+    {
+     "id": "c",
+     "text": "Use of cryptographic hashes"
+    },
+    {
+     "id": "d",
+     "text": "Presence of certifying authorities"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbf14f49d0025babbfcd7",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "OMNs are very similar to MANETs in the sense that they both lack in network infrastructure. However, their primary difference is the lack of \\_\\_\\_\\_",
+   "options": [
+    {
+     "id": "a",
+     "text": "End-to-end communication"
+    },
+    {
+     "id": "b",
+     "text": "Storage"
+    },
+    {
+     "id": "c",
+     "text": "Processing power"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9e21a9be6f6f5854f40d",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Multi-UAV systems have preferably \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ antennas, whereas single UAV systems have omni-directional antennas.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Omni-directional"
+    },
+    {
+     "id": "b",
+     "text": "Bi-directional"
+    },
+    {
+     "id": "c",
+     "text": "Directional"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q44e9c33ceaad2d26c5d1",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Similar to vehicular networks, which are termed VANETs, UAV networks are popularly termed as:",
+   "options": [
+    {
+     "id": "a",
+     "text": "UANETs"
+    },
+    {
+     "id": "b",
+     "text": "FANETs"
+    },
+    {
+     "id": "c",
+     "text": "WINETs"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf0a1eb3044a1cf7052ef",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Yaw, Pitch and Roll values are determined from which sensor?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Accelerometer"
+    },
+    {
+     "id": "b",
+     "text": "Gyroscope"
+    },
+    {
+     "id": "c",
+     "text": "Magnetometer"
+    },
+    {
+     "id": "d",
+     "text": "Barometer"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8f6153b27d5c8e39ac29",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "An UAV SDN implementation encompasses data and \\_\\_\\_\\_\\_\\_\\_\\_ planes of communication.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Process"
+    },
+    {
+     "id": "b",
+     "text": "Resource"
+    },
+    {
+     "id": "c",
+     "text": "Control"
+    },
+    {
+     "id": "d",
+     "text": "Display"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 4,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q536dd8131e098e5ceb02",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Solution for optimal coverage includes the important parameters as:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Coverage requirement"
+    },
+    {
+     "id": "b",
+     "text": "Detection time"
+    },
+    {
+     "id": "c",
+     "text": "Number of sensors"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7cf86c7fd6f9021ad73c",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Typically, ratio between transmission range and sensing range is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "2:1"
+    },
+    {
+     "id": "b",
+     "text": "1:1"
+    },
+    {
+     "id": "c",
+     "text": "1:2"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6d76937cdd71e8b12001",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Adequate placement of sensor node is important to ensure",
+   "options": [
+    {
+     "id": "a",
+     "text": "Adequate power consumption"
+    },
+    {
+     "id": "b",
+     "text": "Adequate transmission"
+    },
+    {
+     "id": "c",
+     "text": "Adequate coverage"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdf5d85b659673d8abd31",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "An example of coverage algorithm is",
+   "options": [
+    {
+     "id": "a",
+     "text": "CoRD"
+    },
+    {
+     "id": "b",
+     "text": "OGDC"
+    },
+    {
+     "id": "c",
+     "text": "OMN"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2530f75a40fd9d285a0a",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which of the following algorithms is known for establishing the connectivity in the presence of dumb nodes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "INTSEM"
+    },
+    {
+     "id": "b",
+     "text": "CoRD"
+    },
+    {
+     "id": "c",
+     "text": "OGDC"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc5af4a400319617cc521",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which statement is false in context of the LEACH protocol?",
+   "options": [
+    {
+     "id": "a",
+     "text": "In the setup phase, clusters are created and cluster heads are determined"
+    },
+    {
+     "id": "b",
+     "text": "The nodes join the cluster nearest to them with the strongest signal"
+    },
+    {
+     "id": "c",
+     "text": "In the steady state phase, CSMA-based solutions are used for inter-cluster communication"
+    },
+    {
+     "id": "d",
+     "text": "In the steady state phase, TDMA-based solutions are used for inter-cluster communication"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q68b43a82e9ce32198f70",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which statement is false with respect to the EMACs protocol?",
+   "options": [
+    {
+     "id": "a",
+     "text": "EMACs is a fully centralized algorithm"
+    },
+    {
+     "id": "b",
+     "text": "The active nodes periodically transmit short control messages"
+    },
+    {
+     "id": "c",
+     "text": "The dormant nodes are the nodes which run critically low in energy"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q734fff3a5c6b023f4d22",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "K-barrier coverage requires a barrier to be covered by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "At least k sensors"
+    },
+    {
+     "id": "b",
+     "text": "At least 1 sensors"
+    },
+    {
+     "id": "c",
+     "text": "At least 2 sensors"
+    },
+    {
+     "id": "d",
+     "text": "At least 3 sensors"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe85f3d3291f8974dc80b",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which statement is true with respect to the LMAC protocol?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The control messages transmitted are of fixed length"
+    },
+    {
+     "id": "b",
+     "text": "LMAC ensures collision-free communication"
+    },
+    {
+     "id": "c",
+     "text": "A node may transmit either a control message or a data frame during any time slot"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 5,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb7f3b30707cfa2831680",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "1\\. Which of the following statements does not describe the S-MAC protocol correctly?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Energy dissipation is reduced in S-MAC through idle listening"
+    },
+    {
+     "id": "b",
+     "text": "Implementation of the algorithm is simple"
+    },
+    {
+     "id": "c",
+     "text": "The sleep and listen vary constantly based on the network traffic conditions"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf2f7bd11f3ad6d8c851d",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which is not a protocol of SPIN family?",
+   "options": [
+    {
+     "id": "a",
+     "text": "SPIN-PP"
+    },
+    {
+     "id": "b",
+     "text": "SPIN-PC"
+    },
+    {
+     "id": "c",
+     "text": "SPIN-EC"
+    },
+    {
+     "id": "d",
+     "text": "SPIN-BC"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf82444fedcbd0d04d8a7",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The goal of participatory sensing is/are",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only collect data"
+    },
+    {
+     "id": "b",
+     "text": "Allow people to access data"
+    },
+    {
+     "id": "c",
+     "text": "Share knowledge"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q21f2fe3827caed1386d2",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Why is implementation of MAC protocols important in context of WSNs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Supports multi-hop communication, alongside single-hop"
+    },
+    {
+     "id": "b",
+     "text": "Special design for energy-constrained environments"
+    },
+    {
+     "id": "c",
+     "text": "Support for Ad-hoc node deployment"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8a0d8648cbe4a86fc0c9",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which is not a cause for undesired energy wastage in WSNs?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sensing of events"
+    },
+    {
+     "id": "b",
+     "text": "Idle listening"
+    },
+    {
+     "id": "c",
+     "text": "Overhearing in case of densely deployed sensor networks"
+    },
+    {
+     "id": "d",
+     "text": "Collision of transmitted frames"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q181b9490451350160f5d",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which of the following is the example of flat routing?",
+   "options": [
+    {
+     "id": "a",
+     "text": "SPIN"
+    },
+    {
+     "id": "b",
+     "text": "CFFR"
+    },
+    {
+     "id": "c",
+     "text": "All of these"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q302638083effefe96d9d",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "LEACH uses dynamic \\_\\_\\_\\_\\_\\_\\_ cycles.",
+   "options": [
+    {
+     "id": "a",
+     "text": "CDMA"
+    },
+    {
+     "id": "b",
+     "text": "FDMA"
+    },
+    {
+     "id": "c",
+     "text": "TDMA"
+    },
+    {
+     "id": "d",
+     "text": "OFDMA"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbffe9cd34ed18c461432",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which is a negotiation based routing scheme?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Directed Diffusion"
+    },
+    {
+     "id": "b",
+     "text": "SPIN"
+    },
+    {
+     "id": "c",
+     "text": "SPEED"
+    },
+    {
+     "id": "d",
+     "text": "TTDD"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q94b7a9a0d34cac8a98ff",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "What is the difference between the 3-color and 4-color topdisc mechanisms? a. 4-color topdisc mechanism does not have a cluster head node b. Unlike the 3-color topdisc, nodes may have red or blue color in 4-color topdisc mechanism c. Grey color is not present in 3-color topdisc mechanism d. Dark grey color is not present in 3-color topdisc mechanism",
+   "options": [
+    {
+     "id": "a",
+     "text": "4-color topdisc mechanism does not have a cluster head node"
+    },
+    {
+     "id": "b",
+     "text": "Unlike the 3-color topdisc, nodes may have red or blue color in 4-color topdisc mechanism"
+    },
+    {
+     "id": "c",
+     "text": "Grey color is not present in 3-color topdisc mechanism"
+    },
+    {
+     "id": "d",
+     "text": "Dark grey color is not present in 3-color topdisc mechanism"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 6,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd129e15c490132ef1834",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In Congestion Control, a bit can be set in a packet moving in the direction opposite to congestion in",
+   "options": [
+    {
+     "id": "a",
+     "text": "Implicit Signaling"
+    },
+    {
+     "id": "b",
+     "text": "Backward Signaling"
+    },
+    {
+     "id": "c",
+     "text": "Source Signaling"
+    },
+    {
+     "id": "d",
+     "text": "Data Signaling"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9c49f3a7d3527770a4fb",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "There is no communication between congested node or nodes and source in the",
+   "options": [
+    {
+     "id": "a",
+     "text": "Implicit Signaling"
+    },
+    {
+     "id": "b",
+     "text": "IP Signaling"
+    },
+    {
+     "id": "c",
+     "text": "Source Signaling"
+    },
+    {
+     "id": "d",
+     "text": "Data Signaling"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbcf520603e46b1d594c3",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In Congestion, formula to calculate Average Data Rate (ADR) is",
+   "options": [
+    {
+     "id": "a",
+     "text": "Amount of Data/Stream"
+    },
+    {
+     "id": "b",
+     "text": "Amount of Data/Protocol"
+    },
+    {
+     "id": "c",
+     "text": "Amount of Data/Time"
+    },
+    {
+     "id": "d",
+     "text": "Packet"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9c98d9a8ed808e510739",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "In Congestion Control and Quality of Services, our main focus is on",
+   "options": [
+    {
+     "id": "a",
+     "text": "Data Protocol"
+    },
+    {
+     "id": "b",
+     "text": "Data Layer"
+    },
+    {
+     "id": "c",
+     "text": "Data Congestion"
+    },
+    {
+     "id": "d",
+     "text": "Data Traffic"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4e3b2a5c20b12a14d29f",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ is the best suitable ranging technique among these? (Consider no time- synchronization among nodes.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "ToA (one-way message transfer)"
+    },
+    {
+     "id": "b",
+     "text": "Euclidean distance propagation technique"
+    },
+    {
+     "id": "c",
+     "text": "ToA (two-way message transfer)"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe1c5123d6c352468136b",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "For achieving network-wide localization, which are the important parameters for evaluating any localization algorithm?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Localization coverage"
+    },
+    {
+     "id": "b",
+     "text": "Average localization accuracy"
+    },
+    {
+     "id": "c",
+     "text": "Average energy consumption"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q08255f73e94ee414e099",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Underwater mobility affects",
+   "options": [
+    {
+     "id": "a",
+     "text": "Topology"
+    },
+    {
+     "id": "b",
+     "text": "Link between nodes"
+    },
+    {
+     "id": "c",
+     "text": "Coverage"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q81db1acdd74d4a7ae229",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which statement is true for UWSN",
+   "options": [
+    {
+     "id": "a",
+     "text": "High spatio-temporal variability of communication channel"
+    },
+    {
+     "id": "b",
+     "text": "Less transmission power required"
+    },
+    {
+     "id": "c",
+     "text": "No memory required for data caching"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc1a076efdbc0a5e6d2e1",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The UWSN network could be",
+   "options": [
+    {
+     "id": "a",
+     "text": "Star topology"
+    },
+    {
+     "id": "b",
+     "text": "Cluster topology"
+    },
+    {
+     "id": "c",
+     "text": "Mesh topology"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 7,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc54cbd045276b51d19a9",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Which of the following jamming attacks is time specific?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Constant jamming"
+    },
+    {
+     "id": "b",
+     "text": "Intermittent jamming"
+    },
+    {
+     "id": "c",
+     "text": "Deceptive jamming"
+    },
+    {
+     "id": "d",
+     "text": "Reactive jamming"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf9a701f7ad96d38a1f48",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The primary challenges of embedded operating system are",
+   "options": [
+    {
+     "id": "a",
+     "text": "Small memory footprint"
+    },
+    {
+     "id": "b",
+     "text": "Efficient in power and computation"
+    },
+    {
+     "id": "c",
+     "text": "Lack hardware parallelism"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3534637a03a96035c379",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Advantages of Event-Driven Model operating system in WSN are",
+   "options": [
+    {
+     "id": "a",
+     "text": "Concurrency with low resources"
+    },
+    {
+     "id": "b",
+     "text": "Complements the way networking protocols work"
+    },
+    {
+     "id": "c",
+     "text": "Inexpensive scheduling technique"
+    },
+    {
+     "id": "d",
+     "text": "All of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qaf9dee7864ed58a66c6d",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Example of Event-Driven Model operating system (OS) in WSN is",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mantis OS"
+    },
+    {
+     "id": "b",
+     "text": "RETOS"
+    },
+    {
+     "id": "c",
+     "text": "TinyOS"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q09e75a7eb6f7ea6b9399",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "A Bluetooth network consists of one primary device(s) and up to \\_\\_\\_\\_ secondary devices.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Five"
+    },
+    {
+     "id": "b",
+     "text": "Two"
+    },
+    {
+     "id": "c",
+     "text": "Seven"
+    },
+    {
+     "id": "d",
+     "text": "Nine"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdc06a7c673173fc98369",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "Radar is one kind of \\_\\_\\_\\_\\_\\_\\_\\_ sensor",
+   "options": [
+    {
+     "id": "a",
+     "text": "Passive"
+    },
+    {
+     "id": "b",
+     "text": "Active"
+    },
+    {
+     "id": "c",
+     "text": "Dead"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7bcbf8122cbc7937d0fe",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "One malicious node behaves like multiple nodes, this type of attack is known as",
+   "options": [
+    {
+     "id": "a",
+     "text": "Byzantine attack"
+    },
+    {
+     "id": "b",
+     "text": "Sybil attack"
+    },
+    {
+     "id": "c",
+     "text": "DoS attack"
+    },
+    {
+     "id": "d",
+     "text": "Spoofing"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdbf4087b489cc02dd3ed",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "The flash memory of microcontroller in a sensor node is used to",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hold a data base"
+    },
+    {
+     "id": "b",
+     "text": "Hold a data sheet only"
+    },
+    {
+     "id": "c",
+     "text": "Hold a program code"
+    },
+    {
+     "id": "d",
+     "text": "Hold program variables only"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbd8a8cf2e12e064024fa",
+   "courseId": "106105160",
+   "type": "single",
+   "stem": "An example of Selective forwarding attack is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Forwarding attack"
+    },
+    {
+     "id": "b",
+     "text": "Sinkhole attack"
+    },
+    {
+     "id": "c",
+     "text": "Selectivity attack"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs09",
+     "week": 8,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105160/noc18-cs09_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Wireless Adhoc And Sensor Networks, Prof. Sudip Misra, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

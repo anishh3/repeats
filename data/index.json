@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "license": "CC BY-NC-SA 4.0",
+ "courses": [
+  {
+   "courseId": "106105160",
+   "title": "Wireless Adhoc And Sensor Networks",
+   "instructor": "Prof. Sudip Misra",
+   "institute": "IIT Kharagpur",
+   "discipline": "Computer Science",
+   "file": "data/106105160.json",
+   "questionCount": 72,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc18-cs09"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "106105171",
+   "title": "Problem Solving through Programming In C",
+   "instructor": "Prof. Anupam Basu",
+   "institute": "IIT Kharagpur",
+   "discipline": "Computer Science",
+   "file": "data/106105171.json",
+   "questionCount": 54,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc20-cs06"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "106106131",
+   "title": "Design and analysis of algorithms",
+   "instructor": "Prof. Madhavan Mukund",
+   "institute": "Chennai Mathematical Institute",
+   "discipline": "Computer Science",
+   "file": "data/106106131.json",
+   "questionCount": 33,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc20-cs27"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "106106156",
+   "title": "Introduction to Modern Application Development",
+   "instructor": "Prof. Gaurav Raina, Tanmai Gopal",
+   "institute": "IIT Madras",
+   "discipline": "Computer Science",
+   "file": "data/106106156.json",
+   "questionCount": 42,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc18-cs03"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "106106158",
+   "title": "AI: Constraint Satisfaction",
+   "instructor": "Prof. Deepak Khemani",
+   "institute": "IIT Madras",
+   "discipline": "Computer Science",
+   "file": "data/106106158.json",
+   "questionCount": 23,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc18-cs19"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "106106179",
+   "title": "Data Science for Engineers",
+   "instructor": "Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan",
+   "institute": "IIT Madras",
+   "discipline": "Computer Science",
+   "file": "data/106106179.json",
+   "questionCount": 126,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc20-cs28"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "106106182",
+   "title": "The Joy of Computing using Python",
+   "instructor": "Prof. Sudarshan Iyengar",
+   "institute": "IIT Ropar",
+   "discipline": "Computer Science",
+   "file": "data/106106182.json",
+   "questionCount": 100,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc20-cs35"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "110105039",
+   "title": "Six Sigma",
+   "instructor": "Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar",
+   "institute": "IIT Kharagpur",
+   "discipline": "Management",
+   "file": "data/110105039.json",
+   "questionCount": 95,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc18-mg14"
+   ],
+   "verification": "machine-verified"
+  }
+ ]
+}

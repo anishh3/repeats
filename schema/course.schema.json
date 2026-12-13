@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/nptel-question-bank/course.schema.json",
+  "title": "NPTEL question bank: one course file (data/<courseId>.json)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "courseId", "title", "instructor", "institute", "discipline", "license", "verification", "questions"],
+  "properties": {
+    "schemaVersion": {"const": 1},
+    "courseId": {"type": "string", "pattern": "^[0-9]{9}$", "description": "NPTEL course id, the folder name in archive.nptel.ac.in downloads_new."},
+    "title": {"type": "string", "minLength": 1},
+    "instructor": {"type": "string", "minLength": 1},
+    "institute": {"type": "string", "minLength": 1},
+    "discipline": {"type": "string", "minLength": 1},
+    "license": {"const": "CC BY-NC-SA 4.0"},
+    "verification": {"enum": ["machine-verified", "hand-checked"], "description": "machine-verified: each accepted answer was read from NPTEL's page and equals a printed option. hand-checked: a person also compared it with NPTEL's page."},
+    "questions": {"type": "array", "items": {"$ref": "#/$defs/question"}}
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["run", "week", "number", "due", "sourceUrl", "origin"],
+      "properties": {
+        "run": {"type": "string", "pattern": "^[a-z]+[0-9]{2}-[a-z]+[0-9]+$", "description": "Run code such as noc20-cs35."},
+        "week": {"type": "integer", "minimum": 0, "maximum": 20},
+        "assignment": {"type": ["integer", "null"], "minimum": 1, "description": "Assignment number within the week."},
+        "number": {"type": "integer", "minimum": 1, "description": "Question number on the assignment page."},
+        "due": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "description": "Due date (IST). A question is only stored once this date has passed."},
+        "sourceUrl": {"$ref": "#/$defs/nptelUrl"},
+        "origin": {"enum": ["archive", "upload"]}
+      }
+    },
+    "nptelUrl": {
+      "type": "string",
+      "pattern": "^https://([a-z0-9-]+\\.)*(nptel\\.ac\\.in|swayam\\.gov\\.in)/\\S+$"
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "text"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z]$"},
+        "text": {"type": "string", "minLength": 1, "description": "Markdown, KaTeX between $ signs."}
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "courseId", "type", "stem", "options", "accepted", "runs", "sourceUrl", "images", "topic", "credit"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^q[0-9a-f]{20}$", "description": "q + first 20 hex of SHA-256 over the normalised stem, option set and picture hashes."},
+        "courseId": {"type": "string", "pattern": "^[0-9]{9}$"},
+        "type": {"enum": ["single", "multiple", "numeric", "fill"]},
+        "stem": {"type": "string", "description": "Markdown with KaTeX. May be empty only when images carry the question."},
+        "options": {"type": "array", "items": {"$ref": "#/$defs/option"}},
+        "accepted": {"type": "array", "minItems": 1},
+        "runs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/run"}},
+        "sourceUrl": {"$ref": "#/$defs/nptelUrl"},
+        "images": {"type": "array", "items": {"type": "string", "pattern": "^data/images/[0-9]{9}/[0-9a-f]{16}\\.webp$"}},
+        "topic": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "credit": {"type": "string", "minLength": 20}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"enum": ["single", "multiple"]}}},
+          "then": {
+            "properties": {
+              "options": {"minItems": 2, "maxItems": 12},
+              "accepted": {"items": {"type": "string", "pattern": "^[a-z]$"}}
+            }
+          }
+        },
+        {"if": {"properties": {"type": {"const": "single"}}}, "then": {"properties": {"accepted": {"maxItems": 1}}}},
+        {"if": {"properties": {"type": {"const": "multiple"}}}, "then": {"properties": {"accepted": {"minItems": 2}}}},
+        {
+          "if": {"properties": {"type": {"enum": ["numeric", "fill"]}}},
+          "then": {"properties": {"options": {"maxItems": 0}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "numeric"}}},
+          "then": {
+            "properties": {
+              "accepted": {
+                "items": {
+                  "oneOf": [
+                    {"type": "object", "additionalProperties": false, "required": ["value"], "properties": {"value": {"type": "number"}}},
+                    {"type": "object", "additionalProperties": false, "required": ["min", "max"], "properties": {"min": {"type": "number"}, "max": {"type": "number"}}}
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "fill"}}},
+          "then": {
+            "properties": {
+              "accepted": {"items": {"type": "object", "additionalProperties": false, "required": ["text"], "properties": {"text": {"type": "string", "minLength": 1}}}}
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,978 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106106158",
+ "title": "AI: Constraint Satisfaction",
+ "instructor": "Prof. Deepak Khemani",
+ "institute": "IIT Madras",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "q44d4166da0a77bcfdfee",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "A constraint is",
+   "options": [
+    {
+     "id": "a",
+     "text": "something that prevents an algorithm from solving a problem."
+    },
+    {
+     "id": "b",
+     "text": "a restriction on what values the variables in the problem can take."
+    },
+    {
+     "id": "c",
+     "text": "a limitation of the problem solving approach."
+    },
+    {
+     "id": "d",
+     "text": "none of the above."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q605587fba7f2d8448081",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Which of the following statements are true regarding solving a CSP?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Values must be assigned to ALL variables such that ALL constraints are satisfied."
+    },
+    {
+     "id": "b",
+     "text": "Values must be assigned to at least SOME variables such that ALL constraints are satisfied."
+    },
+    {
+     "id": "c",
+     "text": "Values must be assigned to ALL variables such that at least SOME constraints are satisfied."
+    },
+    {
+     "id": "d",
+     "text": "Values must be assigned to at least SOME variables such that at least SOME constraints are satisfied."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q17a2e25a9fb9ae1dda20",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "A Binary CSP is",
+   "options": [
+    {
+     "id": "a",
+     "text": "a CSP with only two variables."
+    },
+    {
+     "id": "b",
+     "text": "a CSP where each variable can take only two values."
+    },
+    {
+     "id": "c",
+     "text": "a CSP with only two constraints."
+    },
+    {
+     "id": "d",
+     "text": "a CSP where the size of the scope of every constraint is two."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q83649fb757366248f4f1",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "A CSP with only soft constraints, also called preferences,",
+   "options": [
+    {
+     "id": "a",
+     "text": "has only solutions with all constraints satisfied."
+    },
+    {
+     "id": "b",
+     "text": "may have not any solution at all."
+    },
+    {
+     "id": "c",
+     "text": "can have more than one solution with different associated costs."
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q17cf5591e597490fe7ac",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The value of A is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "2"
+    },
+    {
+     "id": "d",
+     "text": "3"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qea913beebf122379fbed",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The value of T must be",
+   "options": [
+    {
+     "id": "a",
+     "text": "7"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    },
+    {
+     "id": "d",
+     "text": "more than one value is possible"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 10,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q03844d0dc8f0c6ebccb5",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The value of P must be",
+   "options": [
+    {
+     "id": "a",
+     "text": "0"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "2"
+    },
+    {
+     "id": "d",
+     "text": "more than one value is possible"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 11,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd3912112278bd83ce685",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Given a network R the solution relation ρ is",
+   "options": [
+    {
+     "id": "a",
+     "text": "the set of all solutions of R."
+    },
+    {
+     "id": "b",
+     "text": "the set of all constraints in R."
+    },
+    {
+     "id": "c",
+     "text": "relation between the input and the output variables."
+    },
+    {
+     "id": "d",
+     "text": "none of the above."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 2,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa02531b363e34febb5ba",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "When a network of N variables is path consistent it implies that (mark all correct options)",
+   "options": [
+    {
+     "id": "a",
+     "text": "there is a path from any node in the constraint graph to any other node."
+    },
+    {
+     "id": "b",
+     "text": "every edge in the matching diagram is always part of at least (N-2) triangles."
+    },
+    {
+     "id": "c",
+     "text": "every edge in the matching diagram is always part of exactly (N-2) triangles."
+    },
+    {
+     "id": "d",
+     "text": "none of the above."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q912754216b3fab17f5ba",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The Backtracking algorithm traverses the state space of partial instantiations in",
+   "options": [
+    {
+     "id": "a",
+     "text": "a breadth-first manner"
+    },
+    {
+     "id": "b",
+     "text": "a depth-first manner"
+    },
+    {
+     "id": "c",
+     "text": "a best-first manner"
+    },
+    {
+     "id": "d",
+     "text": "random walk"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 4,
+     "assignment": 1,
+     "number": 20,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0d98c0f822f8fa410ec5",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Chronological backtracking in depth first search involves -",
+   "options": [
+    {
+     "id": "a",
+     "text": "undoing the assignment to the last variable assigned."
+    },
+    {
+     "id": "b",
+     "text": "undoing the assignment to the first variable assigned."
+    },
+    {
+     "id": "c",
+     "text": "backtracking to the least constrained variable assigned."
+    },
+    {
+     "id": "d",
+     "text": "backtracking to the most constrained variable assigned."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 4,
+     "assignment": 1,
+     "number": 21,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q54a30d7baf4a4cf496cd",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Algorithm Backmarking",
+   "options": [
+    {
+     "id": "a",
+     "text": "combines search with lookahead."
+    },
+    {
+     "id": "b",
+     "text": "combines search with lookback."
+    },
+    {
+     "id": "c",
+     "text": "learns and remembers some combinations of variable-values from the past."
+    },
+    {
+     "id": "d",
+     "text": "marks certain variables as nogoods."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc3ba49edba0c123fe3c0",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "In the algorithm Backmarking the parameter",
+   "options": [
+    {
+     "id": "a",
+     "text": "marks the lowest level at which a deadend was found."
+    },
+    {
+     "id": "b",
+     "text": "is the index of the earliest variable that changed since the last time was assigned."
+    },
+    {
+     "id": "c",
+     "text": "marks the earliest prior variable whose instantiation conflicted with"
+    },
+    {
+     "id": "d",
+     "text": "marks the lowest level after which the algorithm failed."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q872023a9b6713a26c61f",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "An algorithm searching for a solution to a CSP on a ordered set of variables {x1, x2, ..., x9} reaches a deadend at variable x7. The algorithm then jumps back to the variable x3 to assign a new value. This jump is safe iff -",
+   "options": [
+    {
+     "id": "a",
+     "text": "the domain D3 of x3 has at least one more value left."
+    },
+    {
+     "id": "b",
+     "text": "if a new value assigned instead to a variable xi, 3\\<i\\<7, could have led to a solution."
+    },
+    {
+     "id": "c",
+     "text": "if no new value assigned instead to a variable xi, 3\\<i\\<7, could have led to a solution."
+    },
+    {
+     "id": "d",
+     "text": "if the domain Di of all variables xi, 3\\<i\\<7, have at least one more value left."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q775d2346dd0ccf443a31",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "In the Gashnig’s Backjumping algorithm the culprit variable",
+   "options": [
+    {
+     "id": "a",
+     "text": "is the earliest variable which precedes xi for which the assignment conflicts with xi"
+    },
+    {
+     "id": "b",
+     "text": "is the latest variable which precedes xi for which the assignment conflicts with xi"
+    },
+    {
+     "id": "c",
+     "text": "is a variable whose all values are inconsistent with xi"
+    },
+    {
+     "id": "d",
+     "text": "is a variable that leads to thrashing during search"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 10,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q992fc42f33f88e1a6115",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "In the Gashnig’s Backjumping algorithm the culprit variable",
+   "options": [
+    {
+     "id": "a",
+     "text": "is a safe variable to jump to but may not be a maximal jump."
+    },
+    {
+     "id": "b",
+     "text": "identifies a maximal jump but which may not be safe."
+    },
+    {
+     "id": "c",
+     "text": "identifies a maximal jump which is also safe."
+    },
+    {
+     "id": "d",
+     "text": "neither safe nor maximal but identifies a nogood."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 11,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q78d50d1f2a91160ae87d",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Learning in algorithms used to solve CSPs are designed to learn",
+   "options": [
+    {
+     "id": "a",
+     "text": "partial solutions."
+    },
+    {
+     "id": "b",
+     "text": "partial assignments that cannot be extended."
+    },
+    {
+     "id": "c",
+     "text": "partial assignments that are not part of any solution."
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 6,
+     "assignment": 1,
+     "number": 12,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q28250ff2096dc8e42fa5",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "A Truth Maintenance System (TMS) is",
+   "options": [
+    {
+     "id": "a",
+     "text": "keeps track of all the true statements in a story."
+    },
+    {
+     "id": "b",
+     "text": "a program that does the book keeping and consistency management for a problem solver."
+    },
+    {
+     "id": "c",
+     "text": "a program that adds new values to maintain the truth value of the premises."
+    },
+    {
+     "id": "d",
+     "text": "a program that routinely deletes false statements from a knowledge base."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8b4cf2c6f34d01aa8038",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "In a Truth Maintenance System a justification is",
+   "options": [
+    {
+     "id": "a",
+     "text": "made for an assertion that is added based on an inference."
+    },
+    {
+     "id": "b",
+     "text": "a link to the assertions that match the antecedent(s) of the rule used for inference."
+    },
+    {
+     "id": "c",
+     "text": "an argument that that justifies why the TMS should be used."
+    },
+    {
+     "id": "d",
+     "text": "a reason given why a particular rule was chosen to be fired."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 7,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7801dceffb1fd58dae11",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The preconditions in a planning action",
+   "options": [
+    {
+     "id": "a",
+     "text": "specify the actions that must be done before the operator is applied"
+    },
+    {
+     "id": "b",
+     "text": "specify the predicates that must hold for the operator to be applicable"
+    },
+    {
+     "id": "c",
+     "text": "specify the initial conditions of the start state."
+    },
+    {
+     "id": "d",
+     "text": "none of the above."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 8,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd6e76b68c6cdc84ca807",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "In a k- SAT problem the prefix “k”",
+   "options": [
+    {
+     "id": "a",
+     "text": "stands for the number of logical connectives"
+    },
+    {
+     "id": "b",
+     "text": "stands for the number of variables in the problem"
+    },
+    {
+     "id": "c",
+     "text": "stands for the number of clauses in the problem"
+    },
+    {
+     "id": "d",
+     "text": "stands for the number of literals in each clause in the problem"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 8,
+     "assignment": 1,
+     "number": 12,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe641bffa559bf712c217",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Comparing 2-SAT problems with 3-SAT problems",
+   "options": [
+    {
+     "id": "a",
+     "text": "we observe that both of of similar computational complexity"
+    },
+    {
+     "id": "b",
+     "text": "the complexity of 3-SAT is marginally higher than that of 2-SAT"
+    },
+    {
+     "id": "c",
+     "text": "the complexity of 3-SAT is significantly higher than that of 2-SAT"
+    },
+    {
+     "id": "d",
+     "text": "we cannot make general comments on their complexity."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 8,
+     "assignment": 1,
+     "number": 13,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa712a5ab7b03c6a86645",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "For 3-SAT problems as the number of variables increases",
+   "options": [
+    {
+     "id": "a",
+     "text": "the probability of finding a solution remains constant."
+    },
+    {
+     "id": "b",
+     "text": "the probability of finding a solution decreases gradually"
+    },
+    {
+     "id": "c",
+     "text": "the probability of finding a solution drops suddenly at an inflection point."
+    },
+    {
+     "id": "d",
+     "text": "the probability of finding a solution increases gradually"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 8,
+     "assignment": 1,
+     "number": 14,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

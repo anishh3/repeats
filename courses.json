@@ -1,0 +1,76 @@
+{
+  "courses": {
+    "106105160": {
+      "title": "Wireless Adhoc And Sensor Networks",
+      "instructor": "Prof. Sudip Misra",
+      "institute": "IIT Kharagpur",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc18-cs09"
+      ]
+    },
+    "106105171": {
+      "title": "Problem Solving through Programming In C",
+      "instructor": "Prof. Anupam Basu",
+      "institute": "IIT Kharagpur",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc20-cs06"
+      ]
+    },
+    "106106131": {
+      "title": "Design and analysis of algorithms",
+      "instructor": "Prof. Madhavan Mukund",
+      "institute": "Chennai Mathematical Institute",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc20-cs27"
+      ]
+    },
+    "106106158": {
+      "title": "AI: Constraint Satisfaction",
+      "instructor": "Prof. Deepak Khemani",
+      "institute": "IIT Madras",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc18-cs19"
+      ]
+    },
+    "106106179": {
+      "title": "Data Science for Engineers",
+      "instructor": "Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan",
+      "institute": "IIT Madras",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc20-cs28"
+      ]
+    },
+    "106106182": {
+      "title": "The Joy of Computing using Python",
+      "instructor": "Prof. Sudarshan Iyengar",
+      "institute": "IIT Ropar",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc20-cs35"
+      ]
+    },
+    "110105039": {
+      "title": "Six Sigma",
+      "instructor": "Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar",
+      "institute": "IIT Kharagpur",
+      "discipline": "Management",
+      "runs": [
+        "noc18-mg14"
+      ]
+    },
+    "106106156": {
+      "title": "Introduction to Modern Application Development",
+      "instructor": "Prof. Gaurav Raina, Tanmai Gopal",
+      "institute": "IIT Madras",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc18-cs03"
+      ]
+    }
+  }
+}

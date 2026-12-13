@@ -1,0 +1,1447 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106106131",
+ "title": "Design and analysis of algorithms",
+ "instructor": "Prof. Madhavan Mukund",
+ "institute": "Chennai Mathematical Institute",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "q35095beeaa66d951fe5f",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose f(n) is 2n3+4n+5 and g(n) is 7n + 5n + 12. Let h(n) be a third, unknown function. Which of the following is not possible.",
+   "options": [
+    {
+     "id": "a",
+     "text": "h(n) is O(f(n)) and h(n) is also O(g(n))"
+    },
+    {
+     "id": "b",
+     "text": "h(n) is O(f(n)) but h(n) is not O(g(n))"
+    },
+    {
+     "id": "c",
+     "text": "h(n) is O(g(n)) but h(n) is not O(f(n))"
+    },
+    {
+     "id": "d",
+     "text": "h(n) is not O(f(n)) and h(n) is also not O(g(n))"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfd94edd9dba46db23997",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "How many times is the comparison i \\>= n performed in the following program? int i = 200, n = 80; main(){ while (i \\>= n){ i = i-2; n = n+1; } }",
+   "options": [
+    {
+     "id": "a",
+     "text": "40"
+    },
+    {
+     "id": "b",
+     "text": "41"
+    },
+    {
+     "id": "c",
+     "text": "42"
+    },
+    {
+     "id": "d",
+     "text": "43"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q63a41efec829db91b73e",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Arrays A and B each contain N integers arranged in a random sequence. We want to check if A and B have any entries in common. Which of the following would be the most efficient algorithm, asymptotically?",
+   "options": [
+    {
+     "id": "a",
+     "text": "For each pair of positions 0 ≤ i,j \\< N, check if A\\[i\\] is equal to B\\[j\\]."
+    },
+    {
+     "id": "b",
+     "text": "Sort A using merge sort. For each element B\\[i\\], try to insert B\\[i\\] in A and see if you encounter a duplicate."
+    },
+    {
+     "id": "c",
+     "text": "Sort A using quicksort. For each element B\\[i\\], use binary search to check if B\\[i\\] appears in A."
+    },
+    {
+     "id": "d",
+     "text": "Sort A and B using merge sort. Merge A and B to check for duplicates."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 2,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb7b6e4cda119a9b71eef",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose our aim is to sort an array in ascending order. Which of the following statements is true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Input in descending order is worst case for both selection sort and insertion sort."
+    },
+    {
+     "id": "b",
+     "text": "Input in descending order is worst case for selection sort but not for insertion sort."
+    },
+    {
+     "id": "c",
+     "text": "Input in ascending order is worst case for both selection sort and insertion sort."
+    },
+    {
+     "id": "d",
+     "text": "Input in ascending order is worst case for insertion sort but not for selection sort."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 2,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q99bccbb4838a03fa3fe6",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we want to sort an array in descending order and we implement quicksort so that we always choose the last element in the array as the pivot element. Assume that the input is a permutation of {1, 2, …, n}. Which of the following would definitely be a worst case permutation of this input for this implementation of quicksort?",
+   "options": [
+    {
+     "id": "a",
+     "text": "{1, 2, …, n} with all odd numbers in ascending order followed by all even numbers in random order"
+    },
+    {
+     "id": "b",
+     "text": "{1, 2, …, n} with all even numbers in descending order followed by all odd numbers in ascending order."
+    },
+    {
+     "id": "c",
+     "text": "{1, 2, …, n} in descending order."
+    },
+    {
+     "id": "d",
+     "text": "{1, 2, …, n} in some random order."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 2,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfd4cde7c84f006165dd4",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "We have a list of pairs \\[(\"Shweta\",71),(\"Sunita\",85),(\"Tariq\",71),(\"Brinda\",85), (\"Salma\",72), (\"Uday\",60)\\], where each pair consists of a student's name and his/her marks in a course. We sort these pairs in ascending order of marks. Which of the folllowing corresponds to a stable sort of this input?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\[(\"Uday\",60),(\"Tariq\",71),(\"Shweta\",71),(\"Salma\",72).(\"Sunita\",85),(\"Brinda\",85)\\]"
+    },
+    {
+     "id": "b",
+     "text": "\\[(\"Uday\",60),(\"Shweta\",71),(\"Tariq\",71),(\"Salma\",72),(\"Sunita\",85),(\"Brinda\",85)\\]"
+    },
+    {
+     "id": "c",
+     "text": "\\[(\"Uday\",60),(\"Tariq\",71),(\"Shweta\",71),(\"Salma\",72),(\"Brinda\",85),(\"Sunita\",85)\\]"
+    },
+    {
+     "id": "d",
+     "text": "\\[(\"Uday\",60),(\"Shweta\",71),(\"Tariq\",71),(\"Salma\",72),(\"Brinda\",85),(\"Sunita\",85)\\]"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 2,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4b951c6e64a0b67d50e3",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "An undirected graph G on 30 vertices has 4 connected components. What is the minimum number of edges in G?",
+   "options": [
+    {
+     "id": "a",
+     "text": "29"
+    },
+    {
+     "id": "b",
+     "text": "25"
+    },
+    {
+     "id": "c",
+     "text": "26"
+    },
+    {
+     "id": "d",
+     "text": "Depends on the sizes of the four connected components."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q448538176afb509768c0",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we have a directed graph G = (V,E) with V = {1,2,…,n} and E is presented as an adjacency list. For each vertex u in V, out(u) is a list \\[v1,v2,…,v\\] such that (u,v) in E for each i in {1,2,…,k. For each u in V, we wish to compute a corresponding list in(u) = \\[v1,v2,…,v\\] such that (v,u) in E for each i in {1,2,…,k'. Let n be the number of vertices in V and m be the number of edges in E. How long would it take to construct the lists in(u), u in V, from the lists out(u), u in V?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(m)"
+    },
+    {
+     "id": "b",
+     "text": "O(n + m)"
+    },
+    {
+     "id": "c",
+     "text": "O(n2)"
+    },
+    {
+     "id": "d",
+     "text": "O(n2 + m)"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 2,
+     "number": 2,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe303666b244517077e30",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we obtain the following DFS tree rooted at node D for an undirected graph Gr with vertices {A,B,C,D,E,F,G,H}. Which of the following cannot be an edge in the graph Gr?",
+   "options": [
+    {
+     "id": "a",
+     "text": "(D,E)"
+    },
+    {
+     "id": "b",
+     "text": "(D,H)"
+    },
+    {
+     "id": "c",
+     "text": "(A,G)"
+    },
+    {
+     "id": "d",
+     "text": "(A,C)"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+   "images": [
+    "data/images/106106131/e76fde0dae6c5db3.webp"
+   ],
+   "topic": "week-03",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3843d85b4deb2bbeb75f",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "We are interested in topological orderings of the following DAG that satisfy one or both of the following constraints: 4 appears before 3 8 appears after 7 How many such orderings are there?",
+   "options": [
+    {
+     "id": "a",
+     "text": "18"
+    },
+    {
+     "id": "b",
+     "text": "16"
+    },
+    {
+     "id": "c",
+     "text": "6"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 2,
+     "number": 4,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+   "images": [
+    "data/images/106106131/06d4629fd7bda290.webp"
+   ],
+   "topic": "week-03",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6cf310fcb2132d4a4c5a",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Finishing the interiors of a lecture hall consists of several steps, such as laying electrical cables, installing audio-visual equipment, attaching the blackboard, etc. Suppose there are 10 steps, labelled A, B, C, D, E, F, G, H, I, J. Each step takes a day to complete and we have the following dependencies between steps. A must happen before J B must happen before D B must happen before G C must happen before B D must happen before A D must happen before E E must happen before J F must happen before C G must happen before D H must happen before F H must happen before I I must happen before B I must happen before G What is the minimun number of days required to complete the interiors?",
+   "options": [
+    {
+     "id": "a",
+     "text": "9"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "7"
+    },
+    {
+     "id": "d",
+     "text": "6"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc20-cs27",
+     "week": 3,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4697f9d80dd4eaa013ab",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "A courier company has adopted a star-like model for its delivery network. Its central hub is at Bhopal. Bhopal is connected to delivery/collection centres in Delhi, Chennai, Kolkata and Mumbai. Each of these, in turn is connected to a next level of local delivery/collection points, and so on. A package from A to B travels along the shortest route in this star-like network. For instance, suppose Vellore is connected to Chennai and Pune is connected to Mumbai. A package from Vellore to Pune would be sent via the route Vellore-Chennai-Bhopal-Mumbai-Pune. On the other hand, if both Bhubaneswar and Patna are connected to Kolkata, a package from Bhubaneswar to Patna would travel Bhubaneswar-Kolkata-Patna. Each direct connection has a fixed delivery charge based on the transportation cost for that segment, which is the same in both directions. The total delivery charge for a package is the sum of the delivery charges of the individual segments. We want to compute the delivery charge from a given city to every other city in the courier network. Which of the following is true for this specific situation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "We can use BFS to compute the delivery charges and the answers will be the same as the ones obtained by Dijkstra's algorithm."
+    },
+    {
+     "id": "b",
+     "text": "BFS will compute the same delivery charges as Dijkstra's algorithm if the source node is the hub, Bhopal, but may not give the same answer otherwise."
+    },
+    {
+     "id": "c",
+     "text": "BFS will compute the same delivery charges as Dijkstra's algorithm if the source node is not the hub, Bhopal, but may not give the same answer otherwise."
+    },
+    {
+     "id": "d",
+     "text": "BFS will compute the same delivery charges as Dijkstra's algorithm that do not pass through the hub, Bhopal, but may not give the same answer otherwise."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 4,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6ba447621bc79908f092",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "An airline charges a fixed price for each direct flight. For each sequence of hopping flights, the ticket price is the sum of the fares of the individual sectors. TripGuru has precalculated the cheapest routes between all pairs of cities on this airline's route network so that it can offer an optimum choice instantly to customers visiting its website. The airline has decided to become a full-service carrier and has included a meal on each sector. To account for this, the airline has added a flat \"convenience fee\" of Rs 300 on each sector. Which of the following describes the impact of this surcharge on TripGuru's computation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "There is no impact. Cheapest routes between all pairs of cities remains unchanged."
+    },
+    {
+     "id": "b",
+     "text": "The surcharge favours hopping flights with more sectors. TripGuru should recompute any cheapest route where there is a longer route in terms of number of flights."
+    },
+    {
+     "id": "c",
+     "text": "The surcharge favours hopping flights with fewer sectors. TripGuru should recompute any cheapest route where there is a shorter route in terms of number of flights."
+    },
+    {
+     "id": "d",
+     "text": "The impact is unpredictable. TripGuru should recompute all cheapest routes."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q34b4bb4e64b31f581a7c",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "An airline charges a fixed price for each direct flight. For each sequence of hopping flights, the ticket price is the sum of the fares of the individual sectors. TripGuru has precalculated the cheapest routes between all pairs of cities on this airline's route network. A major IT company has its offices at all the locations served by the airline, and books all official trips for its employees via TripGuru. To simplify administrative processing, the IT company has selected a subset of the airline's routes so that all of their office locations are reachable from each other, and the total cost of travelling across all the chosen routes is minimum. The airline has decided to become a full-service carrier and has included a meal on each sector. To account for this, the airline has added a flat \"convenience fee\" of Rs 300 on each sector. Which of the following describes the impact of this surcharge on the IT company's computation of which subset of routes to use?",
+   "options": [
+    {
+     "id": "a",
+     "text": "There is no impact. The IT company can retain the same subset of routes."
+    },
+    {
+     "id": "b",
+     "text": "The surcharge favours hopping flights with more sectors. The IT company should reconsider including routes where there may be a longer route, with more hops."
+    },
+    {
+     "id": "c",
+     "text": "The surcharge favours hopping flights with fewer sectors. The IT company should reconsider including routes where there may be a shorter route, with fewer hops."
+    },
+    {
+     "id": "d",
+     "text": "The effect of the surcharge is unpredictable. The IT company should recompute its preferred subset of routes afresh."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf9ffda28a2142bf5cfc4",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we run Prim's algorithm and Kruskal's algorithm on a graph G and the two algorithms produce minimum-cost spanning trees TP and T. Which of the following is true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "TP must be identical to T."
+    },
+    {
+     "id": "b",
+     "text": "If TP is different from T, some pair of edges in G have the same weight."
+    },
+    {
+     "id": "c",
+     "text": "If e is a minimum cost edge in G, e belongs to both TP and T."
+    },
+    {
+     "id": "d",
+     "text": "If e is a maximum cost edge in G, e belongs to neither TP nor T."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 4,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qec5091aeb5e9a5f5554c",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we run the Bellman-Ford algorithm on a weighted graph with n vertices and observe that some distances decrease in iteration n+1. Which of the following is not a valid conclusion.",
+   "options": [
+    {
+     "id": "a",
+     "text": "The graph has negative edge weights."
+    },
+    {
+     "id": "b",
+     "text": "The graph has a negative cycle."
+    },
+    {
+     "id": "c",
+     "text": "If we iterate further, distances will continue to decrease."
+    },
+    {
+     "id": "d",
+     "text": "Some shortest path entry in iteration n+1 must be negative."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 4,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q38e8c193c79adbe875b3",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "In the Union-Find data structure, suppose we want to add an operation reassign(j,k) that moves item j to the same component as item k. What would be the complexity of this operation for a set with n elements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(1) for both the array representation and the pointer representation."
+    },
+    {
+     "id": "b",
+     "text": "O(1) for the array representation, but not O(1) for the pointer representation."
+    },
+    {
+     "id": "c",
+     "text": "O(1) for the pointer representation, but not O(1) for the array representation."
+    },
+    {
+     "id": "d",
+     "text": "Not O(1) for either the array representation or the pointer representation."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 5,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5bfbd239231d7ba3744a",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "In a min-heap, what is the most accurate description of the worst-case complexity of the operation find\\_max that reports the value of the largest element in the heap, without removing it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(1)"
+    },
+    {
+     "id": "b",
+     "text": "O(log n)"
+    },
+    {
+     "id": "c",
+     "text": "O(n)"
+    },
+    {
+     "id": "d",
+     "text": "O(n log n)"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 5,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc3eb72bfc2bb2a868172",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "After inserting 57 into a max-heap, the structure of the heap is \\[82,57,27,42,25,18,25,27,32\\]. What was the structure of the heap before inserting 57?",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\[82,42,32,27,25,18,25,27\\]"
+    },
+    {
+     "id": "b",
+     "text": "\\[82,27,42,32,25,18,25,27\\]"
+    },
+    {
+     "id": "c",
+     "text": "\\[82,42,27,25,32,18,25,27\\]"
+    },
+    {
+     "id": "d",
+     "text": "\\[82,42,27,32,25,18,25,27\\]"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 5,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7cd64c9c042cfb0b8c3c",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Consider an alternative to binary search called ternary search that divides the input array into three equal parts and recursively searches one of these three segments. What can we say about the asymptotic worst case complexity of ternary search versus binary search?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The complexity of ternary search is the same as that of binary search."
+    },
+    {
+     "id": "b",
+     "text": "The complexity of binary search is strictly better than that of ternary search."
+    },
+    {
+     "id": "c",
+     "text": "The complexity of ternary search is strictly better than that of binary search."
+    },
+    {
+     "id": "d",
+     "text": "The relative complexity of ternary and binary search depends on the distribution of values across the array."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 5,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa35aecc030898134dbb2",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "For a pair of nodes v1 and v in a binary search tree, the least common ancestor of v and v is the lowest level node in the tree from where there are paths to both v1 and v. Suppose we implement a binary search tree without a parent pointer in each node. So each node v has an associated value, value(v), and pointers left(v) and right(v) to its left and right children, respectively. What is the worst case complexity of finding the least common ancestor of an arbitrary pair of nodes in a balanced search tree with n nodes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "b",
+     "text": "O(n)"
+    },
+    {
+     "id": "c",
+     "text": "O(log n)"
+    },
+    {
+     "id": "d",
+     "text": "O(log n + d), where d = value(v2) - value(v)"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 6,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4608394990f26eb3dbd0",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "We have n distinct values stored in a height balanced (AVL) binary search tree. Which of the following statements is always true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The value at each node is the median of the values in the subtree rooted at that node."
+    },
+    {
+     "id": "b",
+     "text": "The shortest path between any pair of nodes is at most O(log n)."
+    },
+    {
+     "id": "c",
+     "text": "For any node, the difference between the size of the left subtree and the right subtree is at most 3."
+    },
+    {
+     "id": "d",
+     "text": "The number of leaf nodes is greater than or equal to the number of internal nodes."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 6,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4898c84506f9fb7a2422",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Consider the following function to traverse a search tree t with integer values, where even(m) returns True if m is an even number and False otherwise. function strangeOrder(t) { if (t != NIL) { if (even(t.value)){ strangeOrder(t.left); strangeOrder(t.right); print(t.value); }else{ print(t.value); strangeOrder(t.right); strangeOrder(t.left); } } } What is the complexity of this traversal for a binary search tree with n nodes?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n) whether the tree is balanced or unbalanced."
+    },
+    {
+     "id": "b",
+     "text": "O(n log n) whether the tree is balanced or unbalanced."
+    },
+    {
+     "id": "c",
+     "text": "O(log n) if the tree is balanced, O(n) otherwise."
+    },
+    {
+     "id": "d",
+     "text": "O(n) if the tree is balanced, O(n log n) otherwise."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q732a135237abdc63c057",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Postorder traversal lists out the nodes in a binary tree as follows. First do a postorder traversal of the left subtree of the root. Then do a postorder traversal of the right subtree of the root. Finally list out the value at the root. The postorder traversal of a binary search tree with integer values produces the following sequence: 7, 12, 25, 47, 89, 55, 42, 17. What is the value of the left child of the root of the tree?",
+   "options": [
+    {
+     "id": "a",
+     "text": "42"
+    },
+    {
+     "id": "b",
+     "text": "25"
+    },
+    {
+     "id": "c",
+     "text": "12"
+    },
+    {
+     "id": "d",
+     "text": "7"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 6,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qba769f3aaf416507d0f2",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we build a Huffman code over the four letter alphabet {a,b,c,d}, where f(a), f(b), f(c) and f(d) denote the frequencies (probabilities) of the letters and f(a) \\> f(b) \\> f(c) \\> f(d). Which of the following is a valid conclusion?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The Huffman code will assign two bits to every letter always."
+    },
+    {
+     "id": "b",
+     "text": "If f(c)+f(d) \\> f(b), the Huffman code will assign two bits to every letter, otherwise the letters will be encoded with varying numbers of bits."
+    },
+    {
+     "id": "c",
+     "text": "If f(c)+f(d) \\> f(a), the Huffman code will assign two bits to every letter, otherwise the letters will be encoded with varying numbers of bits."
+    },
+    {
+     "id": "d",
+     "text": "If f(b) \\> f(c)+f(d), the Huffman code will assign two bits to every letter, otherwise the letters will be encoded with varying numbers of bits."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 6,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q52a4356da748c1fdc3be",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "What is a good order to compute Watch\\[i\\] using dynamic programming?",
+   "options": [
+    {
+     "id": "a",
+     "text": "From Watch\\[n\\] to Watch\\[1\\]"
+    },
+    {
+     "id": "b",
+     "text": "From Watch\\[1\\] to Watch\\[n\\]"
+    },
+    {
+     "id": "c",
+     "text": "Either from Watch\\[1\\] to Watch\\[n\\] or from Watch\\[n\\] to Watch\\[1\\]"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf29669a2e7153d744fff",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "How much time will it take to compute Watch\\[1\\] using dynamic programming?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n3)"
+    },
+    {
+     "id": "b",
+     "text": "O(n2)"
+    },
+    {
+     "id": "c",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "d",
+     "text": "O(n)"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 7,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa7441805fcfbf79ee869",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose the list of matches to be watched is presented in the form \\[(7,45),(15,31),(35,47),(46,61),(48,60),(57,58),(59,63),(64,70),(71,8 0),(75,90),(81,83),(91,100)\\] where each match Mi is represented by a pair (S,Ti) indicated its starting time and ending time. To be able to watch both Mi and M, for j \\> i, it must be the case that S \\> T. What is the maximum number of matches you can watch in this case?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "9"
+    },
+    {
+     "id": "c",
+     "text": "8"
+    },
+    {
+     "id": "d",
+     "text": "7"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 7,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qaa5c5e7773f58feb27e8",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "When we model a graph problem using LP, mapping each path to a variable is not a good strategy because:",
+   "options": [
+    {
+     "id": "a",
+     "text": "We have to be careful to avoid cycles."
+    },
+    {
+     "id": "b",
+     "text": "A graph has exponentially many paths."
+    },
+    {
+     "id": "c",
+     "text": "Edges may be directed."
+    },
+    {
+     "id": "d",
+     "text": "Paths can be hard to compute."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 8,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf777eb53b466f35cf456",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Which of the following is a linear constraint?",
+   "options": [
+    {
+     "id": "a",
+     "text": "17x + 3xz ≤ 4"
+    },
+    {
+     "id": "b",
+     "text": "3x ≥ 14y + 2z + 13"
+    },
+    {
+     "id": "c",
+     "text": "7x ≤ 3xy + 14z - 12"
+    },
+    {
+     "id": "d",
+     "text": "5y + 3x2 ≥ 33"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 8,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q116fe5c2e857db8dbe5c",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Suppose we compute the maximum s-t flow F in a network. Then, which of the following is true of s-t cuts?",
+   "options": [
+    {
+     "id": "a",
+     "text": "F gives a lower bound for the capacity of the minimum s-t cut but not the exact capacity."
+    },
+    {
+     "id": "b",
+     "text": "From F, we can identify all minimum s-t cuts in polynomial time."
+    },
+    {
+     "id": "c",
+     "text": "From F, we can identify a minimum s-t cut in polynomial time."
+    },
+    {
+     "id": "d",
+     "text": "From F, we know the capacity of the minimum s-t cut, but identifying such a cut can take exponential time."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 8,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0f1fd2dc333f4ea2c331",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "We wish to show that problem B is NP-complete. Which of the following facts is sufficient to establish this.",
+   "options": [
+    {
+     "id": "a",
+     "text": "There is a polynomial time reduction from B to SAT."
+    },
+    {
+     "id": "b",
+     "text": "There is a polynomial time reduction from SAT to B"
+    },
+    {
+     "id": "c",
+     "text": "There is a polynomial time reduction from B to SAT, and B has a checking algorithm."
+    },
+    {
+     "id": "d",
+     "text": "There is a polynomial time reduction from SAT to B, and B has a checking algorithm."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 8,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6aaa6db3b2e13080cc78",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "We have constructed a polynomial time reduction from problem A to problem B. Which of the following is a valid inference?",
+   "options": [
+    {
+     "id": "a",
+     "text": "If the best algorithm for A takes exponential time, there is no polynomial time algorithm for B."
+    },
+    {
+     "id": "b",
+     "text": "If we have a polynomial time algorithm for A, we must also have a polynomial time algorithm for B."
+    },
+    {
+     "id": "c",
+     "text": "If we don’t know whether there is a polynomial time algorithm for B, there cannot be a polynomial time algorithm for A."
+    },
+    {
+     "id": "d",
+     "text": "If the best algorithm for B takes exponential time, there is no polynomial time algorithm for A."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 8,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

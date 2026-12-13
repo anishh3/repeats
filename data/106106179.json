@@ -1,0 +1,5312 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106106179",
+ "title": "Data Science for Engineers",
+ "instructor": "Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan",
+ "institute": "IIT Madras",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "qd232a2acac0b52cb6c09",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The value of \"x\" after running the code given below is ----- x=95 if(x\\<90){ x=x^3 }else if(x\\>100){ x= x^5 }else { x= x^2} print(x)",
+   "options": [
+    {
+     "id": "a",
+     "text": "9025"
+    },
+    {
+     "id": "b",
+     "text": "True"
+    },
+    {
+     "id": "c",
+     "text": "9211"
+    },
+    {
+     "id": "d",
+     "text": "6325"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa338d83c987b6be9f4f6",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The last value of sum and month printed is ----- n=5 sum=0 for(i in 1:11){ sum=sum+(i^3) if (i %% 2 !=0) next print(c(month.abb\\[i+2\\],sum)) }",
+   "options": [
+    {
+     "id": "a",
+     "text": "\"Oct\" \"2025\""
+    },
+    {
+     "id": "b",
+     "text": "\"Sep\" \"1296\""
+    },
+    {
+     "id": "c",
+     "text": "\"Nov\" \"3025\""
+    },
+    {
+     "id": "d",
+     "text": "\"Dec\" \"3025\""
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1d2daeeae2d9cbfe754e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Number of times the string \"Thank you\" will be printed when the below code is executed is---- n=25 sum=1 for (i in 1:n) { sum=sum\\*n if(sum \\>50) { print(\"Welcome\") } else { print(\"Thank you\") } }",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "4"
+    },
+    {
+     "id": "d",
+     "text": "5"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc4f937dd30e85dc01d6b",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "In the R code given below, the value of \"i” at which the loop breaks is --- n=16 x = seq(1,n,2) for (i in x) { if (i == 5){ print(i) break } }",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "5"
+    },
+    {
+     "id": "c",
+     "text": "15"
+    },
+    {
+     "id": "d",
+     "text": "25"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q04338bcc07e1bb3985e1",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The value(s) of \"y\" at the end of the program given below is-- x1=matrix(10:18,3,3) x2=matrix(11:19,3,3) m =cbind(apply(x1,1,min),apply(x2,1,max)) print(m) y =apply(m,2,mean) print(y)",
+   "options": [
+    {
+     "id": "a",
+     "text": "11 18"
+    },
+    {
+     "id": "b",
+     "text": "30 20 40"
+    },
+    {
+     "id": "c",
+     "text": "13\\.5 14.5 15.5"
+    },
+    {
+     "id": "d",
+     "text": "2 12"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb64fb6c5b716205fbae3",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "What will be the output of the code given below x =c(3:8) y =c(2,4,5) x \\*y",
+   "options": [
+    {
+     "id": "a",
+     "text": "Error!"
+    },
+    {
+     "id": "b",
+     "text": "6 16 18 12"
+    },
+    {
+     "id": "c",
+     "text": "6 16 25 12 28 40"
+    },
+    {
+     "id": "d",
+     "text": "6 16 8 8"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb9b71acb29172cb4a374",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The output displayed on running the code given below is runif(100)",
+   "options": [
+    {
+     "id": "a",
+     "text": "Random numbers between -1 and 1"
+    },
+    {
+     "id": "b",
+     "text": "100 random real numbers"
+    },
+    {
+     "id": "c",
+     "text": "Generates 100 uniform random numbers between 0 and 1"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe16be9e4452fbc4c14de",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The data structures in R on which binary operators can be applied",
+   "options": [
+    {
+     "id": "a",
+     "text": "Scalar"
+    },
+    {
+     "id": "b",
+     "text": "Vector"
+    },
+    {
+     "id": "c",
+     "text": "Matrices"
+    },
+    {
+     "id": "d",
+     "text": "All the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 8,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe899cd114bfe4e2daaa2",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Consider a list defined as below: Choose the correct command to access the element \"R\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "mylist\\[\\[2\\]\\]\\[2\\]"
+    },
+    {
+     "id": "b",
+     "text": "mylist\\[\\[4\\]\\]\\[3\\]"
+    },
+    {
+     "id": "c",
+     "text": "mylist\\[\\[3\\]\\]\\[1\\]"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd2c83500c6ebab7bef35",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Given the following line of code to generate matrix ‘y’, how would you subset the third row? y \\<- matrix(nrow=3, ncol=3, 1:9)",
+   "options": [
+    {
+     "id": "a",
+     "text": "y\\[3,\\]"
+    },
+    {
+     "id": "b",
+     "text": "y\\[,3\\]"
+    },
+    {
+     "id": "c",
+     "text": "y\\[3,2\\]"
+    },
+    {
+     "id": "d",
+     "text": "y(3,)"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 10,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd427bfa34ec6d0acbaed",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "What is the output for the command “a\\[2:3\\]”",
+   "options": [
+    {
+     "id": "a",
+     "text": "26 77 32 12"
+    },
+    {
+     "id": "b",
+     "text": "14 26 77 32 12 13 18 23 28 33"
+    },
+    {
+     "id": "c",
+     "text": "52 42 63"
+    },
+    {
+     "id": "d",
+     "text": "14 13"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 12,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdf695a29dd8472e49c12",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The expected output when the command “a\\[3,4\\]” is executed is",
+   "options": [
+    {
+     "id": "a",
+     "text": "56"
+    },
+    {
+     "id": "b",
+     "text": "32"
+    },
+    {
+     "id": "c",
+     "text": "33"
+    },
+    {
+     "id": "d",
+     "text": "28"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 13,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa70a71d8308da42b77e6",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The command to exclude the elements of 3rd row and select the rest of matrix is",
+   "options": [
+    {
+     "id": "a",
+     "text": "a\\[-3,\\]"
+    },
+    {
+     "id": "b",
+     "text": "a\\[3,1:5\\]"
+    },
+    {
+     "id": "c",
+     "text": "a\\[3,\\]"
+    },
+    {
+     "id": "d",
+     "text": "a\\[2,0:4\\]"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 14,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9933488f3c65c3066db8",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The command to extract the diagonal elements of matrix \"a\"",
+   "options": [
+    {
+     "id": "a",
+     "text": "diag (a)"
+    },
+    {
+     "id": "b",
+     "text": "diagonal(x=a)"
+    },
+    {
+     "id": "c",
+     "text": "diag(x = a,nrow = 5,ncol = 5)"
+    },
+    {
+     "id": "d",
+     "text": "All the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 15,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q326b862465d71a1488a7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The command to check if \"a\" is an object of matrix in R",
+   "options": [
+    {
+     "id": "a",
+     "text": "is.matrix(a)"
+    },
+    {
+     "id": "b",
+     "text": "as.matrix(a)"
+    },
+    {
+     "id": "c",
+     "text": "is.matrix(\\[a\\])"
+    },
+    {
+     "id": "d",
+     "text": "as.mat(a)"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 16,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc0cd4fd5f404f03d8f5e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The command to join data frame “b” to “a” by x1 is ---",
+   "options": [
+    {
+     "id": "a",
+     "text": "left\\_join(a,b,by='x1')"
+    },
+    {
+     "id": "b",
+     "text": "left\\_join(b,a,by='x1')"
+    },
+    {
+     "id": "c",
+     "text": "left.join(by='x1',a,b)"
+    },
+    {
+     "id": "d",
+     "text": "left\\_join(by='x2',b,a)"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 18,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2a768c13db30da48fdf8",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The command to join data frame “a” to “b” by x1 is ---",
+   "options": [
+    {
+     "id": "a",
+     "text": "right.join(b,a,by='x2')"
+    },
+    {
+     "id": "b",
+     "text": "right\\_join(a,b,by='x1')"
+    },
+    {
+     "id": "c",
+     "text": "right\\_join(by='x1',a,b)"
+    },
+    {
+     "id": "d",
+     "text": "right.join(by='x1',b,a)"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 19,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q68279b7771ef6f81f722",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The syntax to set the working directory in \"R- studio\" is ---",
+   "options": [
+    {
+     "id": "a",
+     "text": "getwd(\"file path\")"
+    },
+    {
+     "id": "b",
+     "text": "wd(\"file path\")"
+    },
+    {
+     "id": "c",
+     "text": "currentwd(\"file path\")"
+    },
+    {
+     "id": "d",
+     "text": "setwd(\"file path\")"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 1,
+     "assignment": 1,
+     "number": 20,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc172b116ac17357366c0",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If b is a non-singular matrix of order n then the maximum possible rank of b is",
+   "options": [
+    {
+     "id": "a",
+     "text": "n"
+    },
+    {
+     "id": "b",
+     "text": "0"
+    },
+    {
+     "id": "c",
+     "text": "n-1"
+    },
+    {
+     "id": "d",
+     "text": "1"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5840bf07ba419aff45b7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If the number of variables in a non-homogenous system AX= B is n then the system possesses no solution if",
+   "options": [
+    {
+     "id": "a",
+     "text": "Rank(A) = Rank(A,B) = n"
+    },
+    {
+     "id": "b",
+     "text": "Rank(A) \\< Rank(\\[A,B\\])"
+    },
+    {
+     "id": "c",
+     "text": "Rank(A) = Rank(\\[A,B\\]) \\< n"
+    },
+    {
+     "id": "d",
+     "text": "Rank(A) \\> Rank(A,B)"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf9c4ad42ce29bf81ce92",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "State whether the following statements are True / False In a matrix (A) of data (m\\*n) with rank r (i) m rows usually represent number of samples (ii) If m=n , A is not full rank ,there exist a unique solution",
+   "options": [
+    {
+     "id": "a",
+     "text": "(i) – True (ii) – False"
+    },
+    {
+     "id": "b",
+     "text": "(i)- False (ii) – True"
+    },
+    {
+     "id": "c",
+     "text": "(i) - True (ii) – True"
+    },
+    {
+     "id": "d",
+     "text": "(i) - False (ii) – False"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf149c1605556943cf0bf",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If Eigenvalue of a matrix A is λ, and 𝐴−1 exists, then Eigenvalue of 𝐴−1 is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "λ2"
+    },
+    {
+     "id": "b",
+     "text": "1/λ"
+    },
+    {
+     "id": "c",
+     "text": "1"
+    },
+    {
+     "id": "d",
+     "text": "1/λ2"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 10,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa80e3b3292f1b2edadda",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If A and B are square matrices of size n\\*n then which of the following statements is true? I. det(A B)= det(A) det (B) II. det(k A)=kn det(A) , where k is constant III. det(A+B)= det(A) +det(B) IV. det(AT)=1/det(A)",
+   "options": [
+    {
+     "id": "a",
+     "text": "I,II"
+    },
+    {
+     "id": "b",
+     "text": "II, III,IV"
+    },
+    {
+     "id": "c",
+     "text": "III"
+    },
+    {
+     "id": "d",
+     "text": "I,II,IV"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 11,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1829a9f99d9c15ec04fd",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Rank of null matrix is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "Not defined"
+    },
+    {
+     "id": "d",
+     "text": "∞"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 12,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1f24ce42d7ed69afc3f0",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Given a square matrix of order n and λ is a scalar , then the characteristic polynomial of A is obtained by expanding determinant",
+   "options": [
+    {
+     "id": "a",
+     "text": "λ"
+    },
+    {
+     "id": "b",
+     "text": "|λA-In|"
+    },
+    {
+     "id": "c",
+     "text": "|A-λI|"
+    },
+    {
+     "id": "d",
+     "text": "|λA|"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 13,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfd5ee2938aae232f2a76",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The system of equations 2x +3y -3z = 8, 4x -2y +6z = 9, 10x +3y - 3z = 5 has",
+   "options": [
+    {
+     "id": "a",
+     "text": "Unique solution"
+    },
+    {
+     "id": "b",
+     "text": "No solution"
+    },
+    {
+     "id": "c",
+     "text": "Two solutions"
+    },
+    {
+     "id": "d",
+     "text": "Infinitely many solutions"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 14,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q93304d4a026377fdec85",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The system of equations 6x+y-2z=-8, 5x+3y-3z=4 and 12x+2y-4z=-16 has",
+   "options": [
+    {
+     "id": "a",
+     "text": "No solution"
+    },
+    {
+     "id": "b",
+     "text": "Unique solution"
+    },
+    {
+     "id": "c",
+     "text": "Infinite solutions"
+    },
+    {
+     "id": "d",
+     "text": "Two solutions"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 17,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcb7ec3f30e6552896d8d",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "For a matrix Aif the rank is r and the nullity is given by a, the total number of attributes",
+   "options": [
+    {
+     "id": "a",
+     "text": "is always equal to 0"
+    },
+    {
+     "id": "b",
+     "text": "is equal to r - a"
+    },
+    {
+     "id": "c",
+     "text": "cannot be determined"
+    },
+    {
+     "id": "d",
+     "text": "is equal to r + a"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 1,
+     "number": 19,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7552ab3db3fd9d2ad6c2",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The distance between two vectors say 1=\\[15162𝑇 and 2=\\[18161𝑇 is",
+   "options": [
+    {
+     "id": "a",
+     "text": "√3 units"
+    },
+    {
+     "id": "b",
+     "text": "√10 units"
+    },
+    {
+     "id": "c",
+     "text": "2√3 units"
+    },
+    {
+     "id": "d",
+     "text": "√21 units"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q28cd5a512584521f59bd",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Two vectors are said to be orthogonal when their dot product is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "∞"
+    },
+    {
+     "id": "d",
+     "text": "Not defined"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q93ce1808cdad022ccb3e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "State whether the following statements are True / False i) All orthonormal vectors are orthogonal ii) Basis vectors are set of vectors that are dependent and span the space",
+   "options": [
+    {
+     "id": "a",
+     "text": "i)- False ii) – True"
+    },
+    {
+     "id": "b",
+     "text": "i) - True ii) – True"
+    },
+    {
+     "id": "c",
+     "text": "i) – True ii) – False"
+    },
+    {
+     "id": "d",
+     "text": "i) - False ii) – False"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qca84da0395683d60dec2",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "P is an m×n matrix whose columns are linearly independent. The nullity of A is",
+   "options": [
+    {
+     "id": "a",
+     "text": "Zero"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "Not defined"
+    },
+    {
+     "id": "d",
+     "text": "R"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 2,
+     "number": 7,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1787dbeec8e892faf2b1",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "A set of linear equations is represented by the matrix equation Ax=b. The necessary condition for the existence of a solution for the system is",
+   "options": [
+    {
+     "id": "a",
+     "text": "b must be linearly independent of the columns A"
+    },
+    {
+     "id": "b",
+     "text": "A must be non invertible"
+    },
+    {
+     "id": "c",
+     "text": "A must be invertible"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 2,
+     "number": 8,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd399eb4ef7f16ee39aac",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "State whether the following statements are True / False i) If the eigen values becomes complex, eigen vectors become real ii) Symmetric matrix will have real eigen values",
+   "options": [
+    {
+     "id": "a",
+     "text": "i) - True ii) – True"
+    },
+    {
+     "id": "b",
+     "text": "i) – True ii) – False"
+    },
+    {
+     "id": "c",
+     "text": "i) - False ii) – False"
+    },
+    {
+     "id": "d",
+     "text": "i)- False ii) – True"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 2,
+     "assignment": 2,
+     "number": 9,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q475a356ab05a7df329f7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "A single letter is selected at random from the word ‘MACHINE LEARNING’. The probability that it is a consonant is",
+   "options": [
+    {
+     "id": "a",
+     "text": "8/15"
+    },
+    {
+     "id": "b",
+     "text": "5/15"
+    },
+    {
+     "id": "c",
+     "text": "7/15"
+    },
+    {
+     "id": "d",
+     "text": "9/15"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf5a67c67dbff3621e022",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The probability of rolling 2 dice to get a sum of 4 or 7 is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/6"
+    },
+    {
+     "id": "b",
+     "text": "1/4"
+    },
+    {
+     "id": "c",
+     "text": "1/12"
+    },
+    {
+     "id": "d",
+     "text": "1/8"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 2,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa29a4cae46b310f22e0e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "A car manufacturer purchases car batteries from two different suppliers. Supplier X provides 55% of the batteries and supplier Y provides the rest. If 5% of all batteries from supplier X are defective and 4% of the batteries from supplier Y are defective. Determine the probability that a randomly selected battery is defective",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.95"
+    },
+    {
+     "id": "b",
+     "text": "0\\.045"
+    },
+    {
+     "id": "c",
+     "text": "0\\.5"
+    },
+    {
+     "id": "d",
+     "text": "0\\.85"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7599bd66ebafc050a46a",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "For normal density function, the area under the probability density curve within 3σlimit is",
+   "options": [
+    {
+     "id": "a",
+     "text": "1"
+    },
+    {
+     "id": "b",
+     "text": "\\-1"
+    },
+    {
+     "id": "c",
+     "text": "99\\.7"
+    },
+    {
+     "id": "d",
+     "text": "68\\.26"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 4,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc192942d300f54d51c24",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "𝐸(10𝑋+5𝑌)=?",
+   "options": [
+    {
+     "id": "a",
+     "text": "20"
+    },
+    {
+     "id": "b",
+     "text": "30"
+    },
+    {
+     "id": "c",
+     "text": "65"
+    },
+    {
+     "id": "d",
+     "text": "75"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 6,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q55e15143dcc9f4d38102",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Average Salary of the professors is",
+   "options": [
+    {
+     "id": "a",
+     "text": "113706"
+    },
+    {
+     "id": "b",
+     "text": "125688"
+    },
+    {
+     "id": "c",
+     "text": "107300"
+    },
+    {
+     "id": "d",
+     "text": "245131"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 8,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qebc0eb84da4c38a81740",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The highest experience of professor since Ph.D. is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "54"
+    },
+    {
+     "id": "b",
+     "text": "32"
+    },
+    {
+     "id": "c",
+     "text": "21"
+    },
+    {
+     "id": "d",
+     "text": "56"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 9,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q10d504170cd490bdf5cc",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The Median of years of service of professors is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "7"
+    },
+    {
+     "id": "b",
+     "text": "16"
+    },
+    {
+     "id": "c",
+     "text": "23"
+    },
+    {
+     "id": "d",
+     "text": "35"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 10,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q285a63e6a5c882a161e9",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Variance of Salary is",
+   "options": [
+    {
+     "id": "a",
+     "text": "345658545"
+    },
+    {
+     "id": "b",
+     "text": "912562245"
+    },
+    {
+     "id": "c",
+     "text": "917425865"
+    },
+    {
+     "id": "d",
+     "text": "65872354"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 11,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1a97791dfdacf8ba06af",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which one of the following is best measure of central tendency for categorical data?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Mean"
+    },
+    {
+     "id": "b",
+     "text": "Median"
+    },
+    {
+     "id": "c",
+     "text": "Mode"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 12,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3b74fa06166151cbc215",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The sum of the deviations from the mean is always",
+   "options": [
+    {
+     "id": "a",
+     "text": "Positive"
+    },
+    {
+     "id": "b",
+     "text": "Negative"
+    },
+    {
+     "id": "c",
+     "text": "Standard deviation"
+    },
+    {
+     "id": "d",
+     "text": "Zero"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 13,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q58d0813736d37731a570",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "A standard normal density function is shown below. The area of the shaded region is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.046"
+    },
+    {
+     "id": "b",
+     "text": "0\\.977"
+    },
+    {
+     "id": "c",
+     "text": "0\\.954"
+    },
+    {
+     "id": "d",
+     "text": "0\\.023"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 14,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [
+    "data/images/106106179/fc5be17c1a5785f0.webp"
+   ],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf4aa9416a4eb4b2cc7dc",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Consider the experiment of tossing a coin three times. What is the probability of getting three tails?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/8"
+    },
+    {
+     "id": "b",
+     "text": "3/8"
+    },
+    {
+     "id": "c",
+     "text": "1/4"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 15,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q41348489fc8c9b31887d",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The difference in the mean between the population 1930 and 1920 is",
+   "options": [
+    {
+     "id": "a",
+     "text": "20\\.464"
+    },
+    {
+     "id": "b",
+     "text": "\\-23.652"
+    },
+    {
+     "id": "c",
+     "text": "24\\.653"
+    },
+    {
+     "id": "d",
+     "text": "10\\.555"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 17,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q59a7326339f77facb1a9",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The value of the t-statistic for the hypotheses test is",
+   "options": [
+    {
+     "id": "a",
+     "text": "1\\.069"
+    },
+    {
+     "id": "b",
+     "text": "0\\.404"
+    },
+    {
+     "id": "c",
+     "text": "\\-0.856"
+    },
+    {
+     "id": "d",
+     "text": "\\-1.069"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 18,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q42f8e70a309ee5bc74e7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The degrees of freedom of the t-statistic is",
+   "options": [
+    {
+     "id": "a",
+     "text": "56"
+    },
+    {
+     "id": "b",
+     "text": "20"
+    },
+    {
+     "id": "c",
+     "text": "35"
+    },
+    {
+     "id": "d",
+     "text": "96"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 19,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbbb0cee224e2925491e6",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The critical value of the test criterion for a level of significance of 5% is:",
+   "options": [
+    {
+     "id": "a",
+     "text": "2\\.22"
+    },
+    {
+     "id": "b",
+     "text": "2\\.02"
+    },
+    {
+     "id": "c",
+     "text": "1\\.98"
+    },
+    {
+     "id": "d",
+     "text": "3\\.56"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 3,
+     "assignment": 2,
+     "number": 20,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc84c71fd42ef4ed07ee1",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Class of optimization problems WITH NO constraints are known as",
+   "options": [
+    {
+     "id": "a",
+     "text": "constrained optimization problems"
+    },
+    {
+     "id": "b",
+     "text": "unconstrained optimization problems"
+    },
+    {
+     "id": "c",
+     "text": "linear constrained optimization problems"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd341eeacc7d44200d201",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "When the feasibility regions defined by equality constraints and inequality constraints are compared,",
+   "options": [
+    {
+     "id": "a",
+     "text": "The regions defined by both are exactly the same"
+    },
+    {
+     "id": "b",
+     "text": "The region defined by the inequality constraint is greater"
+    },
+    {
+     "id": "c",
+     "text": "The region defined by the equality constraint is greater"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q97fbaa6688f1162f2c6e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The restrictions on the possible values of the solution to the optimization problem are called:",
+   "options": [
+    {
+     "id": "a",
+     "text": "objective functions"
+    },
+    {
+     "id": "b",
+     "text": "cost functions"
+    },
+    {
+     "id": "c",
+     "text": "equality/inequality constraints"
+    },
+    {
+     "id": "d",
+     "text": "none"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4b29d988bd5cec54dc7a",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Consider 𝑓(𝑥) , if 𝑥 is the decision variable and is a function to be minimized, then the type of optimization problem is",
+   "options": [
+    {
+     "id": "a",
+     "text": "Constrained optimization"
+    },
+    {
+     "id": "b",
+     "text": "Unconstrained optimization"
+    },
+    {
+     "id": "c",
+     "text": "Discrete optimization"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd7da6af53975d5bbbc1a",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Match the following",
+   "options": [
+    {
+     "id": "a",
+     "text": "I - a, II - b , III - c"
+    },
+    {
+     "id": "b",
+     "text": "I - b , II - a , III - c"
+    },
+    {
+     "id": "c",
+     "text": "I - a, II - c , III - b"
+    },
+    {
+     "id": "d",
+     "text": "I - c, II - a , III - b"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 2,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [
+    "data/images/106106179/4ee29c401abdab34.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd2ef35c5727ac1e92f12",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "In univariate unconstrained optimization the decision variables can be",
+   "options": [
+    {
+     "id": "a",
+     "text": "Continuous"
+    },
+    {
+     "id": "b",
+     "text": "Integral"
+    },
+    {
+     "id": "c",
+     "text": "Continuous or Integral"
+    },
+    {
+     "id": "d",
+     "text": "Not defined"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q177122cec79c05bd4a21",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "State whether the following statements are true or false with respect to Linear programming problem I. Decision variables are continuous II. Objective function is linear III. Constraints are nonlinear",
+   "options": [
+    {
+     "id": "a",
+     "text": "I - True , II - True , III - False"
+    },
+    {
+     "id": "b",
+     "text": "I - True , II - True , III - True"
+    },
+    {
+     "id": "c",
+     "text": "I - False , II - False , III - False"
+    },
+    {
+     "id": "d",
+     "text": "I - False , II - True , III - True"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 4,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q07b36c864a66a2607665",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If 𝑓(𝑥¯) is QUADRATIC function of ¯ and (¯),ℎ(¯) are LINEAR functions of ¯, then the type of optimization problem is",
+   "options": [
+    {
+     "id": "a",
+     "text": "dual linear programming"
+    },
+    {
+     "id": "b",
+     "text": "linear programing"
+    },
+    {
+     "id": "c",
+     "text": "quadratic programming"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q219df84926609055861c",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If 𝑓(𝑥)=34+2𝑥3+3𝑥2+3, then the first order necessary condition for either maxima or minima of 𝑓(𝑥) is",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 2 12 +6𝑥 +3𝑥=0"
+    },
+    {
+     "id": "b",
+     "text": "3 2 12 +6𝑥 +6𝑥=0"
+    },
+    {
+     "id": "c",
+     "text": "4 3 2 3 +2𝑥 +3𝑥 0"
+    },
+    {
+     "id": "d",
+     "text": "3 2 8 −18𝑥 −24𝑥=0"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 8,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q709ae339c5444bf275fc",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "For a function 𝑓(𝑥)= 3 12𝑥2+48𝑥−64=0, which of the following numbers is a stationary point of 𝑓(𝑥)",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "4"
+    },
+    {
+     "id": "c",
+     "text": "1"
+    },
+    {
+     "id": "d",
+     "text": "\\-1"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 9,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q90697db8d911776b5da4",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If a function is strictly increasing what is the minima value?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0"
+    },
+    {
+     "id": "b",
+     "text": "\\-1"
+    },
+    {
+     "id": "c",
+     "text": "\\-∞"
+    },
+    {
+     "id": "d",
+     "text": "1"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 10,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6c6c8f7745157fc155e9",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If the derivative of the objective function is a polynomial of order ‘N’ and has roots which are repeated thrice, then how many stationary points exist for the objective function?",
+   "options": [
+    {
+     "id": "a",
+     "text": "N-1"
+    },
+    {
+     "id": "b",
+     "text": "N-3"
+    },
+    {
+     "id": "c",
+     "text": "N-2"
+    },
+    {
+     "id": "d",
+     "text": "N"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 11,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q80bb2b55b5810249a9ec",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Consider a univariate optimization function 𝑓(𝑥). If the function satisfies the first order condition and gives an output of the minimum value -5 and the second-order condition gives an output of the minimum value -7. In this which of the following value would be considered as a global minimum of 𝑓(𝑥)",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\-5"
+    },
+    {
+     "id": "b",
+     "text": "\\-7"
+    },
+    {
+     "id": "c",
+     "text": "\\-12"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 13,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q674b656fae3517eea9ef",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following statements are true in the univariate optimization? I. The function 𝑓 has only one decision variable II. 𝑥 is a vector variable",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only I is true"
+    },
+    {
+     "id": "b",
+     "text": "Only II is true"
+    },
+    {
+     "id": "c",
+     "text": "Both I and II is true"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 14,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1bf640de025c89e68467",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "For a function 𝑓(𝑥)= 4 3𝑥3+𝑥2 23, stationary points which are qualified to be minimizers of 𝑓(𝑥) are",
+   "options": [
+    {
+     "id": "a",
+     "text": "0,2"
+    },
+    {
+     "id": "b",
+     "text": "0,-2.5"
+    },
+    {
+     "id": "c",
+     "text": "0\\.25,2"
+    },
+    {
+     "id": "d",
+     "text": "2,-2.5"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 4,
+     "assignment": 2,
+     "number": 15,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q00ce0f7698cfa1ef98b6",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The Eigenvalues of Hessian matrix of 𝑓(𝑥,𝑦)=22−𝑥𝑦+𝑦2 3𝑥−𝑦 is",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\-1.585786, -4.414214"
+    },
+    {
+     "id": "b",
+     "text": "3\\.828427, -1.828427"
+    },
+    {
+     "id": "c",
+     "text": "4\\.414214, 1.585786"
+    },
+    {
+     "id": "d",
+     "text": "\\-3.828427, 1.828427"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1da9d56154ef8ae71f0e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The function 𝑓(𝑥,𝑦)=22−2𝑦2",
+   "options": [
+    {
+     "id": "a",
+     "text": "has no stationary point"
+    },
+    {
+     "id": "b",
+     "text": "has a stationary point at (1,1)"
+    },
+    {
+     "id": "c",
+     "text": "has a stationary point at (1,-1)"
+    },
+    {
+     "id": "d",
+     "text": "has a stationary point at (0,0)"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q19d4fffee1bce934dbea",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "In an unconstrained multivariate optimization problem, if the objective function is 𝑓(𝑥) then the first order derivative ∇𝑓 is called",
+   "options": [
+    {
+     "id": "a",
+     "text": "gradient"
+    },
+    {
+     "id": "b",
+     "text": "hessian"
+    },
+    {
+     "id": "c",
+     "text": "polarization"
+    },
+    {
+     "id": "d",
+     "text": "all the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc60c3c98e8d8cdbf8c05",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following statements is/are not TRUE with respect to the multi variate optimization I - The gradient of a function at a point is parallel to the contours II - Gradient points in the direction of greatest increase of the function III - Negative gradients points in the direction of the greatest decrease of the function IV - Hessian is a non-symmetric matrix",
+   "options": [
+    {
+     "id": "a",
+     "text": "I"
+    },
+    {
+     "id": "b",
+     "text": "II and III"
+    },
+    {
+     "id": "c",
+     "text": "I and IV"
+    },
+    {
+     "id": "d",
+     "text": "III and IV"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7297b17f8a88b33a76fd",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Consider the below plot to answer the question. In this plot the decision variable (𝑥) is along the x-axis and objective function 𝑓(𝑥) is on the y axis Using this graphical representation calculate the number of roots available?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "6"
+    },
+    {
+     "id": "c",
+     "text": "5"
+    },
+    {
+     "id": "d",
+     "text": "4"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 4,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [
+    "data/images/106106179/09cd60c7fdd475f3.webp"
+   ],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q15188ace1b7c0feb75e7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "For a function 𝑓(𝑥,𝑦)=−22+3𝑥𝑦+3𝑦2+6𝑥−𝑦 the stationary point (𝑥,𝑦) is (Hint: Stationary point is a solution to the first order necessary conditions for maxima or minima of f(x,y))",
+   "options": [
+    {
+     "id": "a",
+     "text": "(13/11, -14/33)"
+    },
+    {
+     "id": "b",
+     "text": "(1,1)"
+    },
+    {
+     "id": "c",
+     "text": "(0,2)"
+    },
+    {
+     "id": "d",
+     "text": "(3/5, 2/5)"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6c2cdadd3c3c45f7dacb",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The hessian matrix of 𝑓(𝑥,𝑦)=−42+3𝑥𝑦+4𝑦2+4𝑥−𝑦",
+   "options": [
+    {
+     "id": "a",
+     "text": "−5 2 \\[ 2 5"
+    },
+    {
+     "id": "b",
+     "text": "3 4 \\[8 1"
+    },
+    {
+     "id": "c",
+     "text": "−5 2 \\[ 2 8"
+    },
+    {
+     "id": "d",
+     "text": "−8 3 \\[ 3 8"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 6,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q281495b71e631550cfa1",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The eigen values of the Hessian matrix is \\[35.60, -0.40\\] then the hessian matrix is",
+   "options": [
+    {
+     "id": "a",
+     "text": "positive definite"
+    },
+    {
+     "id": "b",
+     "text": "negative definite"
+    },
+    {
+     "id": "c",
+     "text": "indefinite"
+    },
+    {
+     "id": "d",
+     "text": "negative semi definite"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 8,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe66276bc31fd4e4d14eb",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The function 𝑓(𝑥,𝑦)=33+3𝑥2−3𝑦3+6𝑦2",
+   "options": [
+    {
+     "id": "a",
+     "text": "has a stationary point at (-2/3,0)"
+    },
+    {
+     "id": "b",
+     "text": "has a stationary point at (0,4/3)"
+    },
+    {
+     "id": "c",
+     "text": "has a stationary point at (0 ,0)"
+    },
+    {
+     "id": "d",
+     "text": "all of the above are stationary points for the function"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 9,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2c5c27018e8334892acc",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "State whether the following statements are true or false for the gradient based algorithms I - Efficient for many variables II - well suited for smooth objective and constraint functions",
+   "options": [
+    {
+     "id": "a",
+     "text": "I - False, II - True"
+    },
+    {
+     "id": "b",
+     "text": "I - False, II - True"
+    },
+    {
+     "id": "c",
+     "text": "I - True, II - True"
+    },
+    {
+     "id": "d",
+     "text": "I - True, II - False"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 10,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf469b2144187e75a74ec",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Gradient based algorithm methods compute",
+   "options": [
+    {
+     "id": "a",
+     "text": "only step length at each iteration"
+    },
+    {
+     "id": "b",
+     "text": "both direction and step length at each iteration"
+    },
+    {
+     "id": "c",
+     "text": "only direction at each iteration"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 11,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf435a4248daac7a684f3",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The eigen values obtained in Hessian matrix Q.14 is ( Round off to two decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "301\\.60 and 0.40"
+    },
+    {
+     "id": "b",
+     "text": "500 and 0"
+    },
+    {
+     "id": "c",
+     "text": "501\\.60 and 0.40"
+    },
+    {
+     "id": "d",
+     "text": "301\\.60 and -0.40"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 5,
+     "assignment": 2,
+     "number": 15,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q36816f381cd5100e6233",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The higher the value of R2 for a model, the observations are more closely grouped around:",
+   "options": [
+    {
+     "id": "a",
+     "text": "the origin"
+    },
+    {
+     "id": "b",
+     "text": "the best fit line"
+    },
+    {
+     "id": "c",
+     "text": "average values of the predicted variable"
+    },
+    {
+     "id": "d",
+     "text": "the intercept"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0efd2c5a183dfe1bc657",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The standard assumption of ordinary least squares regression is that:",
+   "options": [
+    {
+     "id": "a",
+     "text": "there are no errors in measurements of independent and dependent variables"
+    },
+    {
+     "id": "b",
+     "text": "there are errors only in measurement of independent variable"
+    },
+    {
+     "id": "c",
+     "text": "there are errors only in measurement of dependent variable"
+    },
+    {
+     "id": "d",
+     "text": "there are errors both in measurements of independent and dependent variables"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd1531d9cb6b7bb7deac3",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The relationship between the dependent and independent variables in a simple linear regression is described by",
+   "options": [
+    {
+     "id": "a",
+     "text": "F-statistic"
+    },
+    {
+     "id": "b",
+     "text": "predicted value and error"
+    },
+    {
+     "id": "c",
+     "text": "standardised residuals"
+    },
+    {
+     "id": "d",
+     "text": "coefficient and intercept"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q203f65cb57febad6d4d9",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The Pearson’s correlation coefficient between two parameters is calculated to be 0.10. What can be inferred from the correlation coefficient regarding the relationship between the two parameters?",
+   "options": [
+    {
+     "id": "a",
+     "text": "There exists a weak negative relationship between two variables"
+    },
+    {
+     "id": "b",
+     "text": "There exists a strong negative relationship between two variables"
+    },
+    {
+     "id": "c",
+     "text": "There exists a weak positive relationship between two variables"
+    },
+    {
+     "id": "d",
+     "text": "Correlation coefficient cannot possess this value"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7c608c1d0f8a70793647",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Standardised residuals have:-",
+   "options": [
+    {
+     "id": "a",
+     "text": "binomial distribution with n degrees of freedom"
+    },
+    {
+     "id": "b",
+     "text": "t distribution with n-2 degrees of freedom"
+    },
+    {
+     "id": "c",
+     "text": "log-normal distribution with n-2 degrees of freedom"
+    },
+    {
+     "id": "d",
+     "text": "chi-square distribution with n degrees of freedom"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q91ede1acc2ccc5e7b275",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The graph for the straight-line y=mx+b (m - slope, b - intercept) will have a upward slope when the value of",
+   "options": [
+    {
+     "id": "a",
+     "text": "m=0"
+    },
+    {
+     "id": "b",
+     "text": "m\\>0"
+    },
+    {
+     "id": "c",
+     "text": "m\\<0"
+    },
+    {
+     "id": "d",
+     "text": "m≥0"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdd981a42ff9dac4af0eb",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Given the following model equation 𝑦=173.48𝑥−3781.98 , the estimated sales amount for a 56-dollar toaster is",
+   "options": [
+    {
+     "id": "a",
+     "text": "5933"
+    },
+    {
+     "id": "b",
+     "text": "7895"
+    },
+    {
+     "id": "c",
+     "text": "2500"
+    },
+    {
+     "id": "d",
+     "text": "4580"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf1c0ee79d250d563deb4",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Given the following model equation 𝑦=173.48𝑥−3781.98 , the residual error when the price of the product is 62 dollars is given by",
+   "options": [
+    {
+     "id": "a",
+     "text": "22\\.25"
+    },
+    {
+     "id": "b",
+     "text": "26\\.22"
+    },
+    {
+     "id": "c",
+     "text": "25\\.36"
+    },
+    {
+     "id": "d",
+     "text": "39\\.56"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 4,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q109870e95c510b26caca",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The coefficient of determination formula is:-",
+   "options": [
+    {
+     "id": "a",
+     "text": "(SST / SSE) - 1"
+    },
+    {
+     "id": "b",
+     "text": "1 – (SSE / SSR)"
+    },
+    {
+     "id": "c",
+     "text": "(SSR / SST) – 1"
+    },
+    {
+     "id": "d",
+     "text": "1 – (SSE / SST)"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qae354fefba13b4fe2a10",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following method is NOT appropriate to check the association between two continuous variables?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pearson's correlation"
+    },
+    {
+     "id": "b",
+     "text": "Chi-square test"
+    },
+    {
+     "id": "c",
+     "text": "Regression"
+    },
+    {
+     "id": "d",
+     "text": "T-test N h ii"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 6,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8c1c74fc171401e460aa",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "If the value of SSE is equal to zero, then",
+   "options": [
+    {
+     "id": "a",
+     "text": "correlation is equal to 0"
+    },
+    {
+     "id": "b",
+     "text": "correlation is less than 0"
+    },
+    {
+     "id": "c",
+     "text": "coefficient of determination(R2) must be equal to 1"
+    },
+    {
+     "id": "d",
+     "text": "coefficient of determination(R2) is equal to 0"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 7,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q65c669c904bb1c34fd71",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Correlation between mpg and weight is (round off to two decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.71"
+    },
+    {
+     "id": "b",
+     "text": "\\-0.88"
+    },
+    {
+     "id": "c",
+     "text": "0\\.69"
+    },
+    {
+     "id": "d",
+     "text": "0\\.92"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 9,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9f72ca876c943190c20e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The linear model for the given data is",
+   "options": [
+    {
+     "id": "a",
+     "text": "y= 0.0407+7.032x"
+    },
+    {
+     "id": "b",
+     "text": "y=-0.00629+40x"
+    },
+    {
+     "id": "c",
+     "text": "y=0.020+0.45784x"
+    },
+    {
+     "id": "d",
+     "text": "y=40.56198-0.00629x"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 10,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbf03629afd2e16876d62",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The second quartile residual value for the linear model built on the Auto.csv data is",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\-1.91568"
+    },
+    {
+     "id": "b",
+     "text": "\\-7.2145"
+    },
+    {
+     "id": "c",
+     "text": "\\-0.08124"
+    },
+    {
+     "id": "d",
+     "text": "1\\.73406"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 11,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2963e2917018906f7fc8",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "From the regression model, the proportion of the variability explained in dependent variable by the independent variable is",
+   "options": [
+    {
+     "id": "a",
+     "text": "77%"
+    },
+    {
+     "id": "b",
+     "text": "12%"
+    },
+    {
+     "id": "c",
+     "text": "88%"
+    },
+    {
+     "id": "d",
+     "text": "42%"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 6,
+     "assignment": 2,
+     "number": 12,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qda7d06832e3a1b7b7a42",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which one of the following is called as the odds ratio?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The ratio of the probability of an event occurring to the probability of the event not occurring"
+    },
+    {
+     "id": "b",
+     "text": "The ratio of the probability of an event not occurring to the probability of the event occurring"
+    },
+    {
+     "id": "c",
+     "text": "The probability of an event occurring"
+    },
+    {
+     "id": "d",
+     "text": "The probability of an event not occurring"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcbf46fc9819debad0cc0",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The value of both sensitivity and specificity lies between",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\-1 and 1"
+    },
+    {
+     "id": "b",
+     "text": "\\-1 and 0"
+    },
+    {
+     "id": "c",
+     "text": "\\-2 and 2"
+    },
+    {
+     "id": "d",
+     "text": "0 and 1"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qad5d92b9c70af528de10",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "In Logistic Regression a linear relationship is assumed between the independent variables and the",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sigmoid of the dependent variable"
+    },
+    {
+     "id": "b",
+     "text": "Log of the dependent variable"
+    },
+    {
+     "id": "c",
+     "text": "Sine of the dependent variable"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q23dab2333d8b6e9fca8d",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The confusion matrix for a binary classifier gives",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only True Positives and True Negatives"
+    },
+    {
+     "id": "b",
+     "text": "Only False Positives and False Negatives"
+    },
+    {
+     "id": "c",
+     "text": "Only True Positives, False Positives and False Negatives"
+    },
+    {
+     "id": "d",
+     "text": "True Positives, False Positives, True Negatives and False Negatives"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf4fc0a9f5c42c243158d",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The method used to estimate the parameters of logistic regression is",
+   "options": [
+    {
+     "id": "a",
+     "text": "ordinary least squares"
+    },
+    {
+     "id": "b",
+     "text": "maximum likelihood estimation"
+    },
+    {
+     "id": "c",
+     "text": "poisson distribution"
+    },
+    {
+     "id": "d",
+     "text": "negative binomial distribution"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qebe9dfa140dd95983b3e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The value of the sigmoid function when x = +∞ is",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\+∞"
+    },
+    {
+     "id": "b",
+     "text": "\\-∞"
+    },
+    {
+     "id": "c",
+     "text": "0"
+    },
+    {
+     "id": "d",
+     "text": "1"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 2,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q863cb22778b60c44ff0e",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following measures cannot be used to calculate specificity?",
+   "options": [
+    {
+     "id": "a",
+     "text": "False Positive"
+    },
+    {
+     "id": "b",
+     "text": "False Negative"
+    },
+    {
+     "id": "c",
+     "text": "True Negative"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qde50e9a7a622eefb9589",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The intercept of the full model is (rounded off to two decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "1\\.43"
+    },
+    {
+     "id": "b",
+     "text": "0\\.15"
+    },
+    {
+     "id": "c",
+     "text": "7\\.12"
+    },
+    {
+     "id": "d",
+     "text": "4\\.98"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1d309c62c6e1b8e15096",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The coefficient of the variable model\\_year is (rounded off to three decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.459"
+    },
+    {
+     "id": "b",
+     "text": "\\-0.041"
+    },
+    {
+     "id": "c",
+     "text": "0\\.005"
+    },
+    {
+     "id": "d",
+     "text": "7\\.123"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 6,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q420b06160ff2708f6f62",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The coefficient of determination for model\\_2 is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.802"
+    },
+    {
+     "id": "b",
+     "text": "0\\.782"
+    },
+    {
+     "id": "c",
+     "text": "0\\.79"
+    },
+    {
+     "id": "d",
+     "text": "0\\.814"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 8,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2104691c5edc493e1e55",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The adjusted R2 of model\\_3 is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.801"
+    },
+    {
+     "id": "b",
+     "text": "0\\.791"
+    },
+    {
+     "id": "c",
+     "text": "0\\.813"
+    },
+    {
+     "id": "d",
+     "text": "0\\.816"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 10,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q28f46f4a517551e5b780",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The t value corresponding to the coefficient for the variable horsepower is",
+   "options": [
+    {
+     "id": "a",
+     "text": "1\\.335"
+    },
+    {
+     "id": "b",
+     "text": "\\-1.373"
+    },
+    {
+     "id": "c",
+     "text": "\\-0.336"
+    },
+    {
+     "id": "d",
+     "text": "\\-0.002"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 11,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q54d1b48dd41e60ca5729",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The estimate value of intercept is (rounded off to two decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "3\\.95"
+    },
+    {
+     "id": "b",
+     "text": "4\\.69"
+    },
+    {
+     "id": "c",
+     "text": "5\\.83"
+    },
+    {
+     "id": "d",
+     "text": "6\\.69"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 13,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8b918bc038d78323acec",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The standard error for the coefficient of variable Pclass is (rounded off to two decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.86"
+    },
+    {
+     "id": "b",
+     "text": "0\\.36"
+    },
+    {
+     "id": "c",
+     "text": "0\\.16"
+    },
+    {
+     "id": "d",
+     "text": "0\\.57"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 14,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q11a798917730a337f232",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The accuracy score of the model is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.74"
+    },
+    {
+     "id": "b",
+     "text": "0\\.86"
+    },
+    {
+     "id": "c",
+     "text": "0\\.69"
+    },
+    {
+     "id": "d",
+     "text": "0\\.79"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 15,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q400d299b842757167137",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Number of misclassified samples are",
+   "options": [
+    {
+     "id": "a",
+     "text": "63"
+    },
+    {
+     "id": "b",
+     "text": "24"
+    },
+    {
+     "id": "c",
+     "text": "43"
+    },
+    {
+     "id": "d",
+     "text": "19"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 16,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q87588832a62c937c05f7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The proportion of positive cases that were correctly identified is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.768"
+    },
+    {
+     "id": "b",
+     "text": "0\\.782"
+    },
+    {
+     "id": "c",
+     "text": "0\\.724"
+    },
+    {
+     "id": "d",
+     "text": "0\\.791"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 17,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc9c9167e7a2bec529e9b",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Balanced accuracy of the model is (rounded off to three decimal places)",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.791"
+    },
+    {
+     "id": "b",
+     "text": "0\\.782"
+    },
+    {
+     "id": "c",
+     "text": "0\\.729"
+    },
+    {
+     "id": "d",
+     "text": "0\\.7241"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 18,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8b56f431d5a6ca167d39",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Misclassification rate of the model is",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.79"
+    },
+    {
+     "id": "b",
+     "text": "0\\.21"
+    },
+    {
+     "id": "c",
+     "text": "1"
+    },
+    {
+     "id": "d",
+     "text": "0\\.78"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 7,
+     "assignment": 2,
+     "number": 19,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcf0516cedc6f8214b831",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The most commonly used distance metric to calculate distance between centroid of each cluster and data points in K-means algorithm is",
+   "options": [
+    {
+     "id": "a",
+     "text": "Chebyshev distance"
+    },
+    {
+     "id": "b",
+     "text": "Manhattan"
+    },
+    {
+     "id": "c",
+     "text": "Euclidean distance"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q712fab453aadc96b1ae7",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "K means clustering classifies variables based on :-",
+   "options": [
+    {
+     "id": "a",
+     "text": "dependent and independent variables"
+    },
+    {
+     "id": "b",
+     "text": "the eigen values"
+    },
+    {
+     "id": "c",
+     "text": "distance between the points and a cluster centre"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfd52e3279a6aa7fbe1ce",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following statement is NOT TRUE about kNN algorithm?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is a non-parametric algorithm"
+    },
+    {
+     "id": "b",
+     "text": "It is an instance based learning algorithm"
+    },
+    {
+     "id": "c",
+     "text": "Explicit training and testing phases are involved while implementing kNN"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5ae61598430e875698b2",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Scaling is important in distance-based algorithms because",
+   "options": [
+    {
+     "id": "a",
+     "text": "variables with higher magnitude will influence the results more"
+    },
+    {
+     "id": "b",
+     "text": "distance calculations are affected by the magnitude of the variables"
+    },
+    {
+     "id": "c",
+     "text": "The data is large and has many features"
+    },
+    {
+     "id": "d",
+     "text": "Both A and B"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4d0f37a637d0f5bc5948",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following is TRUE with respect to K means clustering?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The inter cluster distance is minimized and intra cluster distance is maximized"
+    },
+    {
+     "id": "b",
+     "text": "The inter cluster distance is maximized and intra cluster distance is minimized"
+    },
+    {
+     "id": "c",
+     "text": "Both inter cluster and intra cluster distance are minimized"
+    },
+    {
+     "id": "d",
+     "text": "Both inter cluster and intra cluster distance are maximized"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5e2f65fdad9225df8d3a",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "For k-NN, which of the following distance measure is NOT valid for continuous variables?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Euclidean distance"
+    },
+    {
+     "id": "b",
+     "text": "Manhattan distance"
+    },
+    {
+     "id": "c",
+     "text": "Minkowski distance"
+    },
+    {
+     "id": "d",
+     "text": "Hamming Distance"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 1,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4cba71a47a5aae6d8e48",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Which of the following statement is/are NOT true about k-NN algorithm?",
+   "options": [
+    {
+     "id": "a",
+     "text": "k-NN is a non-parametric machine learning algorithm"
+    },
+    {
+     "id": "b",
+     "text": "It is also called instance-based learning"
+    },
+    {
+     "id": "c",
+     "text": "Performance is not better when all the data have same order of magnitude"
+    },
+    {
+     "id": "d",
+     "text": "k-NN is often termed as lazy learning algorithm"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 2,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc724168c8d7a12374ebf",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "In K-means clustering, the clusters are compact and homogenous:-",
+   "options": [
+    {
+     "id": "a",
+     "text": "When the WSS is lower and the BSS is higher"
+    },
+    {
+     "id": "b",
+     "text": "When the BSS is lower and the WSS is higher"
+    },
+    {
+     "id": "c",
+     "text": "When the TSS is lower and the BSS is higher"
+    },
+    {
+     "id": "d",
+     "text": "When the TSS is higher and the BSS is lower"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 3,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7a670ce228e73c53c3a2",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The within cluster sum of squares is",
+   "options": [
+    {
+     "id": "a",
+     "text": "451\\.3, 284.6, 459.7"
+    },
+    {
+     "id": "b",
+     "text": "268\\.6, 290.0, 307.1"
+    },
+    {
+     "id": "c",
+     "text": "46\\.5, 203.3,326.3"
+    },
+    {
+     "id": "d",
+     "text": "326\\.4, 385.7, 558.7"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 5,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb8cf88c498844ba8008f",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "The size of each of the clusters is",
+   "options": [
+    {
+     "id": "a",
+     "text": "59, 65, 48"
+    },
+    {
+     "id": "b",
+     "text": "26, 57, 37"
+    },
+    {
+     "id": "c",
+     "text": "62, 65, 51"
+    },
+    {
+     "id": "d",
+     "text": "16, 30, 49"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 6,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0f9b98e52bc57d7dc269",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "From the elbow plot given below, the optimal numbers of clusters are",
+   "options": [
+    {
+     "id": "a",
+     "text": "3 or 4"
+    },
+    {
+     "id": "b",
+     "text": "4 or 5"
+    },
+    {
+     "id": "c",
+     "text": "5 or 6"
+    },
+    {
+     "id": "d",
+     "text": "1 or 2"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 7,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [
+    "data/images/106106179/9bb9e3c8907f2300.webp"
+   ],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q270c5e0bd2b09a65d38b",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "Consider a kNN model built on a large set of data. Which of the following statements best describe the effect of choosing a lower k value when the data is considerably large? I - The model built with a lower k value makes it computationally expensive II- The model overfits",
+   "options": [
+    {
+     "id": "a",
+     "text": "I - True , II - True"
+    },
+    {
+     "id": "b",
+     "text": "I- False , II - True"
+    },
+    {
+     "id": "c",
+     "text": "I -True , II - False"
+    },
+    {
+     "id": "d",
+     "text": "I- False , II – False"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 8,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6f1b4f4335d696c1f551",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "When the k Nearest Neighbours algorithm is used for prediction, the values are calculated by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "minimizing the distance between the predictions"
+    },
+    {
+     "id": "b",
+     "text": "averaging the values of the k nearest neighbours"
+    },
+    {
+     "id": "c",
+     "text": "averaging the inter-cluster distances"
+    },
+    {
+     "id": "d",
+     "text": "averaging the intra-cluster distances"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 10,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa1019ff63498ecd3d2a3",
+   "courseId": "106106179",
+   "type": "single",
+   "stem": "What is the advantage of using an odd value of k in binary classification problems using kNN algorithm?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Avoid tied votes on classes"
+    },
+    {
+     "id": "b",
+     "text": "Makes decision boundary smoother"
+    },
+    {
+     "id": "c",
+     "text": "Makes boundaries between classes more distinct"
+    },
+    {
+     "id": "d",
+     "text": "Reduce the effect of noise"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs28",
+     "week": 8,
+     "assignment": 2,
+     "number": 11,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

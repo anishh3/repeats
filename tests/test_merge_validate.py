@@ -1,0 +1,133 @@
+"""Merge and validation tests.
+
+Candidates come from the real archive PDF in tests/fixtures. The archive holds
+only one run per course, so a second run is a STAND-IN: the same real
+questions relabelled as run noc21-cs99. It exercises the merge rules only.
+"""
+import copy
+import json
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from nptelbank import importer, merge, text, validate
+
+ROOT = Path(__file__).resolve().parent.parent
+FIX = Path(__file__).parent / "fixtures"
+REG = importer.load_registry()
+NOW = datetime(2026, 12, 13, tzinfo=timezone.utc)
+NAME = "noc20-cs35_Week_02_Assignment_01.pdf"
+
+
+def real_candidates():
+    return importer.import_archive_pdf((FIX / NAME).read_bytes(), "106106182", NAME, REG, NOW).candidates
+
+
+def relabelled(q, run="noc21-cs99"):
+    c = copy.deepcopy(q)
+    c["runs"][0].update(run=run, sourceUrl=q["runs"][0]["sourceUrl"].replace("noc20-cs35", run))
+    return c
+
+
+def real_course_doc():
+    return json.loads((ROOT / "data" / "106106182.json").read_text(encoding="utf-8"))
+
+
+class Merge(unittest.TestCase):
+    def test_same_text_in_a_second_run_joins_and_records_both_runs(self):
+        base = real_candidates()
+        qs, rep = merge.merge_course(base, [relabelled(base[0])])
+        self.assertEqual(len(qs), 10)
+        self.assertEqual(rep["exact"], 1)
+        self.assertEqual([r["run"] for r in qs[0]["runs"]], ["noc20-cs35", "noc21-cs99"])
+
+    def test_importing_the_same_page_twice_changes_nothing(self):
+        base = real_candidates()
+        qs, rep = merge.merge_course(base, real_candidates())
+        self.assertEqual((len(qs), rep["already"]), (10, 10))
+        self.assertTrue(all(len(q["runs"]) == 1 for q in qs))
+
+    def test_reworded_question_joins_as_a_near_duplicate(self):
+        base = real_candidates()
+        reworded = relabelled(base[1])
+        reworded["stem"] = reworded["stem"].rstrip("?.") + " exactly?"
+        reworded["id"] = "qreworded"
+        qs, rep = merge.merge_course(base, [reworded])
+        self.assertEqual((rep["near"], len(qs)), (1, 10))
+        self.assertEqual(len(qs[1]["runs"]), 2)
+
+    def test_same_text_with_a_different_answer_is_dropped_as_ambiguous(self):
+        base = real_candidates()
+        other = relabelled(base[0])
+        other["accepted"] = [o["id"] for o in other["options"] if o["id"] not in base[0]["accepted"]][:1]
+        qs, rep = merge.merge_course(base, [other])
+        self.assertEqual(rep["dropped"], [base[0]["id"]])
+        self.assertEqual(len(qs), 9)
+
+    def test_index_counts_questions_that_repeat_across_runs(self):
+        base = real_candidates()
+        qs, _ = merge.merge_course(base, [relabelled(base[0])])
+        doc = merge.course_document("106106182", REG["courses"]["106106182"], qs)
+        entry = merge.index_document(REG["courses"], {"106106182": doc})["courses"][0]
+        self.assertEqual((entry["questionCount"], entry["repeatedQuestionCount"]), (10, 1))
+        self.assertEqual(entry["runs"], ["noc20-cs35", "noc21-cs99"])
+
+
+class Validation(unittest.TestCase):
+    def check(self, mutate):
+        doc = real_course_doc()
+        mutate(doc["questions"][0])
+        return validate.validate_course(doc, "x.json", ROOT)
+
+    def test_shipped_data_is_valid(self):
+        self.assertEqual(validate.validate_data(), [])
+
+    def test_item_without_an_accepted_answer_is_rejected(self):
+        self.assertTrue(self.check(lambda q: q.update(accepted=[])))
+
+    def test_item_without_a_source_is_rejected(self):
+        self.assertTrue(self.check(lambda q: q.pop("sourceUrl")))
+
+    def test_accepted_answer_that_is_not_an_option_is_rejected(self):
+        errs = self.check(lambda q: q.update(accepted=["zzz"]))
+        self.assertTrue(any("accepted" in e for e in errs))
+
+    def test_edited_text_no_longer_matches_its_id(self):
+        errs = self.check(lambda q: q.update(stem=q["stem"] + " edited"))
+        self.assertTrue(any("id" in e for e in errs))
+
+    def test_question_with_three_options_is_not_exam_format(self):
+        def drop(q):
+            q["options"] = q["options"][:3]
+            q["accepted"] = [a for a in q["accepted"] if a in {o["id"] for o in q["options"]}] or [q["options"][0]["id"]]
+        errs = self.check(drop)
+        self.assertTrue(any("exam format" in e for e in errs))
+
+    def test_credit_must_name_the_course_instructor_institute_and_nptel(self):
+        errs = self.check(lambda q: q.update(credit="Anonymous"))
+        self.assertTrue(errs)
+
+    def test_missing_image_file_is_reported(self):
+        doc = real_course_doc()
+        q = next(q for q in doc["questions"] if q["images"])
+        q["images"] = ["data/images/106106182/0000000000000000.webp"]
+        self.assertTrue(any("image" in e for e in validate.validate_course(doc, "x.json", ROOT)))
+
+
+class Text(unittest.TestCase):
+    def test_normalise_folds_case_space_quotes_and_width(self):
+        self.assertEqual(text.normalise("  Print(“Hi”)\n  Ａ "), 'print("hi") a')
+
+    def test_id_ignores_option_order_and_spacing(self):
+        a = text.question_id("Q  one", ["x", "y"], [])
+        b = text.question_id("q one", ["y", "x"], [])
+        self.assertEqual(a, b)
+        self.assertNotEqual(a, text.question_id("q two", ["y", "x"], []))
+        self.assertRegex(a, r"^q[0-9a-f]{20}$")
+
+    def test_markdown_escapes_so_prices_and_stars_are_not_formatting(self):
+        self.assertEqual(text.to_markdown("a*b $5"), "a\\*b \\$5")
+
+
+if __name__ == "__main__":
+    unittest.main()

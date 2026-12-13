@@ -1,0 +1,2320 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106105171",
+ "title": "Problem Solving through Programming In C",
+ "instructor": "Prof. Anupam Basu",
+ "institute": "IIT Kharagpur",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "q2eb6181158549c410c5b",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "C language was developed by",
+   "options": [
+    {
+     "id": "a",
+     "text": "Dennis Ritchie"
+    },
+    {
+     "id": "b",
+     "text": "Bjarne Stroustrup"
+    },
+    {
+     "id": "c",
+     "text": "James Gosling"
+    },
+    {
+     "id": "d",
+     "text": "Guido van Rossum"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc2cd7ea6675f681b1908",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which one of the following statement is the most appropriate?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Flowchart is diagrammatic representation of the algorithm. Pseudo code is just another name of algorithm."
+    },
+    {
+     "id": "b",
+     "text": "Flowchart is basically a diagrammatic representation of the algorithm. Whereas in pseudo code normal English language is translated into the programming languages to be worked on."
+    },
+    {
+     "id": "c",
+     "text": "Pseudo code is basically a diagrammatic representation of the algorithm. Whereas in flowchart normal English language is translated into the programming languages to be worked on."
+    },
+    {
+     "id": "d",
+     "text": "Pseudo code is another name of programming. Whereas in flowchart is diagrammatic representation of algorithm."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7643a698a8d5be1f9ccf",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "The ALU of a computer",
+   "options": [
+    {
+     "id": "a",
+     "text": "Can perform logical operation only"
+    },
+    {
+     "id": "b",
+     "text": "Can perform arithmetic operation only"
+    },
+    {
+     "id": "c",
+     "text": "Can perform both arithmetic and logical operations"
+    },
+    {
+     "id": "d",
+     "text": "None of the above."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1034f01235161aea11f0",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "When we write X=10 and Y=X, which of the following memory assignment is correct",
+   "options": [
+    {
+     "id": "a",
+     "text": "X and Y will have same location and 10 will be stored."
+    },
+    {
+     "id": "b",
+     "text": "X and Y will have two distinct locations and 10 will be stored in both."
+    },
+    {
+     "id": "c",
+     "text": "X and Y will have same location and only X will contain value 10"
+    },
+    {
+     "id": "d",
+     "text": "X and Y will have two distinct locations and only X will contain value 10"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qab9571b109651536fa6e",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Compiler helps in the translation from",
+   "options": [
+    {
+     "id": "a",
+     "text": "Integer to binary"
+    },
+    {
+     "id": "b",
+     "text": "High-level program to binary digits"
+    },
+    {
+     "id": "c",
+     "text": "High-level language to machine level language"
+    },
+    {
+     "id": "d",
+     "text": "Pseudo code to computer program"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q151cafa9e6f8d027006d",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Computer memory which is used to store programs and data currently being processed by CPU is",
+   "options": [
+    {
+     "id": "a",
+     "text": "ROM"
+    },
+    {
+     "id": "b",
+     "text": "RAM"
+    },
+    {
+     "id": "c",
+     "text": "Cache memory"
+    },
+    {
+     "id": "d",
+     "text": "PROM"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 1,
+     "assignment": 1,
+     "number": 10,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8f1766825e7ce47cb12e",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following is not a C variable?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Count123"
+    },
+    {
+     "id": "b",
+     "text": "Count\\_123"
+    },
+    {
+     "id": "c",
+     "text": "Count@123"
+    },
+    {
+     "id": "d",
+     "text": "X\\_123\\_Count"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf67a3a4ea859ab0d4a04",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "A function",
+   "options": [
+    {
+     "id": "a",
+     "text": "is a block of statements to perform some specific task"
+    },
+    {
+     "id": "b",
+     "text": "is a fundamental modular unit to perform some task"
+    },
+    {
+     "id": "c",
+     "text": "has a name and can be used multiple times"
+    },
+    {
+     "id": "d",
+     "text": "All the above options are true"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5baab7455e655031c5a4",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following statement is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "System software is dependent on application software."
+    },
+    {
+     "id": "b",
+     "text": "Application software is dependent on system software."
+    },
+    {
+     "id": "c",
+     "text": "Both are independent of each other."
+    },
+    {
+     "id": "d",
+     "text": "None of the above."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5ecc0767b1b21d01f135",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Syntax error occurs when",
+   "options": [
+    {
+     "id": "a",
+     "text": "The rules of grammar of the programming language is violated"
+    },
+    {
+     "id": "b",
+     "text": "The statements in the program have no meaning"
+    },
+    {
+     "id": "c",
+     "text": "The program gives wrong or undesired output"
+    },
+    {
+     "id": "d",
+     "text": "Some illegal operation(e.g. divide by zero) is done"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qefd386d73d2fe5a70a83",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following statement is correct? I. Keywords are those words whose meaning is already defined by Compiler. II. Keywords cannot be used as variable name. III. There are 32 keywords in C. IV. C keywords are also called as reserved words.",
+   "options": [
+    {
+     "id": "a",
+     "text": "I and II"
+    },
+    {
+     "id": "b",
+     "text": "II and III"
+    },
+    {
+     "id": "c",
+     "text": "I, II and IV"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qec04096e0cd1a78575b1",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "1\\.8\\*C +32"
+    },
+    {
+     "id": "b",
+     "text": "1\\.8\\*(C + 32)"
+    },
+    {
+     "id": "c",
+     "text": "1\\.8\\*C - 32"
+    },
+    {
+     "id": "d",
+     "text": "C/1.8 + 32"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/58a371d2adaf42c7.webp"
+   ],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q180f6b3e0de5be2127e6",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "a=a-b; b=a-b; a=a+b;"
+    },
+    {
+     "id": "b",
+     "text": "a=a%b; b=a+b; a=a/b;"
+    },
+    {
+     "id": "c",
+     "text": "a=a+b; b=a-b; a=a-b;"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 2,
+     "assignment": 1,
+     "number": 10,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_02_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/2ac2984b6fb1239a.webp"
+   ],
+   "topic": "week-02",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qad116e4f9d17add9db35",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "The precedence order (from highest to lowest) of arithmetic operators is",
+   "options": [
+    {
+     "id": "a",
+     "text": "%, \\*, /, +, –"
+    },
+    {
+     "id": "b",
+     "text": "%, +, /, \\*, –"
+    },
+    {
+     "id": "c",
+     "text": "\\+, -, %, \\*, /"
+    },
+    {
+     "id": "d",
+     "text": "%, +, -, \\*, /"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9e22951bc2ecf8655404",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following are incorrect statements? 1) if(a==7) printf(\"IncludeHelp\"); 2) if(7==a) printf(\"IncludeHelp\"); 3) if(a=7) printf(\"IncludeHelp\"); 4) if(7=a) printf(\"IncludeHelp\");",
+   "options": [
+    {
+     "id": "a",
+     "text": "1 and 2."
+    },
+    {
+     "id": "b",
+     "text": "3 only."
+    },
+    {
+     "id": "c",
+     "text": "4 only."
+    },
+    {
+     "id": "d",
+     "text": "2,3 and 4."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 3,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q799fd67e171a10de7a3a",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following statement is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Operator precedence determines which operator is performed first in an expression with more than one operator with different precedence. Associativity is used when two operators of same precedence appear in an expression"
+    },
+    {
+     "id": "b",
+     "text": "Operator associativity determines which operator is performed first in an expression with more than one operator with different associativity. Precedence is used when two operators of same precedence appear in an expression"
+    },
+    {
+     "id": "c",
+     "text": "Operator precedence and associativity are same."
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 3,
+     "assignment": 1,
+     "number": 8,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5ef96d13939b1797f729",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "The loop which is executed at least once is",
+   "options": [
+    {
+     "id": "a",
+     "text": "while"
+    },
+    {
+     "id": "b",
+     "text": "do-while"
+    },
+    {
+     "id": "c",
+     "text": "for"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 4,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5987f512d1679b5b05b5",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sum of the digits of a number"
+    },
+    {
+     "id": "b",
+     "text": "Sum of the factorial of individual digits in a number"
+    },
+    {
+     "id": "c",
+     "text": "Reverse of a number"
+    },
+    {
+     "id": "d",
+     "text": "The same number is printed"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/424687c45e745304.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd7048342303d90db8f24",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "condition1 will be evaluated first, condition2 will be evaluated second"
+    },
+    {
+     "id": "b",
+     "text": "condition2 will be evaluated first, condition1 will be evaluated second"
+    },
+    {
+     "id": "c",
+     "text": "condition1 will be evaluated first, condition2 will be evaluated only if condition1 is TRUE"
+    },
+    {
+     "id": "d",
+     "text": "condition2 will be evaluated first, condition1 will be evaluated only if condition2 is TRUE"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 4,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/8b969118cfd2e1a0.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf69461cb4f954aab15a8",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "while(1) is used in a program to create",
+   "options": [
+    {
+     "id": "a",
+     "text": "False statement"
+    },
+    {
+     "id": "b",
+     "text": "Infinite loop"
+    },
+    {
+     "id": "c",
+     "text": "Terminating the loop"
+    },
+    {
+     "id": "d",
+     "text": "Never executed loop"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 4,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q704b1eb23af4faa7a979",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "0 1 2 … 9"
+    },
+    {
+     "id": "b",
+     "text": "0 1 2 … 10"
+    },
+    {
+     "id": "c",
+     "text": "1 2 3 … 9"
+    },
+    {
+     "id": "d",
+     "text": "1 2 3 … 10"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 5,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/7c771468df21ccd7.webp"
+   ],
+   "topic": "week-05",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5b1fe5ef52199bebb5b4",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Continue statement used",
+   "options": [
+    {
+     "id": "a",
+     "text": "to continue to the next line of code"
+    },
+    {
+     "id": "b",
+     "text": "to debug"
+    },
+    {
+     "id": "c",
+     "text": "to stop the current iteration and begin the next iteration from the beginning"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 5,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb0621b452cfe30473543",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "n multiplied n times"
+    },
+    {
+     "id": "b",
+     "text": "factorial of n"
+    },
+    {
+     "id": "c",
+     "text": "display factors of n"
+    },
+    {
+     "id": "d",
+     "text": "display Fibonacci series upto n."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 5,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/3b7c0fb2a04f16ba.webp"
+   ],
+   "topic": "week-05",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0ca2cd9d3b5e4deda05b",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "n==4"
+    },
+    {
+     "id": "b",
+     "text": "n%400 != 0"
+    },
+    {
+     "id": "c",
+     "text": "n\\>0"
+    },
+    {
+     "id": "d",
+     "text": "n%400 == 0"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 5,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_05_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/14cf9588f3aa9bea.webp"
+   ],
+   "topic": "week-05",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3a082e6e379ccf455fec",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "What is the right way to initialize array in C?",
+   "options": [
+    {
+     "id": "a",
+     "text": "int arr{}={1,2,5,6,9}"
+    },
+    {
+     "id": "b",
+     "text": "int arr\\[5\\]={1,2,5,6,9}"
+    },
+    {
+     "id": "c",
+     "text": "int arr{5}={1,2,5,6,9}"
+    },
+    {
+     "id": "d",
+     "text": "int arr()={1,2,5,6,9}"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 6,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q644b8a4c917f32f0c4ba",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "An integer array of size 10 is declared in a C program. The memory location of the first byte of the array is 1000. What will be the location of the 7th (integer takes 2 bytes of memory)",
+   "options": [
+    {
+     "id": "a",
+     "text": "1014"
+    },
+    {
+     "id": "b",
+     "text": "1012"
+    },
+    {
+     "id": "c",
+     "text": "1010"
+    },
+    {
+     "id": "d",
+     "text": "1016"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6d11039d7773e493ee00",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which assignment is not valid for integer arrays in C programming? (arr , arr1 and arr2 are integer arrays)",
+   "options": [
+    {
+     "id": "a",
+     "text": "arr\\[4\\]={1,2.5,3,4};"
+    },
+    {
+     "id": "b",
+     "text": "arr\\[\\]={1,2,3,4}"
+    },
+    {
+     "id": "c",
+     "text": "arr1=arr2"
+    },
+    {
+     "id": "d",
+     "text": "All are valid assignment"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 6,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4654e9da647085cd6617",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "In C language the last character of a string is",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\\\n"
+    },
+    {
+     "id": "b",
+     "text": "\\\\0"
+    },
+    {
+     "id": "c",
+     "text": "\\\\b"
+    },
+    {
+     "id": "d",
+     "text": "\\\\t"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 7,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q068e2535cc76da0dd79f",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Consider the following declaration of a two-dimensional array in C: char A\\[100\\]\\[100\\]; Assuming that the main memory is byte-addressable and that the array is stored starting from memory address 0, the address of A\\[40\\]\\[50\\] is",
+   "options": [
+    {
+     "id": "a",
+     "text": "4040"
+    },
+    {
+     "id": "b",
+     "text": "4050"
+    },
+    {
+     "id": "c",
+     "text": "5040"
+    },
+    {
+     "id": "d",
+     "text": "5050"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 7,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qeb397a702ebab7b2f841",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "n1=18, n2=17"
+    },
+    {
+     "id": "b",
+     "text": "n1=18, n2=18"
+    },
+    {
+     "id": "c",
+     "text": "n1=17, n1=17"
+    },
+    {
+     "id": "d",
+     "text": "n1=17, n2=18"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/5f145c6c4e8a2eaf.webp"
+   ],
+   "topic": "week-07",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6ffb7e43bf28c954a7ad",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following is a disadvantage of linear search?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Requires more space"
+    },
+    {
+     "id": "b",
+     "text": "Greater time complexities compared to other searching algorithms"
+    },
+    {
+     "id": "c",
+     "text": "Not easy to understand"
+    },
+    {
+     "id": "d",
+     "text": "All of the mentioned"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 7,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q55040e3e7831fed7199c",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "(i%3) == 0"
+    },
+    {
+     "id": "b",
+     "text": "(i%2) == 0"
+    },
+    {
+     "id": "c",
+     "text": "(s\\[i\\]%3) == 0"
+    },
+    {
+     "id": "d",
+     "text": "(s\\[i\\]%2) == 0 N h ii"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 7,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/c31fd61c0e9c815f.webp"
+   ],
+   "topic": "week-07",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0e914de309e7be97ccfc",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "0"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "\\-1"
+    },
+    {
+     "id": "d",
+     "text": "None"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 7,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/f4a5f441b4889fb3.webp"
+   ],
+   "topic": "week-07",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1766a99ebeb388db3277",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "A function prototype is used for",
+   "options": [
+    {
+     "id": "a",
+     "text": "Declaring the function logic"
+    },
+    {
+     "id": "b",
+     "text": "Calling the function from the main body"
+    },
+    {
+     "id": "c",
+     "text": "Telling the compiler , the kind of ar guments used in the function"
+    },
+    {
+     "id": "d",
+     "text": "Telling the user for proper use of syntax while calling the function"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 8,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf624adb402e9136c9965",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "What is the default return type if it is not specified in function definition?",
+   "options": [
+    {
+     "id": "a",
+     "text": "void"
+    },
+    {
+     "id": "b",
+     "text": "integer"
+    },
+    {
+     "id": "c",
+     "text": "double"
+    },
+    {
+     "id": "d",
+     "text": "float"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 8,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q884783a0fb2dd269ee92",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only once"
+    },
+    {
+     "id": "b",
+     "text": "Zero times"
+    },
+    {
+     "id": "c",
+     "text": "Infinite times"
+    },
+    {
+     "id": "d",
+     "text": "Compilation error"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 8,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/0e12ce2146f570b9.webp"
+   ],
+   "topic": "week-08",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5a1c48efcbd339650ee7",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "27\\.08"
+    },
+    {
+     "id": "b",
+     "text": "27\\.083334"
+    },
+    {
+     "id": "c",
+     "text": "Compiler error as result is declared twice"
+    },
+    {
+     "id": "d",
+     "text": "Error: Invalid prototype declaration"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 8,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/73bdfbe855bb98d3.webp"
+   ],
+   "topic": "week-08",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q45953003f9cdc02f9e73",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "Before swapping num1 = 10 num2 = 20 After swapping num1 = 10 num2 = 20"
+    },
+    {
+     "id": "b",
+     "text": "Before swapping num1 = 10 num2 = 20 After swapping num1 = 20 num2 = 10"
+    },
+    {
+     "id": "c",
+     "text": "Before swapping num1 = 10 num2 = 20 After swapping num1 = 20 num2 = 20"
+    },
+    {
+     "id": "d",
+     "text": "Before swapping num1 = 10 num2 = 20 After swapping num1 = 10 num2 = 10"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 8,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/7e2f48a1405121f8.webp"
+   ],
+   "topic": "week-08",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1f7791d66ed327527411",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "Finds the maximum of a, b, and c"
+    },
+    {
+     "id": "b",
+     "text": "Finds the minimum of a, b and c"
+    },
+    {
+     "id": "c",
+     "text": "Finds the middle number of a, b, c"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 8,
+     "assignment": 1,
+     "number": 8,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/eb0ae49445350f69.webp"
+   ],
+   "topic": "week-08",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0620ffc373b4fe713eb0",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Given an array arr = {12, 34, 47, 62, 85, 92, 95, 99,105} and key = 34; what are the mid values (corresponding array elements) generated in the first and second iterations?",
+   "options": [
+    {
+     "id": "a",
+     "text": "85 and 12"
+    },
+    {
+     "id": "b",
+     "text": "85 and 34"
+    },
+    {
+     "id": "c",
+     "text": "62 and 34"
+    },
+    {
+     "id": "d",
+     "text": "62 and 47"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 9,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-04-01",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6fe88c5713a0766613e2",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "When the Binary search is best applied to an array?",
+   "options": [
+    {
+     "id": "a",
+     "text": "For very lar ge size array"
+    },
+    {
+     "id": "b",
+     "text": "When the array is sorted"
+    },
+    {
+     "id": "c",
+     "text": "When the array elements are mixed data type"
+    },
+    {
+     "id": "d",
+     "text": "When the array is unsorted"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 9,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-04-01",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5c390735edc1feee01e4",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Consider the array A\\[\\]= {5,4,9,1,3} apply the insertion sort to sort the array . Consider the cost associated with each sort is 25 rupees, what is the total cost of the insertion sort for sorting the entire array?",
+   "options": [
+    {
+     "id": "a",
+     "text": "25"
+    },
+    {
+     "id": "b",
+     "text": "50"
+    },
+    {
+     "id": "c",
+     "text": "75"
+    },
+    {
+     "id": "d",
+     "text": "100"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 9,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-04-01",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q417cb9f17f606fd72e78",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "In ……………, search start at the beginning of the list and check every element in the list.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Linear search"
+    },
+    {
+     "id": "b",
+     "text": "Binary search"
+    },
+    {
+     "id": "c",
+     "text": "Hash search"
+    },
+    {
+     "id": "d",
+     "text": "Binary tree search"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 10,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-04-08",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-10",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb6a857fe9063c105897a",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Bisection method is used to find",
+   "options": [
+    {
+     "id": "a",
+     "text": "Derivative of a function at a given point"
+    },
+    {
+     "id": "b",
+     "text": "Numerical integration of a function within a range"
+    },
+    {
+     "id": "c",
+     "text": "Root of a function"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 10,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-04-08",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-10",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa8d985d9b06593d9586c",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "23,11"
+    },
+    {
+     "id": "b",
+     "text": "23,23"
+    },
+    {
+     "id": "c",
+     "text": "11,17"
+    },
+    {
+     "id": "d",
+     "text": "17,17"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 10,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-04-08",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/e485f59676e98c62.webp"
+   ],
+   "topic": "week-10",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd92bd98fb83776e46b4c",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Interpolation is a process for",
+   "options": [
+    {
+     "id": "a",
+     "text": "extracting feasible data set from a given set of data"
+    },
+    {
+     "id": "b",
+     "text": "finding a value between two points on a line or curve."
+    },
+    {
+     "id": "c",
+     "text": "removing unnecessary points from a curve"
+    },
+    {
+     "id": "d",
+     "text": "all of the mentioned"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1acdc903164dac6e35ea",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Accuracy of the trapezoidal rule increases when",
+   "options": [
+    {
+     "id": "a",
+     "text": "integration is carried out for suf ficiently lar ge range"
+    },
+    {
+     "id": "b",
+     "text": "instead of trapezoid, we take rectangular approximation function"
+    },
+    {
+     "id": "c",
+     "text": "number of segments are increased"
+    },
+    {
+     "id": "d",
+     "text": "integration is performed for only integer range"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc7eb55d6c619685257e2",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "2\\.86"
+    },
+    {
+     "id": "b",
+     "text": "2\\.93"
+    },
+    {
+     "id": "c",
+     "text": "3\\.13"
+    },
+    {
+     "id": "d",
+     "text": "3\\.08"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/950fb07102fd4527.webp"
+   ],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfefcf3e040a2d0fab3de",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following cannot be a structure member?",
+   "options": [
+    {
+     "id": "a",
+     "text": "another structure"
+    },
+    {
+     "id": "b",
+     "text": "function"
+    },
+    {
+     "id": "c",
+     "text": "array"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q736c1375de5fc139067e",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "A-2, B-4, C-1, D-3"
+    },
+    {
+     "id": "b",
+     "text": "A-3, B-1, C-2, D-4"
+    },
+    {
+     "id": "c",
+     "text": "A-1, B-4, C-3, D-2"
+    },
+    {
+     "id": "d",
+     "text": "A-2, B-3, C-4, D-1"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/43995d854184720e.webp"
+   ],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf9511050d8a75f7aaec5",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "12\\.56 to 12.92"
+    },
+    {
+     "id": "b",
+     "text": "13\\.12 to 13.66"
+    },
+    {
+     "id": "c",
+     "text": "14\\.24 to 14.58"
+    },
+    {
+     "id": "d",
+     "text": "15\\.13 to 15.45"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 8,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/a11ac66552df166d.webp"
+   ],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q24af8fd59aab9c37cf51",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "9"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "5"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 11,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-04-15",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/353fd249ff5d6491.webp"
+   ],
+   "topic": "week-11",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qec3758f3fa73dba80c78",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "Which of the following are themselves a collection of dif ferent data types?",
+   "options": [
+    {
+     "id": "a",
+     "text": "String"
+    },
+    {
+     "id": "b",
+     "text": "Array"
+    },
+    {
+     "id": "c",
+     "text": "Character"
+    },
+    {
+     "id": "d",
+     "text": "Structure"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 12,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-04-22",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_12_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_12_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-12",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q57a5a1de46c89b94872f",
+   "courseId": "106105171",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "2036 2036 2036"
+    },
+    {
+     "id": "b",
+     "text": "2012 4 2204"
+    },
+    {
+     "id": "c",
+     "text": "2036 10 10"
+    },
+    {
+     "id": "d",
+     "text": "2012 4 6"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs06",
+     "week": 12,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-04-22",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_12_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_12_Assignment_01.pdf",
+   "images": [
+    "data/images/106105171/509951f2686729d6.webp"
+   ],
+   "topic": "week-12",
+   "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}
