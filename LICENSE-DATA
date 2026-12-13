@@ -1,8 +1,9 @@
 LICENSE-DATA: licence for the question data in this repository
 
 Scope: every file under data/ (the per-course question files, data/index.json
-and the images in data/images/). Code, schemas and tests are under the MIT
-licence in the file LICENSE.
+and the images in data/images/) and the NPTEL assignment PDFs and the page
+modelled on one that are kept as test inputs in tests/fixtures/. Code, schemas
+and test code are under the MIT licence in the file LICENSE.
 
 The questions, answers and pictures come from NPTEL (National Programme on
 Technology Enhanced Learning) course assignments. NPTEL publishes its course

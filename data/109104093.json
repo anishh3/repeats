@@ -1,0 +1,1143 @@
+{
+ "schemaVersion": 1,
+ "courseId": "109104093",
+ "title": "Brief Introduction to Psychology",
+ "instructor": "Prof. Braj Bhushan",
+ "institute": "IIT Kanpur",
+ "discipline": "Humanities and Social Sciences",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "q2ff6d28513507d46e450",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Who criticized Psychology’ s focus on behaviour as “Short-sighted”?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Ulric Neisser"
+    },
+    {
+     "id": "b",
+     "text": "Noam Chomsky"
+    },
+    {
+     "id": "c",
+     "text": "Carl Rogers"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf6418cabd552459fac80",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Cecil Sumner was awar ded a PhD in P sychology in \\_\\_\\_\\_\\_\\_\\_",
+   "options": [
+    {
+     "id": "a",
+     "text": "1890"
+    },
+    {
+     "id": "b",
+     "text": "1920"
+    },
+    {
+     "id": "c",
+     "text": "1950"
+    },
+    {
+     "id": "d",
+     "text": "1970"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q09eedb77527f85b3ca0d",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "What is the intensity of the stimulus that can be detected at least half the times called?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Absolute Limen"
+    },
+    {
+     "id": "b",
+     "text": "Difference Limen"
+    },
+    {
+     "id": "c",
+     "text": "Sensory Limen"
+    },
+    {
+     "id": "d",
+     "text": "Terminal Limen"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q54197161fa92b9c48463",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Which organization represents psychologists in the United States?",
+   "options": [
+    {
+     "id": "a",
+     "text": "APA"
+    },
+    {
+     "id": "b",
+     "text": "MLA"
+    },
+    {
+     "id": "c",
+     "text": "BPS"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbc1523815c325c01cbb1",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Who among the following psychologist is most lik ely to testif y in a criminal case?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Health Psychologist"
+    },
+    {
+     "id": "b",
+     "text": "Industrial Psychologist"
+    },
+    {
+     "id": "c",
+     "text": "Forensic Psychologist"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1506891d695c2efdf8d4",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "1\\.)An observers knowledge and preparedness in perception are best explained by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Perceptual Constancy"
+    },
+    {
+     "id": "b",
+     "text": "Illusions"
+    },
+    {
+     "id": "c",
+     "text": "Hallucination"
+    },
+    {
+     "id": "d",
+     "text": "Mental Set"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6181279f5142cd4e240c",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "The over estimation of size of a feather -headed line segment in comparison to that of an ar row-headed segment is called:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Muller L yer Illusion"
+    },
+    {
+     "id": "b",
+     "text": "Hering Illusion"
+    },
+    {
+     "id": "c",
+     "text": "Ponzo Illusion"
+    },
+    {
+     "id": "d",
+     "text": "Pogendorf f Illusion"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe0861e3440e05fb34275",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "A dog in the dark being mistaken for an alien is an example of:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Precognition"
+    },
+    {
+     "id": "b",
+     "text": "Delusion"
+    },
+    {
+     "id": "c",
+     "text": "Illusion"
+    },
+    {
+     "id": "d",
+     "text": "Hallucination"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q221df13d078b36e9ac63",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Who is credited with the discovery of Classical Conditioning?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Thorndike"
+    },
+    {
+     "id": "b",
+     "text": "Pavlov"
+    },
+    {
+     "id": "c",
+     "text": "Watson"
+    },
+    {
+     "id": "d",
+     "text": "Skinner"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4f368a6a90fd76540bbf",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Which one of the following is not associated with Classical Conditioning?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Discrimination"
+    },
+    {
+     "id": "b",
+     "text": "Generalization"
+    },
+    {
+     "id": "c",
+     "text": "Schedules of Reinforcement"
+    },
+    {
+     "id": "d",
+     "text": "Spontaneous recovery"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa6312e46621297226f4c",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "What is the basic idea behind instrumental conditioning?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pairing of two stimulus leads to one eliciting the response of the other"
+    },
+    {
+     "id": "b",
+     "text": "Probability of the behavior occurring again depends upon the stimulus intensity it is paired with"
+    },
+    {
+     "id": "c",
+     "text": "Probability of the behavior occurring again depends upon the consequences it produces"
+    },
+    {
+     "id": "d",
+     "text": "Probability of the behavior depends upon the number of pairing with conditioned stimulus"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfa3f2e9dc4f8ea10f7f3",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Teaching circus animals to perform complex tasks is most likely done by which of the following?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Generalization"
+    },
+    {
+     "id": "b",
+     "text": "Discrimination"
+    },
+    {
+     "id": "c",
+     "text": "Shaping"
+    },
+    {
+     "id": "d",
+     "text": "None of the Above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q9c31e5f67c54acc47c2c",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Little Ankusha is scolded by her mother every time she soils her clothes. This scolding is an example of:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Positive Punishment"
+    },
+    {
+     "id": "b",
+     "text": "Negative Punishment"
+    },
+    {
+     "id": "c",
+     "text": "Negative Reinforcement"
+    },
+    {
+     "id": "d",
+     "text": "Positive Reinforcement"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q98a4a1e2d5cdcaa147e1",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Nihira’s parents confiscate her smartphone whenever she is late for getting up for school. This is an example of:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Positive Punishment"
+    },
+    {
+     "id": "b",
+     "text": "Negative Punishment"
+    },
+    {
+     "id": "c",
+     "text": "Negative Reinforcement"
+    },
+    {
+     "id": "d",
+     "text": "Positive Reinforcement"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q837b4e921e0bc99fe4f0",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Law of effect was proposed by\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_",
+   "options": [
+    {
+     "id": "a",
+     "text": "E L Thorndike"
+    },
+    {
+     "id": "b",
+     "text": "John Watson"
+    },
+    {
+     "id": "c",
+     "text": "B F Skinner"
+    },
+    {
+     "id": "d",
+     "text": "Abraham Maslow"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q882d5c41c60cca0485ee",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "In classical conditioning, before learning the unconditioned stimulus brings \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_",
+   "options": [
+    {
+     "id": "a",
+     "text": "Conditioned response"
+    },
+    {
+     "id": "b",
+     "text": "Unconditioned response"
+    },
+    {
+     "id": "c",
+     "text": "Both of these"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q138ea24dd7661e9a6557",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "A child is more likely to remember a word like ‘phone’ than ‘sad’ because:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Phone is a high-imagery word"
+    },
+    {
+     "id": "b",
+     "text": "Phone is easier to pronounce"
+    },
+    {
+     "id": "c",
+     "text": "Phone is more common"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q53bd9ed8b2ecc72655d2",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "In the study of memory , Limbic system is also called",
+   "options": [
+    {
+     "id": "a",
+     "text": "Chief executive"
+    },
+    {
+     "id": "b",
+     "text": "Control room"
+    },
+    {
+     "id": "c",
+     "text": "Emotional circuit"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6170f1b858f65d5a7994",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "What is the typical size of a large chunk that can be held in the short- term memory?",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "3"
+    },
+    {
+     "id": "c",
+     "text": "4"
+    },
+    {
+     "id": "d",
+     "text": "5"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd57f41973d25db5d7da5",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "What is serial position ef fect?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Remembering more items at the beginning of the list"
+    },
+    {
+     "id": "b",
+     "text": "Remembering more items in the middle of the list"
+    },
+    {
+     "id": "c",
+     "text": "Both a and b"
+    },
+    {
+     "id": "d",
+     "text": "Neither a nor b"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2cb7a3966f6e50e8fad7",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "What is the process used to keep attention on information in short term memory called?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Revising"
+    },
+    {
+     "id": "b",
+     "text": "Reciting"
+    },
+    {
+     "id": "c",
+     "text": "Rehearsing"
+    },
+    {
+     "id": "d",
+     "text": "Recalling"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q90e8633761bbd9fa24c1",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Which of the following components of working memory is responsible for transferring visual information to the long-term memory?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Central Executive"
+    },
+    {
+     "id": "b",
+     "text": "Phonological Loop"
+    },
+    {
+     "id": "c",
+     "text": "Visuo-spatial sketchpad"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2a8633889edcdbde2846",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Memory consolidation takes place in the",
+   "options": [
+    {
+     "id": "a",
+     "text": "Pons"
+    },
+    {
+     "id": "b",
+     "text": "Medulla"
+    },
+    {
+     "id": "c",
+     "text": "Spinal Cord"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q95b2a9e9374619689e5f",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Flashbulb memory is a type of:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Semantic Memory"
+    },
+    {
+     "id": "b",
+     "text": "Procedural Memory"
+    },
+    {
+     "id": "c",
+     "text": "Short-term Memory"
+    },
+    {
+     "id": "d",
+     "text": "Auto-biographical Memory"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q680bd80f31cc80b3e1fa",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "A student remembers information from home-work that she could not complete better than that which she could complete. This is probably due to:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Primacy Ef fect"
+    },
+    {
+     "id": "b",
+     "text": "Recency Ef fect"
+    },
+    {
+     "id": "c",
+     "text": "Von Restorf f Effect"
+    },
+    {
+     "id": "d",
+     "text": "Zeigarnik Ef fect"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

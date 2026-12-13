@@ -18,6 +18,15 @@
         "noc20-cs06"
       ]
     },
+    "106106127": {
+      "title": "Programming, Data Structures and Algorithms using C",
+      "instructor": "Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar",
+      "institute": "IIT Madras",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc18-cs25"
+      ]
+    },
     "106106131": {
       "title": "Design and analysis of algorithms",
       "instructor": "Prof. Madhavan Mukund",
@@ -25,6 +34,15 @@
       "discipline": "Computer Science",
       "runs": [
         "noc20-cs27"
+      ]
+    },
+    "106106156": {
+      "title": "Introduction to Modern Application Development",
+      "instructor": "Prof. Gaurav Raina, Tanmai Gopal",
+      "institute": "IIT Madras",
+      "discipline": "Computer Science",
+      "runs": [
+        "noc18-cs03"
       ]
     },
     "106106158": {
@@ -63,13 +81,13 @@
         "noc18-mg14"
       ]
     },
-    "106106156": {
-      "title": "Introduction to Modern Application Development",
-      "instructor": "Prof. Gaurav Raina, Tanmai Gopal",
-      "institute": "IIT Madras",
-      "discipline": "Computer Science",
+    "109104093": {
+      "title": "Brief Introduction to Psychology",
+      "instructor": "Prof. Braj Bhushan",
+      "institute": "IIT Kanpur",
+      "discipline": "Humanities and Social Sciences",
       "runs": [
-        "noc18-cs03"
+        "noc18-hs23"
       ]
     }
   }

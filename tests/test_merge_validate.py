@@ -41,6 +41,16 @@ class Merge(unittest.TestCase):
         self.assertEqual(rep["exact"], 1)
         self.assertEqual([r["run"] for r in qs[0]["runs"]], ["noc20-cs35", "noc21-cs99"])
 
+    def test_similar_questions_of_one_assignment_stay_separate(self):
+        # Week 2 asks "colours in the domain of region B" and "... region C" in one
+        # assignment; they differ by one letter yet are different questions.
+        name = "noc18-cs19_Week_02_Assignment_01.pdf"
+        cands = importer.import_archive_pdf((FIX / name).read_bytes(), "106106158", name, REG, NOW).candidates
+        stems = [q["stem"] for q in cands]
+        self.assertTrue(any("region B" in s for s in stems) and any("region C" in s for s in stems))
+        qs, rep = merge.merge_course([], cands)
+        self.assertEqual((len(qs), rep["near"], rep["conflicts"]), (len(cands), 0, []))
+
     def test_importing_the_same_page_twice_changes_nothing(self):
         base = real_candidates()
         qs, rep = merge.merge_course(base, real_candidates())
@@ -104,8 +114,8 @@ class Validation(unittest.TestCase):
         self.assertTrue(any("exam format" in e for e in errs))
 
     def test_credit_must_name_the_course_instructor_institute_and_nptel(self):
-        errs = self.check(lambda q: q.update(credit="Anonymous"))
-        self.assertTrue(errs)
+        errs = self.check(lambda q: q.update(credit="Course notes. Source: NPTEL. Licensed CC BY-NC-SA 4.0."))
+        self.assertTrue(any("credit does not name the instructor" in e for e in errs))
 
     def test_missing_image_file_is_reported(self):
         doc = real_course_doc()

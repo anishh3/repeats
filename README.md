@@ -36,20 +36,32 @@ Add the course to `courses.json` first (with its run codes). Pages whose due dat
 
 ## Launch set
 
-Eight courses, chosen by how many learners enrolled across all runs (the "Enrolled across all runs" figure on each course page at nptel.ac.in/courses/<courseId>, read on 13 Dec 2026) among the courses whose assignment PDFs are in the public archive, skipping any that cannot fit the exam format:
+Courses are taken in order of learners enrolled across all runs (the "Enrolled across all runs" figure on each course page at nptel.ac.in/courses/<courseId>, read on 13 Dec 2026), among the courses whose assignment PDFs are in the public archive. A course is skipped when fewer than about 30 of its questions fit the exam format. Rank is among those archived courses; the full ranking is in the task evidence.
 
-| Course | Id | Enrolled | Questions |
-| --- | --- | --- | --- |
-| The Joy of Computing using Python | 106106182 | 774,496 | 100 |
-| Problem Solving through Programming In C | 106105171 | 546,521 | 54 |
-| Data Science for Engineers | 106106179 | 352,790 | 126 |
-| Design and analysis of algorithms | 106106131 | 299,285 | 33 |
-| Introduction to Modern Application Development | 106106156 | 237,463 | 42 |
-| AI: Constraint Satisfaction | 106106158 | 67,033 | 23 |
-| Wireless Adhoc And Sensor Networks | 106105160 | 15,505 | 72 |
-| Six Sigma | 110105039 | 11,381 | 95 |
+| Rank | Course | Id | Enrolled | Questions |
+| --- | --- | --- | --- | --- |
+| 3 | The Joy of Computing using Python | 106106182 | 774,496 | 100 |
+| 4 | Problem Solving through Programming In C | 106105171 | 546,521 | 54 |
+| 5 | Data Science for Engineers | 106106179 | 352,790 | 126 |
+| 6 | Design and analysis of algorithms | 106106131 | 299,285 | 33 |
+| 8 | Introduction to Modern Application Development | 106106156 | 237,463 | 42 |
+| 10 | Programming, Data Structures and Algorithms using C | 106106127 | 110,602 | 53 |
+| 11 | AI: Constraint Satisfaction | 106106158 | 67,033 | 34 |
+| 13 | Brief Introduction to Psychology | 109104093 | 53,900 | 25 |
+| 33 | Wireless Adhoc And Sensor Networks (extra) | 106105160 | 15,505 | 72 |
+| 38 | Six Sigma (extra) | 110105039 | 11,381 | 95 |
 
-Skipped although more enrolled: Programming In Java (picture-only questions), Programming, Data Structures And Algorithms Using Python (mostly programming assignments, 7 usable questions), Programming in C++ and An Introduction to Programming Through C++ (picture-only questions).
+Eight courses are ranked launch courses. Wireless Adhoc and Six Sigma were imported earlier, before the ranking was complete; they stay as extras.
+
+Skipped although ranked higher than the last launch course:
+
+| Rank | Course | Why |
+| --- | --- | --- |
+| 1 | Programming In Java (106105191) | pictures only: 1 usable question |
+| 2 | Programming, Data Structures And Algorithms Using Python (106106145) | mostly programming assignments: 7 usable questions |
+| 7 | Programming in C++ (106105151) | pictures only |
+| 9 | An Introduction to Programming Through C++ (106101208) | programming assignments, and no usable question in the 6 other PDFs sampled |
+| 12 | Basic Electronics (108101091) | numeric and picture questions: 17 usable questions of about 170 |
 
 ## Limits
 
@@ -61,4 +73,4 @@ Skipped although more enrolled: Programming In Java (picture-only questions), Pr
 
 ## Licence
 
-Code: MIT (`LICENSE`). Data under `data/`: CC BY-NC-SA 4.0 (`LICENSE-DATA`); each question carries a credit line naming course, instructor, institute and NPTEL.
+Code: MIT (`LICENSE`). Data under `data/` and the NPTEL material in `tests/fixtures/`: CC BY-NC-SA 4.0 (`LICENSE-DATA`); each question carries a credit line naming course, instructor, institute and NPTEL.

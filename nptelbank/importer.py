@@ -3,7 +3,7 @@
 Everything a page must satisfy before any of its questions are kept is checked
 here: the due date has passed, it is not a programming assignment, it came
 from an NPTEL address, and each question has an accepted answer that is one of
-its printed options (or a number or text for questions without options).
+its printed options.
 """
 from __future__ import annotations
 

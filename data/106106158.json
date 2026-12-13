@@ -345,6 +345,174 @@
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qc743d44725a7b604f758",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region B after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of B.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf649cfdab83f95be8e5a",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region C after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 2,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q23efd205098850c8f96c",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region D after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of D.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 2,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q320f785aae6d17c46d87",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region E after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 2,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qa02531b363e34febb5ba",
    "courseId": "106106158",
    "type": "single",
@@ -376,6 +544,216 @@
      "week": 3,
      "assignment": 1,
      "number": 1,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6e165608a29094b3c859",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region C after directional arc consistency (DAC) has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 3,
+     "assignment": 1,
+     "number": 16,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa58e0d18ce4a9da48a71",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region E after directional arc consistency (DAC) has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 3,
+     "assignment": 1,
+     "number": 18,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q95b76970804a469a5a24",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region B after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of B.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 3,
+     "assignment": 1,
+     "number": 26,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf157d3a4c8cdcedf6e28",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region C after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 3,
+     "assignment": 1,
+     "number": 27,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q285cfd47cc6bf8eac9eb",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "What are the colours in the domain of region E after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
+   "options": [
+    {
+     "id": "a",
+     "text": "red"
+    },
+    {
+     "id": "b",
+     "text": "blue"
+    },
+    {
+     "id": "c",
+     "text": "green"
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 3,
+     "assignment": 1,
+     "number": 29,
      "due": "2018-02-28",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_03_Assignment_01.pdf",
      "origin": "archive"
@@ -838,6 +1216,90 @@
      "week": 8,
      "assignment": 1,
      "number": 2,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q087688c6b2cd5e12828a",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "An advantage of Backward State Space Planning over Forward State Space Planning is",
+   "options": [
+    {
+     "id": "a",
+     "text": "that the plan found is always correct"
+    },
+    {
+     "id": "b",
+     "text": "that the plan found may be spurious."
+    },
+    {
+     "id": "c",
+     "text": "that the branching factor for search is low"
+    },
+    {
+     "id": "d",
+     "text": "that the branching factor for search is high"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 8,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q47044f2dbe238568bb7b",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "A disadvantage of Backward State Space Planning over Forward State Space Planning is",
+   "options": [
+    {
+     "id": "a",
+     "text": "that the plan found is always correct."
+    },
+    {
+     "id": "b",
+     "text": "that the plan found may be spurious."
+    },
+    {
+     "id": "c",
+     "text": "that the branching factor for search is low."
+    },
+    {
+     "id": "d",
+     "text": "that the branching factor for search is high."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 8,
+     "assignment": 1,
+     "number": 6,
      "due": "2018-04-04",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_08_Assignment_01.pdf",
      "origin": "archive"

@@ -31,6 +31,20 @@
    "verification": "machine-verified"
   },
   {
+   "courseId": "106106127",
+   "title": "Programming, Data Structures and Algorithms using C",
+   "instructor": "Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar",
+   "institute": "IIT Madras",
+   "discipline": "Computer Science",
+   "file": "data/106106127.json",
+   "questionCount": 53,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc18-cs25"
+   ],
+   "verification": "machine-verified"
+  },
+  {
    "courseId": "106106131",
    "title": "Design and analysis of algorithms",
    "instructor": "Prof. Madhavan Mukund",
@@ -65,7 +79,7 @@
    "institute": "IIT Madras",
    "discipline": "Computer Science",
    "file": "data/106106158.json",
-   "questionCount": 23,
+   "questionCount": 34,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-cs19"
@@ -97,6 +111,20 @@
    "repeatedQuestionCount": 0,
    "runs": [
     "noc20-cs35"
+   ],
+   "verification": "machine-verified"
+  },
+  {
+   "courseId": "109104093",
+   "title": "Brief Introduction to Psychology",
+   "instructor": "Prof. Braj Bhushan",
+   "institute": "IIT Kanpur",
+   "discipline": "Humanities and Social Sciences",
+   "file": "data/109104093.json",
+   "questionCount": 25,
+   "repeatedQuestionCount": 0,
+   "runs": [
+    "noc18-hs23"
    ],
    "verification": "machine-verified"
   },

@@ -1,0 +1,2238 @@
+{
+ "schemaVersion": 1,
+ "courseId": "106106127",
+ "title": "Programming, Data Structures and Algorithms using C",
+ "instructor": "Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar",
+ "institute": "IIT Madras",
+ "discipline": "Computer Science",
+ "license": "CC BY-NC-SA 4.0",
+ "verification": "machine-verified",
+ "questions": [
+  {
+   "id": "qafcef3df8b4b280bdb3b",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is the correct way to write a comment in a C program?",
+   "options": [
+    {
+     "id": "a",
+     "text": "/COMMENT"
+    },
+    {
+     "id": "b",
+     "text": "/COMMENT/"
+    },
+    {
+     "id": "c",
+     "text": "/\\*COMMENT\\*/"
+    },
+    {
+     "id": "d",
+     "text": "\\*COMMENT\\*"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qadaa513ace8bec16fe74",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Find the output of the following program: #include\\<stdio.h\\> int main() { char c='a'; int x=5,y=2; int z; switch(c){ case 'a': z =x+y; printf (\"%d\",z); break; case 'b': z =x-y; printf (\"%d\",z); break; case 'c': z =x\\*y; printf (\"%d\",z); break; default: printf (\"no value assigned\"); } }",
+   "options": [
+    {
+     "id": "a",
+     "text": "7"
+    },
+    {
+     "id": "b",
+     "text": "10"
+    },
+    {
+     "id": "c",
+     "text": "3"
+    },
+    {
+     "id": "d",
+     "text": "no value assigned"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q946a637d1175a448110c",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What does the instruction X\\<-X+1 imply?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Increment X and store it in some other variable."
+    },
+    {
+     "id": "b",
+     "text": "Store value of X in some other location."
+    },
+    {
+     "id": "c",
+     "text": "Take the integer stored in X, add 1 to it and store back in (location) X."
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1750966006e2a94de15e",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Find the output of the following program. #include\\<stdio.h\\> void main() { int x=10,b; b =++x; printf (\"%d\",b); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "11"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    },
+    {
+     "id": "d",
+     "text": "There would be a compilation error."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q13f53540a6d9b4cd05a1",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Find the output: #include\\<stdio.h\\> void main(){ int a,b; a=3; b=3; if(a==b) printf (\"a and b are equal\"); else if(a\\>b) printf (\"a is greater than b\"); else printf (\"b is greater than a\"); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "a and b are equal"
+    },
+    {
+     "id": "b",
+     "text": "a is greater than b"
+    },
+    {
+     "id": "c",
+     "text": "b is greater than a"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb3c7a4f0fa0849c1d490",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Evaluate the following expression according to operator precedence used in C. 10-3%8+6/4",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "4"
+    },
+    {
+     "id": "c",
+     "text": "8"
+    },
+    {
+     "id": "d",
+     "text": "6"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb5714867ec36b5adbca8",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the output of the following program? #include\\<stdio.h\\> int main() { int i,x=5,y; for(i=1;i\\<5;i++); { y =x\\*i; printf (\"%d\\\\n\",y); } }",
+   "options": [
+    {
+     "id": "a",
+     "text": "5 10 15 20"
+    },
+    {
+     "id": "b",
+     "text": "0 5 10 15"
+    },
+    {
+     "id": "c",
+     "text": "5 5 5 5"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcfc588ea290db1470738",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is correct with respect to the instructions in a C program?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Some instructions operate on data of the program."
+    },
+    {
+     "id": "b",
+     "text": "Some instructions control the flow of program."
+    },
+    {
+     "id": "c",
+     "text": "Both a & b"
+    },
+    {
+     "id": "d",
+     "text": "Only a"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q62319010f73c1cf21d5b",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Find the output: #include\\<stdio.h\\> int main() { int i=0; do{ printf (\"inside loop \"); }while(i==1); printf (\"outside loop\"); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "inside loop"
+    },
+    {
+     "id": "b",
+     "text": "outside loop"
+    },
+    {
+     "id": "c",
+     "text": "inside loop outside loop"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 1,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd87a5bc0cf310f083e6e",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is the correct way to initialise an array?",
+   "options": [
+    {
+     "id": "a",
+     "text": "int num\\[6\\]={2,4,12,5,45,5}"
+    },
+    {
+     "id": "b",
+     "text": "int num{}={2,4,12,5,45,5}"
+    },
+    {
+     "id": "c",
+     "text": "int num{6}={2,4,12}"
+    },
+    {
+     "id": "d",
+     "text": "int num(6)={2,4,12,5,45,5}"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q83761ecf8ae2004d59a7",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "In an array , elements are always stored in \\_\\_\\_\\_\\_\\_ memory locations.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Sequential"
+    },
+    {
+     "id": "b",
+     "text": "Random"
+    },
+    {
+     "id": "c",
+     "text": "Both a & b"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q88eb2725ee2cf62f232d",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the output of following C program? #include\\<stdio.h\\> void main() { int a\\[3\\]\\[2\\]={{1,2},{2,1},{2,2}}; printf(\"%d\",a\\[1\\]\\[0\\]); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "1"
+    },
+    {
+     "id": "b",
+     "text": "2"
+    },
+    {
+     "id": "c",
+     "text": "0"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0944978c0dd6bc6568ea",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the output of the following program? #include\\<stdio.h\\> void main() { int \\*ptr; int x; ptr=&x; \\*ptr=5; printf(\"x=%d\\\\n\",x); printf(\"\\*ptr=%d\",\\*ptr); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "x=garbage value \\*ptr=5"
+    },
+    {
+     "id": "b",
+     "text": "x=5 \\*ptr=5"
+    },
+    {
+     "id": "c",
+     "text": "x=5 \\*ptr=garbage value"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1cdbbe877e2e0ef636fa",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the output of the following code snippet? #include void main() { int arr\\[5\\]={1,2,3,4,5}; int \\*ptr=arr; printf(\"%d\",\\*ptr); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "2"
+    },
+    {
+     "id": "b",
+     "text": "5"
+    },
+    {
+     "id": "c",
+     "text": "1"
+    },
+    {
+     "id": "d",
+     "text": "4"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa26ebe767dd9380e715d",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Statement 1: char \\*a=\"Hello\" represents a pointer to constant string. Statement 2: char a\\[\\]=\"Hello\" represents constant pointer to a string.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Statement 1 is false and Statement 2 is true."
+    },
+    {
+     "id": "b",
+     "text": "Statement 1 is false and Statement 2 is false."
+    },
+    {
+     "id": "c",
+     "text": "Statement 1 is true and Statement 2 is true."
+    },
+    {
+     "id": "d",
+     "text": "Statement 1 is true and Statement 2 is false."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc153feaf17c30901f0b2",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What does the following program print? void main() { int a=1; printf(\"size of a is %d\" sizeof(++a)); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "Size of the integer in bits."
+    },
+    {
+     "id": "b",
+     "text": "Size of the integer in bytes."
+    },
+    {
+     "id": "c",
+     "text": "Both a & b"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q01912fbd2c48fdfc2474",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "If two strings are identical the strcmpfunction",
+   "options": [
+    {
+     "id": "a",
+     "text": "1"
+    },
+    {
+     "id": "b",
+     "text": "0"
+    },
+    {
+     "id": "c",
+     "text": "\\-1"
+    },
+    {
+     "id": "d",
+     "text": "True"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q90121efea04df8673b31",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Statement1:++(\\*ptr) increments the value pointed at by ptr. Statement2: \\*(ptr++) evaluates the value currently pointed at by ptr and increments the value of ptr",
+   "options": [
+    {
+     "id": "a",
+     "text": "Statement 1 is false and Statement 2 is false."
+    },
+    {
+     "id": "b",
+     "text": "Statement 1 is true and Statement 2 is true."
+    },
+    {
+     "id": "c",
+     "text": "Statement 1 is true and Statement 2 is false."
+    },
+    {
+     "id": "d",
+     "text": "Statement 1 is false and Statement 2 is true."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 2,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb2a4fbff96aef844fc99",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "The default parameter passing mechanism is",
+   "options": [
+    {
+     "id": "a",
+     "text": "call by value"
+    },
+    {
+     "id": "b",
+     "text": "call by reference"
+    },
+    {
+     "id": "c",
+     "text": "call by value result"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd70b2073b3f468b34529",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What will be the output of the following program? #include int demo(int ); void main() { int i=demo(10); printf(\"%d\",--i); } int demo(int i) { return i; }",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "9"
+    },
+    {
+     "id": "c",
+     "text": "11"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0bf76366ef7cd0bf8c29",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Find the output of the program. #include\\<stdio.h\\> int fun(int x, int y) { if(x == 0) return y; else return fun(x - 1, x + y); } void main() { int a=fun(5,2); printf(\"%d\",a); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "15"
+    },
+    {
+     "id": "c",
+     "text": "14"
+    },
+    {
+     "id": "d",
+     "text": "17"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q131f506f64150bdc49d7",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the running time of the program? #include\\<stdio.h\\> void main() { int i = 0, j = 0; for(i=0; i \\< n; i++) while(j \\< n) j ++; }",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n)"
+    },
+    {
+     "id": "b",
+     "text": "O(n^2)"
+    },
+    {
+     "id": "c",
+     "text": "O(nlogn)"
+    },
+    {
+     "id": "d",
+     "text": "O(log n)"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa19e1f45321f2b640363",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "When a function is called recursively, all the automatic variables are stored in a .........",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stack"
+    },
+    {
+     "id": "b",
+     "text": "Array"
+    },
+    {
+     "id": "c",
+     "text": "Linked List"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qaac1b0671278cce9e159",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the running time of the following program? #include\\<stdio.h\\> void main() { int i,j,n=100; for(i=2 ; i\\<=n ; i=i\\*4){ printf (\"%d\",i); } for(j=n ; j\\>=2 ; j=j/2){ printf (\"%d\",j); } }",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n)"
+    },
+    {
+     "id": "b",
+     "text": "O(lg n)"
+    },
+    {
+     "id": "c",
+     "text": "O(n^2)"
+    },
+    {
+     "id": "d",
+     "text": "O(sqrt(n))"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q68fc95a88f27d594980e",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "When is passed as an argument to a function the argument is interpreted as......",
+   "options": [
+    {
+     "id": "a",
+     "text": "address of the array"
+    },
+    {
+     "id": "b",
+     "text": "address of the first element of the array"
+    },
+    {
+     "id": "c",
+     "text": "a copy of the array"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8e464d99d745643af67b",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "What is the output of the program? #include\\<stdio.h\\> int f(int i){ if(i%2==0) return 0; else return 1; } void main() { int i=3; i=f(i); i=f(i); printf(\"%d\",i); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "3"
+    },
+    {
+     "id": "b",
+     "text": "1"
+    },
+    {
+     "id": "c",
+     "text": "0"
+    },
+    {
+     "id": "d",
+     "text": "2"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 3,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qad6e6e9a1510e45b1a34",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is correct in context of Binary Search?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Input data needs to be sorted in Binary Search."
+    },
+    {
+     "id": "b",
+     "text": "Binary Search doesn't access the data elements in a sequential order ."
+    },
+    {
+     "id": "c",
+     "text": "In Binary Search, search is carried out in either half of the given input list."
+    },
+    {
+     "id": "d",
+     "text": "All of the above."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qceed5e75d251087283db",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "In the mergesort algorithm, what is the running time of the merge operation?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(log n)"
+    },
+    {
+     "id": "b",
+     "text": "O(n)"
+    },
+    {
+     "id": "c",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "d",
+     "text": "O(n^2)"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q301fe1c074a9a59f696d",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following sorting algorithm uses divide and conquer?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Merge Sort"
+    },
+    {
+     "id": "b",
+     "text": "Insertion Sort"
+    },
+    {
+     "id": "c",
+     "text": "Radix Sort"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf7e01d295574ce0f567d",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which among the following sorting algorithm uses auxiliary storage to sort input data elements?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Insertion Sort"
+    },
+    {
+     "id": "b",
+     "text": "Counting Sort"
+    },
+    {
+     "id": "c",
+     "text": "Radix Sort"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qdb1339b9494bf7f7b004",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "the minimum number of comparisons required to find the maximum and minimum in an array of 100 elements are \\_\\_\\_\\_",
+   "options": [
+    {
+     "id": "a",
+     "text": "198"
+    },
+    {
+     "id": "b",
+     "text": "150"
+    },
+    {
+     "id": "c",
+     "text": "148"
+    },
+    {
+     "id": "d",
+     "text": "199"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe046a09780f357cc338e",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Let the numbers 794, 332, 561, 342, 200, 607, and 893 be sorted using radix sort. What will be the sixth number in the sequence of numbers after sorting the second digit?",
+   "options": [
+    {
+     "id": "a",
+     "text": "893"
+    },
+    {
+     "id": "b",
+     "text": "794"
+    },
+    {
+     "id": "c",
+     "text": "332"
+    },
+    {
+     "id": "d",
+     "text": "561"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7d2c610fbdfae1bafb41",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is the correct recurrence relation related to the complexity of Binary Search?",
+   "options": [
+    {
+     "id": "a",
+     "text": "T(n)=T(n/2)+O(n)"
+    },
+    {
+     "id": "b",
+     "text": "T(n)=T(n/2)+1"
+    },
+    {
+     "id": "c",
+     "text": "T(n)=2T(n/2)+O(n)"
+    },
+    {
+     "id": "d",
+     "text": "T(n)=2T(n/2)+1"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 4,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4ff6f2dfa21717935727",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is correct about the keyword typedef in C?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It can only be used to assign names to user defined data types."
+    },
+    {
+     "id": "b",
+     "text": "It can be used to assign alternative names to predefined data types."
+    },
+    {
+     "id": "c",
+     "text": "Both a & b"
+    },
+    {
+     "id": "d",
+     "text": "None of the above."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q42f66ab5081b0d4f51b8",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Find the output of the following program. #include\\<stdio.h\\> struct Point{ int x; int y; }p1; int main() { p1 point1={10,20}; p1 point2=point1; printf(\"%d\",point2.y); return 0; }",
+   "options": [
+    {
+     "id": "a",
+     "text": "10"
+    },
+    {
+     "id": "b",
+     "text": "20"
+    },
+    {
+     "id": "c",
+     "text": "Compilation error"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q280fbd1d091d721b7965",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Interpret what the following function does. struct Node{ int value; Node\\* next; } void dosomethingstruct Node \\*\\*head, int key) { struct Node \\*temp=\\*head; struct Node \\*prev; if(temp!=NULL && temp-\\>data==key) { \\*head=temp-\\>next; free(temp); } while(temp!=NULL && temp-\\>data!=key) { prev=temp; temp=temp-\\>next; } if (temp==NULL) printf(\"node is not present in the linked list\" else prev-\\>next=temp-\\>next; free(temp); }",
+   "options": [
+    {
+     "id": "a",
+     "text": "It inserts an element key in the linked list."
+    },
+    {
+     "id": "b",
+     "text": "It deletes the first occurrence of key in the linked list."
+    },
+    {
+     "id": "c",
+     "text": "It deletes all the occurrences of key in the linked list."
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q612d7cb29f2dc4b034c6",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is incorrect in context of pointer to structures? Assumption: typedef struct student { int rollno; char name\\[20\\]; }s; s \\*st;",
+   "options": [
+    {
+     "id": "a",
+     "text": "(\\*st).name"
+    },
+    {
+     "id": "b",
+     "text": "st-\\>name"
+    },
+    {
+     "id": "c",
+     "text": "s-\\>name"
+    },
+    {
+     "id": "d",
+     "text": "None of above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbd03ba1e9436982f02f0",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "A node in a linked list is defined as: typedef struct node { int data; struct node\\* next; }Node; List has elements 4-\\>5-\\>3-\\>2-\\>1-\\>2. The following function is executed. int fun(struct Node \\*head, int index) { struct Node\\* current = head; int count=0; while (current !=NULL) { if(count == index) return current-\\>data; count++; current=current-\\>next; } } Variable head What is the output of print(head,2)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "4"
+    },
+    {
+     "id": "b",
+     "text": "2"
+    },
+    {
+     "id": "c",
+     "text": "1"
+    },
+    {
+     "id": "d",
+     "text": "5"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q22a2b1e6c72e643204df",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Choose the correct statements.",
+   "options": [
+    {
+     "id": "a",
+     "text": "Members of a class are private by default and members of struct are public by default."
+    },
+    {
+     "id": "b",
+     "text": "Members of a class are public by default and members of struct are public by default."
+    },
+    {
+     "id": "c",
+     "text": "Members of a class are private by default and members of struct are private by default."
+    },
+    {
+     "id": "d",
+     "text": "Members of a class are public by default and members of struct are private by default."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q51dade43bf3a6ddac5af",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Given two structures a1, a2 as defined below , how will you compare the two structures struct A { int a; }; struct A a1,a2;",
+   "options": [
+    {
+     "id": "a",
+     "text": "a1==a2"
+    },
+    {
+     "id": "b",
+     "text": "a1.a==a2.a"
+    },
+    {
+     "id": "c",
+     "text": "Both A & B"
+    },
+    {
+     "id": "d",
+     "text": "a1 and a2 cannot be compared."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfa957e598e704c416182",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is the correct way to dynamically allocate space to a 1D array?",
+   "options": [
+    {
+     "id": "a",
+     "text": "int \\*arr=(void\\*)malloc(size\\*sizeof(int))"
+    },
+    {
+     "id": "b",
+     "text": "int \\*arr=(int\\*)malloc(size\\*sizeof(int))"
+    },
+    {
+     "id": "c",
+     "text": "int \\*arr=(int\\*)malloc(sizeof(int))"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 5,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q625019c179932eda92bf",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "An undirected acyclic graph with ‘n’ nodes has (n-1) edges. What can you say about it?",
+   "options": [
+    {
+     "id": "a",
+     "text": "It is dense"
+    },
+    {
+     "id": "b",
+     "text": "It is disconnected"
+    },
+    {
+     "id": "c",
+     "text": "It is a tree"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3238bf094217c4b72fa0",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following is true for an undirected graph?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Links are bidirectional"
+    },
+    {
+     "id": "b",
+     "text": "Adjacency matrix is symmetric"
+    },
+    {
+     "id": "c",
+     "text": "Both (a) and (b)"
+    },
+    {
+     "id": "d",
+     "text": "Neither (a) nor (b)"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q249d63a36801fe82a5d6",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following data structures is most suitable to process the jobs that are submitted to a printer?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Stack"
+    },
+    {
+     "id": "b",
+     "text": "Queue"
+    },
+    {
+     "id": "c",
+     "text": "Tree"
+    },
+    {
+     "id": "d",
+     "text": "Graph"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc5347fafee9178575617",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following arrays is a max heap?",
+   "options": [
+    {
+     "id": "a",
+     "text": "10,20,35,43,82,79"
+    },
+    {
+     "id": "b",
+     "text": "15,3,4,7,18,2"
+    },
+    {
+     "id": "c",
+     "text": "25,16,7,10,3,1,5"
+    },
+    {
+     "id": "d",
+     "text": "23,8,42,16,7"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q76f969f20f9a3f96d1a3",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Which of the following propert(y/ies) holds true for a Binary Search Tree?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Repetition of keys is not allowed"
+    },
+    {
+     "id": "b",
+     "text": "Inorder traversal prints the keys in sorted order"
+    },
+    {
+     "id": "c",
+     "text": "All elements belonging to the left subtree of any node ‘v’ of the BST has a value lesser than the value at node ‘v’ and All elements belonging to the right subtree of any node ‘v’ of the BST has a value greater than the value at node ‘v’"
+    },
+    {
+     "id": "d",
+     "text": "All of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q7d1f304afaea23feec7d",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "A simple graph is one which has no loops(edges which start and end at the same vertex) and no multi edges (i.e. if more than one edge is present between the same pair of adjacent nodes and no other nodes are present along those edges, then the graph is said to possess multi edges). How many edges can a simple undirected graph with ‘n’ nodes have at the maximum?",
+   "options": [
+    {
+     "id": "a",
+     "text": "n"
+    },
+    {
+     "id": "b",
+     "text": "n-2"
+    },
+    {
+     "id": "c",
+     "text": "n(n+1)/2"
+    },
+    {
+     "id": "d",
+     "text": "n(n-1)/2"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qec873b2739371326d5fd",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "A BST visits its keys in the order 23,7,5,19,8,95,67 during its preorder traversal. What can you say about the order in which keys shall be visited during post order traversal?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Cannot be uniquely determined"
+    },
+    {
+     "id": "b",
+     "text": "7,19,95,23,8,5,67"
+    },
+    {
+     "id": "c",
+     "text": "5,8,7,19,95,67,23"
+    },
+    {
+     "id": "d",
+     "text": "5,8,19,7,67,95,23"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 6,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe3d34d39fe5c8aaeef61",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "If the keys 25,17,82,65,18,9,120 are hashed in the given order onto a hash table of size 7 with linear probing as a collision resolution technique and the hash function is given by h(x) = x mod 7, What will be the final contents of the hash table (in the increasing order of its indices) ?",
+   "options": [
+    {
+     "id": "a",
+     "text": "9,17,25,18,82,65,120"
+    },
+    {
+     "id": "b",
+     "text": "9,65,25,82,18,120,17"
+    },
+    {
+     "id": "c",
+     "text": "17,65,9,18,82,25,120"
+    },
+    {
+     "id": "d",
+     "text": "9,120,65,17,25,82,18"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 8,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qbb94344609e6697e5795",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Consider the graph given below: If BFS is started from vertex A, the order in which the vertices are explored is (Assume that the neighbours are explored in the lexicographic order):",
+   "options": [
+    {
+     "id": "a",
+     "text": "ABCDEFG"
+    },
+    {
+     "id": "b",
+     "text": "ABDCEFG"
+    },
+    {
+     "id": "c",
+     "text": "ABCDGEF"
+    },
+    {
+     "id": "d",
+     "text": "ABGDEFC"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 9,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-04-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5392e0aea5eaa57873fd",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "The supporting data structures used by BFS and DFS routines are respectively:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Queue and Stack"
+    },
+    {
+     "id": "b",
+     "text": "Stack and Queue"
+    },
+    {
+     "id": "c",
+     "text": "Tree and Stack"
+    },
+    {
+     "id": "d",
+     "text": "Queue and Tree"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 9,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-04-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qefa00716c85c234d6df0",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "DFS is a generalization of which of the following tree traversal techniques?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Inorder traversal"
+    },
+    {
+     "id": "b",
+     "text": "Preorder traversal"
+    },
+    {
+     "id": "c",
+     "text": "Postorder traversal"
+    },
+    {
+     "id": "d",
+     "text": "Level order traversal"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 9,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-04-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5f505344f6e6daccaba0",
+   "courseId": "106106127",
+   "type": "single",
+   "stem": "Identify the correct topological ordering of the vertices of the following directed acyclic graph:",
+   "options": [
+    {
+     "id": "a",
+     "text": "ABCDE"
+    },
+    {
+     "id": "b",
+     "text": "AEBCD"
+    },
+    {
+     "id": "c",
+     "text": "AECBD"
+    },
+    {
+     "id": "d",
+     "text": "AEDBC"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs25",
+     "week": 9,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-04-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  }
+ ]
+}

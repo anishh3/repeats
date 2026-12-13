@@ -72,7 +72,11 @@ def discover(course_id: str, get=http_get, pause: float = 1.0) -> list[dict]:
             "fl": "original,timestamp,statuscode,mimetype", "filter": "statuscode:200",
             "collapse": "urlkey",
         })
-        rows += parse_cdx_json(get(f"{CDX}?{q}"))
+        try:
+            body = get(f"{CDX}?{q}")
+        except OSError as e:  # URLError, HTTPError and timeouts all derive from OSError
+            raise Unavailable(f"cannot read the Internet Archive index: {e}") from None
+        rows += parse_cdx_json(body)
         time.sleep(pause)
     return assignments_from_rows(rows, course_id)
 

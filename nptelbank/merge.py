@@ -81,7 +81,11 @@ def merge_course(existing: list, incoming: list):
         target = by_id.get(cand["id"])
         how = "exact"
         if target is None:
-            target = next((q for q in questions if _near(q, cand)), None)
+            # Different questions of one assignment share most of their words
+            # ("region B" / "region C"), so only another run's copy can be a repeat.
+            cand_runs = {r["run"] for r in cand["runs"]}
+            target = next((q for q in questions if _near(q, cand)
+                           and not cand_runs & {r["run"] for r in q["runs"]}), None)
             how = "near"
         if target is None:
             questions.append(cand)
