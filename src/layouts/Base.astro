@@ -2,12 +2,7 @@
 const { title, boot } = Astro.props
 const screen = boot?.screen || 'search'
 const courseHref = boot?.slug ? `/c/${boot.slug}` : '/'
-const modeLabel =
-  screen === 'mock'
-    ? 'Mock exam'
-    : boot?.mode === 'week' && boot?.week
-      ? `Week ${boot.week}`
-      : 'Practice'
+const modeLabel = boot?.mode === 'week' && boot?.week ? `Week ${boot.week}` : 'Practice'
 ---
 <!doctype html>
 <html lang="en">
@@ -23,7 +18,20 @@ const modeLabel =
     <a class="skip" href="#main">Skip to content</a>
     <div id="app">
       <header class="bar">
-        {screen === 'practice' || screen === 'mock' ? (
+        {screen === 'mock' ? (
+          <>
+            <a class="gb" href={courseHref}>
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+              Course
+            </a>
+            <span class="grow" />
+            <a class="gb desk-only" href="/">All courses</a>
+            <a class="gb desk-only" href="/backup">
+              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
+              Backup
+            </a>
+          </>
+        ) : screen === 'practice' ? (
           <>
             <a class="gb icon" href={courseHref} aria-label="Back to the course">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>

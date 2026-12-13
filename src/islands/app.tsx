@@ -139,15 +139,30 @@ function BackupBar() {
   )
 }
 
+function MockStartBar(props: { courseHref: string }) {
+  return (
+    <header class="bar">
+      <a class="gb" href={props.courseHref}>
+        <Icon name="back" small />
+        Course
+      </a>
+      <span class="grow" />
+      <a class="gb desk-only" href="/">All courses</a>
+      <span class="desk-only"><BackupLink /></span>
+    </header>
+  )
+}
+
 function ScreenBar(props: { boot: Boot }) {
   const { screen, slug, mode, week } = props.boot
   const courseHref = slug ? `/c/${slug}` : '/'
   if (screen === 'course') return <CourseBar />
   if (screen === 'result') return <CourseBar backHref={courseHref} backLabel="Course" />
   if (screen === 'backup') return <BackupBar />
-  if (screen === 'practice' || screen === 'mock') {
-    const resolved = screen === 'practice' ? modeFrom(props.boot) : { mode: 'mock', week: undefined }
-    const label = screen === 'mock' ? 'Mock exam' : modeTitle(resolved.mode, resolved.week)
+  if (screen === 'mock') return <MockStartBar courseHref={courseHref} />
+  if (screen === 'practice') {
+    const resolved = modeFrom(props.boot)
+    const label = modeTitle(resolved.mode, resolved.week)
     return (
       <header class="bar">
         <a class="gb icon" href={courseHref} aria-label="Back to the course">
@@ -1205,12 +1220,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
   if (failed) {
     return (
       <>
-        <header class="bar">
-          <a class="gb" href={courseHref}>
-            <Icon name="back" small />
-            Course
-          </a>
-        </header>
+        <MockStartBar courseHref={courseHref} />
         <main id="main" class="pg narrow">
           <p>The questions could not be loaded.</p>
         </main>
@@ -1220,12 +1230,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
   if (!course || !looked) {
     return (
       <>
-        <header class="bar">
-          <a class="gb" href={courseHref}>
-            <Icon name="back" small />
-            Course
-          </a>
-        </header>
+        <MockStartBar courseHref={courseHref} />
         <main id="main" class="pg narrow">
           <p class="mu">Loading the mock.</p>
         </main>
@@ -1242,15 +1247,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
     ]
     return (
       <>
-        <header class="bar">
-          <a class="gb" href={courseHref}>
-            <Icon name="back" small />
-            Course
-          </a>
-          <span class="grow" />
-          <a class="gb desk-only" href="/">All courses</a>
-          <span class="desk-only"><BackupLink /></span>
-        </header>
+        <MockStartBar courseHref={courseHref} />
         <main id="main" class="pg narrow" data-ready="mock-start">
           <section>
             <h1>Mock exam</h1>
