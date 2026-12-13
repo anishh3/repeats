@@ -88,6 +88,22 @@ The mock's exam mark is a floor: 65% times the mock accuracy times 100, with eve
 
 `api/report.js` and `api/upload.js` open a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the forms say the queue is not set up, and they never write `data/`.
 
+## Deploy on Vercel
+
+The site is hosted on Vercel's Hobby plan and deploys production from `main`. `vercel.json` sets the build: `npm ci`, then `npm run build`, serving `dist/`. Analytics stay off. The address is the free `*.vercel.app` one.
+
+Caching in `vercel.json`:
+
+- `/data/*` (question files and pictures): one week in the browser. A new semester's file reaches a returning student within a week.
+- `/fonts/*`: one year, immutable.
+- `/build/*` and `/paper.css`: one day. Their names are not hashed, so they stay short-lived.
+
+Moving the same static build to Cloudflare Pages is the fallback if monthly CDN requests pass 600,000 or transfer passes 60 GB on Vercel. Measure both on the Vercel usage page first.
+
+1. In Cloudflare Pages, connect this repository and set the build command to `npm run build`, the output directory to `dist`, and the Node version to 22.
+2. Re-express the four rules in `vercel.json` as a `_headers` file in `public/`, with the same paths and `Cache-Control` values.
+3. The two forms in `api/` are Vercel functions. Port `api/report.js` and `api/upload.js` to Cloudflare Pages Functions in `functions/` before the forms work there. The practice, mock and backup pages do not depend on them.
+
 ## Licence
 
 Code: MIT (`LICENSE`). Data under `data/` and the NPTEL material in `tests/fixtures/`: CC BY-NC-SA 4.0 (`LICENSE-DATA`); each question carries a credit line naming course, instructor, institute and NPTEL.
