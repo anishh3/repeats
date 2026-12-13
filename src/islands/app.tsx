@@ -735,6 +735,7 @@ type Draft = {
   marked: string[]
   seen: string[]
   index: number
+  begun?: boolean
 }
 
 function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressFile) => void | Promise<void> }) {
@@ -743,6 +744,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
   const [now, setNow] = useState(Date.now())
   const [confirming, setConfirming] = useState(false)
   const [palette, setPalette] = useState(false)
+  const [looked, setLooked] = useState(false)
   const started = useRef(false)
   const finishing = useRef(false)
   const submitRef = useRef<() => void>(() => {})
@@ -754,28 +756,58 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
     if (!course || started.current) return
     started.current = true
     const saved = props.progress.courses[course.courseId]?.mockDraft as Draft | undefined
-    if (saved?.ids?.length) {
-      setDraft(saved)
-      return
+    const resumed = saved ? draftStillIn(course, saved) : null
+    const lookedOnly = resumed && resumed.begun !== true && Object.keys(resumed.answers).length === 0
+    if (resumed && !lookedOnly) {
+      setDraft(resumed)
+      if (resumed.ids.length !== saved?.ids.length) {
+        const file = props.progress
+        const item = ensure(file, course.courseId)
+        item.mockDraft = resumed
+        item.mockDraftAt = new Date().toISOString()
+        void props.update(file)
+      }
+    } else if (saved) {
+      const file = props.progress
+      const item = ensure(file, course.courseId)
+      item.mockDraft = null
+      item.mockDraftAt = null
+      void props.update(file)
     }
+    setLooked(true)
+  }, [course])
+  useEffect(() => {
+    if (!draft) return
+    if (MOCK_MS - (Date.now() - new Date(draft.startedAt).getTime()) <= 0) submitRef.current()
+  }, [now, draft])
+  function begin() {
+    if (!course || draft) return
     const ids = shuffle(course.questions, hashSeed(course.courseId + String(Date.now()))).slice(0, MOCK_N).map((q) => q.id)
-    const next = { startedAt: new Date().toISOString(), ids, answers: {}, marked: [], seen: [ids[0]], index: 0 }
+    const next = { startedAt: new Date().toISOString(), ids, answers: {}, marked: [], seen: [ids[0]], index: 0, begun: true }
     setDraft(next)
     const file = props.progress
     const item = ensure(file, course.courseId)
     item.mockDraft = next
     item.mockDraftAt = next.startedAt
     void props.update(file)
-  }, [course])
-  useEffect(() => {
-    if (!draft) return
-    if (MOCK_MS - (Date.now() - new Date(draft.startedAt).getTime()) <= 0) submitRef.current()
-  }, [now, draft])
+  }
   if (failed) return <p class="sheet">The questions could not be loaded.</p>
-  if (!course || !draft) return <p class="sheet">Loading the mock.</p>
+  if (!course || !looked) return <p class="sheet">Loading the mock.</p>
+  if (!draft) {
+    return (
+      <div class="sheet" data-ready="mock-start">
+        <Line>
+          <h1>Mock exam</h1>
+          <p>{Math.min(MOCK_N, course.questions.length)} questions in 3 hours. No answers until you submit. The clock starts when you press Start.</p>
+          <p class="pencil">Unanswered questions count as wrong. Only questions you answer wrong come back in daily review.</p>
+          <p><button class="primary" type="button" data-action="start-mock" onClick={begin}>Start mock</button></p>
+        </Line>
+      </div>
+    )
+  }
   const left = Math.max(0, MOCK_MS - (now - new Date(draft.startedAt).getTime()))
-  const question = course.questions.find((q) => q.id === draft.ids[draft.index])!
-  const options = shuffle(question.options, hashSeed(draft.startedAt + question.id))
+  const question = course.questions.find((q) => q.id === draft.ids[draft.index])
+  const options = question ? shuffle(question.options, hashSeed(draft.startedAt + question.id)) : []
   const answered = Object.keys(draft.answers).length
   function patch(next: Draft) {
     const file = props.progress
@@ -788,11 +820,15 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
   async function submit() {
     if (finishing.current) return
     finishing.current = true
-    const pickedRight = draft.ids.filter((id) => {
-      const q = course.questions.find((item) => item.id === id)!
-      return isCorrect(q, draft.answers[id] || [])
+    const paper = draft.ids.flatMap((id) => {
+      const q = course.questions.find((item) => item.id === id)
+      return q ? [q] : []
     })
-    const missed = draft.ids.filter((id) => !pickedRight.includes(id))
+    const pickedRight = paper.filter((q) => isCorrect(q, draft.answers[q.id] || []))
+    const missed = paper.filter((q) => {
+      const picked = draft.answers[q.id] || []
+      return picked.length > 0 && !isCorrect(q, picked)
+    }).map((q) => q.id)
     const at = new Date().toISOString()
     const next = props.progress
     const item = ensure(next, course.courseId)
@@ -800,7 +836,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
       at,
       courseId: course.courseId,
       correct: pickedRight.length,
-      asked: draft.ids.length,
+      asked: paper.length,
       missedIds: missed,
       share: SHARE,
       assignmentMarks: item.assignmentMarks ?? 0,
@@ -827,6 +863,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
     location.href = `/c/${props.boot.slug}/result`
   }
   submitRef.current = () => { void submit() }
+  if (!question) return <p class="sheet">That question is no longer in this course.</p>
   const clock = formatLeft(left)
   return (
     <div class="sheet" data-ready="mock">
@@ -891,7 +928,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
         )}
         {confirming && (
           <div class="note" data-confirm>
-            <p>Submit the mock? You have answered {answered} of {draft.ids.length}. Unanswered questions count as wrong.</p>
+            <p>Submit the mock? You have answered {answered} of {draft.ids.length}. Unanswered questions count as wrong. Only questions you answered wrong come back in daily review.</p>
             <p>
               <button type="button" onClick={() => setConfirming(false)}>Keep going</button>{' '}
               <button class="primary" type="button" data-action="confirm-submit" onClick={submit}>Submit mock</button>
@@ -902,6 +939,25 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
       </Line>
     </div>
   )
+}
+
+function draftStillIn(course: CourseFile, draft: Draft): Draft | null {
+  const live = new Set(course.questions.map((q) => q.id))
+  const ids = draft.ids.filter((id) => live.has(id))
+  if (ids.length === 0) return null
+  const current = draft.ids[draft.index]
+  const keep = new Set(ids)
+  return {
+    ...draft,
+    ids,
+    index: current && keep.has(current) ? ids.indexOf(current) : 0,
+    answers: Object.fromEntries(Object.entries(draft.answers).filter(([id]) => keep.has(id))),
+    marked: draft.marked.filter((id) => keep.has(id)),
+    seen: (() => {
+      const kept = draft.seen.filter((id) => keep.has(id))
+      return kept.length > 0 ? kept : [ids[0]]
+    })(),
+  }
 }
 
 function jump(draft: Draft, index: number): Draft {
@@ -996,7 +1052,10 @@ function Result(props: { boot: Boot; progress: ProgressFile }) {
           Assignment questions can give at most {round1(scored.maxExamFromAssignments).toFixed(1)} of the 75 exam marks.
           A higher band also needs exam questions from outside the assignments.
         </p>
-        <p><a href={`/c/${props.boot.slug}/practice?mode=missed`}>Practise the {last.missedIds.length} you missed</a></p>
+        <p><a href={`/c/${props.boot.slug}/practice?mode=missed`}>Practise the {last.missedIds.length} you answered wrong</a></p>
+        {Math.max(0, last.asked - last.correct - last.missedIds.length) > 0 && (
+          <p class="pencil">{Math.max(0, last.asked - last.correct - last.missedIds.length)} unanswered counted as wrong. They are not brought back in daily review.</p>
+        )}
         <h2>Accepted answers</h2>
         {last.missedIds.slice(0, 8).map((id) => {
           const q = course.questions.find((item) => item.id === id)
@@ -1055,13 +1114,17 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
       setQrOpen(false)
       return
     }
-    if (codes.length === 0) {
-      const chunks = encodeQrChunks(await packBackup(json))
-      const QR = await import('qrcode')
-      const drawn = await Promise.all(chunks.map((chunk) => QR.toString(chunk, { type: 'svg', margin: 1, errorCorrectionLevel: 'L' })))
-      setCodes(drawn)
+    try {
+      if (codes.length === 0) {
+        const chunks = encodeQrChunks(await packBackup(json))
+        const QR = await import('qrcode')
+        const drawn = await Promise.all(chunks.map((chunk) => QR.toString(chunk, { type: 'svg', margin: 1, errorCorrectionLevel: 'L' })))
+        setCodes(drawn)
+      }
+      setQrOpen(true)
+    } catch {
+      setNote('QR codes could not be drawn on this phone. Save a backup file instead.')
     }
-    setQrOpen(true)
   }
   function saveFile() {
     const day = new Date().toISOString().slice(0, 10)
@@ -1116,15 +1179,24 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
           onChange={async (e) => {
             const file = (e.target as HTMLInputElement).files?.[0]
             if (!file) return
-            await restoreText(await file.text())
+            try {
+              await restoreText(await file.text())
+            } catch {
+              setNote('That backup could not be read. Nothing was changed.')
+            }
           }}
         />
         <form
           onSubmit={async (e) => {
             e.preventDefault()
-            const raw = String(new FormData(e.currentTarget).get('code') || '')
-            const parts = raw.split(/\n(?=repeats:)/).map((s) => s.trim()).filter(Boolean)
-            await restoreText(parts[0].startsWith('repeats:') ? decodeQrChunks(parts) : raw)
+            try {
+              const raw = String(new FormData(e.currentTarget).get('code') || '')
+              const parts = raw.split(/\n(?=repeats:)/).map((s) => s.trim()).filter(Boolean)
+              const text = parts[0]?.startsWith('repeats:') ? decodeQrChunks(parts) : raw
+              await restoreText(text)
+            } catch {
+              setNote('That backup could not be read. Nothing was changed.')
+            }
           }}
         >
           <label class="field" for="code">Or paste a backup code</label>
