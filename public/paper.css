@@ -487,7 +487,7 @@ p { margin: 0; }
   color: var(--tx);
 }
 .srch input::placeholder { color: var(--mu); opacity: 1; }
-.srch input:focus { border-color: var(--pr); outline: none; }
+.srch input:focus { border-color: var(--pr); }
 
 .mine { display: flex; flex-direction: column; gap: 10px; }
 .yc {
@@ -735,7 +735,7 @@ dialog.sheet-dialog::backdrop {
   width: 100%;
 }
 .fld textarea { min-height: 96px; resize: vertical; }
-.fld input:focus, .fld textarea:focus { border-color: var(--pr); outline: none; }
+.fld input:focus, .fld textarea:focus { border-color: var(--pr); }
 
 /* Mock question grid */
 .pal {
