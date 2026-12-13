@@ -21,8 +21,12 @@ OPTION_SIMILARITY = 0.85
 LICENSE = "CC BY-NC-SA 4.0"
 
 
-def _run_key(r: dict):
-    return (r["run"], r["week"], r.get("assignment"), r["number"])
+def _same_entry(a: dict, b: dict) -> bool:
+    """The same appearance of a question; an upload leaves the assignment null,
+    so a missing number matches whichever number the other entry knows."""
+    return ((a["run"], a["week"], a["number"]) == (b["run"], b["week"], b["number"])
+            and (a.get("assignment") is None or b.get("assignment") is None
+                 or a["assignment"] == b["assignment"]))
 
 
 def _answer_texts(q: dict) -> set:
@@ -101,8 +105,7 @@ def merge_course(existing: list, incoming: list):
             # that was not read), so neither copy can be trusted.
             ambiguous.add(target["id"])
             continue
-        known = {_run_key(r) for r in target["runs"]}
-        fresh = [r for r in cand["runs"] if _run_key(r) not in known]
+        fresh = [r for r in cand["runs"] if not any(_same_entry(r, k) for k in target["runs"])]
         if not fresh:
             report["already"] += 1
             continue

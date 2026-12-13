@@ -51,6 +51,15 @@ class Merge(unittest.TestCase):
         qs, rep = merge.merge_course([], cands)
         self.assertEqual((len(qs), rep["near"], rep["conflicts"]), (len(cands), 0, []))
 
+    def test_same_page_by_upload_and_by_archive_is_one_appearance(self):
+        archived = real_candidates()
+        uploaded = importer.import_student_file(FIX / NAME, REG, NOW).candidates
+        qs, rep = merge.merge_course(archived, uploaded)
+        self.assertEqual((len(qs), rep["already"]), (10, 10))
+        self.assertTrue(all(len(q["runs"]) == 1 for q in qs))
+        qs, rep = merge.merge_course(uploaded, archived)
+        self.assertEqual((len(qs), rep["already"]), (10, 10))
+
     def test_importing_the_same_page_twice_changes_nothing(self):
         base = real_candidates()
         qs, rep = merge.merge_course(base, real_candidates())

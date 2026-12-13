@@ -106,6 +106,14 @@ class StudentUploads(unittest.TestCase):
         self.assertTrue(run["sourceUrl"].startswith("https://onlinecourses.nptel.ac.in/noc20_cs35/"))
         self.assertEqual(len(res.candidates), 10)
 
+    def test_assignment_number_is_left_unset_unless_given(self):
+        # The printed page's heading reads "Assignment 2" for the week 2 quiz that the
+        # archive file names Assignment_01: the heading counts across the course.
+        path = FIX / "noc20-cs35_Week_02_Assignment_01.pdf"
+        self.assertIsNone(importer.import_student_file(path, REG, AFTER).candidates[0]["runs"][0]["assignment"])
+        given = importer.import_student_file(path, REG, AFTER, assignment=1)
+        self.assertEqual(given.candidates[0]["runs"][0]["assignment"], 1)
+
     def test_saved_html_page_stand_in(self):
         res = importer.import_student_file(FIX / "student-saved-page.html", REG, AFTER)
         self.assertEqual(len(res.candidates), 2)

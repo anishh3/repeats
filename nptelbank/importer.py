@@ -209,11 +209,9 @@ def import_student_file(path: Path, registry: dict, now: datetime, *, course_id:
     if path.suffix.lower() == ".pdf":
         parsed = read_pdf(raw)
         url = source_url or next((u for u in parsed.urls if _nptel_url(u)), None)
-        heading_n = re.search(r"Assignment\s*-?\s*(\d+)", parsed.heading)
     else:
         parsed, url_found = parse_html(raw.decode("utf-8", errors="replace"), path.parent)
         url = source_url or url_found
-        heading_n = re.search(r"Assignment\s*-?\s*(\d+)", parsed.heading)
     if not url:
         raise Refused("no NPTEL source URL found on the page; pass --source-url")
     run = run_from_url(url)
@@ -224,7 +222,9 @@ def import_student_file(path: Path, registry: dict, now: datetime, *, course_id:
         raise Refused(f"run {run} is not listed in courses.json; add the course first")
     if parsed.week is None:
         raise Refused("cannot read the week from the page")
-    n = assignment or (int(heading_n.group(1)) if heading_n else None)
+    # The page heading counts assignments across the course ("Assignment 2" on
+    # a week 2 quiz), not within the week, so it is not used.
+    n = assignment
     return build(parsed, course_id=cid, course=registry["courses"][cid], run=run, week=parsed.week,
                  assignment=n, source_url=url, origin="upload", now=now)
 
