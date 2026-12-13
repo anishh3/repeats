@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
 import { get, set } from 'idb-keyval'
 import { decodeQrChunks, emptyProgress, encodeQrChunks, mergeProgress, packBackup, unpackBackup, type ProgressFile } from '../lib/backup'
 import { slugsFor } from '../lib/slug'
@@ -11,10 +11,12 @@ import {
   repeatedAtLeast,
   runCount,
   sprintQueue,
+  upNext,
   weakWeekNumbers,
   weakWeekQuestions,
   weekAccuracy,
   weekQuestions,
+  weekTriedCount,
   weeksIn,
   type BankQuestion,
   type QuestionRecord,
@@ -45,6 +47,181 @@ type IndexCourse = {
   questionCount: number
   verification: string
   slug?: string
+}
+
+const ICON_PATHS = {
+  back: 'M15 5l-7 7 7 7',
+  close: 'M6 6l12 12M18 6L6 18',
+  save: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  edit: 'M4 20l1.2-4.4L16 4.8a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.5 16.5L21 21',
+  daily: 'M20 11a8 8 0 0 0-14.5-4.5L4 8M4 3.5V8h4.5M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20.5V16h-4.5',
+  repeated: 'M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7',
+  weak: 'M4 20h16M7 16v-5M12 16V6M17 16v-2',
+  recall: 'M4 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 2.8h10a2 2 0 0 1 2 2V17',
+  sprint: 'M13 2.5L5 13.5h6l-1 8 8-11h-6z',
+  mock: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 13V9.5M9.5 2.5h5M19 6l1.5-1.5',
+  check: 'M5 12.5l4.5 4.5L19 7',
+  chev: 'M9 5l7 7-7 7',
+  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
+  warn: 'M12 3l9.5 17h-19zM12 10v4.5M12 17.5v.01',
+  flag: 'M6 21V4h11l-2 4 2 4H6',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2z',
+  file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5',
+} as const
+
+type IconName = keyof typeof ICON_PATHS
+
+function Icon(props: { name: IconName; small?: boolean }) {
+  return (
+    <svg class={props.small ? 'ic sm' : 'ic'} viewBox="0 0 24 24" aria-hidden="true">
+      <path d={ICON_PATHS[props.name]} />
+    </svg>
+  )
+}
+
+function CourseBar(props: { backHref?: string; backLabel?: string }) {
+  return (
+    <header class="bar">
+      <Brand className="desk-only" />
+      <a class="gb phone-only" href={props.backHref || '/'}>
+        <Icon name="back" small />
+        {props.backLabel || 'Courses'}
+      </a>
+      <span class="grow phone-only" />
+      <a class="gb desk-only" href="/">All courses</a>
+      <BackupLink />
+    </header>
+  )
+}
+
+function Brand(props: { className?: string }) {
+  return (
+    <a class={props.className ? `brand ${props.className}` : 'brand'} href="/">
+      <span class="logo">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6" />
+        </svg>
+      </span>
+      Repeats
+    </a>
+  )
+}
+
+function BackupLink() {
+  return (
+    <a class="gb" href="/backup">
+      <Icon name="save" small />
+      Backup
+    </a>
+  )
+}
+
+function Footer() {
+  return (
+    <footer class="foot">
+      <div class="in">
+        Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no sign-in, no ads.{' '}
+        <a class="lk" href="/upload">Send a saved assignment page</a>.
+      </div>
+    </footer>
+  )
+}
+
+function BackupBar() {
+  return (
+    <header class="bar">
+      <a class="gb" href="/">
+        <Icon name="back" small />
+        Courses
+      </a>
+    </header>
+  )
+}
+
+function MockStartBar(props: { courseHref: string }) {
+  return (
+    <header class="bar">
+      <a class="gb" href={props.courseHref}>
+        <Icon name="back" small />
+        Course
+      </a>
+      <span class="grow" />
+      <a class="gb desk-only" href="/">All courses</a>
+      <span class="desk-only"><BackupLink /></span>
+    </header>
+  )
+}
+
+function ScreenBar(props: { boot: Boot }) {
+  const { screen, slug, mode, week } = props.boot
+  const courseHref = slug ? `/c/${slug}` : '/'
+  if (screen === 'course') return <CourseBar />
+  if (screen === 'result') return <CourseBar backHref={courseHref} backLabel="Course" />
+  if (screen === 'backup') return <BackupBar />
+  if (screen === 'mock') return <MockStartBar courseHref={courseHref} />
+  if (screen === 'practice') {
+    const resolved = modeFrom(props.boot)
+    const label = modeTitle(resolved.mode, resolved.week)
+    return (
+      <header class="bar">
+        <a class="gb icon" href={courseHref} aria-label="Back to the course">
+          <Icon name="close" />
+        </a>
+        <span class="ttl">{label}</span>
+        <a class="gb desk-only" href="/">All courses</a>
+        <span class="desk-only"><BackupLink /></span>
+      </header>
+    )
+  }
+  return <HomeBar />
+}
+
+function BottomSheet(props: { label: string; onClose: () => void; children: preact.ComponentChildren }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const dialog = ref.current
+    if (!dialog) return
+    const opener = document.activeElement as HTMLElement | null
+    if (!dialog.open) dialog.showModal()
+    const first = dialog.querySelector<HTMLElement>('input, button, [href], select, textarea')
+    first?.focus()
+    return () => {
+      if (dialog.open) dialog.close()
+      opener?.focus()
+    }
+  }, [])
+  return (
+    <dialog
+      ref={ref}
+      class="sheet-dialog"
+      aria-label={props.label}
+      onCancel={(e) => {
+        e.preventDefault()
+        props.onClose()
+      }}
+      onClick={(e) => {
+        const dialog = ref.current
+        if (!dialog || (e.clientX === 0 && e.clientY === 0)) return
+        const rect = dialog.getBoundingClientRect()
+        if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) {
+          props.onClose()
+        }
+      }}
+    >
+      <span class="grab" />
+      {props.children}
+    </dialog>
+  )
+}
+
+function HomeBar() {
+  return (
+    <header class="bar">
+      <Brand />
+      <BackupLink />
+    </header>
+  )
 }
 
 function localDay(iso: string): string {
@@ -102,45 +279,28 @@ function rich(text: string): string {
     .replaceAll('\u0000', '`')
 }
 
-function Line(props: { mark?: preact.ComponentChildren; children: preact.ComponentChildren; side?: preact.ComponentChildren }) {
+function RepeatBadge(props: { n: number }) {
+  const shown = Math.min(props.n, 5)
+  const w = shown >= 5 ? 22 : shown * 5 + 1
+  const parts: string[] = []
+  for (let k = 0; k < shown; k++) {
+    parts.push(k === 4 ? 'M1 12L21 3' : `M${3 + k * 5} 2v11`)
+  }
   return (
-    <div class="line">
-      <div class="m">{props.mark}</div>
-      <div class="b">{props.children}</div>
-      <div class="s">{props.side}</div>
-    </div>
-  )
-}
-
-function Tally(props: { n: number }) {
-  const shown = Math.min(props.n, 12)
-  const width = Math.max(28, Math.ceil(shown / 5) * 22)
-  return (
-    <span class={props.n >= 3 ? 'tally hot' : 'tally'} data-tally={props.n}>
-      <svg width={width} height="22" viewBox={`0 0 ${width} 22`} aria-hidden="true">
-        {Array.from({ length: shown }, (_, i) => {
-          const group = Math.floor(i / 5)
-          const k = i % 5
-          const x = group * 22 + 3
-          if (k === 4) {
-            return <line x1={x - 1} y1="18" x2={x + 16} y2="3" stroke="currentColor" stroke-width="1.6" />
-          }
-          return <line x1={x + k * 4} y1="3" x2={x + k * 4} y2="18" stroke="currentColor" stroke-width="1.6" />
-        })}
+    <span class={props.n >= 3 ? 'rep hot' : 'rep'} data-tally={props.n} title={`Asked in ${props.n} ${props.n === 1 ? 'run' : 'runs'}`}>
+      <svg viewBox={`0 0 ${w} 15`} style={`width:${w}px`} aria-hidden="true">
+        <path d={parts.join('')} />
       </svg>
-      <span>
-        {props.n} {props.n === 1 ? 'run' : 'runs'}
-      </span>
+      {props.n} {props.n === 1 ? 'run' : 'runs'}
     </span>
   )
 }
 
-function weekClass(accuracy: number | null): string {
-  if (accuracy === null) return 'week none'
-  if (accuracy < 0.6) return 'week b0'
-  if (accuracy < 0.75) return 'week b1'
-  if (accuracy < 0.9) return 'week b2'
-  return 'week b3'
+function weekBandClass(accuracy: number): string {
+  if (accuracy < 0.6) return 'b0'
+  if (accuracy < 0.75) return 'b1'
+  if (accuracy < 0.9) return 'b2'
+  return 'b3'
 }
 
 export function App(props: { boot: Boot }) {
@@ -149,8 +309,30 @@ export function App(props: { boot: Boot }) {
   useEffect(() => {
     loadProgress().then(setProgress).catch(() => setProgressError('Your progress could not be read on this phone.'))
   }, [])
-  if (progressError) return <p class="sheet">{progressError}</p>
-  if (!progress) return <p class="sheet pencil">Loading your progress.</p>
+  if (progressError) {
+    return (
+      <>
+        <ScreenBar boot={props.boot} />
+        <main id="main" class="pg narrow">
+          <div class="empty-s">
+            <p>{progressError}</p>
+          </div>
+        </main>
+        <Footer />
+      </>
+    )
+  }
+  if (!progress) {
+    return (
+      <>
+        <ScreenBar boot={props.boot} />
+        <main id="main" class="pg narrow">
+          <p class="mu">Loading your progress.</p>
+        </main>
+        <Footer />
+      </>
+    )
+  }
   const update = (next: ProgressFile) => {
     setProgress({ ...next, courses: { ...next.courses } })
     return saveProgress(next)
@@ -163,7 +345,18 @@ export function App(props: { boot: Boot }) {
   if (screen === 'result') return <Result boot={props.boot} progress={progress} />
   if (screen === 'backup') return <Backup progress={progress} update={update} />
   if (screen === 'upload') return <Upload />
-  return <p class="sheet">That page is not on Repeats.</p>
+  return (
+    <>
+      <HomeBar />
+      <main id="main" class="pg narrow">
+        <div class="empty-s">
+          <h1>That page is not on Repeats.</h1>
+          <a class="btn btn-p" href="/">All courses</a>
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
 }
 
 function Search(props: { progress: ProgressFile }) {
@@ -194,62 +387,94 @@ function Search(props: { progress: ProgressFile }) {
   const yours = matched.filter((course) => opened.has(course.courseId))
   const rest = matched.filter((course) => !opened.has(course.courseId))
   return (
-    <div class="sheet" data-ready="search">
-      <Line>
-        <h1 class="display">Revise the questions NPTEL asks again.</h1>
-        <p class="lede">
-          Past weekly assignment questions with NPTEL's accepted answers, the most repeated first. Free, no sign-in, works offline.
-        </p>
-        <label class="field" for="q">Find your course</label>
-        <input
-          id="q"
-          name="q"
-          type="search"
-          placeholder="Name or code, like noc20-cs35"
-          value={query}
-          onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
-        />
-      </Line>
-      {yours.length > 0 && (
-        <Line mark={<span class="with-head">Yours</span>}>
-          <h2>Your courses</h2>
-          {yours.map((course) => (
-            <CourseLink course={course} progress={props.progress} />
-          ))}
-        </Line>
-      )}
-      <Line>
-        <h2>All courses</h2>
-        <p class="pencil">Accepted answers were read from NPTEL's assignment pages.</p>
-        {loadError && <p>{loadError}</p>}
-        {courses === null && !loadError && <p>Loading courses.</p>}
-        {courses !== null && matched.length === 0 && (
-          <p data-empty>
-            No course matches that. If you have a saved assignment page, <a href={q ? `/upload?q=${encodeURIComponent(q)}` : '/upload'}>send it for the review queue</a>.
+    <>
+      <HomeBar />
+      <main id="main" class="pg" data-ready="search">
+        <section class="hero">
+          <h1>Revise the questions NPTEL asks again.</h1>
+          <p>
+            Past weekly assignment questions with NPTEL's accepted answers, most repeated first. Free, no sign-in, works offline.
           </p>
+          <div class="srch">
+            <Icon name="search" />
+            <input
+              id="q"
+              name="q"
+              type="search"
+              aria-label="Find your course"
+              placeholder="Course, professor or noc code"
+              value={query}
+              onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+            />
+          </div>
+        </section>
+        {yours.length > 0 && (
+          <section>
+            <div class="hd">
+              <h2>Your courses</h2>
+            </div>
+            <div class="mine">
+              {yours.map((course) => {
+                const record = props.progress.courses[course.courseId]
+                const due = record
+                  ? Object.values(record.questions).filter((item) => item.fsrs && new Date(item.fsrs.due).getTime() <= Date.now()).length
+                  : 0
+                const days = record?.examDate ? daysUntil(record.examDate) : null
+                return (
+                  <a class="yc" href={`/c/${course.slug}`} data-course={course.slug}>
+                    <b>{course.title}</b>
+                    <span class="chips">
+                      {due > 0 ? <span class="chip p">{due} due</span> : <span class="chip">Nothing due</span>}
+                      {days !== null && (
+                        <span class="chip">
+                          {days > 0 ? `Exam in ${days} days` : days === 0 ? 'Exam today' : `Exam on ${formatDay(record!.examDate!)}`}
+                        </span>
+                      )}
+                    </span>
+                  </a>
+                )
+              })}
+            </div>
+          </section>
         )}
-        {rest.map((course) => (
-          <CourseLink course={course} progress={props.progress} />
-        ))}
-      </Line>
-    </div>
-  )
-}
-
-function CourseLink(props: { course: IndexCourse; progress: ProgressFile }) {
-  const record = props.progress.courses[props.course.courseId]
-  const due = record
-    ? Object.values(record.questions).filter((q) => q.fsrs && new Date(q.fsrs.due).getTime() <= Date.now()).length
-    : 0
-  return (
-    <a class="row" href={`/c/${props.course.slug}`} data-course={props.course.slug}>
-      <strong>{props.course.title}</strong>
-      <span class="pencil">
-        {props.course.instructor}, {props.course.institute}. {props.course.runs.join(', ')}
-        {record?.examDate ? `. Exam on ${formatDay(record.examDate)}` : ''}
-        {due > 0 ? `. ${due} due` : ''}
-      </span>
-    </a>
+        <section>
+          <div class="hd">
+            <h2>All courses</h2>
+            <span>
+              {courses === null ? 'Loading…' : `${rest.length} ${rest.length === 1 ? 'course' : 'courses'}`}
+            </span>
+          </div>
+          {loadError && <p class="err">{loadError}</p>}
+          {courses === null && !loadError && <p class="mu">Loading courses.</p>}
+          {courses !== null && matched.length === 0 && (
+            <div class="empty-s" data-empty>
+              <b>No course matches "{query.trim()}"</b>
+              <span class="s14 mu">
+                Saved an assignment page from NPTEL after its due date? Send it, and the course can be added after review.
+              </span>
+              <a class="btn btn-s" href={q ? `/upload?q=${encodeURIComponent(q)}` : '/upload'}>
+                Send a saved page
+              </a>
+            </div>
+          )}
+          {rest.length > 0 && (
+            <div class="clist">
+              {rest.map((course) => (
+                <a class="crow" href={`/c/${course.slug}`} data-course={course.slug}>
+                  <span>
+                    <b>{course.title}</b>
+                    <span>{course.instructor}, {course.institute}</span>
+                    <span>{course.questionCount} questions, {course.runs.join(', ')}</span>
+                  </span>
+                  <Icon name="chev" />
+                </a>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+      <Footer />
+    </>
   )
 }
 
@@ -270,8 +495,7 @@ function useCourse(courseId: string) {
 
 function CourseHome(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressFile) => void }) {
   const { course, failed } = useCourse(props.boot.courseId || '')
-  const [editingDate, setEditingDate] = useState(false)
-  const [editingMarks, setEditingMarks] = useState(false)
+  const [sheet, setSheet] = useState<'exam' | 'marks' | null>(null)
   useEffect(() => {
     if (!course) return
     const next = props.progress
@@ -283,52 +507,201 @@ function CourseHome(props: { boot: Boot; progress: ProgressFile; update: (p: Pro
   }, [course])
   if (failed) {
     return (
-      <div class="sheet" data-ready="course-missing">
-        <Line>
-          <p>This course was not saved on this phone. Open it once while you are online.</p>
-          <p><a href="/">All courses</a></p>
-        </Line>
-      </div>
+      <>
+        <CourseBar />
+        <main id="main" class="pg narrow" data-ready="course-missing">
+          <div class="empty-s">
+            <p>This course was not saved on this phone. Open it once while you are online.</p>
+            <a class="btn btn-p" href="/">All courses</a>
+          </div>
+        </main>
+        <Footer />
+      </>
     )
   }
-  if (!course) return <p class="sheet">Loading the course.</p>
+  if (!course) {
+    return (
+      <>
+        <CourseBar />
+        <main id="main" class="pg narrow">
+          <p class="mu">Loading the course.</p>
+        </main>
+        <Footer />
+      </>
+    )
+  }
   const row = props.progress.courses[course.courseId]
   const records = row?.questions || {}
   const weeks = weeksIn(course.questions)
   const due = dueQuestions(course.questions, records, new Date()).length
   const weak = weakWeekNumbers(course.questions, records, weeks)
-  const repeated = repeatedAtLeast(course.questions, 3).length
   const sprint = sprintQueue(course.questions, records).length
   const slug = props.boot.slug
-  const start = (
-    <a class="primary" href={`/c/${slug}/practice?mode=daily`}>
-      Start daily review, {due} due
-    </a>
-  )
+  const nx = upNext(course.questions, records, new Date())
+  const examDays = row?.examDate ? daysUntil(row.examDate) : null
+
   return (
-    <div class="sheet" data-ready="course">
-      <Line>
-        <p><a href="/">All courses</a></p>
-        <h1>{course.title}</h1>
-        <p class="pencil">{course.instructor}, {course.institute}. CC BY-NC-SA 4.0.</p>
-      </Line>
-      <Line
-        mark={
-          row?.examDate ? (
-            <span>
-              <strong>{daysUntil(row.examDate)}</strong> days
-            </span>
+    <>
+      <CourseBar />
+      <main id="main" class="pg" data-ready="course">
+        <section>
+          <h1>{course.title}</h1>
+          <p class="credit">{course.instructor}, {course.institute}. CC BY-NC-SA 4.0.</p>
+        </section>
+
+        <section class="top">
+          <div class="nx">
+            <h2>{nx.heading}</h2>
+            <p>{nx.body}</p>
+            <a class="btn btn-w" href={`/c/${slug}/practice?mode=${nx.mode}`}>
+              {nx.button}
+            </a>
+          </div>
+
+          {row?.examDate ? (
+            <div class="st">
+              <span class="v">
+                {examDays === 0 ? 'Today' : examDays! < 0 ? 'Passed' : `${examDays} ${examDays === 1 ? 'day' : 'days'}`}
+              </span>
+              <span class="k">until the exam on {formatDay(row.examDate)}</span>
+              <button class="ed" type="button" aria-label="Change exam date" onClick={() => setSheet('exam')}>
+                <Icon name="edit" small />
+              </button>
+            </div>
           ) : (
-            <span>Date not set</span>
-          )
-        }
-      >
-        {row?.examDate && !editingDate ? (
-          <p>
-            Exam on {formatDay(row.examDate)}{' '}
-            <button class="quiet" type="button" onClick={() => setEditingDate(true)}>Change date</button>
+            <div class="st empty">
+              <span class="v">When is your exam?</span>
+              <span class="k">Daily review finishes 2 days before it.</span>
+              <button class="btn btn-s set" type="button" onClick={() => setSheet('exam')}>
+                Set date
+              </button>
+            </div>
+          )}
+
+          {row?.assignmentMarks != null ? (
+            <div class="st">
+              <span class="v">
+                {row.assignmentMarks} <small>of 25</small>
+              </span>
+              <span class="k">weekly assignment marks</span>
+              <button class="ed" type="button" aria-label="Change assignment marks" onClick={() => setSheet('marks')}>
+                <Icon name="edit" small />
+              </button>
+            </div>
+          ) : (
+            <div class="st empty">
+              <span class="v">Assignment marks?</span>
+              <span class="k">The mock adds them to its score.</span>
+              <button class="btn btn-s set" type="button" onClick={() => setSheet('marks')}>
+                Add marks
+              </button>
+            </div>
+          )}
+        </section>
+
+        <section>
+          <div class="hd">
+            <h2>Practise</h2>
+            <span>{course.questions.length} questions</span>
+          </div>
+          <div class="modes">
+            <a class="md" href={`/c/${slug}/practice?mode=daily`} data-mode="daily">
+              <span class="mi"><Icon name="daily" /></span>
+              <b>Daily review</b>
+              <span class="d">Questions you missed, back at growing gaps.</span>
+              {due > 0 ? <span class="chip p">{due} due</span> : <span class="chip">Nothing due</span>}
+            </a>
+
+            <a class="md" href={`/c/${slug}/practice?mode=repeated`} data-mode="repeated">
+              <span class="mi"><Icon name="repeated" /></span>
+              <b>Most repeated</b>
+              <span class="d">Asked in the most runs, those first.</span>
+              <span class="chip">{course.questions.length} questions</span>
+            </a>
+
+            <a class="md" href={`/c/${slug}/practice?mode=weak`} data-mode="weak">
+              <span class="mi"><Icon name="weak" /></span>
+              <b>Weak weeks</b>
+              <span class="d">Only what you missed in weeks under 60%.</span>
+              {weak.length > 0 ? <span class="chip r">Week {weak.join(', ')}</span> : <span class="chip">None yet</span>}
+            </a>
+
+            <a class="md" href={`/c/${slug}/practice?mode=recall`} data-mode="recall">
+              <span class="mi"><Icon name="recall" /></span>
+              <b>Quick recall</b>
+              <span class="d">See a question, recall the answer, check.</span>
+              <span class="chip">{course.questions.length} cards</span>
+            </a>
+
+            <a class="md" href={`/c/${slug}/practice?mode=sprint`} data-mode="sprint">
+              <span class="mi"><Icon name="sprint" /></span>
+              <b>Exam-eve sprint</b>
+              <span class="d">Top repeats plus each one you missed twice.</span>
+              {sprint > 0 ? <span class="chip">{sprint} questions</span> : <span class="chip">Nothing yet</span>}
+            </a>
+
+            <a class="md" href={`/c/${slug}/mock`} data-mode="mock">
+              <span class="mi"><Icon name="mock" /></span>
+              <b>Mock exam</b>
+              <span class="d">Timed like the exam, scored at the end.</span>
+              <span class="chip">3 hours</span>
+            </a>
+          </div>
+        </section>
+
+        <section>
+          <div class="hd">
+            <h2>Weeks</h2>
+            <span>Tap a week to practise it</span>
+          </div>
+          <div class="weeks">
+            {weeks.map((week) => {
+              const accuracy = weekAccuracy(course.questions, records, week)
+              const total = weekQuestions(course.questions, week).length
+              const tried = weekTriedCount(course.questions, records, week)
+              const pct = accuracy === null ? null : Math.round(accuracy * 100)
+              return (
+                <a
+                  class={accuracy === null ? 'wk none' : 'wk'}
+                  href={`/c/${slug}/w/${week}`}
+                  data-mode="week"
+                  data-week={week}
+                  aria-label={
+                    pct === null
+                      ? `Week ${week}, not tried, ${total} questions`
+                      : `Week ${week}, ${pct}% right, ${tried} of ${total} tried`
+                  }
+                >
+                  <span class="l">Week {week}</span>
+                  <span class="p">{pct === null ? '–' : `${pct}%`}</span>
+                  {pct !== null ? (
+                    <>
+                      <span class="n">
+                        {tried} of {total}
+                        <span class="desk-only"> tried</span>
+                      </span>
+                      <span class="bb">
+                        <i class={weekBandClass(accuracy!)} style={`width:${Math.max(8, pct)}%`} />
+                      </span>
+                    </>
+                  ) : (
+                    <span class="n desk-only">{total} questions</span>
+                  )}
+                </a>
+              )
+            })}
+          </div>
+          <p class="note">
+            <span><i class="dash" />Not tried yet</span>
+            <span><i class="b0" />Under 60%, practised in Weak weeks</span>
           </p>
-        ) : (
+        </section>
+      </main>
+      <Footer />
+
+      {sheet === 'exam' && (
+        <BottomSheet label="Exam date" onClose={() => setSheet(null)}>
+          <h2>When is your exam?</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -339,28 +712,25 @@ function CourseHome(props: { boot: Boot; progress: ProgressFile; update: (p: Pro
               item.examDate = value
               item.dateUpdatedAt = new Date().toISOString()
               props.update(next)
-              setEditingDate(false)
+              setSheet(null)
             }}
           >
-            <label class="field" for="exam-date">Exam date</label>
-            <input id="exam-date" name="exam-date" type="date" required defaultValue={row?.examDate || ''} />
-            <p><button class="primary" type="submit">Save date</button></p>
+            <div class="fld">
+              <label for="exam-date">Exam date</label>
+              <input id="exam-date" name="exam-date" type="date" required defaultValue={row?.examDate || ''} />
+            </div>
+            <p class="s14 mu" style="margin:12px 0">Daily review brings its last pass forward to 2 days before this date.</p>
+            <div class="row2">
+              <button class="btn btn-s" type="button" onClick={() => setSheet(null)}>Cancel</button>
+              <button class="btn btn-p" type="submit">Save date</button>
+            </div>
           </form>
-        )}
-      </Line>
-      <Line
-        mark={
-          <span>
-            <strong>{row?.assignmentMarks ?? '–'}</strong> of 25
-          </span>
-        }
-      >
-        {row?.assignmentMarks != null && !editingMarks ? (
-          <p>
-            Your weekly assignment marks{' '}
-            <button class="quiet" type="button" onClick={() => setEditingMarks(true)}>Change</button>
-          </p>
-        ) : (
+        </BottomSheet>
+      )}
+
+      {sheet === 'marks' && (
+        <BottomSheet label="Assignment marks" onClose={() => setSheet(null)}>
+          <h2>Your weekly assignment marks</h2>
           <form
             onSubmit={(e) => {
               e.preventDefault()
@@ -371,84 +741,22 @@ function CourseHome(props: { boot: Boot; progress: ProgressFile; update: (p: Pro
               item.assignmentMarks = value
               item.marksUpdatedAt = new Date().toISOString()
               props.update(next)
-              setEditingMarks(false)
+              setSheet(null)
             }}
           >
-            <label class="field" for="marks">Your weekly assignment marks, out of 25</label>
-            <input id="marks" name="marks" type="number" min="0" max="25" step="0.5" required defaultValue={row?.assignmentMarks ?? ''} />
-            <p><button class="primary" type="submit">Save marks</button></p>
+            <div class="fld">
+              <label for="marks">Marks out of 25</label>
+              <input id="marks" name="marks" type="number" min="0" max="25" step="0.5" required defaultValue={row?.assignmentMarks ?? ''} />
+            </div>
+            <p class="s14 mu" style="margin:12px 0">NPTEL shows this on your course page. The mock exam adds it to your predicted score.</p>
+            <div class="row2">
+              <button class="btn btn-s" type="button" onClick={() => setSheet(null)}>Cancel</button>
+              <button class="btn btn-p" type="submit">Save marks</button>
+            </div>
           </form>
-        )}
-      </Line>
-      <Line>
-        <h2>How you are doing by week</h2>
-        <div class="legend">
-          <span><i class="swatch" style="background:var(--week-0);box-shadow:inset 0 -2px 0 var(--red-pen)" /> Under 60%</span>
-          <span><i class="swatch" style="background:var(--week-1)" /> 60–74%</span>
-          <span><i class="swatch" style="background:var(--week-2)" /> 75–89%</span>
-          <span><i class="swatch" style="background:var(--week-3)" /> 90% or more</span>
-          <span><i class="swatch" style="border:1px dashed var(--rule)" /> Not tried</span>
-        </div>
-        <div class="week-grid">
-          {weeks.map((week) => {
-            const accuracy = weekAccuracy(course.questions, records, week)
-            return (
-              <a class={weekClass(accuracy)} href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
-                <span>Week {week}</span>
-                <b>{accuracy === null ? '–' : `${Math.round(accuracy * 100)}%`}</b>
-              </a>
-            )
-          })}
-        </div>
-        <p class="pencil">Tap a week to practise every run's questions for it.</p>
-      </Line>
-      <Line mark={<span><strong>{due}</strong> due</span>} side={start}>
-        <a class="mode" href={`/c/${slug}/practice?mode=daily`} data-mode="daily">
-          <strong>Daily review</strong>
-          <span class="pencil">Questions you missed come back at growing gaps, the last one 2 days before your exam.</span>
-        </a>
-      </Line>
-      <Line mark={repeated > 0 ? <Tally n={3} /> : <span data-three-plus="0"><strong>0</strong> in 3+</span>}>
-        <a class="mode" href={`/c/${slug}/practice?mode=repeated`} data-mode="repeated">
-          <strong>Most repeated</strong>
-          <span class="pencil">
-            {repeated > 0
-              ? `${repeated} questions asked in 3 or more runs, the most repeated first.`
-              : 'No question has been asked in 3 or more runs yet. The list still opens in repeat order.'}
-          </span>
-        </a>
-      </Line>
-      <Line mark={<span class="warn"><strong>{weak.length}</strong> weeks</span>}>
-        <a class="mode" href={`/c/${slug}/practice?mode=weak`} data-mode="weak">
-          <strong>Weak weeks</strong>
-          <span class="pencil">
-            {weak.length > 0 ? `Weeks ${weak.join(', ')} are under 60%. Practise only those.` : 'No weak weeks yet. Finish a week to see which fall under 60%.'}
-          </span>
-        </a>
-      </Line>
-      <Line mark={<span><strong>{course.questions.length}</strong></span>}>
-        <a class="mode" href={`/c/${slug}/practice?mode=recall`} data-mode="recall">
-          <strong>Quick recall</strong>
-          <span class="pencil">See a question, tap to see its answer. No options, fast.</span>
-        </a>
-      </Line>
-      <Line mark={<span><strong>{sprint}</strong></span>}>
-        <a class="mode" href={`/c/${slug}/practice?mode=sprint`} data-mode="sprint">
-          <strong>Exam-eve sprint</strong>
-          <span class="pencil">The most repeated questions plus every one you missed twice.</span>
-        </a>
-      </Line>
-      <Line mark={<span><strong>{Math.min(MOCK_N, course.questions.length)}</strong></span>}>
-        <a class="mode" href={`/c/${slug}/mock`} data-mode="mock">
-          <strong>Mock exam</strong>
-          <span class="pencil">{Math.min(MOCK_N, course.questions.length)} questions in 3 hours, no answers until you submit.</span>
-        </a>
-      </Line>
-      <div class="line dock-phone">
-        <div class="m"></div>
-        <div class="b">{start}</div>
-      </div>
-    </div>
+        </BottomSheet>
+      )}
+    </>
   )
 }
 
@@ -475,122 +783,249 @@ function Practice(props: { boot: Boot; progress: ProgressFile; update: (p: Progr
     const missedIds = ((row?.lastMock as { missedIds?: string[] } | null)?.missedIds) || []
     setQueue(orderQueue(queueFor(course, row?.questions || {}, mode, week, missedIds), mode, seed))
   }, [course])
-  if (failed) return <p class="sheet">The questions could not be loaded.</p>
-  if (!course || !queue) return <p class="sheet">Loading questions.</p>
   const title = modeTitle(mode, week)
+  const courseHref = `/c/${props.boot.slug}`
+  const closeBar = (sub?: string) => (
+    <header class="bar">
+      <a class="gb icon" href={courseHref} aria-label="Back to the course">
+        <Icon name="close" />
+      </a>
+      <span class="ttl">
+        {title}
+        {sub && <small>{sub}</small>}
+      </span>
+      <a class="gb desk-only" href="/">All courses</a>
+      <span class="desk-only"><BackupLink /></span>
+    </header>
+  )
+  if (failed) {
+    return (
+      <>
+        {closeBar()}
+        <main id="main" class="pg narrow">
+          <div class="empty-s">
+            <p>The questions could not be loaded.</p>
+            <a class="btn btn-p" href={courseHref}>Back to the course</a>
+          </div>
+        </main>
+      </>
+    )
+  }
+  if (!course || !queue) {
+    return (
+      <>
+        {closeBar()}
+        <main id="main" class="pg narrow">
+          <p class="mu">Loading questions.</p>
+        </main>
+      </>
+    )
+  }
   const records = props.progress.courses[course.courseId]?.questions || {}
   if (queue.length === 0) {
     return (
-      <div class="sheet" data-ready="practice" data-mode={mode}>
-        <Line>
-          <p><a href={`/c/${props.boot.slug}`}>{course.title}</a></p>
-          <h1>{title}</h1>
-          <p data-empty-queue>{emptyCopy(mode, course)}</p>
-        </Line>
-      </div>
+      <>
+        {closeBar()}
+        <main id="main" class="pg narrow" data-ready="practice" data-mode={mode}>
+          <div class="empty-s">
+            <b>{title}</b>
+            <span class="s14 mu" data-empty-queue>{emptyCopy(mode)}</span>
+            <a class="btn btn-p" href={courseHref}>Back to the course</a>
+          </div>
+        </main>
+      </>
     )
   }
   if (index >= queue.length) {
     const right = queue.filter((q) => results[q.id]).length
     return (
-      <div class="sheet" data-ready="practice" data-summary>
-        <Line>
-          <h1>{title}</h1>
-          <p>{right} of {queue.length} right this time.</p>
-          <p><a href={`/c/${props.boot.slug}`}>Back to the course</a></p>
-        </Line>
-      </div>
+      <>
+        {closeBar()}
+        <main id="main" class="pg narrow" data-ready="practice" data-summary>
+          <section class="score">
+            <span class="s14 mu">{title}, this time</span>
+            <div class="big">
+              <b>{right}</b>
+              <span>of {queue.length} right</span>
+            </div>
+            <p class="s14 mu">
+              {right < queue.length ? 'The ones you missed come back in daily review.' : 'Every one right. They come back later at longer gaps.'}
+            </p>
+          </section>
+        </main>
+        <div class="dock">
+          <div class="in">
+            <a class="btn btn-p wide" href={courseHref}>Back to the course</a>
+            <button
+              class="btn btn-s wide"
+              type="button"
+              onClick={() => {
+                setIndex(0)
+                setPicked([])
+                setChecked(false)
+                setShow(false)
+                setResults({})
+              }}
+            >
+              Practise again
+            </button>
+          </div>
+        </div>
+      </>
     )
   }
   const question = queue[index]
   const options = shuffle(question.options, seed + index)
   const correct = checked && isCorrect(question, picked)
   const acceptedText = acceptedLabel(question)
+  const want = new Set(question.accepted as string[])
+  const pct = Math.round(((index + (checked || show ? 1 : 0)) / queue.length) * 100)
+  const last = index === queue.length - 1
+  const nextLabel = last ? 'See how you did' : 'Next question'
+  const run = question.runs[0]
+
   return (
-    <div class="sheet" data-ready="practice" data-mode={mode}>
-      <Line
-        mark={
-          <span>
-            <Tally n={runCount(question)} />
-            {checked && (correct ? <Tick /> : <Cross />)}
-          </span>
-        }
-      >
-        <p>
-          <a href={`/c/${props.boot.slug}`}>{course.title}</a>
-        </p>
-        <p>
-          <strong>{title}</strong> {index + 1} of {queue.length}
-        </p>
+    <>
+      {closeBar(`${index + 1} of ${queue.length}`)}
+      <div class="prog" aria-hidden="true">
+        <i style={`width:${pct}%`} />
+      </div>
+      <main id="main" class="pg narrow" style="gap:16px" data-ready="practice" data-mode={mode}>
+        <div class="qmeta">
+          {run && <span class="chip">Week {run.week}</span>}
+          {run && <span class="s13 mu">{run.run}, question {run.number}</span>}
+          <RepeatBadge n={runCount(question)} />
+        </div>
         {mode === 'repeated' && repeatedAtLeast(course.questions, 3).length === 0 && (
-          <p data-repeated-empty>No question in this course has been asked in 3 or more runs yet. These are in repeat order, one run each.</p>
+          <p class="s13 mu" data-repeated-empty>
+            No question in this course has been asked in 3 or more runs yet. These are in repeat order, one run each.
+          </p>
         )}
-        <div class="progress" aria-hidden="true"><span style={`width:${(index / queue.length) * 100}%`} /></div>
-        <p class="question" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
+        <p class="stem" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
         {question.images.map((src) => (
           <img class="figure" src={`/${src}`} alt="Figure from the NPTEL assignment" />
         ))}
-        {mode !== 'recall' &&
-          options.map((option) => {
-            const on = picked.includes(option.id)
-            const cls = !checked ? (on ? 'option picked' : 'option') : optionClass(question, option.id, picked)
-            return (
-              <button
-                class={cls}
-                type="button"
-                data-option={option.id}
-                disabled={checked}
-                onClick={() => {
-                  if (question.type === 'multiple') {
-                    setPicked(on ? picked.filter((id) => id !== option.id) : [...picked, option.id])
-                  } else {
-                    setPicked([option.id])
-                    grade(true, [option.id])
-                  }
-                }}
-              >
-                <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
-              </button>
-            )
-          })}
-        {mode !== 'recall' && question.type !== 'single' && !checked && (
-          <p><button class="primary" type="button" onClick={() => grade(true, picked)}>Check</button></p>
+        {mode !== 'recall' && (
+          <div class="opts">
+            {options.map((option) => {
+              const on = picked.includes(option.id)
+              const isRightOpt = checked && want.has(option.id)
+              const isWrongPick = checked && !want.has(option.id) && on
+              const cls = isRightOpt ? 'opt ok' : isWrongPick ? 'opt no' : on ? 'opt on' : 'opt'
+              return (
+                <button
+                  class={cls}
+                  type="button"
+                  data-option={option.id}
+                  disabled={checked}
+                  onClick={() => {
+                    if (question.type === 'multiple') {
+                      setPicked(on ? picked.filter((id) => id !== option.id) : [...picked, option.id])
+                    } else {
+                      setPicked([option.id])
+                      grade(true, [option.id])
+                    }
+                  }}
+                >
+                  <span class="dot">
+                    {isRightOpt && <Icon name="check" />}
+                    {isWrongPick && <Icon name="close" />}
+                  </span>
+                  <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
+                  {isRightOpt && <span class="tag">Accepted answer</span>}
+                </button>
+              )
+            })}
+          </div>
         )}
-        {mode === 'recall' && !show && (
-          <p><button class="primary" type="button" onClick={() => setShow(true)}>Show answer</button></p>
+        {mode !== 'recall' && question.type !== 'single' && !checked && (
+          <button class="btn btn-p wide" type="button" disabled={picked.length === 0} onClick={() => grade(true, picked)}>
+            Check
+          </button>
+        )}
+        {mode === 'recall' && show && (
+          <div class="recall">
+            <span class="s14 mu">Accepted answer</span>
+            <b data-accepted>{acceptedText}</b>
+          </div>
         )}
         {(checked || (mode === 'recall' && show)) && (
-          <div>
-            <p class="accepted" data-accepted>Accepted answer: {acceptedText}</p>
+          <div class="after">
             {question.solution && (
               <details class="folded">
                 <summary>NPTEL's solution</summary>
-                <p dangerouslySetInnerHTML={{ __html: rich(question.solution) }} />
+                <p style="margin-top:8px" dangerouslySetInnerHTML={{ __html: rich(question.solution) }} />
               </details>
             )}
-            {mode === 'daily' && records[question.id]?.fsrs && (
-              <p class="pencil">Next review {formatDay(localDay(records[question.id].fsrs!.due))}.</p>
+            <div class="lks">
+              <a class="lk" href={question.sourceUrl}>Source PDF</a>
+              <Mistake courseId={course.courseId} question={question} />
+            </div>
+            {question.runs.length > 1 && (
+              <p class="s13 mu">Also asked in {question.runs.slice(1).map((r) => r.run).join(', ')}.</p>
             )}
-            <p class="pencil">
-              {question.runs[0]?.run}, week {question.runs[0]?.week}, question {question.runs[0]?.number}.{' '}
-              <a href={question.sourceUrl}>Source</a>
-            </p>
-            {question.runs.length > 1 && <p class="pencil">Also asked in {question.runs.slice(1).map((r) => r.run).join(', ')}.</p>}
-            <p class="pencil">{question.credit}</p>
-            <Mistake courseId={course.courseId} question={question} />
-            {mode === 'recall' && (
-              <p>
-                <button class="primary" type="button" onClick={() => grade(true, question.accepted as string[])}>I knew it</button>{' '}
-                <button type="button" onClick={() => grade(false, [])}>I didn't</button>
-              </p>
-            )}
-            {mode !== 'recall' && (
-              <p><button class="primary" type="button" data-action="next" onClick={() => { setIndex(index + 1); setPicked([]); setChecked(false) }}>Next</button></p>
-            )}
+            <p class="s13 mu">{question.credit}</p>
           </div>
         )}
-      </Line>
-    </div>
+      </main>
+
+      {mode === 'recall' && !show && (
+        <div class="dock">
+          <div class="in">
+            <button class="btn btn-p wide" type="button" onClick={() => setShow(true)}>
+              Show answer
+            </button>
+          </div>
+        </div>
+      )}
+      {mode === 'recall' && show && (
+        <div class="dock">
+          <div class="in">
+            <div class="row2">
+              <button class="btn btn-s" type="button" onClick={() => grade(false, [])}>
+                I didn't know it
+              </button>
+              <button class="btn btn-p" type="button" onClick={() => grade(true, question.accepted as string[])}>
+                I knew it
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {mode !== 'recall' && checked && (
+        <div class="dock">
+          <div class="in">
+            <div class={correct ? 'res ok' : 'res no'}>
+              <span class="bdg">
+                <Icon name={correct ? 'check' : 'close'} />
+              </span>
+              {correct ? 'Right' : 'Not this one'}
+            </div>
+            <p class="ans" data-accepted>
+              Accepted answer: <b>{acceptedText}</b>
+              {mode === 'daily' && records[question.id]?.fsrs && (
+                <>
+                  <br />
+                  <span class="mu">Next review on {formatDay(localDay(records[question.id]!.fsrs!.due))}.</span>
+                </>
+              )}
+            </p>
+            <button
+              class="btn btn-p wide"
+              type="button"
+              data-action="next"
+              onClick={() => {
+                setIndex(index + 1)
+                setPicked([])
+                setChecked(false)
+              }}
+            >
+              {nextLabel}
+            </button>
+          </div>
+        </div>
+      )}
+    </>
   )
 
   function grade(knew: boolean, choice: string[]) {
@@ -653,20 +1088,16 @@ function modeTitle(mode: string, week?: number): string {
   if (mode === 'weak') return 'Weak weeks'
   if (mode === 'recall') return 'Quick recall'
   if (mode === 'sprint') return 'Exam-eve sprint'
-  if (mode === 'missed') return 'Questions you missed'
+  if (mode === 'missed') return 'Questions you got wrong'
   return 'Most repeated'
 }
 
-function emptyCopy(mode: string, course: CourseFile): string {
+function emptyCopy(mode: string): string {
   if (mode === 'repeated') return 'No question in this course has been asked in 3 or more runs yet.'
-  if (mode === 'daily') return rowDate(course) 
-  if (mode === 'weak') return 'No weak weeks yet. Finish a week first.'
+  if (mode === 'daily') return 'Nothing is due. Questions you miss in practice come back here on their day.'
+  if (mode === 'weak') return 'No weak weeks yet. Practise a week first; any week under 60% shows up here.'
   if (mode === 'sprint') return 'Nothing to sprint yet. Miss a question twice, or wait until a question has been asked in 3 runs.'
-  return 'Nothing in this set.'
-}
-
-function rowDate(course: CourseFile): string {
-  return 'Nothing is due. Miss a question in practice and it comes back here. Set an exam date on the course page so the last pass lands 2 days before it.'
+  return 'Nothing in this set yet.'
 }
 
 function acceptedLabel(question: BankQuestion): string {
@@ -679,34 +1110,20 @@ function acceptedLabel(question: BankQuestion): string {
     .join('; ')
 }
 
-function optionClass(question: BankQuestion, id: string, picked: string[]): string {
-  const want = new Set(question.accepted as string[])
-  if (want.has(id)) return 'option right'
-  if (picked.includes(id)) return 'option wrong'
-  return 'option'
-}
-
-function Tick() {
-  return (
-    <svg class="draw" width="28" height="28" viewBox="0 0 28 28" aria-label="Right">
-      <path d="M6 14 l6 6 l10 -12" fill="none" stroke="var(--green-ink)" stroke-width="2.4" />
-    </svg>
-  )
-}
-function Cross() {
-  return (
-    <svg class="draw" width="28" height="28" viewBox="0 0 28 28" aria-label="Wrong">
-      <path d="M7 7 l14 14 M21 7 l-14 14" fill="none" stroke="var(--red-pen)" stroke-width="2.4" />
-    </svg>
-  )
-}
-
 function Mistake(props: { courseId: string; question: BankQuestion }) {
   const [open, setOpen] = useState(false)
   const [sent, setSent] = useState('')
-  if (!open) return <p><button class="quiet" type="button" onClick={() => setOpen(true)}>Report a mistake</button></p>
+  if (!open) {
+    return (
+      <button class="lk-btn" type="button" onClick={() => setOpen(true)}>
+        Report a mistake
+      </button>
+    )
+  }
   return (
     <form
+      class="card"
+      style="width:100%;margin-top:6px"
       onSubmit={async (e) => {
         e.preventDefault()
         const note = String(new FormData(e.currentTarget).get('note') || '')
@@ -723,10 +1140,15 @@ function Mistake(props: { courseId: string; question: BankQuestion }) {
         setSent(response && response.ok ? 'Sent to the review queue.' : 'The review queue is not set up on this copy. The question bank was not changed.')
       }}
     >
-      <label class="field" for="note">What is wrong?</label>
-      <textarea id="note" name="note" required />
-      <p><button class="primary" type="submit">Send report</button></p>
-      {sent && <p>{sent}</p>}
+      <div class="fld">
+        <label for="note">What is wrong?</label>
+        <textarea id="note" name="note" required />
+      </div>
+      <div class="row2">
+        <button class="btn btn-s" type="button" onClick={() => setOpen(false)}>Cancel</button>
+        <button class="btn btn-p" type="submit">Send report</button>
+      </div>
+      {sent && <p class="s14 mu">{sent}</p>}
     </form>
   )
 }
@@ -783,6 +1205,7 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
     if (!draft) return
     if (MOCK_MS - (Date.now() - new Date(draft.startedAt).getTime()) <= 0) submitRef.current()
   }, [now, draft])
+  const courseHref = `/c/${props.boot.slug}`
   function begin() {
     if (!course || draft) return
     const ids = shuffle(course.questions, hashSeed(course.courseId + String(Date.now()))).slice(0, MOCK_N).map((q) => q.id)
@@ -794,18 +1217,60 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
     item.mockDraftAt = next.startedAt
     void props.update(file)
   }
-  if (failed) return <p class="sheet">The questions could not be loaded.</p>
-  if (!course || !looked) return <p class="sheet">Loading the mock.</p>
-  if (!draft) {
+  if (failed) {
     return (
-      <div class="sheet" data-ready="mock-start">
-        <Line>
-          <h1>Mock exam</h1>
-          <p>{Math.min(MOCK_N, course.questions.length)} questions in 3 hours. No answers until you submit. The clock starts when you press Start.</p>
-          <p class="pencil">Unanswered questions count as wrong. Only questions you answer wrong come back in daily review.</p>
-          <p><button class="primary" type="button" data-action="start-mock" onClick={begin}>Start mock</button></p>
-        </Line>
-      </div>
+      <>
+        <MockStartBar courseHref={courseHref} />
+        <main id="main" class="pg narrow">
+          <p>The questions could not be loaded.</p>
+        </main>
+      </>
+    )
+  }
+  if (!course || !looked) {
+    return (
+      <>
+        <MockStartBar courseHref={courseHref} />
+        <main id="main" class="pg narrow">
+          <p class="mu">Loading the mock.</p>
+        </main>
+      </>
+    )
+  }
+  if (!draft) {
+    const count = Math.min(MOCK_N, course.questions.length)
+    const rules: [IconName, string][] = [
+      ['mock', `${count} questions from every week, in a new order each time`],
+      ['daily', '3 hours on the clock, starting when you press Start'],
+      ['flag', 'Mark any question to come back to before you submit'],
+      ['check', 'Answers and your predicted score show after you submit'],
+    ]
+    return (
+      <>
+        <MockStartBar courseHref={courseHref} />
+        <main id="main" class="pg narrow" data-ready="mock-start">
+          <section>
+            <h1>Mock exam</h1>
+            <p class="credit">{course.title}</p>
+          </section>
+          <div class="card">
+            {rules.map(([icon, copy]) => (
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span class="mu"><Icon name={icon} /></span>
+                <span>{copy}</span>
+              </div>
+            ))}
+          </div>
+          <p class="s14 mu">Unanswered questions count as wrong. Only questions you answer wrong come back in daily review.</p>
+        </main>
+        <div class="dock">
+          <div class="in">
+            <button class="btn btn-p wide" type="button" data-action="start-mock" onClick={begin}>
+              Start mock
+            </button>
+          </div>
+        </div>
+      </>
     )
   }
   const left = Math.max(0, MOCK_MS - (now - new Date(draft.startedAt).getTime()))
@@ -866,81 +1331,162 @@ function Mock(props: { boot: Boot; progress: ProgressFile; update: (p: ProgressF
     location.href = `/c/${props.boot.slug}/result`
   }
   submitRef.current = () => { void submit() }
-  if (!question) return <p class="sheet">That question is no longer in this course.</p>
+  if (!question) {
+    return (
+      <>
+        <header class="bar">
+          <a class="gb icon" href={courseHref} aria-label="Leave the mock, your answers are kept">
+            <Icon name="close" />
+          </a>
+          <span class="ttl">Mock exam</span>
+        </header>
+        <main id="main" class="pg narrow">
+          <p>That question is no longer in this course.</p>
+        </main>
+      </>
+    )
+  }
   const clock = formatLeft(left)
+  const isMarked = draft.marked.includes(question.id)
   return (
-    <div class="sheet" data-ready="mock">
-      <Line
-        mark={<span><strong>{draft.index + 1}</strong> of {draft.ids.length}</span>}
-        side={
-          <div>
-            <p><strong>{clock} left</strong></p>
-            <p class="pencil">{answered} of {draft.ids.length} answered</p>
-            <Palette draft={draft} onJump={(i) => patch({ ...draft, index: i, seen: [...new Set([...draft.seen, draft.ids[i]])] })} />
-            <p><button type="button" data-action="submit" onClick={() => setConfirming(true)}>Submit mock</button></p>
-          </div>
-        }
-      >
-        <p class="phone-only"><strong>{clock} left</strong> · {answered} of {draft.ids.length} answered</p>
-        <p class="question" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
+    <>
+      <header class="bar">
+        <a class="gb icon" href={courseHref} aria-label="Leave the mock, your answers are kept">
+          <Icon name="close" />
+        </a>
+        <span class="ttl">Mock exam</span>
+        <span class="clock" aria-label="Time left">{clock}</span>
+        <button class="gb" type="button" data-action="submit" onClick={() => setConfirming(true)}>
+          Submit
+        </button>
+      </header>
+      <div class="sub">
+        <span><b>Question {draft.index + 1}</b> of {draft.ids.length}</span>
+        <span class="grow">{answered} answered</span>
+        <button class="gb" type="button" onClick={() => setPalette(true)}>
+          <Icon name="grid" small />
+          All {draft.ids.length}
+        </button>
+      </div>
+      <main id="main" class="pg narrow" style="gap:16px" data-ready="mock">
+        <p class="stem" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
         {question.images.map((src) => (
           <img class="figure" src={`/${src}`} alt="Figure from the NPTEL assignment" />
         ))}
-        {options.map((option) => {
-          const on = (draft.answers[question.id] || []).includes(option.id)
-          return (
+        <div class="opts">
+          {options.map((option) => {
+            const on = (draft.answers[question.id] || []).includes(option.id)
+            return (
+              <button
+                class={on ? 'opt on' : 'opt'}
+                type="button"
+                data-option={option.id}
+                disabled={left === 0}
+                onClick={() => {
+                  if (left === 0) return
+                  const answers = { ...draft.answers, [question.id]: [option.id] }
+                  patch({ ...draft, answers, seen: [...new Set([...draft.seen, question.id])] })
+                }}
+              >
+                <span class="dot" />
+                <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
+              </button>
+            )
+          })}
+        </div>
+        {left === 0 && <p class="s14 mu">Time is up. Submitting the mock.</p>}
+      </main>
+      <div class="dock">
+        <div class="in">
+          <div class="mnav">
             <button
-              class={on ? 'option picked' : 'option'}
+              class="btn btn-s"
               type="button"
-              data-option={option.id}
-              disabled={left === 0}
+              disabled={draft.index === 0}
+              onClick={() => patch(jump(draft, draft.index - 1))}
+            >
+              Previous
+            </button>
+            <button
+              class={isMarked ? 'btn btn-s on' : 'btn btn-s'}
+              type="button"
+              data-action="mark"
+              aria-pressed={isMarked}
               onClick={() => {
-                if (left === 0) return
-                const answers = { ...draft.answers, [question.id]: [option.id] }
-                patch({ ...draft, answers, seen: [...new Set([...draft.seen, question.id])] })
+                const marked = isMarked
+                  ? draft.marked.filter((id) => id !== question.id)
+                  : [...draft.marked, question.id]
+                patch({ ...draft, marked })
               }}
             >
-              <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
+              <Icon name="flag" small />
+              {isMarked ? 'Marked' : 'Mark'}
             </button>
-          )
-        })}
-        <p>
-          <button
-            type="button"
-            data-action="mark"
-            onClick={() => {
-              const marked = draft.marked.includes(question.id)
-                ? draft.marked.filter((id) => id !== question.id)
-                : [...draft.marked, question.id]
-              patch({ ...draft, marked })
-            }}
-          >
-            {draft.marked.includes(question.id) ? 'Marked for review' : 'Mark for review'}
-          </button>
-        </p>
-        <div class="nav-row">
-          <button type="button" onClick={() => patch(jump(draft, draft.index - 1))}>Previous</button>
-          <button class="phone-only" type="button" onClick={() => setPalette(true)}>All {draft.ids.length}</button>
-          <button class="primary" type="button" data-action="save-next" onClick={() => patch(jump(draft, draft.index + 1))}>Save and next</button>
+            <button
+              class="btn btn-p grow"
+              type="button"
+              data-action="save-next"
+              onClick={() => patch(jump(draft, draft.index + 1))}
+            >
+              Save and next
+            </button>
+          </div>
         </div>
-        {palette && (
-          <div class="sheet-panel">
-            <Palette draft={draft} onJump={(i) => { patch(jump(draft, i)); setPalette(false) }} />
-            <p><button type="button" onClick={() => setPalette(false)}>Close</button></p>
+      </div>
+
+      {palette && (
+        <BottomSheet label={`All ${draft.ids.length} questions`} onClose={() => setPalette(false)}>
+          <h2>All {draft.ids.length} questions</h2>
+          <div class="lgd">
+            <span><i class="cell a" />Answered</span>
+            <span><i class="cell s" />Seen, not answered</span>
+            <span><i class="cell m" />Marked</span>
+            <span><i class="cell" />Not seen</span>
           </div>
-        )}
-        {confirming && (
-          <div class="note" data-confirm>
-            <p>Submit the mock? You have answered {answered} of {draft.ids.length}. Unanswered questions count as wrong. Only questions you answered wrong come back in daily review.</p>
-            <p>
-              <button type="button" onClick={() => setConfirming(false)}>Keep going</button>{' '}
-              <button class="primary" type="button" data-action="confirm-submit" onClick={submit}>Submit mock</button>
+          <div class="pal" data-palette>
+            {draft.ids.map((id, i) => {
+              const isAns = Boolean(draft.answers[id])
+              const isMk = draft.marked.includes(id)
+              const isSeen = draft.seen.includes(id)
+              const cls = `cell${isAns ? ' a' : isSeen ? ' s' : ''}${isMk ? ' m' : ''}${i === draft.index ? ' cur' : ''}`
+              const state = isMk && isAns ? 'answered-marked' : isMk ? 'marked' : isAns ? 'answered' : isSeen ? 'seen' : 'unseen'
+              return (
+                <button
+                  type="button"
+                  class={cls}
+                  data-state={state}
+                  aria-label={`Question ${i + 1}`}
+                  onClick={() => {
+                    patch(jump(draft, i))
+                    setPalette(false)
+                  }}
+                >
+                  {i + 1}
+                </button>
+              )
+            })}
+          </div>
+          <button class="btn btn-s wide" type="button" onClick={() => setPalette(false)}>
+            Close
+          </button>
+        </BottomSheet>
+      )}
+
+      {confirming && (
+        <BottomSheet label="Submit the mock" onClose={() => setConfirming(false)}>
+          <div data-confirm style="display:flex;flex-direction:column;gap:12px">
+            <h2>Submit the mock?</h2>
+            <p class="s14 mu">
+              You answered {answered} of {draft.ids.length}. Unanswered questions count as wrong. Only the ones you answer wrong come back in daily review.
             </p>
+            <div class="row2">
+              <button class="btn btn-s" type="button" onClick={() => setConfirming(false)}>Keep going</button>
+              <button class="btn btn-p" type="button" data-action="confirm-submit" onClick={submit}>Submit mock</button>
+            </div>
           </div>
-        )}
-        {left === 0 && <p>Time is up. Submitting the mock.</p>}
-      </Line>
-    </div>
+        </BottomSheet>
+      )}
+    </>
   )
 }
 
@@ -968,35 +1514,22 @@ function jump(draft: Draft, index: number): Draft {
   return { ...draft, index: next, seen: [...new Set([...draft.seen, draft.ids[next]])] }
 }
 
-function Palette(props: { draft: Draft; onJump: (i: number) => void }) {
-  return (
-    <div class="palette" data-palette>
-      {props.draft.ids.map((id, i) => {
-        const answered = props.draft.answers[id]
-        const marked = props.draft.marked.includes(id)
-        const seen = props.draft.seen.includes(id)
-        const state = marked && answered ? 'answered-marked' : marked ? 'marked' : answered ? 'answered' : seen ? 'seen' : 'unseen'
-        return (
-          <button
-            type="button"
-            class={`cell ${answered ? 'answered' : ''} ${marked ? 'marked' : ''} ${state} ${i === props.draft.index ? 'current' : ''}`}
-            data-state={state}
-            onClick={() => props.onJump(i)}
-          >
-            {i + 1}
-          </button>
-        )
-      })}
-    </div>
-  )
-}
-
 function formatLeft(ms: number): string {
   const total = Math.ceil(ms / 1000)
   const h = Math.floor(total / 3600)
   const m = Math.floor((total % 3600) / 60)
   const s = total % 60
   return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+}
+
+function nextBandNote(total: number): string {
+  for (let i = BANDS.length - 1; i >= 0; i--) {
+    if (total < BANDS[i].min) {
+      const diff = round1(BANDS[i].min - total).toFixed(1)
+      return `${diff} more marks reach ${BANDS[i].name}`
+    }
+  }
+  return 'Highest certificate band'
 }
 
 function Result(props: { boot: Boot; progress: ProgressFile }) {
@@ -1010,100 +1543,188 @@ function Result(props: { boot: Boot; progress: ProgressFile }) {
     missedIds: string[]
     at: string
   } | null
-  if (failed) return <p class="sheet">The questions could not be loaded.</p>
-  if (!course) return <p class="sheet">Loading.</p>
+  const courseHref = `/c/${props.boot.slug}`
+  const resultBar = <CourseBar backHref={courseHref} backLabel="Course" />
+  if (failed) {
+    return (
+      <>
+        {resultBar}
+        <main id="main" class="pg narrow">
+          <p>The questions could not be loaded.</p>
+        </main>
+      </>
+    )
+  }
+  if (!course) {
+    return (
+      <>
+        {resultBar}
+        <main id="main" class="pg narrow">
+          <p class="mu">Loading.</p>
+        </main>
+      </>
+    )
+  }
   if (!last) {
     return (
-      <div class="sheet" data-ready="result">
-        <Line>
-          <p>No mock yet. <a href={`/c/${props.boot.slug}/mock`}>Sit the mock</a>.</p>
-        </Line>
-      </div>
+      <>
+        {resultBar}
+        <main id="main" class="pg narrow" data-ready="result">
+          <div class="empty-s">
+            <p>No mock yet.</p>
+            <a class="btn btn-p" href={`${courseHref}/mock`}>Sit the mock</a>
+          </div>
+        </main>
+      </>
     )
   }
   const scored = scoreMock(last)
   const shown = round1(scored.total).toFixed(1)
-  return (
-    <div class="sheet" data-ready="result">
-      <Line>
-        <p><a href={`/c/${props.boot.slug}`}>Course</a></p>
-        <h1>Mock exam result</h1>
-        <p class="pencil">{course.title}</p>
-        <p>Your predicted final score is at least</p>
-        <div class="score-row">
-          <svg class="circle" viewBox="0 0 168 120" aria-hidden="true">
-            <ellipse cx="84" cy="60" rx="72" ry="46" fill="none" stroke="var(--red-pen)" stroke-width="3" transform="rotate(-6 84 60)" />
-          </svg>
-          <div class="score-num">
-            <strong data-score>{shown}</strong>
-            <span>{scored.band}</span>
-            <span class="pencil">out of 100</span>
-          </div>
+  const bandRows = [
+    ...BANDS.map((band, i) => ({
+      name: band.name,
+      range: i === 0 ? `${band.min} or more` : `${band.min} to ${BANDS[i - 1].min - 1}`,
+      active: scored.band === band.name,
+    })),
+    {
+      name: 'Below pass',
+      range: `under ${BANDS[BANDS.length - 1].min}`,
+      active: scored.band === 'Below pass',
+    },
+  ]
+  const scoreCard = (
+    <section class="score">
+      <span class="s14 mu">Your final score will be at least</span>
+      <div class="big">
+        <b data-score>{shown}</b>
+        <span>of 100</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <span class={scored.band === 'Below pass' ? 'chip r' : 'chip g'}>{scored.band}</span>
+        <span class="s14 mu">{nextBandNote(scored.total)}</span>
+      </div>
+    </section>
+  )
+  const addsCard = (
+    <section>
+      <div class="hd">
+        <h2>How it adds up</h2>
+      </div>
+      <div class="sum" data-working>
+        <div>
+          <span>Mock: {last.correct} of {last.asked} right</span>
+          <b>{Math.round(scored.accuracy * 100)}%</b>
         </div>
-        <table class="ladder">
-          <tbody>
-            {ladderRows(scored.total).map((item) => (
-              <tr class={item.you ? 'you' : ''}>
-                <td>{item.mark}</td>
-                <td>{item.name}</td>
-                <td>{item.note}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="pencil">
-          Assignment questions can give at most {round1(scored.maxExamFromAssignments).toFixed(1)} of the 75 exam marks.
-          A higher band also needs exam questions from outside the assignments.
-        </p>
-        <p><a href={`/c/${props.boot.slug}/practice?mode=missed`}>Practise the {last.missedIds.length} you answered wrong</a></p>
-        {Math.max(0, last.asked - last.correct - last.missedIds.length) > 0 && (
-          <p class="pencil">{Math.max(0, last.asked - last.correct - last.missedIds.length)} unanswered counted as wrong. They are not brought back in daily review.</p>
-        )}
+        <div>
+          <span>Exam marks from assignment questions</span>
+          <b>{round1(scored.examOutOf75).toFixed(1)} of 75</b>
+        </div>
+        <div>
+          <span>Your weekly assignment marks</span>
+          <b>{last.assignmentMarks} of 25</b>
+        </div>
+        <div>
+          <span>Predicted final score, at least</span>
+          <b>{shown} of 100</b>
+        </div>
+      </div>
+      <p class="s14 mu" style="margin-top:8px">
+        About {Math.round((1 - last.share) * 100)}% of the exam is not from past assignments. It counts as 0 here, so your real score can only be higher.
+      </p>
+    </section>
+  )
+  const minsCard = (
+    <section>
+      <div class="hd">
+        <h2>Both minimums</h2>
+      </div>
+      <div class="sum">
+        <div>
+          <span>Assignments: {last.assignmentMarks} of 25, needs {ASSIGNMENT_MINIMUM}</span>
+          <span class={scored.assignmentMinimumMet ? 'ok' : 'no'}>{scored.assignmentMinimumMet ? 'Met' : 'Not met'}</span>
+        </div>
+        <div>
+          <span>Exam: {round1(scored.examOutOf75).toFixed(1)} of 75, needs {EXAM_MINIMUM}</span>
+          <span class={scored.examMinimumMet ? 'ok' : 'no'}>{scored.examMinimumMet ? 'Met' : 'Not met'}</span>
+        </div>
+      </div>
+    </section>
+  )
+  const ladderCard = (
+    <section>
+      <div class="hd">
+        <h2>Certificate bands</h2>
+      </div>
+      <div class="lad">
+        {bandRows.map((item) => (
+          <div class={item.active ? 'you' : ''}>
+            <span>{item.active ? `${item.name}, you are here` : item.name}</span>
+            <span>{item.range}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
+  const missedSection = last.missedIds.length > 0 && (
+    <section>
+      <div class="hd">
         <h2>Accepted answers</h2>
+        <span>{last.missedIds.length} missed</span>
+      </div>
+      <div class="card">
         {last.missedIds.slice(0, 8).map((id) => {
           const q = course.questions.find((item) => item.id === id)
           if (!q) return null
           return (
-            <p data-accepted>
-              <span class="question">{fromMarkdown(q.stem)}</span>
-              <br />
-              Accepted answer: {acceptedLabel(q)}
-            </p>
+            <div data-accepted style="display:flex;flex-direction:column;gap:4px">
+              <span class="s14">{fromMarkdown(q.stem)}</span>
+              <span class="s14"><b>Accepted answer:</b> {acceptedLabel(q)}</span>
+              <span class="s13 mu">{q.credit}</span>
+            </div>
           )
         })}
-      </Line>
-      <Line side={
-        <div>
-          <h2>How it adds up</h2>
-          <p>Mock: {last.correct} of {last.asked} right <strong>{Math.round(scored.accuracy * 100)}%</strong></p>
-          <p>Exam marks from assignment questions <strong>{round1(scored.examOutOf75).toFixed(1)}</strong></p>
-          <p class="pencil">{Math.round(last.share * 100)}% of the exam × {Math.round(scored.accuracy * 100)}% = {round1(scored.examOutOf100)} of 100, scaled to 75</p>
-          <p>Your weekly assignment marks <strong>{last.assignmentMarks}</strong></p>
-          <p class="pencil">Out of 25, as you entered them</p>
-          <p>Predicted final score, at least <strong>{shown}</strong></p>
-          <p class="pencil">About {Math.round((1 - last.share) * 100)}% of the exam is not from past assignments. It counts as 0 here, so your real score can only be higher.</p>
-          <h2>Both minimums</h2>
-          <p>{scored.assignmentMinimumMet ? 'Met' : 'Not met'}: assignments {last.assignmentMarks} of 25, needs {ASSIGNMENT_MINIMUM}</p>
-          <p>{scored.examMinimumMet ? 'Met' : 'Not met'}: exam {round1(scored.examOutOf75).toFixed(1)} of 75, needs {EXAM_MINIMUM}</p>
-        </div>
-      }>
-        <div class="side-copy">
-          <h2>How it adds up</h2>
-          <p data-working>Exam floor {round1(scored.examOutOf75).toFixed(1)} of 75, plus assignment marks {last.assignmentMarks}, total at least {shown}.</p>
-        </div>
-      </Line>
-    </div>
+      </div>
+    </section>
   )
-}
+  const missedBtnHref = `${courseHref}/practice?mode=missed`
+  const missedBtnLabel = `Practise the ${last.missedIds.length} you got wrong`
 
-function ladderRows(total: number): { mark: string; name: string; note: string; you?: boolean }[] {
-  const rows: { mark: string; name: string; note: string; you?: boolean }[] = BANDS.map((band) => ({
-    mark: String(band.min),
-    name: band.name,
-    note: total >= band.min ? 'Reached' : `${round1(band.min - total).toFixed(1)} more`,
-  }))
-  rows.push({ mark: round1(total).toFixed(1), name: 'You', note: '', you: true })
-  return rows.sort((a, b) => Number(b.mark) - Number(a.mark))
+  return (
+    <>
+      {resultBar}
+      <main id="main" class="pg" data-ready="result">
+        <section>
+          <h1>Mock exam result</h1>
+          <p class="credit">{course.title}</p>
+        </section>
+        <div class="split">
+          <div style="display:flex;flex-direction:column;gap:22px">
+            {scoreCard}
+            {addsCard}
+            {minsCard}
+            <div class="phone-only">
+              {ladderCard}
+            </div>
+            {missedSection}
+          </div>
+          <div class="desk-only result-side">
+            {ladderCard}
+            {last.missedIds.length > 0 && (
+              <a class="btn btn-p wide" href={missedBtnHref}>{missedBtnLabel}</a>
+            )}
+            <a class="btn btn-s wide" href={courseHref}>Back to the course</a>
+          </div>
+        </div>
+      </main>
+      {last.missedIds.length > 0 && (
+        <div class="dock phone-only">
+          <div class="in">
+            <a class="btn btn-p wide" href={missedBtnHref}>{missedBtnLabel}</a>
+          </div>
+        </div>
+      )}
+    </>
+  )
 }
 
 function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => void }) {
@@ -1111,6 +1732,7 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
   const [codes, setCodes] = useState<string[]>([])
   const [qrOpen, setQrOpen] = useState(false)
   const [note, setNote] = useState('')
+  const [noteOk, setNoteOk] = useState(true)
   const json = useMemo(() => JSON.stringify(props.progress), [props.progress])
   async function showCodes() {
     if (qrOpen) {
@@ -1126,6 +1748,7 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
       }
       setQrOpen(true)
     } catch {
+      setNoteOk(false)
       setNote('QR codes could not be drawn on this phone. Save a backup file instead.')
     }
   }
@@ -1142,73 +1765,108 @@ function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => vo
     const next = props.progress
     next.lastBackupAt = new Date().toISOString()
     props.update(next)
-    setSaved(`Backup file saved: ${name}, ${Math.max(1, Math.round(blob.size / 1024))} KB`)
+    setSaved(`Saved as ${name} (${Math.max(1, Math.round(blob.size / 1024))} KB)`)
   }
   async function restoreText(text: string) {
     try {
       const incoming = JSON.parse(await unpackBackup(text.trim())) as ProgressFile
       if (incoming.app !== 'repeats' || incoming.version !== 1) throw new Error('not-a-repeats-backup')
       props.update(mergeProgress(props.progress, incoming))
+      setNoteOk(true)
       setNote('Restored. Each question kept its newer record.')
     } catch {
+      setNoteOk(false)
       setNote('That backup could not be read. Nothing was changed.')
     }
   }
   return (
-    <div class="sheet" data-ready="backup">
-      <Line
-        mark={props.progress.lastBackupAt ? <span class="with-head">Saved</span> : <span class="with-head">None yet</span>}
-        side={<p class="pencil">Restoring keeps the newer record of each question, so nothing you did later on this phone is lost.</p>}
-      >
+    <>
+      <BackupBar />
+      <main id="main" class="pg" data-ready="backup">
         <h1>Backup and restore</h1>
-        <p class="note">Your progress is kept only in this browser. Clearing browser data, or switching phones, loses it unless you have a backup.</p>
-        <p>{props.progress.lastBackupAt ? `Last backup: ${formatDay(localDay(props.progress.lastBackupAt))}` : 'No backup saved from this phone yet.'}</p>
-        <p><button class="primary" type="button" data-action="save-backup" onClick={saveFile}>Save backup file</button></p>
-        {saved && <p data-saved>{saved}</p>}
-        <p><button type="button" data-action="show-qr" onClick={showCodes}>{qrOpen ? 'Hide QR code' : 'Show QR code'}</button></p>
-        {qrOpen && codes.map((svg, i) => (
-          <figure class="qr">
-            <div dangerouslySetInnerHTML={{ __html: svg }} />
-            <figcaption>{codes.length > 1 ? `Code ${i + 1} of ${codes.length}` : 'One code'}</figcaption>
-          </figure>
-        ))}
-        <h2>Restore</h2>
-        <label class="field" for="backup-file">Choose backup file</label>
-        <input
-          id="backup-file"
-          name="backup-file"
-          type="file"
-          accept="application/json"
-          onChange={async (e) => {
-            const file = (e.target as HTMLInputElement).files?.[0]
-            if (!file) return
-            try {
-              await restoreText(await file.text())
-            } catch {
-              setNote('That backup could not be read. Nothing was changed.')
-            }
-          }}
-        />
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault()
-            try {
-              const raw = String(new FormData(e.currentTarget).get('code') || '')
-              const parts = raw.split(/\n(?=repeats:)/).map((s) => s.trim()).filter(Boolean)
-              const text = parts[0]?.startsWith('repeats:') ? decodeQrChunks(parts) : raw
-              await restoreText(text)
-            } catch {
-              setNote('That backup could not be read. Nothing was changed.')
-            }
-          }}
-        >
-          <label class="field" for="code">Or paste a backup code</label>
-          <textarea id="code" name="code" />
-          <p><button type="submit">Restore from code</button></p>
-        </form>
-        {note && <p data-restored>{note}</p>}
-      </Line>
-    </div>
+        <div class="warn">
+          <Icon name="warn" />
+          <span>
+            Your progress is kept only in this browser. Clearing browser data or changing phones loses it unless you save a backup.
+          </span>
+        </div>
+        <div class="backup-grid">
+          <section class="card">
+            <h2>Save a backup</h2>
+            <p class="s14 mu">
+              {props.progress.lastBackupAt ? `Last backup: ${formatDay(localDay(props.progress.lastBackupAt))}` : 'No backup saved from this phone yet.'}
+            </p>
+            <button class="btn btn-p" type="button" data-action="save-backup" onClick={saveFile}>
+              <Icon name="save" small />
+              Save backup file
+            </button>
+            {saved && <p class="done" data-saved>{saved}</p>}
+            <button class="btn btn-s" type="button" data-action="show-qr" onClick={showCodes}>
+              <Icon name="qr" small />
+              {qrOpen ? 'Hide QR code' : 'Show QR code'}
+            </button>
+            {qrOpen && codes.map((svg, i) => (
+              <div class="qr-wrap">
+                <figure class="qr" dangerouslySetInnerHTML={{ __html: svg }} />
+                <p class="s13 mu">
+                  {codes.length > 1 ? `Code ${i + 1} of ${codes.length}. ` : ''}
+                  Open Backup on the other phone and scan this with its camera.
+                </p>
+              </div>
+            ))}
+          </section>
+
+          <section class="card">
+            <h2>Restore</h2>
+            <p class="s14 mu">
+              Restoring keeps the newer record of each question, so nothing you did later on this phone is lost.
+            </p>
+            <div class="fld">
+              <label for="backup-file">Choose backup file</label>
+              <input
+                id="backup-file"
+                name="backup-file"
+                class="file-in"
+                type="file"
+                accept="application/json"
+                onChange={async (e) => {
+                  const file = (e.target as HTMLInputElement).files?.[0]
+                  if (!file) return
+                  try {
+                    await restoreText(await file.text())
+                  } catch {
+                    setNoteOk(false)
+                    setNote('That backup could not be read. Nothing was changed.')
+                  }
+                }}
+              />
+            </div>
+            <form
+              style="display:flex;flex-direction:column;gap:12px"
+              onSubmit={async (e) => {
+                e.preventDefault()
+                try {
+                  const raw = String(new FormData(e.currentTarget).get('code') || '')
+                  const parts = raw.split(/\n(?=repeats:)/).map((s) => s.trim()).filter(Boolean)
+                  const text = parts[0]?.startsWith('repeats:') ? decodeQrChunks(parts) : raw
+                  await restoreText(text)
+                } catch {
+                  setNoteOk(false)
+                  setNote('That backup could not be read. Nothing was changed.')
+                }
+              }}
+            >
+              <div class="fld">
+                <label for="code">Or paste a backup code</label>
+                <textarea id="code" name="code" placeholder="repeats:1:..." />
+              </div>
+              <button class="btn btn-s" type="submit">Restore from code</button>
+            </form>
+            {note && <p class={noteOk ? 'done' : 'err'} data-restored>{note}</p>}
+          </section>
+        </div>
+      </main>
+    </>
   )
 }
 
@@ -1218,57 +1876,79 @@ function Upload() {
   const [courseName, setCourseName] = useState(() => new URLSearchParams(location.search).get('q') || '')
   const [sent, setSent] = useState('')
   return (
-    <div class="sheet" data-ready="upload">
-      <Line>
-        <h1>Send a saved assignment page</h1>
-        <p>Drop a page you saved from NPTEL after the due date. The browser reads the accepted answers and can send them to the review queue. It does not add them to the question bank.</p>
-        <label class="field" for="page">Saved page</label>
-        <input
-          id="page"
-          name="page"
-          type="file"
-          accept=".html,.htm,.txt,.pdf,text/html"
-          onChange={async (e) => {
-            const file = (e.target as HTMLInputElement).files?.[0]
-            if (!file) return
-            setTitle(file.name)
-            const text = await file.text()
-            const result = file.name.endsWith('.pdf') ? parseSavedAssignmentText(text) : parseSavedAssignmentHtml(text)
-            setParsed(result)
-            setSent(file.name.endsWith('.pdf') && result.refused ? 'This PDF’s text could not be read here. Save the assignment page as HTML and drop that instead.' : '')
-          }}
-        />
-        {parsed && !parsed.refused && (
-          <p data-extracted>Read {parsed.questions.length} accepted answers. Nothing was added to the question bank.</p>
-        )}
-        {parsed?.refused && <p data-refused>No accepted answers on that page, so it was not sent.</p>}
-        {parsed && !parsed.refused && (
-          <p>
-            <label class="field" for="course-name">Course name or run code</label>
-            <input id="course-name" name="course-name" type="text" required value={courseName} onInput={(e) => setCourseName((e.target as HTMLInputElement).value)} />
-            <button
-              class="primary"
-              type="button"
-              disabled={!courseName.trim()}
-              onClick={async () => {
-                if (!courseName.trim()) {
-                  setSent('Name the course or its run code so the review queue can route the page.')
-                  return
-                }
-                const response = await fetch('/api/upload', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ courseId: courseName.trim(), pageTitle: title, questions: parsed.questions }),
-                }).catch(() => null)
-                setSent(response && response.ok ? 'Sent to the review queue.' : 'The review queue is not set up on this copy. Nothing was added to the question bank.')
-              }}
-            >
-              Send to the review queue
-            </button>
+    <>
+      <HomeBar />
+      <main id="main" class="pg narrow" data-ready="upload">
+        <section>
+          <h1>Send a saved assignment page</h1>
+          <p class="credit">
+            Drop a page you saved from NPTEL after the due date. The browser reads the accepted answers and can send them to the review queue. It does not add them to the question bank.
           </p>
-        )}
-        {sent && <p>{sent}</p>}
-      </Line>
-    </div>
+        </section>
+        <section class="card">
+          <div class="fld">
+            <label for="page">Saved page</label>
+            <input
+              id="page"
+              name="page"
+              class="file-in"
+              type="file"
+              accept=".html,.htm,.txt,.pdf,text/html"
+              onChange={async (e) => {
+                const file = (e.target as HTMLInputElement).files?.[0]
+                if (!file) return
+                setTitle(file.name)
+                const text = await file.text()
+                const result = file.name.endsWith('.pdf') ? parseSavedAssignmentText(text) : parseSavedAssignmentHtml(text)
+                setParsed(result)
+                setSent(file.name.endsWith('.pdf') && result.refused ? 'This PDF’s text could not be read here. Save the assignment page as HTML and drop that instead.' : '')
+              }}
+            />
+          </div>
+          {parsed && !parsed.refused && (
+            <p class="done" data-extracted>Read {parsed.questions.length} accepted answers. Nothing was added to the question bank.</p>
+          )}
+          {parsed?.refused && (
+            <p class="err" data-refused>No accepted answers on that page, so it was not sent.</p>
+          )}
+          {parsed && !parsed.refused && (
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div class="fld">
+                <label for="course-name">Course name or run code</label>
+                <input
+                  id="course-name"
+                  name="course-name"
+                  type="text"
+                  required
+                  value={courseName}
+                  onInput={(e) => setCourseName((e.target as HTMLInputElement).value)}
+                />
+              </div>
+              <button
+                class="btn btn-p"
+                type="button"
+                disabled={!courseName.trim()}
+                onClick={async () => {
+                  if (!courseName.trim()) {
+                    setSent('Name the course or its run code so the review queue can route the page.')
+                    return
+                  }
+                  const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ courseId: courseName.trim(), pageTitle: title, questions: parsed.questions }),
+                  }).catch(() => null)
+                  setSent(response && response.ok ? 'Sent to the review queue.' : 'The review queue is not set up on this copy. Nothing was added to the question bank.')
+                }}
+              >
+                Send to the review queue
+              </button>
+            </div>
+          )}
+          {sent && <p class="s14 mu">{sent}</p>}
+        </section>
+      </main>
+      <Footer />
+    </>
   )
 }

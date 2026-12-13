@@ -4,23 +4,27 @@ import { loadCourses } from '../lib/catalog'
 const courses = loadCourses()
 ---
 <Base title="Repeats" boot={{ screen: 'search' }}>
-  <main id="app">
-    <div class="sheet">
-      <div class="line">
-        <div class="m"></div>
-        <div class="b">
-          <h1 class="display">Revise the questions NPTEL asks again.</h1>
-          <p class="lede">Past weekly assignment questions with NPTEL's accepted answers, the most repeated first. Free, no sign-in, works offline.</p>
-          <p class="pencil">This page needs JavaScript to search as you type. The courses are listed below either way.</p>
-          <h2>All courses</h2>
-          {courses.map((course) => (
-            <a class="row" href={`/c/${course.slug}`}>
-              <strong>{course.title}</strong>
-              <span class="pencil">{course.instructor}, {course.institute}. {course.runs.join(', ')}</span>
-            </a>
-          ))}
-        </div>
+  <main id="main" class="pg">
+    <section class="hero">
+      <h1>Revise the questions NPTEL asks again.</h1>
+      <p>Past weekly assignment questions with NPTEL's accepted answers, most repeated first. Free, no sign-in, works offline.</p>
+    </section>
+    <section>
+      <div class="hd">
+        <h2>All courses</h2>
+        <span>{courses.length} {courses.length === 1 ? 'course' : 'courses'}</span>
       </div>
-    </div>
+      <div class="clist">
+        {courses.map((course) => (
+          <a class="crow" href={`/c/${course.slug}`}>
+            <span>
+              <b>{course.title}</b>
+              <span>{course.instructor}, {course.institute}</span>
+              <span>{course.runs.join(', ')}</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
   </main>
 </Base>

@@ -107,3 +107,59 @@ export function weeksIn(questions: BankQuestion[]): number[] {
   for (const q of questions) for (const r of q.runs) set.add(r.week)
   return [...set].sort((a, b) => a - b)
 }
+
+export function weekTriedCount(
+  questions: BankQuestion[],
+  records: Record<string, QuestionRecord | undefined>,
+  week: number,
+): number {
+  return weekQuestions(questions, week).filter((q) => (records[q.id]?.attempts.length ?? 0) > 0).length
+}
+
+export type UpNextMode = 'daily' | 'weak' | 'repeated'
+
+export type UpNext = {
+  mode: UpNextMode
+  heading: string
+  body: string
+  button: string
+}
+
+function formatWeeks(weeks: number[]): string {
+  if (weeks.length === 1) return String(weeks[0])
+  return `${weeks.slice(0, -1).join(', ')} and ${weeks.at(-1)}`
+}
+
+/** Decide the primary Up next panel action for a course page. */
+export function upNext(
+  questions: BankQuestion[],
+  records: Record<string, QuestionRecord | undefined>,
+  now: Date,
+): UpNext {
+  const due = dueQuestions(questions, records, now).length
+  if (due > 0) {
+    return {
+      mode: 'daily',
+      heading: `${due} ${due === 1 ? 'question is' : 'questions are'} due for review`,
+      body: 'Questions you missed come back at growing gaps. The last pass lands 2 days before your exam.',
+      button: 'Start daily review',
+    }
+  }
+  const weeks = weeksIn(questions)
+  const weak = weakWeekNumbers(questions, records, weeks)
+  if (weak.length > 0) {
+    const missed = weakWeekQuestions(questions, records, weeks).length
+    return {
+      mode: 'weak',
+      heading: `Week ${formatWeeks(weak)} ${weak.length > 1 ? 'are' : 'is'} under 60%`,
+      body: `Practise the ${missed} ${missed === 1 ? 'question' : 'questions'} you missed there. Nothing is due for review today.`,
+      button: 'Practise weak weeks',
+    }
+  }
+  return {
+    mode: 'repeated',
+    heading: 'Start with the most repeated questions',
+    body: `All ${questions.length} questions from past runs, the ones NPTEL asked most often first.`,
+    button: 'Start practising',
+  }
+}

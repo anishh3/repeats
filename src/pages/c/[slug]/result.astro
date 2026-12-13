@@ -9,15 +9,8 @@ const course = courseBySlug(slug)
 if (!course) throw new Error('missing course')
 ---
 <Base title={`Score · ${course.title} · Repeats`} boot={{ screen: 'result', courseId: course.courseId, slug }}>
-  <main id="app">
-    <div class="sheet">
-      <div class="line">
-        <div class="m"></div>
-        <div class="b">
-          <p><a href={`/c/${slug}`}>Course</a></p>
-          <h1>Mock exam result</h1>
-        </div>
-      </div>
-    </div>
+  <main id="main" class="pg narrow">
+    <h1>Mock exam result</h1>
+    <p class="credit">{course.title}</p>
   </main>
 </Base>
