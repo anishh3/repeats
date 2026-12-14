@@ -2,10 +2,14 @@
 import Base from '../layouts/Base.astro'
 ---
 <Base title="Backup · Repeats" boot={{ screen: 'backup' }}>
-  <main id="main" class="pg narrow">
-    <h1>Backup and restore</h1>
-    <div class="warn">
+  <main id="main" class="pg mid">
+    <section class="phead">
+      <h1>Backup and restore</h1>
+      <p class="lede">Move your progress to another phone or browser, or keep a copy safe.</p>
+    </section>
+    <div class="banner">
       <span>Your progress is kept only in this browser. Clearing browser data or changing phones loses it unless you save a backup.</span>
     </div>
+    <noscript><p class="banner">Backup needs JavaScript. Turn it on to save or restore your progress.</p></noscript>
   </main>
 </Base>

@@ -1,98 +1,119 @@
 ---
-const { title, boot } = Astro.props
+import { createHash } from 'node:crypto'
+import { existsSync, readFileSync } from 'node:fs'
+
+const { title, boot, description } = Astro.props
 const screen = boot?.screen || 'search'
 const courseHref = boot?.slug ? `/c/${boot.slug}` : '/'
 const modeLabel = boot?.mode === 'week' && boot?.week ? `Week ${boot.week}` : 'Practice'
+const current = screen === 'backup' ? 'backup' : screen === 'upload' ? 'upload' : 'courses'
+
+// The service worker answers /paper.css and /build/app.js from its cache before the network.
+// A content version in the address makes a new deploy fetch them fresh instead of pairing new pages with old styles.
+function version(file: string): string {
+  if (!existsSync(file)) return 'dev'
+  return createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 10)
+}
+const css = `/paper.css?v=${version('public/paper.css')}`
+const js = `/build/app.js?v=${version('public/build/app.js')}`
+const logo = 'M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6'
+const icons = {
+  courses: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z',
+  save: 'M12 4v11M7 10l5 5 5-5M5 20h14',
+  upload: 'M12 20V9M7 14l5-5 5 5M5 4h14',
+  menu: 'M4 7h16M4 12h16M4 17h16',
+  close: 'M6 6l12 12M18 6L6 18',
+}
+const navItems = [
+  { key: 'courses', href: '/', label: 'Courses', icon: icons.courses },
+  { key: 'backup', href: '/backup', label: 'Backup', icon: icons.save },
+]
+const menuItems = [...navItems, { key: 'upload', href: '/upload', label: 'Send a saved page', icon: icons.upload }]
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B0E15" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content={description || 'Practise past NPTEL weekly assignment questions and check them against NPTEL’s accepted answers, most repeated first. Free, no sign-in, works offline.'}
+    />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/paper.css" />
+    <link rel="stylesheet" href={css} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <div id="app">
-      <header class="bar">
-        {screen === 'mock' ? (
-          <>
-            <a class="gb" href={courseHref}>
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-              Course
-            </a>
-            <span class="grow" />
-            <a class="gb desk-only" href="/">All courses</a>
-            <a class="gb desk-only" href="/backup">
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-              Backup
-            </a>
-          </>
-        ) : screen === 'practice' ? (
-          <>
+      {screen === 'practice' ? (
+        <header class="bar focus">
+          <div class="in">
             <a class="gb icon" href={courseHref} aria-label="Back to the course">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.close} /></svg>
             </a>
-            <span class="ttl">{modeLabel}</span>
-            <a class="gb desk-only" href="/">All courses</a>
-            <a class="gb desk-only" href="/backup">
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-              Backup
-            </a>
-          </>
-        ) : screen === 'course' || screen === 'result' ? (
-          <>
-            <a class="brand desk-only" href="/">
-              <span class="logo">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6" /></svg>
-              </span>
+            <span class="ttl"><span>{modeLabel}</span></span>
+            <nav class="nav desk-only" aria-label="Site">
+              <a class="gb" href="/">Courses</a>
+              <a class="gb" href="/backup">Backup</a>
+            </nav>
+          </div>
+        </header>
+      ) : (
+        <header class="bar">
+          <div class="in">
+            <a class="brand" href="/" aria-label="Repeats, all courses">
+              <span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={logo} /></svg></span>
               Repeats
+              <span class="tagline wide-only">NPTEL revision</span>
             </a>
-            <a class="gb phone-only" href={screen === 'result' ? courseHref : '/'}>
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-              {screen === 'result' ? 'Course' : 'Courses'}
-            </a>
-            <span class="grow phone-only" />
-            <a class="gb desk-only" href="/">All courses</a>
-            <a class="gb" href="/backup">
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-              Backup
-            </a>
-          </>
-        ) : screen === 'backup' ? (
-          <>
-            <a class="gb" href="/">
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
-              Courses
-            </a>
-          </>
-        ) : (
-          <>
-            <a class="brand" href="/">
-              <span class="logo">
-                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6" /></svg>
-              </span>
-              Repeats
-            </a>
-            <a class="gb" href="/backup">
-              <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>
-              Backup
-            </a>
-          </>
-        )}
-      </header>
+            <nav class="nav desk-only" aria-label="Site">
+              {navItems.map((item) => (
+                <a class="gb" href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+                  <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <details class="menu phone-only">
+              <summary class="gb icon" aria-label="Menu">
+                <svg class="ic ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.menu} /></svg>
+                <svg class="ic ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.close} /></svg>
+              </summary>
+              <nav class="menu-panel" aria-label="Site">
+                {menuItems.map((item) => (
+                  <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
+                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
+                    {item.label}
+                  </a>
+                ))}
+              </nav>
+            </details>
+          </div>
+        </header>
+      )}
       <slot />
       <footer class="foot">
         <div class="in">
-          Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no sign-in, no ads.{' '}
-          <a class="lk" href="/upload">Send a saved assignment page</a>.
+          <div class="row">
+            <a class="brand" href="/">
+              <span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={logo} /></svg></span>
+              Repeats
+            </a>
+            <nav aria-label="Footer">
+              <a href="/">Courses</a>
+              <a href="/backup">Backup</a>
+              <a href="/upload">Send a saved assignment page</a>
+            </nav>
+          </div>
+          <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no sign-in, no ads.</p>
         </div>
       </footer>
     </div>
     <script id="repeats-boot" type="application/json" set:html={JSON.stringify(boot)} />
-    <script type="module" src="/build/app.js"></script>
+    <script type="module" src={js} onerror="document.documentElement.classList.add('no-app')"></script>
   </body>
 </html>
