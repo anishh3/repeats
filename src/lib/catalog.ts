@@ -25,11 +25,22 @@ export function courseBySlug(slug: string): CourseEntry | undefined {
   return loadCourses().find((course) => course.slug === slug)
 }
 
-export function weeksFor(courseId: string): number[] {
+function questionsOf(courseId: string): { runs: { week: number }[] }[] {
   const file = JSON.parse(readFileSync(`data/${courseId}.json`, 'utf8')) as {
     questions: { runs: { week: number }[] }[]
   }
-  const weeks = new Set<number>()
-  for (const question of file.questions) for (const run of question.runs) weeks.add(run.week)
-  return [...weeks].sort((a, b) => a - b)
+  return file.questions
+}
+
+export function weeksFor(courseId: string): number[] {
+  return [...weekCounts(courseId).keys()].sort((a, b) => a - b)
+}
+
+/** Questions per week, counting a question once in each week it was asked. */
+export function weekCounts(courseId: string): Map<number, number> {
+  const counts = new Map<number, number>()
+  for (const question of questionsOf(courseId)) {
+    for (const week of new Set(question.runs.map((run) => run.week))) counts.set(week, (counts.get(week) || 0) + 1)
+  }
+  return counts
 }

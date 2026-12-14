@@ -23,3 +23,7 @@ jobs:
       - run: npm install
       - name: Site unit tests
         run: npm test
+      - name: Build the site
+        run: npm run build
+      - name: Built page tests
+        run: npm run test:site

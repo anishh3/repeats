@@ -3,7 +3,10 @@ import Base from '../layouts/Base.astro'
 ---
 <Base title="Send a saved page · Repeats" boot={{ screen: 'upload' }}>
   <main id="main" class="pg narrow">
-    <h1>Send a saved assignment page</h1>
-    <p class="mu">Drop a page you saved from NPTEL after the due date. The browser reads the accepted answers and sends them to the review queue. It does not add them to the question bank.</p>
+    <section class="phead">
+      <h1>Send a saved assignment page</h1>
+      <p class="lede">Drop a page you saved from NPTEL after the due date. The browser reads the accepted answers and can send them to the review queue. It does not add them to the question bank.</p>
+    </section>
+    <noscript><p class="banner">Reading a saved page needs JavaScript. Turn it on to send one.</p></noscript>
   </main>
 </Base>

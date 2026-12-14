@@ -79,10 +79,13 @@ Repeats is the static practice site in this repository. It asks NPTEL's assignme
 npm install
 npm test
 npm run build
+npm run test:site
 npm exec astro preview
 ```
 
-A first visit loads the page, one stylesheet, one script, the typeface, the icon and one course file. Progress stays in the browser. A backup file or a QR code moves it, and a restore keeps the newer record of each question.
+`npm run test:site` reads the built `dist/` and checks that the home page lists every course as a plain link, so the list still works when the script does not.
+
+A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser. A backup file or a QR code moves it, and a restore keeps the newer record of each question.
 
 The mock's exam mark is a floor: 65% times the mock accuracy times 100, with every other exam question counted as 0, then scaled to 75. The student's own weekly assignment marks out of 25 are added. That 65% is the share of exam questions taken from assignments. It is not the 75-mark exam weight.
 
@@ -96,7 +99,7 @@ Caching in `vercel.json`:
 
 - `/data/*` (question files and pictures): one week in the browser. A new semester's file reaches a returning student within a week.
 - `/fonts/*`: one year, immutable.
-- `/build/*` and `/paper.css`: one day. Their names are not hashed, so they stay short-lived.
+- `/build/*` and `/paper.css`: one day. Pages link them with a version taken from their content (`?v=`), so after a deploy a page asks for its own stylesheet and script, and the offline copy never pairs it with older ones.
 
 Moving the same static build to Cloudflare Pages is the fallback if monthly CDN requests pass 600,000 or transfer passes 60 GB on Vercel. Measure both on the Vercel usage page first.
 

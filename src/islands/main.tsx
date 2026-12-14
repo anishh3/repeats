@@ -1,18 +1,22 @@
 import { render } from 'preact'
-import { App } from './app'
+import { App, prepare, type Boot } from './app'
 
-const boot = JSON.parse(document.getElementById('repeats-boot')?.textContent || '{"screen":"missing"}')
+const boot: Boot = JSON.parse(document.getElementById('repeats-boot')?.textContent || '{"screen":"missing"}')
 const root = document.getElementById('app')
 if (root) {
-  root.replaceChildren()
-  render(<App boot={boot} />, root)
+  // The server-drawn page stays up until progress and the course file are read, then is replaced in one step.
+  prepare(boot).then((ready) => {
+    root.replaceChildren()
+    render(<App boot={boot} ready={ready} />, root)
+  })
 }
 
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').then(async () => {
     await navigator.serviceWorker.ready
-    const urls = [location.href, '/paper.css', '/build/app.js', '/favicon.svg', '/fonts/atkinson-next.woff2']
-    if (boot.screen === 'search') urls.push('/data/index.json')
+    const stylesheet = document.querySelector('link[rel="stylesheet"]')?.getAttribute('href') || '/paper.css'
+    const script = document.querySelector('script[type="module"][src*="/build/app.js"]')?.getAttribute('src') || '/build/app.js'
+    const urls = [location.href, stylesheet, script, '/favicon.svg', '/fonts/atkinson-next.woff2', '/fonts/atkinson-mono.woff2']
     if (boot.slug && boot.courseId) {
       const cache = 'caches' in window ? await caches.open('repeats-1').catch(() => null) : null
       const cached = cache ? await cache.match(`/data/${boot.courseId}.json`) : null
