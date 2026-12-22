@@ -2,7 +2,8 @@
 -- One row per signed-in student, holding the whole progress file; a student reads and writes only their own row.
 create table if not exists public.progress (
   user_id uuid primary key references auth.users (id) on delete cascade,
-  data jsonb not null,
+  -- Real progress keeps at most 20 attempts per question and stays far below this cap; it stops one account filling the free plan.
+  data jsonb not null check (octet_length(data::text) < 2000000),
   updated_at timestamptz not null default now()
 );
 

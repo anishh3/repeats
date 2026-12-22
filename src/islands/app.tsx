@@ -93,15 +93,20 @@ const NAV: { key: NavKey; href: string; label: string; icon: IconName }[] = [
 ]
 const MENU = NAV
 
-// The phone menu is a <details>, so the server-drawn page opens it without JavaScript.
-// Here it also closes on Escape and on a tap outside it.
 // Signed out: one button. Signed in: the student's first name and Sign out. Hidden until the stored session is read.
 function AccountControl() {
   const account = useAccount()
   const sync = useSync()
+  const [problem, setProblem] = useState<string | null>(null)
   if (!accountsEnabled || account === undefined) return null
+  const run = async (action: () => Promise<string | null>) => setProblem(await action())
   if (!account) {
-    return <button class="gb acct-in" type="button" onClick={() => void signInWithGoogle()}>Sign in with Google</button>
+    return (
+      <span class="acct">
+        <button class="gb acct-in" type="button" onClick={() => void run(signInWithGoogle)}>Sign in with Google</button>
+        {problem && <small class="acct-err" role="alert">{problem}</small>}
+      </span>
+    )
   }
   return (
     <span class="acct">
@@ -109,11 +114,14 @@ function AccountControl() {
         {account.firstName}
         {sync === 'failed' && <small> · not saved online</small>}
       </span>
-      <button class="gb" type="button" onClick={() => void signOut()}>Sign out</button>
+      <button class="gb" type="button" onClick={() => void run(signOut)}>Sign out</button>
+      {problem && <small class="acct-err" role="alert">{problem}</small>}
     </span>
   )
 }
 
+// The phone menu is a <details>, so the server-drawn page opens it without JavaScript.
+// Here it also closes on Escape and on a tap outside it.
 function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildren }) {
   const menu = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
@@ -412,9 +420,23 @@ export function App(props: { boot: Boot; ready: Ready }) {
   const merged = useRef<string | null>(null)
   const wasSignedIn = useRef(false)
 
-  const sendOnline = (userId: string, file: ProgressFile) => {
+  // Take a merged file as the current progress, in the page and in this browser.
+  const adopt = async (file: ProgressFile) => {
+    latest.current = file
+    setProgress({ ...file, courses: { ...file.courses } })
+    if (props.ready.saved) await saveProgress(file)
+  }
+
+  // Every online save first merges with the online row, so answers another device saved since this
+  // page last read it are kept instead of replaced.
+  const sendOnline = (userId: string) => {
     sending.current = sending.current
-      .then(() => saveOnline(userId, file))
+      .then(async () => {
+        const online = await fetchOnline(userId)
+        const file = online ? mergeProgress(latest.current, online) : latest.current
+        if (file !== latest.current) await adopt(file)
+        await saveOnline(userId, file)
+      })
       .then(
         () => setSync('ok'),
         () => setSync('failed'),
@@ -426,7 +448,7 @@ export function App(props: { boot: Boot; ready: Ready }) {
     setProgress({ ...next, courses: { ...next.courses } })
     // A progress file that could not be read is never written back over the stored one.
     const kept = props.ready.saved ? saveProgress(next) : Promise.resolve()
-    if (account && merged.current === account.userId) sendOnline(account.userId, next)
+    if (account && merged.current === account.userId) sendOnline(account.userId)
     return kept
   }
 
@@ -456,12 +478,12 @@ export function App(props: { boot: Boot; ready: Ready }) {
         const online = await fetchOnline(account.userId)
         if (cancelled) return
         const both = online ? mergeProgress(latest.current, online) : latest.current
-        latest.current = both
-        setProgress(both)
-        if (props.ready.saved) await saveProgress(both)
+        await adopt(both)
         await saveOnline(account.userId, both)
         merged.current = account.userId
         setSync('ok')
+        // Answers given while the merge ran reached only the browser so far.
+        if (latest.current !== both) sendOnline(account.userId)
       } catch {
         setSync('failed')
       }

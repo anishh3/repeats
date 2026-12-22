@@ -1603,6 +1603,7 @@ dialog.sheet-dialog { background: var(--sf); color: var(--ink); border: var(--bw
 .gb.acct-in:hover { background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
 .menu-acct { padding: 6px; border-top: 1px solid var(--ln2); margin-top: 4px; }
 .menu-acct .acct { flex-wrap: wrap; }
-.pg.narrow h2 { margin-top: 28px; }
-.pg.narrow p, .pg.narrow li { max-width: 62ch; }
-.pg.narrow ul { padding-left: 20px; }
+.acct-err { color: var(--no); font-weight: 600; font-size: 12px; max-width: 22ch; white-space: normal; }
+.privacy h2 { margin-top: 28px; }
+.privacy p, .privacy li { max-width: 62ch; }
+.privacy ul { padding-left: 20px; }

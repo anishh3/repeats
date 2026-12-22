@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'
 const contact = import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined
 ---
 <Base title="Privacy · Repeats" boot={{ screen: 'privacy' }} description="What Repeats stores when you sign in with Google, where, and how to have it deleted.">
-  <main id="main" class="pg narrow">
+  <main id="main" class="pg narrow privacy">
     <h1>Privacy</h1>
     <p class="lede">Repeats works without an account. Signing in with Google is optional and only keeps your progress on every device you use.</p>
 
@@ -11,24 +11,20 @@ const contact = import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined
     <p>Your progress (the questions you answered, your exam dates and your place in Quick recall) stays in this browser only. Nothing about it is sent anywhere.</p>
 
     <h2>If you sign in with Google</h2>
-    <p>Repeats stores your email address, your name and your progress:</p>
-    <ul>
-      <li>your email address and your name, as Google gives them to the sign-in service, so you can sign in again;</li>
-      <li>your progress: for each question you answered, when and whether you got it right, plus your exam dates.</li>
-    </ul>
-    <p>The progress is saved after each answer and each exam-date change, and is merged with what this browser already held when you sign in. Only you can read or change your own progress; the database refuses everyone else.</p>
+    <p>Repeats stores your progress: for each question you answered, when and whether you got it right, plus your exam dates. Alongside it, the sign-in service keeps what Google shares when you sign in: your email address, your name, your Google account id and your profile picture link. It also records when you signed in and the IP address you signed in from.</p>
+    <p>Progress is saved after each answer and each exam-date change, and is merged with what this browser already held when you sign in.</p>
 
     <h2>Where it is stored</h2>
-    <p>Sign-in and progress are held by Supabase, a hosted database service, in a project used only by Repeats. Repeats has no ads and no analytics, and does not share your data with anyone else.</p>
+    <p>Sign-in and progress are held by Supabase, a hosted database service, in a project used only by Repeats and kept in one cloud region. Signed-in students can read and change only their own progress, but the person who runs Repeats can read every row in the Supabase dashboard. Repeats has no ads and no analytics, and does not share your data with anyone else.</p>
 
     <h2>Signing out</h2>
     <p>Signing out removes this browser's copy of your progress once it is saved online, so the next person on a shared computer starts empty. Signing back in brings it back.</p>
 
     <h2>Having your data deleted</h2>
     {contact ? (
-      <p>Write to <a href={`mailto:${contact}`}>{contact}</a> from the Google address you signed in with and ask for deletion. Your email, name and progress are removed from the database.</p>
+      <p>Write to <a href={`mailto:${contact}`}>{contact}</a> from the Google address you signed in with and ask for deletion. Your account and progress are removed from the database.</p>
     ) : (
-      <p>Ask for deletion using the “Report a mistake” form on any question, saying you want your account data removed. Do not put private details in the form. Your email, name and progress are then removed from the database.</p>
+      <p>Ask for deletion using the “Report a mistake” form on any question, saying you want your account data removed. Do not put private details in the form. Your account and progress are then removed from the database.</p>
     )}
     <p>You can also remove Repeats' access in your Google account settings under third-party sign-in.</p>
   </main>

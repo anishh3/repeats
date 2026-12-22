@@ -2,18 +2,18 @@ import { createClient, type SupabaseClient, type User } from '@supabase/supabase
 import { useEffect, useState } from 'preact/hooks'
 import type { ProgressFile } from './progress'
 
-// Replaced at build time from PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY (see scripts/app-options.mjs).
-// Only the public anon key is bundled; row-level security in schema/supabase.sql is what protects the data.
+// Replaced at build time from PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_PUBLISHABLE_KEY (see scripts/app-options.mjs).
+// Only the public publishable key is bundled; row-level security in schema/supabase.sql is what protects the data.
 declare const __SUPABASE_URL__: string
-declare const __SUPABASE_ANON_KEY__: string
+declare const __SUPABASE_KEY__: string
 
 export type Account = { userId: string; firstName: string }
 
-export const accountsEnabled = Boolean(__SUPABASE_URL__ && __SUPABASE_ANON_KEY__)
+export const accountsEnabled = Boolean(__SUPABASE_URL__ && __SUPABASE_KEY__)
 
 let client: SupabaseClient | null = null
 function supabase(): SupabaseClient {
-  client ??= createClient(__SUPABASE_URL__, __SUPABASE_ANON_KEY__, { auth: { flowType: 'pkce' } })
+  client ??= createClient(__SUPABASE_URL__, __SUPABASE_KEY__, { auth: { flowType: 'pkce' } })
   return client
 }
 
@@ -41,9 +41,8 @@ let started = false
 export function startAccounts() {
   if (!accountsEnabled || started) return
   started = true
-  const auth = supabase().auth
-  auth.getSession().then(({ data }) => publish(toAccount(data.session?.user)))
-  auth.onAuthStateChange((_event, session) => {
+  // The first event is INITIAL_SESSION, which carries the stored session (or none).
+  supabase().auth.onAuthStateChange((_event, session) => {
     const next = toAccount(session?.user)
     if (next?.userId !== current?.userId || !known) publish(next)
   })
@@ -86,12 +85,23 @@ export function useSync(): SyncState {
   return state
 }
 
-export async function signInWithGoogle(): Promise<void> {
-  await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } })
+// Both return a short message when Supabase or the network refuses, and null when they worked.
+export async function signInWithGoogle(): Promise<string | null> {
+  try {
+    const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } })
+    return error ? 'Sign-in did not start. Try again.' : null
+  } catch {
+    return 'Sign-in did not start. Check your connection and try again.'
+  }
 }
 
-export async function signOut(): Promise<void> {
-  await supabase().auth.signOut()
+export async function signOut(): Promise<string | null> {
+  try {
+    const { error } = await supabase().auth.signOut()
+    return error ? 'Sign-out did not finish. Try again.' : null
+  } catch {
+    return 'Sign-out did not finish. Check your connection and try again.'
+  }
 }
 
 export async function fetchOnline(userId: string): Promise<ProgressFile | null> {
