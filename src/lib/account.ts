@@ -104,16 +104,30 @@ export async function signOut(): Promise<string | null> {
   }
 }
 
-export async function fetchOnline(userId: string): Promise<ProgressFile | null> {
-  const { data, error } = await supabase().from('progress').select('data').eq('user_id', userId).maybeSingle()
+// Times are compared as milliseconds because Postgres writes timestamps in its own text format.
+const asTime = (stamp: string) => new Date(stamp).getTime()
+
+export async function fetchOnline(userId: string): Promise<{ file: ProgressFile | null; stamp: number } | null> {
+  const { data, error } = await supabase().from('progress').select('data, updated_at').eq('user_id', userId).maybeSingle()
   if (error) throw error
-  const file = data?.data as ProgressFile | undefined
-  return file?.app === 'repeats' && file.version === 1 ? file : null
+  if (!data) return null
+  const file = data.data as ProgressFile | undefined
+  return { file: file?.app === 'repeats' && file.version === 1 ? file : null, stamp: asTime(data.updated_at) }
 }
 
-export async function saveOnline(userId: string, file: ProgressFile): Promise<void> {
-  const { error } = await supabase()
+// A few bytes instead of the whole row: lets a save learn whether another device wrote since this page last looked.
+export async function fetchStamp(userId: string): Promise<number | null> {
+  const { data, error } = await supabase().from('progress').select('updated_at').eq('user_id', userId).maybeSingle()
+  if (error) throw error
+  return data ? asTime(data.updated_at) : null
+}
+
+export async function saveOnline(userId: string, file: ProgressFile): Promise<number> {
+  const { data, error } = await supabase()
     .from('progress')
     .upsert({ user_id: userId, data: file, updated_at: new Date().toISOString() })
+    .select('updated_at')
+    .single()
   if (error) throw error
+  return asTime(data.updated_at)
 }

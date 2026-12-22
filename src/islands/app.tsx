@@ -5,6 +5,7 @@ import { mergeProgress } from '../lib/backup'
 import {
   accountsEnabled,
   fetchOnline,
+  fetchStamp,
   lastSaveSucceeded,
   saveOnline,
   setSync,
@@ -419,6 +420,8 @@ export function App(props: { boot: Boot; ready: Ready }) {
   // browser that has not yet seen a student's online progress never overwrites it.
   const merged = useRef<string | null>(null)
   const wasSignedIn = useRef(false)
+  // The online row's updated_at as this page last read or wrote it.
+  const seen = useRef<number | null>(null)
 
   // Take a merged file as the current progress, in the page and in this browser.
   const adopt = async (file: ProgressFile) => {
@@ -432,10 +435,15 @@ export function App(props: { boot: Boot; ready: Ready }) {
   const sendOnline = (userId: string) => {
     sending.current = sending.current
       .then(async () => {
-        const online = await fetchOnline(userId)
-        const file = online ? mergeProgress(latest.current, online) : latest.current
-        if (file !== latest.current) await adopt(file)
-        await saveOnline(userId, file)
+        let file = latest.current
+        if ((await fetchStamp(userId)) !== seen.current) {
+          const online = await fetchOnline(userId)
+          if (online?.file) {
+            file = mergeProgress(latest.current, online.file)
+            await adopt(file)
+          }
+        }
+        seen.current = await saveOnline(userId, file)
       })
       .then(
         () => setSync('ok'),
@@ -477,9 +485,9 @@ export function App(props: { boot: Boot; ready: Ready }) {
       try {
         const online = await fetchOnline(account.userId)
         if (cancelled) return
-        const both = online ? mergeProgress(latest.current, online) : latest.current
+        const both = online?.file ? mergeProgress(latest.current, online.file) : latest.current
         await adopt(both)
-        await saveOnline(account.userId, both)
+        seen.current = await saveOnline(account.userId, both)
         merged.current = account.userId
         setSync('ok')
         // Answers given while the merge ran reached only the browser so far.
