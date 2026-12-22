@@ -1,72 +1,40 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { byRepeats, repeatedAtLeast, upNext, type BankQuestion, type QuestionRecord } from './modes.ts'
+import { dueQuestions, weekQuestions, type BankQuestion, type QuestionRecord } from './modes.ts'
 
-// Intent: the approved revision-site spec and REPE-3 Up next rule. Most-repeated mode serves questions
-// seen in 3 or more runs first; Up next picks daily review when due, else weak weeks, else most repeated,
-// and never shows 0 due.
+// Intent: the captain kept "Continue revising" with how many are due, and week practice. A question is due
+// once its review time has passed; a week holds every question asked in that week.
 
-function question(id: string, runs: number, week = 1): BankQuestion {
+function question(id: string, week: number): BankQuestion {
   return {
     id,
     type: 'single',
     stem: id,
     options: [{ id: 'a', text: 'a' }],
     accepted: ['a'],
-    runs: Array.from({ length: runs }, (_, i) => ({ run: `run-${i + 1}`, week, number: i + 1 })),
+    runs: [{ run: 'noc20-cs35', week, number: 1 }],
     sourceUrl: 'https://archive.nptel.ac.in/example.pdf',
     images: [],
     credit: 'NPTEL',
   }
 }
 
-function record(correct: boolean, due?: string): QuestionRecord {
-  return {
-    updatedAt: '2026-12-13T00:00:00.000Z',
-    missed: correct ? 0 : 1,
-    attempts: [{ at: '2026-12-13T00:00:00.000Z', correct, mode: 'week' }],
-    fsrs: due ? { due } : null,
-  }
+function record(due: string | null): QuestionRecord {
+  return { updatedAt: '2026-12-13T00:00:00.000Z', missed: 0, attempts: [], fsrs: due ? { due } : null }
 }
 
-test('most repeated puts three runs before two before one', () => {
-  const questions = [question('once', 1), question('thrice', 3), question('twice', 2)]
-  assert.deepEqual(byRepeats(questions).map((q) => q.id), ['thrice', 'twice', 'once'])
-  assert.deepEqual(repeatedAtLeast(questions, 3).map((q) => q.id), ['thrice'])
-  assert.equal(repeatedAtLeast(questions, 2).length, 2)
-})
-
-test('upNext picks daily review when questions are due', () => {
+test('a question is due once its review time has passed', () => {
   const now = new Date('2026-12-13T12:00:00.000Z')
-  const questions = [question('q1', 1, 1), question('q2', 1, 1)]
-  const records = { q1: record(false, '2026-12-13T10:00:00.000Z') }
-  const next = upNext(questions, records, now)
-  assert.equal(next.mode, 'daily')
-  assert.equal(next.button, 'Start daily review')
-  assert.match(next.heading, /^1 question is due/)
-})
-
-test('upNext suggests weak weeks when nothing is due and a week is under 60%', () => {
-  const now = new Date('2026-12-13T12:00:00.000Z')
-  const questions = [question('q1', 1, 1), question('q2', 1, 1), question('q3', 1, 3)]
+  const questions = [question('q1', 1), question('q2', 1), question('q3', 2), question('q4', 2)]
   const records = {
-    q1: record(false, '2026-12-20T10:00:00.000Z'),
-    q2: record(false, '2026-12-20T10:00:00.000Z'),
-    q3: record(false, '2026-12-20T10:00:00.000Z'),
+    q1: record('2026-12-13T10:00:00.000Z'),
+    q2: record('2026-12-14T10:00:00.000Z'),
+    q3: record(null),
   }
-  const next = upNext(questions, records, now)
-  assert.equal(next.mode, 'weak')
-  assert.equal(next.button, 'Practise weak weeks')
-  assert.equal(next.heading, 'Week 1 and 3 are under 60%')
-  assert.match(next.body, /3 questions you missed/)
+  assert.deepEqual(dueQuestions(questions, records, now).map((q) => q.id), ['q1'])
 })
 
-test('upNext suggests most repeated when nothing is due and no week is weak', () => {
-  const now = new Date('2026-12-13T12:00:00.000Z')
-  const questions = [question('q1', 1, 1), question('q2', 1, 2)]
-  const next = upNext(questions, {}, now)
-  assert.equal(next.mode, 'repeated')
-  assert.equal(next.button, 'Start practising')
-  assert.equal(next.heading, 'Start with the most repeated questions')
-  assert.doesNotMatch(next.heading + next.body, /0 due/i)
+test('a week holds the questions asked in it', () => {
+  const questions = [question('q1', 1), question('q2', 2), question('q3', 2)]
+  assert.deepEqual(weekQuestions(questions, 2).map((q) => q.id), ['q2', 'q3'])
 })

@@ -79,17 +79,14 @@ Repeats is the static practice site in this repository. It asks NPTEL's assignme
 npm install
 npm test
 npm run build
-npm run test:site
 npm exec astro preview
 ```
 
-`npm run test:site` reads the built `dist/` and checks that the home page lists every course as a plain link, so the list still works when the script does not.
+A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser.
 
-A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser. A backup file or a QR code moves it, and a restore keeps the newer record of each question.
+`public/sw.js` only unregisters the offline worker that earlier versions installed and clears its cache.
 
-The mock's exam mark is a floor: 65% times the mock accuracy times 100, with every other exam question counted as 0, then scaled to 75. The student's own weekly assignment marks out of 25 are added. That 65% is the share of exam questions taken from assignments. It is not the 75-mark exam weight.
-
-`api/report.js` and `api/upload.js` open a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the forms say the queue is not set up, and they never write `data/`.
+`api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says the queue is not set up, and it never writes `data/`.
 
 ## Deploy on Vercel
 
@@ -99,13 +96,13 @@ Caching in `vercel.json`:
 
 - `/data/*` (question files and pictures): one week in the browser. A new semester's file reaches a returning student within a week.
 - `/fonts/*`: one year, immutable.
-- `/build/*` and `/paper.css`: one day. Pages link them with a version taken from their content (`?v=`), so after a deploy a page asks for its own stylesheet and script, and the offline copy never pairs it with older ones.
+- `/build/*` and `/paper.css`: one day. Pages link them with a version taken from their content (`?v=`), so after a deploy a page asks for its own stylesheet and script.
 
 Moving the same static build to Cloudflare Pages is the fallback if monthly CDN requests pass 600,000 or transfer passes 60 GB on Vercel. Measure both on the Vercel usage page first.
 
 1. In Cloudflare Pages, connect this repository and set the build command to `npm run build`, the output directory to `dist`, and the Node version to 22.
 2. Re-express the four rules in `vercel.json` as a `_headers` file in `public/`, with the same paths and `Cache-Control` values.
-3. The two forms in `api/` are Vercel functions. Port `api/report.js` and `api/upload.js` to Cloudflare Pages Functions in `functions/` before the forms work there. The practice, mock and backup pages do not depend on them.
+3. The report form in `api/` is a Vercel function. Port `api/report.js` to a Cloudflare Pages Function in `functions/` before the form works there. Practice does not depend on it.
 
 ## Licence
 

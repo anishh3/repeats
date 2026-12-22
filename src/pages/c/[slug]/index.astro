@@ -1,14 +1,12 @@
 ---
 import Base from '../../../layouts/Base.astro'
-import { courseBySlug, loadCourses, weeksFor, weekCounts } from '../../../lib/catalog'
+import { courseBySlug, loadCourses } from '../../../lib/catalog'
 export function getStaticPaths() {
   return loadCourses().map((course) => ({ params: { slug: course.slug } }))
 }
 const { slug } = Astro.params
 const course = courseBySlug(slug)
 if (!course) throw new Error('missing course')
-const weeks = weeksFor(course.courseId)
-const counts = weekCounts(course.courseId)
 const back = 'M15 5l-7 7 7 7'
 const user = 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0'
 const building = 'M4 20V6l8-3 8 3v14M3 20h18M10 20v-4h4v4M8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01'
@@ -26,24 +24,6 @@ const building = 'M4 20V6l8-3 8 3v14M3 20h18M10 20v-4h4v4M8 9h.01M12 9h.01M16 9h
         <span class="code">{course.runs.join(', ')} · ID {course.courseId}</span>
       </div>
     </section>
-    <section aria-labelledby="weeks-h">
-      <div class="hd">
-        <h2 id="weeks-h">Weeks</h2>
-        <span class="aside">Pick a week to practise it</span>
-      </div>
-      <ul class="weeks">
-        {weeks.map((week) => (
-          <li>
-            <a class="wk none" href={`/c/${slug}/w/${week}`}>
-              <span class="l">Week {week}</span>
-              <span class="p">–</span>
-              <span class="n">{counts.get(week)} questions</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-    <noscript><p class="banner">Practice and saved progress need JavaScript. Turn it on to use them.</p></noscript>
     <p class="license">
       {course.verification === 'hand-checked' ? 'Accepted answers were also checked by a person.' : 'Accepted answers were read from NPTEL’s assignment pages.'}{' '}
       Questions are NPTEL's, shared under CC BY-NC-SA 4.0.
