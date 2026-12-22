@@ -23,7 +23,7 @@ if ('serviceWorker' in navigator) {
       const course = cached
         ? await cached.json()
         : await fetch(`/data/${boot.courseId}.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-      const pages = [`/c/${boot.slug}/practice`, `/c/${boot.slug}/mock`, `/c/${boot.slug}/result`]
+      const pages = [`/c/${boot.slug}/practice`]
       const weeks = new Set<number>()
       for (const question of course?.questions || []) for (const run of question.runs || []) if (run.week) weeks.add(run.week)
       for (const week of weeks) pages.push(`/c/${boot.slug}/w/${week}`)
