@@ -1346,3 +1346,5 @@ dialog.sheet-dialog::backdrop {
   @keyframes spin { to { transform: rotate(360deg); } }
   @keyframes pulse { 50% { opacity: 0.55; } }
 }
+.score .missed { margin: 14px 0 0; padding-left: 18px; font-size: 14px; text-align: left; }
+.score .missed li { margin-top: 6px; }

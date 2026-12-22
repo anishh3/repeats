@@ -848,7 +848,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   useEffect(() => {
     if (!course || queue) return
     // Taken once. Rebuilding after an answer drops that question and shows the next one as already checked.
-    setQueue(queueFor(course, mode, week))
+    setQueue(queueFor(course, mode, week, props.progress))
   }, [course])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -922,6 +922,15 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   if (index >= queue.length) {
     keys.current = () => {}
     const right = queue.filter((q) => results[q.id]).length
+    const missed = queue.filter((q) => results[q.id] === false)
+    const restart = (next: BankQuestion[]) => {
+      setQueue(next)
+      setIndex(0)
+      setPicked([])
+      setChecked(false)
+      setShow(false)
+      setResults({})
+    }
     return (
       <>
         {closeBar()}
@@ -933,23 +942,29 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               <span>of {queue.length} right</span>
             </div>
             <span class="meter" aria-hidden="true"><i style={`width:${Math.round((right / queue.length) * 100)}%`} /></span>
+            {missed.length > 0 && (
+              <ul class="missed" data-missed>
+                {missed.map((q) => (
+                  <li key={q.id}>{fromMarkdown(q.stem)}</li>
+                ))}
+              </ul>
+            )}
           </section>
         </main>
         <div class="dock">
           <div class="in">
             <div class="row2">
+              {missed.length > 0 && (
+                <button class="btn btn-s" type="button" data-action="retry-missed" onClick={() => restart(missed)}>
+                  Retry the {missed.length} missed
+                </button>
+              )}
               <button
                 class="btn btn-s"
                 type="button"
-                onClick={() => {
-                  setIndex(0)
-                  setPicked([])
-                  setChecked(false)
-                  setShow(false)
-                  setResults({})
-                }}
+                onClick={() => restart(mode === 'recall' ? queueFor(course, mode, week, props.progress) : queue)}
               >
-                Practise again
+                {mode === 'recall' ? 'Next 10 questions' : 'Practise again'}
               </button>
               <a class="btn btn-p" href={courseHref}>Back to the course</a>
             </div>
@@ -1160,9 +1175,16 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   }
 }
 
-function queueFor(course: CourseFile, mode: string, week: number | undefined): BankQuestion[] {
+const RECALL_SET = 10
+
+function queueFor(course: CourseFile, mode: string, week: number | undefined, progress: ProgressFile): BankQuestion[] {
   if (mode === 'week' && week) return weekQuestions(course.questions, week)
-  if (mode === 'recall') return course.questions.slice()
+  if (mode === 'recall') {
+    // Progress is the bookmark: questions already answered in recall are skipped, and a finished pass starts over.
+    const records = progress.courses[course.courseId]?.questions || {}
+    const fresh = course.questions.filter((q) => !records[q.id]?.attempts.some((a) => a.mode === 'recall'))
+    return (fresh.length ? fresh : course.questions).slice(0, RECALL_SET)
+  }
   return []
 }
 
