@@ -1,4 +1,4 @@
-const LIMIT = { courseId: 80, questionId: 80, note: 2000, sourceUrl: 300, pageTitle: 120, stem: 500, accepted: 300 }
+const LIMIT = { courseId: 80, questionId: 80, note: 2000, sourceUrl: 300 }
 
 export function plain(value, max) {
   return String(value ?? '').replaceAll('@', '(at)').slice(0, max)
@@ -39,28 +39,6 @@ export function mistakeIssue(input) {
       '',
       'Note:',
       plain(input.note, LIMIT.note).trim() || '(no note)',
-    ].join('\n'),
-  }
-}
-
-export function uploadIssue(input) {
-  const courseId = plain(input.courseId, LIMIT.courseId)
-  const questions = (input.questions || []).slice(0, 40).map((q) => ({
-    stem: plain(q.stem, LIMIT.stem),
-    acceptedText: plain(q.acceptedText, LIMIT.accepted),
-  }))
-  const lines = questions.map((q, i) => `${i + 1}. ${q.acceptedText}\n   ${q.stem}`)
-  return {
-    title: `Saved assignment page: ${courseId || 'unknown course'}`,
-    labels: ['review'],
-    body: [
-      'A student sent a saved assignment page for the review queue. This does not write the question bank.',
-      '',
-      `Course: ${courseId || 'unknown'}`,
-      `Page: ${plain(input.pageTitle, LIMIT.pageTitle) || 'untitled'}`,
-      `Questions read: ${(input.questions || []).length}`,
-      '',
-      ...lines,
     ].join('\n'),
   }
 }

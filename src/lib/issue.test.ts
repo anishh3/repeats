@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { guardRequest, mistakeIssue, postIssue, uploadIssue } from '../../api/issue.js'
+import { guardRequest, mistakeIssue, postIssue } from '../../api/issue.js'
 
-// Intent: the approved revision-site spec. A mistake report and a saved page become an issue
+// Intent: the approved revision-site spec. A mistake report becomes an issue
 // payload and do not write the question bank. Without a token, nothing is sent.
 
 test('a mistake report names the question and does not write the bank', async () => {
@@ -34,15 +34,4 @@ test('a mistake report names the question and does not write the bank', async ()
   const foreign = guardRequest({ headers: { origin: 'https://evil.example', host: 'repeats.example' } })
   assert.equal(foreign.status, 403)
   assert.equal(guardRequest({ headers: { origin: 'https://repeats.example', host: 'repeats.example' } }), null)
-})
-
-test('an upload issue lists the accepted text and is not a bank write', () => {
-  const issue = uploadIssue({
-    courseId: '106106182',
-    pageTitle: 'Week 2',
-    questions: [{ stem: 'With what extension are the python files saved?', acceptedText: '.py' }],
-  })
-  assert.match(issue.title, /Saved assignment page: 106106182/)
-  assert.match(issue.body, /\.py/)
-  assert.match(issue.body, /does not write the question bank/)
 })

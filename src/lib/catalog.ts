@@ -9,7 +9,6 @@ export type CourseEntry = {
   discipline: string
   file: string
   questionCount: number
-  repeatedQuestionCount: number
   runs: string[]
   verification: string
   slug: string

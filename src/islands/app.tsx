@@ -1,32 +1,14 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks'
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { get, set } from 'idb-keyval'
-import { decodeQrChunks, emptyProgress, encodeQrChunks, mergeProgress, packBackup, unpackBackup, type ProgressFile } from '../lib/backup'
+import { emptyProgress, type ProgressFile } from '../lib/progress'
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
-import { shuffle, hashSeed } from '../lib/shuffle'
-import {
-  byRepeats,
-  dueQuestions,
-  repeatedAtLeast,
-  runCount,
-  sprintQueue,
-  upNext,
-  weakWeekNumbers,
-  weakWeekQuestions,
-  weekAccuracy,
-  weekQuestions,
-  weekTriedCount,
-  weeksIn,
-  type BankQuestion,
-  type QuestionRecord,
-} from '../lib/modes'
-import { parseSavedAssignmentHtml, parseSavedAssignmentText } from '../lib/parse-upload'
+import { dueQuestions, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
 import { fromMarkdown } from '../lib/markdown'
 import { highlightParts, searchCourses } from '../lib/search'
 
 const KEY = 'repeats-progress'
-const SHARE = 0.65
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 type IndexCourse = {
@@ -37,7 +19,6 @@ type IndexCourse = {
   discipline?: string
   runs: string[]
   questionCount: number
-  repeatedQuestionCount?: number
   verification?: string
   slug?: string
 }
@@ -55,30 +36,20 @@ export type Ready = { progress: ProgressFile; saved: boolean; course: CourseFile
 const ICON_PATHS = {
   back: 'M15 5l-7 7 7 7',
   close: 'M6 6l12 12M18 6L6 18',
-  save: 'M12 4v11M7 10l5 5 5-5M5 20h14',
-  upload: 'M12 20V9M7 14l5-5 5 5M5 4h14',
   courses: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z',
   menu: 'M4 7h16M4 12h16M4 17h16',
   arrow: 'M5 12h14M13 6l6 6-6 6',
   edit: 'M4 20l1.2-4.4L16 4.8a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z',
   search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.5 16.5L21 21',
-  daily: 'M20 11a8 8 0 0 0-14.5-4.5L4 8M4 3.5V8h4.5M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20.5V16h-4.5',
   repeated: 'M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7',
-  weak: 'M4 20h16M7 16v-5M12 16V6M17 16v-2',
   recall: 'M4 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 2.8h10a2 2 0 0 1 2 2V17',
-  sprint: 'M13 2.5L5 13.5h6l-1 8 8-11h-6z',
   check: 'M5 12.5l4.5 4.5L19 7',
-  chev: 'M9 5l7 7-7 7',
-  grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',
   warn: 'M12 3l9.5 17h-19zM12 10v4.5M12 17.5v.01',
   flag: 'M6 21V4h11l-2 4 2 4H6',
-  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2z',
-  file: 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5',
   user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0',
   building: 'M4 20V6l8-3 8 3v14M3 20h18M10 20v-4h4v4M8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01',
   retry: 'M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5',
   link: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
-  info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01',
 } as const
 
 type IconName = keyof typeof ICON_PATHS
@@ -102,13 +73,12 @@ function Logo() {
   )
 }
 
-type NavKey = 'courses' | 'backup' | 'upload' | ''
+type NavKey = 'courses' | ''
 
 const NAV: { key: NavKey; href: string; label: string; icon: IconName }[] = [
   { key: 'courses', href: '/', label: 'Courses', icon: 'courses' },
-  { key: 'backup', href: '/backup', label: 'Backup', icon: 'save' },
 ]
-const MENU = [...NAV, { key: 'upload' as NavKey, href: '/upload', label: 'Send a saved page', icon: 'upload' as IconName }]
+const MENU = NAV
 
 // The phone menu is a <details>, so the server-drawn page opens it without JavaScript.
 // Here it also closes on Escape and on a tap outside it.
@@ -185,7 +155,6 @@ function FocusHeader(props: { closeHref: string; closeLabel: string; title: stri
         {props.links !== false && (
           <nav class="nav desk-only" aria-label="Site">
             <a class="gb" href="/">Courses</a>
-            <a class="gb" href="/backup">Backup</a>
           </nav>
         )}
       </div>
@@ -204,8 +173,6 @@ function Footer() {
           </a>
           <nav aria-label="Footer">
             <a href="/">Courses</a>
-            <a href="/backup">Backup</a>
-            <a href="/upload">Send a saved assignment page</a>
           </nav>
         </div>
         <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no sign-in, no ads.</p>
@@ -225,20 +192,6 @@ function Crumb(props: { href: string; label: string }) {
   )
 }
 
-let progressSaved = true
-
-function SaveNotice() {
-  if (progressSaved) return null
-  return (
-    <div class="banner bad" role="status" data-unsaved>
-      <Icon name="warn" />
-      <span>
-        This browser did not let Repeats read or save your progress, so answers from this visit are not kept. Private browsing windows often block it.
-      </span>
-    </div>
-  )
-}
-
 function Loading(props: { label: string; lines?: number }) {
   return (
     <div class="loading" aria-busy="true">
@@ -253,7 +206,7 @@ function Loading(props: { label: string; lines?: number }) {
   )
 }
 
-function Failed(props: { title: string; body: string; onRetry?: () => void; backHref: string; backLabel: string }) {
+function Failed(props: { title: string; body: string; onRetry?: () => void; backHref?: string; backLabel?: string }) {
   return (
     <div class="empty-s err-s" role="alert">
       <span class="em-ic"><Icon name="warn" /></span>
@@ -266,7 +219,7 @@ function Failed(props: { title: string; body: string; onRetry?: () => void; back
             Try again
           </button>
         )}
-        <a class={props.onRetry ? 'btn btn-s' : 'btn btn-p'} href={props.backHref}>{props.backLabel}</a>
+        {props.backHref && <a class={props.onRetry ? 'btn btn-s' : 'btn btn-p'} href={props.backHref}>{props.backLabel}</a>}
       </div>
     </div>
   )
@@ -308,13 +261,6 @@ function BottomSheet(props: { label: string; onClose: () => void; children: prea
       {props.children}
     </dialog>
   )
-}
-
-function localDay(iso: string): string {
-  const date = new Date(iso)
-  const month = String(date.getMonth() + 1).padStart(2, '0')
-  const day = String(date.getDate()).padStart(2, '0')
-  return `${date.getFullYear()}-${month}-${day}`
 }
 
 async function loadProgress(): Promise<ProgressFile> {
@@ -381,13 +327,9 @@ function ensure(file: ProgressFile, courseId: string) {
   if (!file.courses[courseId]) {
     file.courses[courseId] = {
       examDate: null,
-      assignmentMarks: null,
       dateUpdatedAt: null,
-      marksUpdatedAt: null,
       openedAt: null,
       questions: {},
-      lastMock: null,
-      lastMockAt: null,
     }
   }
   return file.courses[courseId]
@@ -425,33 +367,8 @@ function isControl(target: EventTarget | null): boolean {
   return Boolean(el?.closest?.('button:not([disabled]), a[href], summary, input, textarea, select'))
 }
 
-function RepeatBadge(props: { n: number }) {
-  const shown = Math.min(props.n, 5)
-  const w = shown >= 5 ? 22 : shown * 5 + 1
-  const parts: string[] = []
-  for (let k = 0; k < shown; k++) {
-    parts.push(k === 4 ? 'M1 12L21 3' : `M${3 + k * 5} 2v11`)
-  }
-  return (
-    <span class={props.n >= 3 ? 'rep hot' : 'rep'} data-tally={props.n} title={`Asked in ${props.n} ${props.n === 1 ? 'run' : 'runs'}`}>
-      <svg viewBox={`0 0 ${w} 15`} style={`width:${w}px`} aria-hidden="true">
-        <path d={parts.join('')} />
-      </svg>
-      Asked in {props.n} {props.n === 1 ? 'run' : 'runs'}
-    </span>
-  )
-}
-
-function weekBandClass(accuracy: number): string {
-  if (accuracy < 0.6) return 'b0'
-  if (accuracy < 0.75) return 'b1'
-  if (accuracy < 0.9) return 'b2'
-  return 'b3'
-}
-
 export function App(props: { boot: Boot; ready: Ready }) {
   const [progress, setProgress] = useState<ProgressFile>(props.ready.progress)
-  progressSaved = props.ready.saved
   const update = (next: ProgressFile) => {
     setProgress({ ...next, courses: { ...next.courses } })
     // A progress file that could not be read is never written back over the stored one.
@@ -461,8 +378,6 @@ export function App(props: { boot: Boot; ready: Ready }) {
   if (screen === 'search') return <Search boot={props.boot} progress={progress} />
   if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
   if (screen === 'practice') return <Practice boot={props.boot} ready={props.ready} progress={progress} update={update} />
-  if (screen === 'backup') return <Backup progress={progress} update={update} />
-  if (screen === 'upload') return <Upload />
   return <Missing />
 }
 
@@ -573,12 +488,11 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
     <>
       <SiteHeader current="courses" />
       <main id="main" class="pg home" data-ready="search">
-        <SaveNotice />
         <section class="hero">
-          <p class="eyebrow"><i aria-hidden="true" />Free · No sign-in · Works offline</p>
+          <p class="eyebrow"><i aria-hidden="true" />Free · No sign-in</p>
           <h1>Revise the questions NPTEL asks again.</h1>
           <p class="lede">
-            Practise questions from past NPTEL weekly assignments and check each answer against NPTEL's accepted answer. The questions asked most often come first.
+            Practise questions from past NPTEL weekly assignments and check each answer against NPTEL's accepted answer.
           </p>
           <form
             class={query ? 'srch has-q' : 'srch'}
@@ -626,7 +540,6 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
           <ul class="facts">
             <li><b>{total}</b> courses</li>
             <li><b>{questions}</b> questions with accepted answers</li>
-            <li>Most repeated first</li>
           </ul>
         </section>
 
@@ -675,13 +588,11 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
           {loadError && (
             <Failed
               title="The course list could not be loaded"
-              body="Check your connection and try again. Courses you opened before still work offline."
+              body="Check your connection and try again."
               onRetry={() => {
                 setLoadError(false)
                 setAttempt(attempt + 1)
               }}
-              backHref="/backup"
-              backLabel="Backup"
             />
           )}
           {courses === null && !loadError && (
@@ -704,12 +615,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
                   <Icon name="close" small />
                   Clear search
                 </button>
-                <a class="btn btn-g" href={`/upload?q=${encodeURIComponent(q)}`}>
-                  <Icon name="upload" small />
-                  Send a saved page
-                </a>
               </div>
-              <p class="s13">Saved an assignment page from NPTEL after its due date? Send it, and the course can be added after review.</p>
             </div>
           )}
           {rest.length > 0 && (
@@ -766,7 +672,7 @@ function runCodes(course: CourseFile): string[] {
 
 function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; update: (p: ProgressFile) => void }) {
   const { course, failed, retry } = useCourse(props.boot.courseId || '', props.ready)
-  const [sheet, setSheet] = useState<'exam' | 'marks' | null>(null)
+  const [sheet, setSheet] = useState(false)
   useEffect(() => {
     if (!course) return
     const next = props.progress
@@ -783,8 +689,8 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
         <main id="main" class="pg narrow" data-ready="course-missing">
           <Crumb href="/" label="All courses" />
           <Failed
-            title="This course is not saved on this device yet"
-            body="Open it once while you are online and it stays available offline after that."
+            title="The course could not be loaded"
+            body="Check your connection and try again."
             onRetry={retry}
             backHref="/"
             backLabel="All courses"
@@ -809,11 +715,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
   const row = props.progress.courses[course.courseId]
   const records = row?.questions || {}
   const weeks = weeksIn(course.questions)
-  const due = dueQuestions(course.questions, records, new Date()).length
-  const weak = weakWeekNumbers(course.questions, records, weeks)
-  const sprint = sprintQueue(course.questions, records).length
   const slug = props.boot.slug
-  const nx = upNext(course.questions, records, new Date())
   const examDays = row?.examDate ? daysUntil(row.examDate) : null
   const codes = runCodes(course)
 
@@ -821,7 +723,6 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
     <>
       <SiteHeader />
       <main id="main" class="pg" data-ready="course">
-        <SaveNotice />
         <section class="phead">
           <Crumb href="/" label="All courses" />
           <h1>{course.title}</h1>
@@ -832,17 +733,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
           </div>
         </section>
 
-        <section class="top" aria-label="Up next">
-          <div class="nx">
-            <span class="k">Up next</span>
-            <h2>{nx.heading}</h2>
-            <p>{nx.body}</p>
-            <a class="btn btn-p" href={`/c/${slug}/practice?mode=${nx.mode}`}>
-              {nx.button}
-              <Icon name="arrow" small />
-            </a>
-          </div>
-
+        <section class="top" aria-label="Exam date">
           {row?.examDate ? (
             <div class="st">
               <span class="lb">Exam</span>
@@ -850,7 +741,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
                 {examDays === 0 ? 'Today' : examDays! < 0 ? 'Passed' : `${examDays} ${examDays === 1 ? 'day' : 'days'}`}
               </span>
               <span class="k">until the exam on {formatDay(row.examDate)}</span>
-              <button class="ed" type="button" aria-label="Change exam date" onClick={() => setSheet('exam')}>
+              <button class="ed" type="button" aria-label="Change exam date" onClick={() => setSheet(true)}>
                 <Icon name="edit" small />
               </button>
             </div>
@@ -858,31 +749,8 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
             <div class="st empty">
               <span class="lb">Exam</span>
               <span class="v">When is your exam?</span>
-              <span class="k">Daily review finishes 2 days before it.</span>
-              <button class="btn btn-s sm set" type="button" onClick={() => setSheet('exam')}>
+              <button class="btn btn-s sm set" type="button" onClick={() => setSheet(true)}>
                 Set date
-              </button>
-            </div>
-          )}
-
-          {row?.assignmentMarks != null ? (
-            <div class="st">
-              <span class="lb">Assignments</span>
-              <span class="v">
-                {row.assignmentMarks} <small>of 25</small>
-              </span>
-              <span class="k">weekly assignment marks</span>
-              <button class="ed" type="button" aria-label="Change assignment marks" onClick={() => setSheet('marks')}>
-                <Icon name="edit" small />
-              </button>
-            </div>
-          ) : (
-            <div class="st empty">
-              <span class="lb">Assignments</span>
-              <span class="v">Assignment marks?</span>
-              <span class="k">Saved with your progress.</span>
-              <button class="btn btn-s sm set" type="button" onClick={() => setSheet('marks')}>
-                Add marks
               </button>
             </div>
           )}
@@ -894,39 +762,11 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
             <span class="aside">{course.questions.length} questions</span>
           </div>
           <div class="modes">
-            <a class="md" href={`/c/${slug}/practice?mode=daily`} data-mode="daily">
-              <span class="mi"><Icon name="daily" /></span>
-              <b>Daily review</b>
-              <span class="d">Questions you missed, back at growing gaps.</span>
-              {due > 0 ? <span class="chip p">{due} due</span> : <span class="chip">Nothing due</span>}
-            </a>
-
-            <a class="md" href={`/c/${slug}/practice?mode=repeated`} data-mode="repeated">
-              <span class="mi"><Icon name="repeated" /></span>
-              <b>Most repeated</b>
-              <span class="d">Asked in the most runs, those first.</span>
-              <span class="chip">{course.questions.length} questions</span>
-            </a>
-
-            <a class="md" href={`/c/${slug}/practice?mode=weak`} data-mode="weak">
-              <span class="mi"><Icon name="weak" /></span>
-              <b>Weak weeks</b>
-              <span class="d">Only what you missed in weeks under 60%.</span>
-              {weak.length > 0 ? <span class="chip r">Week {weak.join(', ')}</span> : <span class="chip">None yet</span>}
-            </a>
-
             <a class="md" href={`/c/${slug}/practice?mode=recall`} data-mode="recall">
               <span class="mi"><Icon name="recall" /></span>
               <b>Quick recall</b>
               <span class="d">See a question, recall the answer, check.</span>
               <span class="chip">{course.questions.length} cards</span>
-            </a>
-
-            <a class="md" href={`/c/${slug}/practice?mode=sprint`} data-mode="sprint">
-              <span class="mi"><Icon name="sprint" /></span>
-              <b>Exam-eve sprint</b>
-              <span class="d">Top repeats plus each one you missed twice.</span>
-              {sprint > 0 ? <span class="chip">{sprint} questions</span> : <span class="chip">Nothing yet</span>}
             </a>
           </div>
         </section>
@@ -937,45 +777,16 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
             <span class="aside">Pick a week to practise it</span>
           </div>
           <ul class="weeks">
-            {weeks.map((week) => {
-              const accuracy = weekAccuracy(course.questions, records, week)
-              const total = weekQuestions(course.questions, week).length
-              const tried = weekTriedCount(course.questions, records, week)
-              const pct = accuracy === null ? null : Math.round(accuracy * 100)
-              return (
-                <li>
-                  <a
-                    class={accuracy === null ? 'wk none' : 'wk'}
-                    href={`/c/${slug}/w/${week}`}
-                    data-mode="week"
-                    data-week={week}
-                    aria-label={
-                      pct === null
-                        ? `Week ${week}, not tried, ${total} questions`
-                        : `Week ${week}, ${pct}% right, ${tried} of ${total} tried`
-                    }
-                  >
-                    <span class="l">Week {week}</span>
-                    <span class="p">{pct === null ? '–' : `${pct}%`}</span>
-                    {pct !== null ? (
-                      <>
-                        <span class="n">{tried} of {total} tried</span>
-                        <span class="bb">
-                          <i class={weekBandClass(accuracy!)} style={`width:${Math.max(8, pct)}%`} />
-                        </span>
-                      </>
-                    ) : (
-                      <span class="n">{total} questions</span>
-                    )}
-                  </a>
-                </li>
-              )
-            })}
+            {weeks.map((week) => (
+              <li>
+                <a class="wk none" href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
+                  <span class="l">Week {week}</span>
+                  <span class="p">–</span>
+                  <span class="n">{weekQuestions(course.questions, week).length} questions</span>
+                </a>
+              </li>
+            ))}
           </ul>
-          <p class="note">
-            <span><i class="dash" />Not tried yet</span>
-            <span><i class="b0" />Under 60%, practised in Weak weeks</span>
-          </p>
         </section>
         <p class="license">
           {course.verification === 'hand-checked' ? 'Accepted answers were also checked by a person.' : 'Accepted answers were read from NPTEL’s assignment pages.'}{' '}
@@ -984,8 +795,8 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
       </main>
       <Footer />
 
-      {sheet === 'exam' && (
-        <BottomSheet label="Exam date" onClose={() => setSheet(null)}>
+      {sheet && (
+        <BottomSheet label="Exam date" onClose={() => setSheet(false)}>
           <h2>When is your exam?</h2>
           <form
             onSubmit={(e) => {
@@ -997,46 +808,16 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
               item.examDate = value
               item.dateUpdatedAt = new Date().toISOString()
               props.update(next)
-              setSheet(null)
+              setSheet(false)
             }}
           >
             <div class="fld">
               <label for="exam-date">Exam date</label>
               <input id="exam-date" name="exam-date" type="date" required defaultValue={row?.examDate || ''} />
             </div>
-            <p class="s14 mu" style="margin:12px 0 16px">Daily review brings its last pass forward to 2 days before this date.</p>
-            <div class="row2">
-              <button class="btn btn-s" type="button" onClick={() => setSheet(null)}>Cancel</button>
+            <div class="row2" style="margin-top:16px">
+              <button class="btn btn-s" type="button" onClick={() => setSheet(false)}>Cancel</button>
               <button class="btn btn-p" type="submit">Save date</button>
-            </div>
-          </form>
-        </BottomSheet>
-      )}
-
-      {sheet === 'marks' && (
-        <BottomSheet label="Assignment marks" onClose={() => setSheet(null)}>
-          <h2>Your weekly assignment marks</h2>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              const value = Number(new FormData(e.currentTarget).get('marks'))
-              if (!Number.isFinite(value) || value < 0 || value > 25) return
-              const next = props.progress
-              const item = ensure(next, course.courseId)
-              item.assignmentMarks = value
-              item.marksUpdatedAt = new Date().toISOString()
-              props.update(next)
-              setSheet(null)
-            }}
-          >
-            <div class="fld">
-              <label for="marks">Marks out of 25</label>
-              <input id="marks" name="marks" type="number" min="0" max="25" step="0.5" required defaultValue={row?.assignmentMarks ?? ''} />
-            </div>
-            <p class="s14 mu" style="margin:12px 0 16px">NPTEL shows this on your course page.</p>
-            <div class="row2">
-              <button class="btn btn-s" type="button" onClick={() => setSheet(null)}>Cancel</button>
-              <button class="btn btn-p" type="submit">Save marks</button>
             </div>
           </form>
         </BottomSheet>
@@ -1048,7 +829,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
 function modeFrom(boot: Boot): { mode: string; week?: number } {
   if (boot.mode) return { mode: boot.mode, week: boot.week }
   const params = new URLSearchParams(location.search)
-  return { mode: params.get('mode') || 'repeated', week: Number(params.get('week') || 0) || undefined }
+  return { mode: params.get('mode') || '', week: Number(params.get('week') || 0) || undefined }
 }
 
 function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; update: (p: ProgressFile) => void | Promise<void> }) {
@@ -1058,7 +839,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const [picked, setPicked] = useState<string[]>([])
   const [checked, setChecked] = useState(false)
   const [show, setShow] = useState(false)
-  const [seed] = useState(() => hashSeed(`${props.boot.courseId}:${mode}:${week}:${Date.now()}`))
   const [queue, setQueue] = useState<BankQuestion[] | null>(null)
   const [results, setResults] = useState<Record<string, boolean>>({})
   const keys = useRef<(e: KeyboardEvent) => void>(() => {})
@@ -1068,9 +848,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   useEffect(() => {
     if (!course || queue) return
     // Taken once. Rebuilding after an answer drops that question and shows the next one as already checked.
-    const row = props.progress.courses[course.courseId]
-    const missedIds = ((row?.lastMock as { missedIds?: string[] } | null)?.missedIds) || []
-    setQueue(orderQueue(queueFor(course, row?.questions || {}, mode, week, missedIds), mode, seed))
+    setQueue(queueFor(course, mode, week))
   }, [course])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1104,7 +882,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
         <main id="main" class="pg narrow">
           <Failed
             title="The questions could not be loaded"
-            body="Check your connection and try again. Courses you opened before still work offline."
+            body="Check your connection and try again."
             onRetry={retry}
             backHref={courseHref}
             backLabel="Back to the course"
@@ -1123,7 +901,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
       </>
     )
   }
-  const records = props.progress.courses[course.courseId]?.questions || {}
   if (queue.length === 0) {
     keys.current = () => {}
     return (
@@ -1133,7 +910,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
           <div class="empty-s enter">
             <span class="em-ic"><Icon name="check" /></span>
             <b>{title}</b>
-            <p data-empty-queue>{emptyCopy(mode)}</p>
+            <p data-empty-queue>Nothing in this set yet.</p>
             <div class="acts">
               <a class="btn btn-p" href={courseHref}>Back to the course</a>
             </div>
@@ -1156,9 +933,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               <span>of {queue.length} right</span>
             </div>
             <span class="meter" aria-hidden="true"><i style={`width:${Math.round((right / queue.length) * 100)}%`} /></span>
-            <p class="s14 tx2">
-              {right < queue.length ? 'The ones you missed come back in daily review.' : 'Every one right. They come back later at longer gaps.'}
-            </p>
           </section>
         </main>
         <div class="dock">
@@ -1185,14 +959,13 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
     )
   }
   const question = queue[index]
-  const options = shuffle(question.options, seed + index)
+  const options = question.options
   const correct = checked && isCorrect(question, picked)
   const acceptedText = acceptedLabel(question)
   const want = new Set(question.accepted as string[])
   const pct = Math.round(((index + (checked || show ? 1 : 0)) / queue.length) * 100)
   const last = index === queue.length - 1
   const nextLabel = last ? 'See how you did' : 'Next question'
-  const run = question.runs[0]
   const goNext = () => {
     setIndex(index + 1)
     setPicked([])
@@ -1243,16 +1016,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
       </div>
       <main id="main" class="pg narrow study" data-ready="practice" data-mode={mode}>
         <article class="qcard enter" key={question.id} ref={article} tabIndex={-1} aria-label={`Question ${index + 1} of ${queue.length}`}>
-          <div class="qmeta">
-            {run && <span class="chip">Week {run.week}</span>}
-            {run && <span class="code">{run.run} · Q{run.number}</span>}
-            <RepeatBadge n={runCount(question)} />
-          </div>
-          {mode === 'repeated' && repeatedAtLeast(course.questions, 3).length === 0 && (
-            <p class="s13 mu" data-repeated-empty>
-              No question in this course has been asked in 3 or more runs yet. These are in repeat order, one run each.
-            </p>
-          )}
           <p class="stem" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
           {question.images.map((src) => (
             <img class="figure" src={`/${src}`} alt="Figure from the NPTEL assignment" />
@@ -1297,12 +1060,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
           )}
           {(checked || (mode === 'recall' && show)) && (
             <div class="after">
-              {question.solution && (
-                <details class="solution">
-                  <summary>NPTEL's solution</summary>
-                  <p style="margin-top:8px" dangerouslySetInnerHTML={{ __html: rich(question.solution) }} />
-                </details>
-              )}
               <div class="lks">
                 <a class="lk-btn" href={question.sourceUrl} target="_blank" rel="noopener">
                   <Icon name="link" small />
@@ -1310,9 +1067,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
                 </a>
                 <Mistake courseId={course.courseId} question={question} />
               </div>
-              {question.runs.length > 1 && (
-                <p class="s13 mu">Also asked in {question.runs.slice(1).map((r) => r.run).join(', ')}.</p>
-              )}
               <p class="credit-line">{question.credit}</p>
             </div>
           )}
@@ -1365,12 +1119,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
                 <span class="rh">{correct ? 'Right' : 'Not this one'}</span>
                 <span class="ans" data-accepted>
                   Accepted answer: <b>{acceptedText}</b>
-                  {mode === 'daily' && records[question.id]?.fsrs && (
-                    <>
-                      {' '}
-                      <span class="mu">Next review on {formatDay(localDay(records[question.id]!.fsrs!.due))}.</span>
-                    </>
-                  )}
                 </span>
               </span>
             </div>
@@ -1390,7 +1138,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
     const next = props.progress
     const item = ensure(next, course!.courseId)
     const prev = item.questions[question.id]
-    const fsrs = !ok || prev?.fsrs || mode === 'daily' || mode === 'recall'
+    const fsrs = !ok || prev?.fsrs || mode === 'recall'
       ? scheduleAnswer(prev?.fsrs || null, ok, now, item.examDate)
       : prev?.fsrs || null
     item.questions[question.id] = {
@@ -1412,48 +1160,16 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   }
 }
 
-function queueFor(course: CourseFile, records: Record<string, QuestionRecord | undefined>, mode: string, week: number | undefined, missedIds: string[]): BankQuestion[] {
+function queueFor(course: CourseFile, mode: string, week: number | undefined): BankQuestion[] {
   if (mode === 'week' && week) return weekQuestions(course.questions, week)
-  if (mode === 'repeated') return byRepeats(course.questions)
-  if (mode === 'daily') return dueQuestions(course.questions, records, new Date())
-  if (mode === 'weak') return weakWeekQuestions(course.questions, records, weeksIn(course.questions))
-  if (mode === 'sprint') return sprintQueue(course.questions, records)
   if (mode === 'recall') return course.questions.slice()
-  if (mode === 'missed') {
-    const ids = new Set(missedIds)
-    return course.questions.filter((q) => ids.has(q.id))
-  }
-  return byRepeats(course.questions)
-}
-
-function orderQueue(items: BankQuestion[], mode: string, seed: number): BankQuestion[] {
-  if (mode === 'repeated' || mode === 'sprint') {
-    const groups = new Map<number, BankQuestion[]>()
-    for (const item of items) {
-      const n = runCount(item)
-      groups.set(n, [...(groups.get(n) || []), item])
-    }
-    return [...groups.keys()].sort((a, b) => b - a).flatMap((n) => shuffle(groups.get(n) || [], seed + n))
-  }
-  return shuffle(items, seed)
+  return []
 }
 
 function modeTitle(mode: string, week?: number): string {
   if (mode === 'week') return `Week ${week}`
-  if (mode === 'daily') return 'Daily review'
-  if (mode === 'weak') return 'Weak weeks'
   if (mode === 'recall') return 'Quick recall'
-  if (mode === 'sprint') return 'Exam-eve sprint'
-  if (mode === 'missed') return 'Questions you got wrong'
-  return 'Most repeated'
-}
-
-function emptyCopy(mode: string): string {
-  if (mode === 'repeated') return 'No question in this course has been asked in 3 or more runs yet.'
-  if (mode === 'daily') return 'Nothing is due. Questions you miss in practice come back here on their day.'
-  if (mode === 'weak') return 'No weak weeks yet. Practise a week first; any week under 60% shows up here.'
-  if (mode === 'sprint') return 'Nothing to sprint yet. Miss a question twice, or wait until a question has been asked in 3 runs.'
-  return 'Nothing in this set yet.'
+  return 'Practice'
 }
 
 function acceptedLabel(question: BankQuestion): string {
@@ -1510,240 +1226,5 @@ function Mistake(props: { courseId: string; question: BankQuestion }) {
       </div>
       {sent && <p class="s14 tx2" role="status">{sent}</p>}
     </form>
-  )
-}
-
-function Backup(props: { progress: ProgressFile; update: (p: ProgressFile) => void }) {
-  const [saved, setSaved] = useState('')
-  const [codes, setCodes] = useState<string[]>([])
-  const [qrOpen, setQrOpen] = useState(false)
-  const [note, setNote] = useState('')
-  const [noteOk, setNoteOk] = useState(true)
-  const json = useMemo(() => JSON.stringify(props.progress), [props.progress])
-  async function showCodes() {
-    if (qrOpen) {
-      setQrOpen(false)
-      return
-    }
-    try {
-      if (codes.length === 0) {
-        const chunks = encodeQrChunks(await packBackup(json))
-        const QR = await import('qrcode')
-        const drawn = await Promise.all(chunks.map((chunk) => QR.toString(chunk, { type: 'svg', margin: 1, errorCorrectionLevel: 'L' })))
-        setCodes(drawn)
-      }
-      setQrOpen(true)
-    } catch {
-      setNoteOk(false)
-      setNote('QR codes could not be drawn on this phone. Save a backup file instead.')
-    }
-  }
-  function saveFile() {
-    const day = new Date().toISOString().slice(0, 10)
-    const name = `repeats-backup-${day}.json`
-    const blob = new Blob([json], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = name
-    a.click()
-    URL.revokeObjectURL(url)
-    const next = props.progress
-    next.lastBackupAt = new Date().toISOString()
-    props.update(next)
-    setSaved(`Saved as ${name} (${Math.max(1, Math.round(blob.size / 1024))} KB)`)
-  }
-  async function restoreText(text: string) {
-    try {
-      const incoming = JSON.parse(await unpackBackup(text.trim())) as ProgressFile
-      if (incoming.app !== 'repeats' || incoming.version !== 1) throw new Error('not-a-repeats-backup')
-      props.update(mergeProgress(props.progress, incoming))
-      setNoteOk(true)
-      setNote('Restored. Each question kept its newer record.')
-    } catch {
-      setNoteOk(false)
-      setNote('That backup could not be read. Nothing was changed.')
-    }
-  }
-  return (
-    <>
-      <SiteHeader current="backup" />
-      <main id="main" class="pg mid" data-ready="backup">
-        <section class="phead">
-          <h1>Backup and restore</h1>
-          <p class="lede">Move your progress to another phone or browser, or keep a copy safe.</p>
-        </section>
-        <SaveNotice />
-        <div class="banner">
-          <Icon name="warn" />
-          <span>
-            Your progress is kept only in this browser. Clearing browser data or changing phones loses it unless you save a backup.
-          </span>
-        </div>
-        <div class="backup-grid">
-          <section class="card">
-            <h2><Icon name="save" />Save a backup</h2>
-            <p class="s14 tx2">
-              {props.progress.lastBackupAt ? `Last backup: ${formatDay(localDay(props.progress.lastBackupAt))}` : 'No backup saved from this phone yet.'}
-            </p>
-            <button class="btn btn-p" type="button" data-action="save-backup" onClick={saveFile}>
-              <Icon name="save" small />
-              Save backup file
-            </button>
-            {saved && <p class="done" data-saved role="status">{saved}</p>}
-            <button class="btn btn-s" type="button" data-action="show-qr" onClick={showCodes}>
-              <Icon name="qr" small />
-              {qrOpen ? 'Hide QR code' : 'Show QR code'}
-            </button>
-            {qrOpen && codes.map((svg, i) => (
-              <div class="qr-wrap">
-                <figure class="qr" dangerouslySetInnerHTML={{ __html: svg }} />
-                <p class="s13 tx2">
-                  {codes.length > 1 ? `Code ${i + 1} of ${codes.length}. ` : ''}
-                  Open Backup on the other phone and scan this with its camera.
-                </p>
-              </div>
-            ))}
-          </section>
-
-          <section class="card">
-            <h2><Icon name="retry" />Restore</h2>
-            <p class="s14 tx2">
-              Restoring keeps the newer record of each question, so nothing you did later on this phone is lost.
-            </p>
-            <div class="fld">
-              <label for="backup-file">Choose backup file</label>
-              <input
-                id="backup-file"
-                name="backup-file"
-                class="file-in"
-                type="file"
-                accept="application/json"
-                onChange={async (e) => {
-                  const file = (e.target as HTMLInputElement).files?.[0]
-                  if (!file) return
-                  try {
-                    await restoreText(await file.text())
-                  } catch {
-                    setNoteOk(false)
-                    setNote('That backup could not be read. Nothing was changed.')
-                  }
-                }}
-              />
-            </div>
-            <form
-              style="display:flex;flex-direction:column;gap:12px"
-              onSubmit={async (e) => {
-                e.preventDefault()
-                try {
-                  const raw = String(new FormData(e.currentTarget).get('code') || '')
-                  const parts = raw.split(/\n(?=repeats:)/).map((s) => s.trim()).filter(Boolean)
-                  const text = parts[0]?.startsWith('repeats:') ? decodeQrChunks(parts) : raw
-                  await restoreText(text)
-                } catch {
-                  setNoteOk(false)
-                  setNote('That backup could not be read. Nothing was changed.')
-                }
-              }}
-            >
-              <div class="fld">
-                <label for="code">Or paste a backup code</label>
-                <textarea id="code" name="code" placeholder="repeats:1:..." />
-              </div>
-              <button class="btn btn-s" type="submit">Restore from code</button>
-            </form>
-            {note && <p class={noteOk ? 'done' : 'err'} data-restored role="status">{note}</p>}
-          </section>
-        </div>
-      </main>
-      <Footer />
-    </>
-  )
-}
-
-function Upload() {
-  const [parsed, setParsed] = useState<{ refused: boolean; questions: { stem: string; acceptedText: string }[]; reason: string | null } | null>(null)
-  const [title, setTitle] = useState('')
-  const [courseName, setCourseName] = useState(() => new URLSearchParams(location.search).get('q') || '')
-  const [sent, setSent] = useState('')
-  const [sending, setSending] = useState(false)
-  return (
-    <>
-      <SiteHeader current="upload" />
-      <main id="main" class="pg narrow" data-ready="upload">
-        <section class="phead">
-          <h1>Send a saved assignment page</h1>
-          <p class="lede">
-            Drop a page you saved from NPTEL after the due date. The browser reads the accepted answers and can send them to the review queue. It does not add them to the question bank.
-          </p>
-        </section>
-        <section class="card">
-          <div class="fld">
-            <label for="page">Saved page</label>
-            <input
-              id="page"
-              name="page"
-              class="file-in"
-              type="file"
-              accept=".html,.htm,.txt,.pdf,text/html"
-              onChange={async (e) => {
-                const file = (e.target as HTMLInputElement).files?.[0]
-                if (!file) return
-                setTitle(file.name)
-                const text = await file.text()
-                const result = file.name.endsWith('.pdf') ? parseSavedAssignmentText(text) : parseSavedAssignmentHtml(text)
-                setParsed(result)
-                setSent(file.name.endsWith('.pdf') && result.refused ? 'This PDF’s text could not be read here. Save the assignment page as HTML and drop that instead.' : '')
-              }}
-            />
-          </div>
-          {parsed && !parsed.refused && (
-            <p class="done" data-extracted>Read {parsed.questions.length} accepted answers. Nothing was added to the question bank.</p>
-          )}
-          {parsed?.refused && (
-            <p class="err" data-refused>No accepted answers on that page, so it was not sent.</p>
-          )}
-          {parsed && !parsed.refused && (
-            <div style="display:flex;flex-direction:column;gap:12px">
-              <div class="fld">
-                <label for="course-name">Course name or run code</label>
-                <input
-                  id="course-name"
-                  name="course-name"
-                  type="text"
-                  required
-                  value={courseName}
-                  onInput={(e) => setCourseName((e.target as HTMLInputElement).value)}
-                />
-              </div>
-              <button
-                class="btn btn-p"
-                type="button"
-                disabled={!courseName.trim() || sending}
-                onClick={async () => {
-                  if (!courseName.trim()) {
-                    setSent('Name the course or its run code so the review queue can route the page.')
-                    return
-                  }
-                  setSending(true)
-                  const response = await fetch('/api/upload', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ courseId: courseName.trim(), pageTitle: title, questions: parsed.questions }),
-                  }).catch(() => null)
-                  setSending(false)
-                  setSent(response && response.ok ? 'Sent to the review queue.' : 'The review queue is not set up on this copy. Nothing was added to the question bank.')
-                }}
-              >
-                <Icon name="upload" small />
-                {sending ? 'Sending…' : 'Send to the review queue'}
-              </button>
-            </div>
-          )}
-          {sent && <p class="s14 tx2" role="status">{sent}</p>}
-        </section>
-      </main>
-      <Footer />
-    </>
   )
 }

@@ -3,61 +3,25 @@ import Base from '../layouts/Base.astro'
 import { loadCourses } from '../lib/catalog'
 const courses = loadCourses()
 const totalQuestions = courses.reduce((sum, course) => sum + course.questionCount, 0)
-const bootCourses = courses.map(({ courseId, title, instructor, institute, discipline, runs, questionCount, repeatedQuestionCount, slug }) => ({
-  courseId, title, instructor, institute, discipline, runs, questionCount, repeatedQuestionCount, slug,
+const bootCourses = courses.map(({ courseId, title, instructor, institute, discipline, runs, questionCount, slug }) => ({
+  courseId, title, instructor, institute, discipline, runs, questionCount, slug,
 }))
-const tally = 'M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7'
-const arrow = 'M5 12h14M13 6l6 6-6 6'
 ---
 <Base title="Repeats · Revise past NPTEL assignment questions" boot={{ screen: 'search', courses: bootCourses }}>
   <main id="main" class="pg home">
     <section class="hero">
-      <p class="eyebrow"><i aria-hidden="true"></i>Free · No sign-in · Works offline</p>
+      <p class="eyebrow"><i aria-hidden="true"></i>Free · No sign-in</p>
       <h1>Revise the questions NPTEL asks again.</h1>
       <p class="lede">
-        Practise questions from past NPTEL weekly assignments and check each answer against NPTEL's accepted answer. The questions asked most often come first.
+        Practise questions from past NPTEL weekly assignments and check each answer against NPTEL's accepted answer.
       </p>
       <div class="srch" role="search">
         <svg class="ic lead" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.5 16.5L21 21" /></svg>
         <input id="q" name="q" type="search" disabled aria-label="Search courses by name, professor or course code" placeholder="Search course, professor or code" />
       </div>
-      <noscript><style>.srch{display:none}</style><p class="nojs-note">Search needs JavaScript. Every course is listed below.</p></noscript>
-      <p class="nojs-note no-app-only">Search could not load. Every course is listed below.</p>
       <ul class="facts">
         <li><b>{courses.length}</b> courses</li>
         <li><b>{totalQuestions}</b> questions with accepted answers</li>
-        <li>Most repeated first</li>
-      </ul>
-    </section>
-    <section aria-labelledby="all-h">
-      <div class="hd">
-        <h2 id="all-h">All courses</h2>
-        <span class="aside">{courses.length} {courses.length === 1 ? 'course' : 'courses'}</span>
-      </div>
-      <ul class="cgrid" id="course-list">
-        {courses.map((course) => (
-          <li>
-            <a class="cc" href={`/c/${course.slug}`} data-course={course.slug}>
-              <span class="cc-top">
-                <span class="cc-disc">{course.discipline}</span>
-                <span class="chip p qn">
-                  <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={tally} /></svg>
-                  {course.questionCount} questions
-                </span>
-              </span>
-              <span class="cc-body">
-                <b class="cc-t">{course.title}</b>
-                <span class="cc-p">{course.instructor}</span>
-                <span class="cc-i">{course.institute}</span>
-              </span>
-              <span class="cc-codes">
-                <span><span class="k">Code</span>{course.runs.join(', ')}</span>
-                <span><span class="k">ID</span>{course.courseId}</span>
-                <svg class="ic sm cc-go" viewBox="0 0 24 24" aria-hidden="true"><path d={arrow} /></svg>
-              </span>
-            </a>
-          </li>
-        ))}
       </ul>
     </section>
   </main>
