@@ -85,11 +85,28 @@ npm exec astro preview
 
 `npm run dev` runs `scripts/dev.mjs`: it bundles `src/islands/main.tsx` into `public/build/app.js` with esbuild's own API, keeps rebuilding it on every save, and starts `astro dev` once the first build is done. It works the same on Windows.
 
-A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser.
+A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser unless the student signs in.
 
 `public/sw.js` only unregisters the offline worker that earlier versions installed and clears its cache.
 
 `api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says the queue is not set up, and it never writes `data/`.
+
+## Student accounts (optional Google sign-in)
+
+Everything works without an account, and progress then stays in the browser only. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, keeping the newer record of each question by `updatedAt` (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signing out clears the browser's copy once it is saved online.
+
+Setup, once:
+
+1. Create a free Supabase project. In the SQL editor run `schema/supabase.sql`: it creates the `progress` table (`user_id`, `data` as the progress JSON, `updated_at`) with row-level security, so a signed-in student can read and write only the row whose `user_id` is their own.
+2. In Google Cloud's console create an OAuth client of type Web application. Put Supabase's callback address (shown under Authentication, Providers, Google) in its authorised redirect URIs, then paste the client ID and secret into Supabase's Google provider.
+3. In Supabase, Authentication, URL configuration: set the Site URL to the deployed address and add it, and `http://localhost:4321`, to the redirect URLs.
+4. Give the build two public values. On Vercel, add `PUBLIC_SUPABASE_URL` (project URL) and `PUBLIC_SUPABASE_ANON_KEY` (the anon public key) to the project's environment variables. For local work put them in a git-ignored `.env.local`. Never use the service key: the site ships only the anon key, and row-level security is what protects the data. Optionally set `PUBLIC_CONTACT_EMAIL` to show an address on the privacy page for deletion requests.
+
+Without the two values the build has no sign-in button and the site works from the browser alone.
+
+The free Supabase plan covers 50,000 monthly active users and 500 MB per project. It pauses a project after one week of low activity: sign-in and online saving stop until someone restores the project from the Supabase dashboard (progress already in the database is kept), and students keep practising from their browser meanwhile. Paid plans never pause.
+
+The `/privacy` page states what is stored (email, name, progress), where, and how to ask for deletion.
 
 ## Deploy on Vercel
 

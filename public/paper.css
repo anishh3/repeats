@@ -1593,3 +1593,16 @@ dialog.sheet-dialog { background: var(--sf); color: var(--ink); border: var(--bw
 @media (min-width: 900px) { .dock { border-top: 0; } .pg.study { padding-bottom: 24px; } }
 
 .yc .bar-t .meter { flex: none; height: 12px; max-width: none; }
+
+/* Account control in the header */
+.acct-wrap { display: inline-flex; align-items: center; }
+.acct { display: inline-flex; align-items: center; gap: 4px; }
+.acct-n { font-weight: 700; font-size: 14.5px; padding: 0 6px; white-space: nowrap; }
+.acct-n small { font-weight: 600; color: var(--no); font-size: 12px; }
+.gb.acct-in { background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); font-weight: 700; }
+.gb.acct-in:hover { background: var(--yellow); box-shadow: 3px 3px 0 var(--ink); }
+.menu-acct { padding: 6px; border-top: 1px solid var(--ln2); margin-top: 4px; }
+.menu-acct .acct { flex-wrap: wrap; }
+.pg.narrow h2 { margin-top: 28px; }
+.pg.narrow p, .pg.narrow li { max-width: 62ch; }
+.pg.narrow ul { padding-left: 20px; }

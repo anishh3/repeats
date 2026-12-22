@@ -1,6 +1,19 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
-import { get, set } from 'idb-keyval'
+import { del, get, set } from 'idb-keyval'
 import { emptyProgress, type ProgressFile } from '../lib/progress'
+import { mergeProgress } from '../lib/backup'
+import {
+  accountsEnabled,
+  fetchOnline,
+  lastSaveSucceeded,
+  saveOnline,
+  setSync,
+  signInWithGoogle,
+  signOut,
+  startAccounts,
+  useAccount,
+  useSync,
+} from '../lib/account'
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
@@ -82,6 +95,25 @@ const MENU = NAV
 
 // The phone menu is a <details>, so the server-drawn page opens it without JavaScript.
 // Here it also closes on Escape and on a tap outside it.
+// Signed out: one button. Signed in: the student's first name and Sign out. Hidden until the stored session is read.
+function AccountControl() {
+  const account = useAccount()
+  const sync = useSync()
+  if (!accountsEnabled || account === undefined) return null
+  if (!account) {
+    return <button class="gb acct-in" type="button" onClick={() => void signInWithGoogle()}>Sign in with Google</button>
+  }
+  return (
+    <span class="acct">
+      <span class="acct-n" title={sync === 'failed' ? 'Your latest progress could not be saved online yet' : undefined}>
+        {account.firstName}
+        {sync === 'failed' && <small> · not saved online</small>}
+      </span>
+      <button class="gb" type="button" onClick={() => void signOut()}>Sign out</button>
+    </span>
+  )
+}
+
 function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildren }) {
   const menu = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
@@ -121,6 +153,7 @@ function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildr
             </a>
           ))}
         </nav>
+        <span class="desk-only acct-wrap"><AccountControl /></span>
         <details class="menu phone-only" ref={menu}>
           <summary class="gb icon" aria-label="Menu">
             <Icon name="menu" className="ic-menu" />
@@ -133,6 +166,7 @@ function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildr
                 {item.label}
               </a>
             ))}
+            <div class="menu-acct"><AccountControl /></div>
           </nav>
         </details>
       </div>
@@ -173,9 +207,10 @@ function Footer() {
           </a>
           <nav aria-label="Footer">
             <a href="/">Courses</a>
+            <a href="/privacy">Privacy</a>
           </nav>
         </div>
-        <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no sign-in, no ads.</p>
+        <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads. Sign-in is optional.</p>
       </div>
     </footer>
   )
@@ -369,11 +404,73 @@ function isControl(target: EventTarget | null): boolean {
 
 export function App(props: { boot: Boot; ready: Ready }) {
   const [progress, setProgress] = useState<ProgressFile>(props.ready.progress)
+  const account = useAccount()
+  const latest = useRef<ProgressFile>(props.ready.progress)
+  const sending = useRef<Promise<void>>(Promise.resolve())
+  // The student whose online progress has been merged in. Nothing is written online before that, so a
+  // browser that has not yet seen a student's online progress never overwrites it.
+  const merged = useRef<string | null>(null)
+  const wasSignedIn = useRef(false)
+
+  const sendOnline = (userId: string, file: ProgressFile) => {
+    sending.current = sending.current
+      .then(() => saveOnline(userId, file))
+      .then(
+        () => setSync('ok'),
+        () => setSync('failed'),
+      )
+  }
+
   const update = (next: ProgressFile) => {
+    latest.current = next
     setProgress({ ...next, courses: { ...next.courses } })
     // A progress file that could not be read is never written back over the stored one.
-    return props.ready.saved ? saveProgress(next) : Promise.resolve()
+    const kept = props.ready.saved ? saveProgress(next) : Promise.resolve()
+    if (account && merged.current === account.userId) sendOnline(account.userId, next)
+    return kept
   }
+
+  useEffect(() => startAccounts(), [])
+
+  useEffect(() => {
+    if (!account) {
+      merged.current = null
+      // Signing out clears the browser's copy once it is safely online, so the next person on a shared
+      // computer starts empty and cannot merge this student's progress into their own account.
+      if (wasSignedIn.current && props.ready.saved) {
+        wasSignedIn.current = false
+        sending.current.then(async () => {
+          if (!lastSaveSucceeded()) return
+          await del(KEY)
+          const empty = emptyProgress(new Date().toISOString())
+          latest.current = empty
+          setProgress(empty)
+        })
+      }
+      return
+    }
+    wasSignedIn.current = true
+    let cancelled = false
+    ;(async () => {
+      try {
+        const online = await fetchOnline(account.userId)
+        if (cancelled) return
+        const both = online ? mergeProgress(latest.current, online) : latest.current
+        latest.current = both
+        setProgress(both)
+        if (props.ready.saved) await saveProgress(both)
+        await saveOnline(account.userId, both)
+        merged.current = account.userId
+        setSync('ok')
+      } catch {
+        setSync('failed')
+      }
+    })()
+    return () => {
+      cancelled = true
+    }
+  }, [account?.userId])
+
   const screen = props.boot.screen
   if (screen === 'search') return <Search boot={props.boot} progress={progress} />
   if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
@@ -525,7 +622,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
         <section class={yours.length > 0 ? 'hero two' : 'hero'}>
           <div class="hero-t">
             <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>
-            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free, no sign-in.</p>
+            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free. Sign in only to keep your progress on every device.</p>
           </div>
           {yours.length > 0 && (
             <div class="enter">

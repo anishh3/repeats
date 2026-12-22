@@ -2,19 +2,10 @@ import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import * as esbuild from 'esbuild'
+import { appOptions } from './app-options.mjs'
 
 // Same options as `npm run build:app`, minus minify so errors point at real lines.
-const context = await esbuild.context({
-  entryPoints: ['src/islands/main.tsx'],
-  bundle: true,
-  format: 'esm',
-  outdir: 'public/build',
-  entryNames: 'app',
-  jsx: 'automatic',
-  jsxImportSource: 'preact',
-  target: 'es2022',
-  logLevel: 'info',
-})
+const context = await esbuild.context(appOptions({ logLevel: 'info' }))
 // The first build finishes before astro starts, so the page never loads a stale or missing app.js.
 await context.rebuild()
 await context.watch()
