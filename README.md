@@ -77,10 +77,13 @@ Repeats is the static practice site in this repository. It asks NPTEL's assignme
 
 ```
 npm install
+npm run dev       # builds the app, rebuilds it on save, serves the site
 npm test
 npm run build
 npm exec astro preview
 ```
+
+`npm run dev` runs `scripts/dev.mjs`: it bundles `src/islands/main.tsx` into `public/build/app.js` with esbuild's own API, keeps rebuilding it on every save, and starts `astro dev` once the first build is done. It works the same on Windows.
 
 A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser.
 

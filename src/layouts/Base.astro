@@ -32,8 +32,8 @@ const menuItems = navItems
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0B0E15" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#F4F0E6" />
+    <meta name="color-scheme" content="light" />
     <meta
       name="description"
       content={description || 'Practise past NPTEL weekly assignment questions and check them against NPTEL’s accepted answers. Free, no sign-in.'}
@@ -64,10 +64,16 @@ const menuItems = navItems
             <a class="brand" href="/" aria-label="Repeats, all courses">
               <span class="logo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d={logo} /></svg></span>
               Repeats
-              <span class="tagline wide-only">NPTEL revision</span>
             </a>
+            {screen === 'search' && (
+              <div class="srch" role="search">
+                <span class="lead" aria-hidden="true"><svg class="ic sm" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.5 16.5L21 21" /></svg></span>
+                <input id="q" name="q" type="search" disabled aria-label="Search courses by name, professor or course code" placeholder="Course, professor or noc code" />
+                <button class="go-s" type="button" disabled>Search</button>
+              </div>
+            )}
             <nav class="nav desk-only" aria-label="Site">
-              {navItems.map((item) => (
+              {navItems.filter((item) => !(screen === 'search' && item.key === current)).map((item) => (
                 <a class="gb" href={item.href} aria-current={item.key === current ? 'page' : undefined}>
                   <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
                   {item.label}
