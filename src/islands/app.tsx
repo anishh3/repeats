@@ -82,7 +82,7 @@ const MENU = NAV
 
 // The phone menu is a <details>, so the server-drawn page opens it without JavaScript.
 // Here it also closes on Escape and on a tap outside it.
-function SiteHeader(props: { current?: NavKey }) {
+function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildren }) {
   const menu = useRef<HTMLDetailsElement>(null)
   useEffect(() => {
     const close = (focus: boolean) => {
@@ -111,10 +111,10 @@ function SiteHeader(props: { current?: NavKey }) {
         <a class="brand" href="/" aria-label="Repeats, all courses">
           <Logo />
           Repeats
-          <span class="tagline wide-only">NPTEL revision</span>
         </a>
+        {props.children}
         <nav class="nav desk-only" aria-label="Site">
-          {NAV.map((item) => (
+          {NAV.filter((item) => !(props.children && item.key === current)).map((item) => (
             <a class="gb" href={item.href} aria-current={item.key === current ? 'page' : undefined}>
               <Icon name={item.icon} small />
               {item.label}
@@ -404,28 +404,20 @@ function Hl(props: { text: string; q: string }) {
   return <>{highlightParts(props.text, props.q).map((part) => (part.hit ? <mark>{part.text}</mark> : part.text))}</>
 }
 
-function CourseCard(props: { course: IndexCourse; q: string }) {
+const TINTS = ['lime', 'yellow', 'purple', 'coral', 'teal']
+
+function CourseCard(props: { course: IndexCourse; q: string; tint: string }) {
   const { course, q } = props
   return (
     <li>
-      <a class="cc" href={`/c/${course.slug}`} data-course={course.slug}>
-        <span class="cc-top">
-          <span class="cc-disc">{course.discipline || 'NPTEL course'}</span>
-          <span class="chip p qn">
-            <Icon name="repeated" />
-            {course.questionCount} questions
-          </span>
+      <a class={`cc t-${props.tint}`} href={`/c/${course.slug}`} data-course={course.slug}>
+        <b class="cc-t"><Hl text={course.title} q={q} /></b>
+        <span class="cc-tags">
+          <span class="tag tint">{course.questionCount} questions</span>
+          {course.runs.map((run) => <span class="tag ink"><Hl text={run} q={q} /></span>)}
         </span>
-        <span class="cc-body">
-          <b class="cc-t"><Hl text={course.title} q={q} /></b>
-          <span class="cc-p"><Hl text={course.instructor} q={q} /></span>
-          <span class="cc-i"><Hl text={course.institute} q={q} /></span>
-        </span>
-        <span class="cc-codes">
-          <span><span class="k">Code</span><Hl text={course.runs.join(', ')} q={q} /></span>
-          <span><span class="k">ID</span><Hl text={course.courseId} q={q} /></span>
-          <Icon name="arrow" small className="cc-go" />
-        </span>
+        <span class="cc-p"><Hl text={course.instructor} q={q} />, <Hl text={course.institute} q={q} /></span>
+        <span class="go" aria-hidden="true"><Icon name="arrow" small /></span>
       </a>
     </li>
   )
@@ -484,106 +476,101 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
     : q
       ? `${matched.length} of ${total} ${total === 1 ? 'course' : 'courses'} match`
       : `${rest.length} ${rest.length === 1 ? 'course' : 'courses'}`
+  const form = (
+    <form
+      class={query ? 'srch has-q' : 'srch'}
+      role="search"
+      onSubmit={(e) => {
+        e.preventDefault()
+        if (q && matched.length === 1) location.href = `/c/${matched[0].slug}`
+        else document.getElementById('all-h')?.scrollIntoView()
+      }}
+    >
+      <span class="lead" aria-hidden="true"><Icon name="search" small /></span>
+      <input
+        ref={input}
+        id="q"
+        name="q"
+        type="search"
+        autocomplete="off"
+        spellcheck={false}
+        enterkeyhint="search"
+        aria-label="Search courses by name, professor or course code"
+        aria-controls="course-list"
+        placeholder="Course, professor or noc code"
+        value={query}
+        onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+        onKeyDown={(e) => {
+          if (e.key !== 'Escape') return
+          if (query) {
+            e.preventDefault()
+            setQuery('')
+          } else {
+            input.current?.blur()
+          }
+        }}
+      />
+      {query && (
+        <button class="clr" type="button" data-action="clear-search" aria-label="Clear search" onClick={clear}>
+          <Icon name="close" small />
+        </button>
+      )}
+      <button class="go-s" type="submit">Search</button>
+    </form>
+  )
   return (
     <>
-      <SiteHeader current="courses" />
+      <SiteHeader current="courses">{form}</SiteHeader>
       <main id="main" class="pg home" data-ready="search">
-        <section class="hero">
-          <p class="eyebrow"><i aria-hidden="true" />Free · No sign-in</p>
-          <h1>Revise the questions NPTEL asks again.</h1>
-          <p class="lede">
-            Practise questions from past NPTEL weekly assignments and check each answer against NPTEL's accepted answer.
-          </p>
-          <form
-            class={query ? 'srch has-q' : 'srch'}
-            role="search"
-            onSubmit={(e) => {
-              e.preventDefault()
-              if (q && matched.length === 1) location.href = `/c/${matched[0].slug}`
-            }}
-          >
-            <Icon name="search" className="lead" />
-            <input
-              ref={input}
-              id="q"
-              name="q"
-              type="search"
-              autocomplete="off"
-              spellcheck={false}
-              enterkeyhint="search"
-              aria-label="Search courses by name, professor or course code"
-              aria-controls="course-list"
-              placeholder="Search course, professor or code"
-              value={query}
-              onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
-              onKeyDown={(e) => {
-                if (e.key !== 'Escape') return
-                if (query) {
-                  e.preventDefault()
-                  setQuery('')
-                } else {
-                  input.current?.blur()
-                }
-              }}
-            />
-            <span class="tail">
-              {query ? (
-                <button class="clr" type="button" data-action="clear-search" aria-label="Clear search" onClick={clear}>
-                  <Icon name="close" small />
-                  <span class="desk-only">Clear</span>
-                </button>
-              ) : (
-                <kbd class="desk-only" aria-hidden="true">/</kbd>
-              )}
-            </span>
-          </form>
-          <ul class="facts">
-            <li><b>{total}</b> courses</li>
-            <li><b>{questions}</b> questions with accepted answers</li>
-          </ul>
-        </section>
-
-        {yours.length > 0 && (
-          <section class="enter" aria-labelledby="mine-h">
-            <div class="hd">
-              <h2 id="mine-h">Continue revising</h2>
-            </div>
-            <ul class="mine">
-              {yours.map((course) => {
-                const record = props.progress.courses[course.courseId]
-                const due = record
-                  ? Object.values(record.questions).filter((item) => item.fsrs && new Date(item.fsrs.due).getTime() <= Date.now()).length
-                  : 0
-                const tried = record ? Object.values(record.questions).filter((item) => item.attempts.length > 0).length : 0
-                const days = record?.examDate ? daysUntil(record.examDate) : null
-                return (
-                  <li>
-                    <a class="yc" href={`/c/${course.slug}`} data-course={course.slug}>
-                      <span class="t">
-                        <b><Hl text={course.title} q={q} /></b>
-                        <span class="chips">
-                          {due > 0 ? <span class="chip p">{due} due</span> : <span class="chip">Nothing due</span>}
+        <section class={yours.length > 0 ? 'hero two' : 'hero'}>
+          <div class="hero-t">
+            <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>
+            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free, no sign-in.</p>
+          </div>
+          {yours.length > 0 && (
+            <div class="enter">
+              <h2 id="mine-h" class="sr-only">Continue revising</h2>
+              <ul class="mine" aria-labelledby="mine-h">
+                {yours.map((course) => {
+                  const record = props.progress.courses[course.courseId]
+                  const due = record
+                    ? Object.values(record.questions).filter((item) => item.fsrs && new Date(item.fsrs.due).getTime() <= Date.now()).length
+                    : 0
+                  const tried = record ? Object.values(record.questions).filter((item) => item.attempts.length > 0).length : 0
+                  const days = record?.examDate ? daysUntil(record.examDate) : null
+                  return (
+                    <li>
+                      <a class={due > 0 ? 'yc due' : 'yc'} href={`/c/${course.slug}`} data-course={course.slug}>
+                        <span class="badges">
+                          <span class="tag ink">{due > 0 ? `${due} due now` : 'Nothing due'}</span>
                           {days !== null && (
-                            <span class="chip">
+                            <span class="tag line">
                               {days > 0 ? `Exam in ${days} ${days === 1 ? 'day' : 'days'}` : days === 0 ? 'Exam today' : `Exam on ${formatDay(record!.examDate!)}`}
                             </span>
                           )}
-                          {tried > 0 && <span class="chip">{tried} of {course.questionCount} tried</span>}
                         </span>
-                      </span>
-                      <Icon name="arrow" className="go" />
-                    </a>
-                  </li>
-                )
-              })}
-            </ul>
-          </section>
-        )}
+                        <b><Hl text={course.title} q={q} /></b>
+                        <span class="m">{course.institute} · {course.questionCount} questions</span>
+                        <span class="foot-r">
+                          <span class="bar-t">
+                            <span class="meter" aria-hidden="true"><i style={`width:${Math.round((tried / course.questionCount) * 100)}%`} /></span>
+                            <span class="m">{tried} tried</span>
+                          </span>
+                          <span class="go-l"><span class="go" aria-hidden="true"><Icon name="arrow" small /></span>Revise now</span>
+                        </span>
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
+        </section>
 
         <section aria-labelledby="all-h">
-          <div class="hd">
+          <div class="hd rule">
             <h2 id="all-h">{q ? 'Matching courses' : 'All courses'}</h2>
-            <span class="aside" aria-live="polite">{status}</span>
+            <span class="aside" aria-live="polite">[{status}]</span>
           </div>
           {loadError && (
             <Failed
@@ -620,7 +607,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
           )}
           {rest.length > 0 && (
             <ul class="cgrid" id="course-list">
-              {rest.map((course) => <CourseCard course={course} q={q} />)}
+              {rest.map((course) => <CourseCard course={course} q={q} tint={TINTS[(courses || []).indexOf(course) % TINTS.length]} />)}
             </ul>
           )}
           {courses !== null && matched.length > 0 && rest.length === 0 && (

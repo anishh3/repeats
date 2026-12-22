@@ -5,7 +5,7 @@
   "scripts": {
     "build:app": "esbuild src/islands/main.tsx --bundle --format=esm --outdir=public/build --entry-names=app --minify --jsx=automatic --jsx-import-source=preact --target=es2022",
     "build": "npm run build:app && astro build",
-    "dev": "astro dev",
+    "dev": "node scripts/dev.mjs",
     "test": "node --experimental-strip-types --test src/lib/score.test.ts src/lib/schedule.test.ts src/lib/modes.test.ts src/lib/issue.test.ts src/lib/markdown.test.ts src/lib/search.test.ts"
   },
   "dependencies": {
