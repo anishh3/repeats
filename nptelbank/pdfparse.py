@@ -126,7 +126,9 @@ def _printed_lines(page) -> list:
             return
         if name not in fonts:
             # A font named inside a form XObject is not in the page's own list.
-            if name not in page["/Resources"].get("/Font", {}):
+            # Indexing follows a list stored as a reference; .get would hand back the reference.
+            resources = page["/Resources"]
+            if "/Font" not in resources or name not in resources["/Font"]:
                 return
             _, half_space, encoding, to_unicode, _ = build_char_map(name, 200.0, page)
             # pypdf gives half the space glyph's width, per 1000 units of font size.

@@ -5,9 +5,13 @@ PDF, read with pdftotext -raw, an extraction independent of the importer.
 student-saved-page.html is a hand-written stand-in: a saved assignment page
 needs a signed-in session, so no real one is available.
 """
+import io
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pypdf
+from pypdf.generic import IndirectObject, NameObject
 
 from nptelbank import cdx, importer
 from nptelbank.importer import Refused
@@ -86,8 +90,8 @@ class CodeInStems(unittest.TestCase):
     """Intent (the ask): program code in a question keeps its line breaks and indentation,
     wrapped sentences stay joined, and ids stay the same so saved progress still matches."""
 
-    def stem(self, course_id, name, number):
-        res = importer.import_archive_pdf((FIX / name).read_bytes(), course_id, name, REG, AFTER)
+    def stem(self, course_id, name, number, data=None):
+        res = importer.import_archive_pdf(data or (FIX / name).read_bytes(), course_id, name, REG, AFTER)
         return next(q for q in res.candidates if q["runs"][0]["number"] == number)
 
     def test_code_keeps_its_printed_lines_and_indentation(self):
@@ -123,6 +127,19 @@ class CodeInStems(unittest.TestCase):
         # One tab on the page is eight Arial spaces wide. This file maps the space inside a
         # character range, so a range's last code is not the space.
         lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 5)["stem"].split("\n")
+        self.assertIn("        int rollno;", lines)
+
+    def test_a_font_list_stored_as_a_reference_is_read(self):
+        # PDF lets a page point to its font list; the archive's files hold it inline, so this one is re-saved.
+        name = "noc18-cs25_Week_05_Assignment_01.pdf"
+        writer = pypdf.PdfWriter(clone_from=io.BytesIO((FIX / name).read_bytes()))
+        for page in writer.pages:
+            resources = page["/Resources"]
+            if not isinstance(resources.raw_get("/Font"), IndirectObject):
+                resources[NameObject("/Font")] = writer._add_object(resources["/Font"])
+        saved = io.BytesIO()
+        writer.write(saved)
+        lines = self.stem("106106127", name, 5, saved.getvalue())["stem"].split("\n")
         self.assertIn("        int rollno;", lines)
 
     def test_a_wrapped_sentence_stays_on_one_line(self):
