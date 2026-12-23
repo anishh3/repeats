@@ -19,7 +19,13 @@ function toAccount(user: User | undefined | null): Account | null {
   const meta = user.user_metadata || {}
   const full: string = meta.full_name || meta.name || ''
   const first = full.trim().split(/\s+/)[0] || (user.email || '').split('@')[0] || 'Student'
-  return { userId: user.id, firstName: first }
+  return {
+    userId: user.id,
+    firstName: first,
+    name: full.trim() || first,
+    email: user.email || '',
+    picture: meta.avatar_url || meta.picture || '',
+  }
 }
 
 // The first event is INITIAL_SESSION, which carries the stored session (or none).

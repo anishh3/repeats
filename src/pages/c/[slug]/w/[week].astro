@@ -1,6 +1,6 @@
 ---
 import Base from '../../../../layouts/Base.astro'
-import { courseBySlug, loadCourses, weeksFor } from '../../../../lib/catalog'
+import { courseBySlug, imageSizes, loadCourses, weeksFor } from '../../../../lib/catalog'
 export function getStaticPaths() {
   return loadCourses().flatMap((course) =>
     weeksFor(course.courseId).map((week) => ({ params: { slug: course.slug, week: String(week) } })),
@@ -12,12 +12,13 @@ if (!course) throw new Error('missing course')
 ---
 <Base
   title={`Week ${week} · ${course.title} · Repeats`}
-  boot={{ screen: 'practice', courseId: course.courseId, slug, mode: 'week', week: Number(week) }}
+  boot={{ screen: 'practice', courseId: course.courseId, courseTitle: course.title, slug, mode: 'week', week: Number(week), imageSizes: imageSizes(course.courseId) }}
 >
   <main id="main" class="pg narrow study">
     <section class="phead">
       <h1>Week {week}</h1>
       <p class="lede">{course.title}</p>
     </section>
+    <div class="loading"><span class="msg" role="status"><span class="spin" aria-hidden="true"></span>Loading questions</span></div>
   </main>
 </Base>

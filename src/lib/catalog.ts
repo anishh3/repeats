@@ -20,6 +20,28 @@ export function loadCourses(): CourseEntry[] {
   return index.courses.map((course) => ({ ...course, slug: slugs.get(course.courseId) || '' }))
 }
 
+// Width and height of a lossless (VP8L) or extended (VP8X) WebP, from its header.
+function webpSize(bytes: Buffer): [number, number] | null {
+  const kind = bytes.toString('latin1', 12, 16)
+  if (kind === 'VP8L') {
+    const bits = bytes.readUInt32LE(21)
+    return [(bits & 0x3fff) + 1, ((bits >>> 14) & 0x3fff) + 1]
+  }
+  if (kind === 'VP8X') return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1]
+  return null
+}
+
+// Practice pages carry each picture's size, so its space is held before it arrives.
+export function imageSizes(courseId: string): Record<string, [number, number]> {
+  const file = JSON.parse(readFileSync(`data/${courseId}.json`, 'utf8')) as { questions: { images: string[] }[] }
+  const sizes: Record<string, [number, number]> = {}
+  for (const path of file.questions.flatMap((question) => question.images)) {
+    const size = webpSize(readFileSync(path))
+    if (size) sizes[path] = size
+  }
+  return sizes
+}
+
 export function courseBySlug(slug: string): CourseEntry | undefined {
   return loadCourses().find((course) => course.slug === slug)
 }

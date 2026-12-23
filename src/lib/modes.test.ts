@@ -1,23 +1,13 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { dueQuestions, weekQuestions, type BankQuestion, type QuestionRecord } from './modes.ts'
+import { dueQuestions, needsOptions, weekQuestions, type BankQuestion, type QuestionRecord } from './modes.ts'
 
-// Intent: the captain kept "Continue revising" with how many are due, and week practice. A question is due
-// once its review time has passed; a week holds every question asked in that week.
+// Intent: a question is due once its review time has passed, and a week holds every question asked in that
+// week. The questions are real ones from the Python course bank.
 
-function question(id: string, week: number): BankQuestion {
-  return {
-    id,
-    type: 'single',
-    stem: id,
-    options: [{ id: 'a', text: 'a' }],
-    accepted: ['a'],
-    runs: [{ run: 'noc20-cs35', week, number: 1 }],
-    sourceUrl: 'https://archive.nptel.ac.in/example.pdf',
-    images: [],
-    credit: 'NPTEL',
-  }
-}
+const bank: BankQuestion[] = JSON.parse(readFileSync(new URL('../../data/106106182.json', import.meta.url), 'utf8')).questions
+const real = (id: string) => bank.find((q) => q.id === id)!
 
 function record(due: string | null): QuestionRecord {
   return { updatedAt: '2026-12-13T00:00:00.000Z', missed: 0, attempts: [], fsrs: due ? { due } : null }
@@ -25,16 +15,28 @@ function record(due: string | null): QuestionRecord {
 
 test('a question is due once its review time has passed', () => {
   const now = new Date('2026-12-13T12:00:00.000Z')
-  const questions = [question('q1', 1), question('q2', 1), question('q3', 2), question('q4', 2)]
+  const questions = ['q806bc697f3bc776a532f', 'q00594af587831ed8f768', 'q069f93aacf861f73d325', 'qaf6b5706e48a99728cf2'].map(real)
   const records = {
-    q1: record('2026-12-13T10:00:00.000Z'),
-    q2: record('2026-12-14T10:00:00.000Z'),
-    q3: record(null),
+    q806bc697f3bc776a532f: record('2026-12-13T10:00:00.000Z'),
+    q00594af587831ed8f768: record('2026-12-14T10:00:00.000Z'),
+    q069f93aacf861f73d325: record(null),
   }
-  assert.deepEqual(dueQuestions(questions, records, now).map((q) => q.id), ['q1'])
+  assert.deepEqual(dueQuestions(questions, records, now).map((q) => q.id), ['q806bc697f3bc776a532f'])
 })
 
 test('a week holds the questions asked in it', () => {
-  const questions = [question('q1', 1), question('q2', 2), question('q3', 2)]
-  assert.deepEqual(weekQuestions(questions, 2).map((q) => q.id), ['q2', 'q3'])
+  const week = weekQuestions(bank, 2)
+  assert.equal(week.length, 10)
+  assert.ok(week.every((q) => q.runs.some((r) => r.week === 2)))
+})
+
+// Intent: Quick recall lists the options under a question whose wording or accepted answer points at them.
+test('options are needed when the stem or the accepted answer points at them', () => {
+  const needs = (id: string) => needsOptions(real(id))
+  // "Which of the following is true?"
+  assert.equal(needs('q069f93aacf861f73d325'), true)
+  // "What does the following code do?", accepted answer "none of the above"
+  assert.equal(needs('q8dc3e00f2b97b7ba6df9'), true)
+  // "What does the following code do?", accepted answer "120"
+  assert.equal(needs('qaf6b5706e48a99728cf2'), false)
 })
