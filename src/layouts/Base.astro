@@ -16,6 +16,9 @@ function version(file: string): string {
 }
 const css = `/paper.css?v=${version('public/paper.css')}`
 const js = `/build/app.js?v=${version('public/build/app.js')}`
+// Sign-in is offered only when the build was given the Supabase settings; the address carries the script's hash.
+const signIn = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY)
+const pageBoot = signIn ? { ...boot, accountJs: `/build/account.js?v=${version('public/build/account.js')}` } : boot
 const logo = 'M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6'
 const icons = {
   courses: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z',
@@ -114,7 +117,7 @@ const menuItems = navItems
         </div>
       </footer>
     </div>
-    <script id="repeats-boot" type="application/json" set:html={JSON.stringify(boot)} />
+    <script id="repeats-boot" type="application/json" set:html={JSON.stringify(pageBoot)} />
     <script type="module" src={js}></script>
   </body>
 </html>

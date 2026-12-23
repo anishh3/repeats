@@ -1,28 +1,26 @@
-import { createClient, type SupabaseClient, type User } from '@supabase/supabase-js'
 import { useEffect, useState } from 'preact/hooks'
 import type { ProgressFile } from './progress'
 
-// Replaced at build time from PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_PUBLISHABLE_KEY (see scripts/app-options.mjs).
-// Only the public publishable key is bundled; row-level security in schema/supabase.sql is what protects the data.
-declare const __SUPABASE_URL__: string
-declare const __SUPABASE_KEY__: string
+// The Supabase library lives in its own script, public/build/account.js, which this page loads only for
+// a student who signs in, comes back from signing in, or still holds a stored session. Everyone else
+// downloads nothing extra. Its address carries a content hash, set by Base.astro, so a cached app.js
+// never pairs with a different account.js.
+type Backend = typeof import('./supabase-backend')
 
 export type Account = { userId: string; firstName: string }
 
-export const accountsEnabled = Boolean(__SUPABASE_URL__ && __SUPABASE_KEY__)
+let scriptUrl = ''
+let backend: Promise<Backend> | null = null
 
-let client: SupabaseClient | null = null
-function supabase(): SupabaseClient {
-  client ??= createClient(__SUPABASE_URL__, __SUPABASE_KEY__, { auth: { flowType: 'pkce' } })
-  return client
+export function configureAccounts(url: string | undefined) {
+  scriptUrl = url || ''
 }
 
-function toAccount(user: User | undefined | null): Account | null {
-  if (!user) return null
-  const meta = user.user_metadata || {}
-  const full: string = meta.full_name || meta.name || ''
-  const first = full.trim().split(/\s+/)[0] || (user.email || '').split('@')[0] || 'Student'
-  return { userId: user.id, firstName: first }
+export const accountsEnabled = () => Boolean(scriptUrl)
+
+function load(): Promise<Backend> {
+  backend ??= import(/* variable address, so the bundler leaves it for the browser */ scriptUrl) as Promise<Backend>
+  return backend
 }
 
 type Listener = (account: Account | null) => void
@@ -36,16 +34,31 @@ function publish(account: Account | null) {
   for (const listener of listeners) listener(account)
 }
 
+// Supabase keeps its session in localStorage under sb-<project>-auth-token; a sign-in return carries ?code=.
+function mayBeSignedIn(): boolean {
+  try {
+    if (new URLSearchParams(window.location.search).has('code')) return true
+    return Object.keys(window.localStorage).some((key) => /^sb-.+-auth-token/.test(key))
+  } catch {
+    return false
+  }
+}
+
 let started = false
-// Reads the stored session once and then follows sign-in and sign-out for the rest of the page's life.
 export function startAccounts() {
-  if (!accountsEnabled || started) return
+  if (!accountsEnabled() || started) return
   started = true
-  // The first event is INITIAL_SESSION, which carries the stored session (or none).
-  supabase().auth.onAuthStateChange((_event, session) => {
-    const next = toAccount(session?.user)
-    if (next?.userId !== current?.userId || !known) publish(next)
-  })
+  if (!mayBeSignedIn()) {
+    publish(null)
+    return
+  }
+  load().then(
+    (b) =>
+      b.onAccount((next) => {
+        if (next?.userId !== current?.userId || !known) publish(next)
+      }),
+    () => publish(null),
+  )
 }
 
 // `account` is undefined until the stored session has been read, so the header never flashes the wrong button.
@@ -88,8 +101,8 @@ export function useSync(): SyncState {
 // Both return a short message when Supabase or the network refuses, and null when they worked.
 export async function signInWithGoogle(): Promise<string | null> {
   try {
-    const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } })
-    return error ? 'Sign-in did not start. Try again.' : null
+    const b = await load()
+    return await b.signInWithGoogle()
   } catch {
     return 'Sign-in did not start. Check your connection and try again.'
   }
@@ -97,37 +110,20 @@ export async function signInWithGoogle(): Promise<string | null> {
 
 export async function signOut(): Promise<string | null> {
   try {
-    const { error } = await supabase().auth.signOut()
-    return error ? 'Sign-out did not finish. Try again.' : null
+    return await (await load()).signOut()
   } catch {
     return 'Sign-out did not finish. Check your connection and try again.'
   }
 }
 
-// Times are compared as milliseconds because Postgres writes timestamps in its own text format.
-const asTime = (stamp: string) => new Date(stamp).getTime()
-
-export async function fetchOnline(userId: string): Promise<{ file: ProgressFile | null; stamp: number } | null> {
-  const { data, error } = await supabase().from('progress').select('data, updated_at').eq('user_id', userId).maybeSingle()
-  if (error) throw error
-  if (!data) return null
-  const file = data.data as ProgressFile | undefined
-  return { file: file?.app === 'repeats' && file.version === 1 ? file : null, stamp: asTime(data.updated_at) }
+export async function fetchOnline(userId: string): Promise<ProgressFile | null> {
+  return (await load()).fetchOnline(userId)
 }
 
-// A few bytes instead of the whole row: lets a save learn whether another device wrote since this page last looked.
 export async function fetchStamp(userId: string): Promise<number | null> {
-  const { data, error } = await supabase().from('progress').select('updated_at').eq('user_id', userId).maybeSingle()
-  if (error) throw error
-  return data ? asTime(data.updated_at) : null
+  return (await load()).fetchStamp(userId)
 }
 
 export async function saveOnline(userId: string, file: ProgressFile): Promise<number> {
-  const { data, error } = await supabase()
-    .from('progress')
-    .upsert({ user_id: userId, data: file, updated_at: new Date().toISOString() })
-    .select('updated_at')
-    .single()
-  if (error) throw error
-  return asTime(data.updated_at)
+  return (await load()).saveOnline(userId, file)
 }

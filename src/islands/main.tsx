@@ -1,7 +1,9 @@
 import { render } from 'preact'
+import { configureAccounts } from '../lib/account'
 import { App, prepare, type Boot } from './app'
 
 const boot: Boot = JSON.parse(document.getElementById('repeats-boot')?.textContent || '{"screen":"missing"}')
+configureAccounts(boot.accountJs)
 const root = document.getElementById('app')
 // The privacy page is plain server-drawn text; the app has nothing to add to it.
 if (root && boot.screen !== 'privacy') {

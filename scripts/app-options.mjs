@@ -6,11 +6,11 @@ if (existsSync('.env.local')) process.loadEnvFile('.env.local')
 
 export function appOptions(extra = {}) {
   return {
-    entryPoints: ['src/islands/main.tsx'],
+    // account.js holds the Supabase library; the app loads it only for students who sign in.
+    entryPoints: { app: 'src/islands/main.tsx', account: 'src/lib/supabase-backend.ts' },
     bundle: true,
     format: 'esm',
     outdir: 'public/build',
-    entryNames: 'app',
     jsx: 'automatic',
     jsxImportSource: 'preact',
     target: 'es2022',
