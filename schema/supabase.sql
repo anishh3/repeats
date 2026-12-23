@@ -9,6 +9,10 @@ create table if not exists public.progress (
 
 alter table public.progress enable row level security;
 
+-- Projects created since 30 May 2026 open a new public table to the API only through an explicit grant.
+-- Signed-in students only: nothing is granted to anon.
+grant select, insert, update, delete on public.progress to authenticated;
+
 create policy "read own progress" on public.progress
   for select to authenticated using ((select auth.uid()) = user_id);
 create policy "add own progress" on public.progress
