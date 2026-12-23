@@ -6,12 +6,12 @@ import {
   accountsEnabled,
   fetchOnline,
   fetchStamp,
+  hasStoredSession,
   lastSaveSucceeded,
   saveOnline,
   setSync,
   signInWithGoogle,
   signOut,
-  startAccounts,
   useAccount,
   useSync,
 } from '../lib/account'
@@ -411,9 +411,43 @@ function isControl(target: EventTarget | null): boolean {
   return Boolean(el?.closest?.('button:not([disabled]), a[href], summary, input, textarea, select'))
 }
 
+const GUEST_KEY = 'repeats-guest'
+
+function choseGuest(): boolean {
+  try {
+    return localStorage.getItem(GUEST_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
+// Google sign-in creates the account on first use, so signing up and signing in are the same step.
+function FirstChoice(props: { onGuest: () => void }) {
+  const [problem, setProblem] = useState<string | null>(null)
+  const google = async () => setProblem(await signInWithGoogle())
+  return (
+    <>
+      <main id="main" class="pg narrow enter" data-ready="first-choice">
+        <div class="empty-s first-choice">
+          <h1>Welcome to Repeats</h1>
+          <div class="acts">
+            <button class="btn btn-p" type="button" onClick={() => void google()}>Sign up with Google</button>
+            <button class="btn btn-s" type="button" onClick={() => void google()}>Sign in with Google</button>
+          </div>
+          {problem && <small class="acct-err" role="alert">{problem}</small>}
+          <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
+          <p id="guest-note">No progress will be saved as a guest. Sign up to save it.</p>
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
 export function App(props: { boot: Boot; ready: Ready }) {
   const [progress, setProgress] = useState<ProgressFile>(props.ready.progress)
   const account = useAccount()
+  const [guest, setGuest] = useState(choseGuest)
   const latest = useRef<ProgressFile>(props.ready.progress)
   const sending = useRef<Promise<void>>(Promise.resolve())
   // The student whose online progress has been merged in. Nothing is written online before that, so a
@@ -460,8 +494,6 @@ export function App(props: { boot: Boot; ready: Ready }) {
     return kept
   }
 
-  useEffect(() => startAccounts(), [])
-
   useEffect(() => {
     if (!account) {
       merged.current = null
@@ -501,6 +533,20 @@ export function App(props: { boot: Boot; ready: Ready }) {
     }
   }, [account?.userId])
 
+  if (accountsEnabled() && account === null && !guest && !hasStoredSession()) {
+    return (
+      <FirstChoice
+        onGuest={() => {
+          try {
+            localStorage.setItem(GUEST_KEY, '1')
+          } catch {
+            // Storage is blocked: the choice then holds for this page only.
+          }
+          setGuest(true)
+        }}
+      />
+    )
+  }
   const screen = props.boot.screen
   if (screen === 'search') return <Search boot={props.boot} progress={progress} />
   if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
