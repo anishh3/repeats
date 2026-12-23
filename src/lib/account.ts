@@ -46,7 +46,7 @@ export function hasStoredSession(): boolean {
 }
 
 // A sign-in return carries ?code=.
-const mayBeSignedIn = () => new URLSearchParams(window.location.search).has('code') || hasStoredSession()
+export const mayBeSignedIn = () => new URLSearchParams(window.location.search).has('code') || hasStoredSession()
 
 let started = false
 export function startAccounts() {
