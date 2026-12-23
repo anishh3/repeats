@@ -3,12 +3,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build:app": "esbuild src/islands/main.tsx --bundle --format=esm --outdir=public/build --entry-names=app --minify --jsx=automatic --jsx-import-source=preact --target=es2022",
+    "build:app": "node scripts/build-app.mjs",
     "build": "npm run build:app && astro build",
     "dev": "node scripts/dev.mjs",
-    "test": "node --experimental-strip-types --test src/lib/score.test.ts src/lib/schedule.test.ts src/lib/modes.test.ts src/lib/issue.test.ts src/lib/markdown.test.ts src/lib/search.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/score.test.ts src/lib/schedule.test.ts src/lib/modes.test.ts src/lib/issue.test.ts src/lib/markdown.test.ts src/lib/search.test.ts src/lib/backup.test.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
     "astro": "^5.15.0",
     "idb-keyval": "^6.2.1",
     "preact": "^10.26.4",
