@@ -29,7 +29,11 @@ export function onAccount(listener: (account: Account | null) => void) {
 
 export async function signInWithGoogle(): Promise<string | null> {
   try {
-    const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.href } })
+    // Backing out at Google returns with ?error=... and #error=...; the library refuses any later return that still carries them.
+    const back = new URL(window.location.href)
+    for (const key of ['error', 'error_code', 'error_description']) back.searchParams.delete(key)
+    back.hash = ''
+    const { error } = await supabase().auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back.href } })
     return error ? 'Sign-in did not start. Try again.' : null
   } catch {
     return 'Sign-in did not start. Check your connection and try again.'
