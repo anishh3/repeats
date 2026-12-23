@@ -1458,7 +1458,13 @@ mark { background: var(--yellow); color: var(--ink); box-shadow: none; border-ra
   padding: 22px 20px;
 }
 .stem { color: var(--ink); }
-.figure.lost { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; max-width: 100%; padding: 12px; border: var(--bw) solid var(--ink); background: var(--sf3); text-align: center; }
+.figure.lost { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; border-color: var(--ink); background: var(--sf3); text-align: center; }
+.fig { min-height: 88px; }
+.figure.lost { min-width: min(220px, 100%); }
+.figure.lost > * { grid-area: 1 / 1; }
+.figure.lost > svg { max-width: 100%; height: auto; }
+.figure.lost > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; }
+.figure.lost b { flex-basis: 100%; }
 .opt {
   background: var(--sf);
   border: var(--bw) solid var(--ink);

@@ -63,7 +63,8 @@ type CourseFile = {
   verification: string
   questions: BankQuestion[]
 }
-export type Ready = { progress: ProgressFile; guest: boolean; saved: boolean; course: CourseFile | null; courseFailed: boolean }
+// owner is the student whose device copy the page started from.
+export type Ready = { progress: ProgressFile; guest: boolean; owner: string | null; saved: boolean; course: CourseFile | null; courseFailed: boolean }
 
 const ICON_PATHS = {
   back: 'M15 5l-7 7 7 7',
@@ -374,13 +375,16 @@ function BottomSheet(props: { label: string; onClose: () => void; children: prea
 
 // A guest's progress is kept in the tab's own storage, which ends with the tab. A guest who signs in comes
 // back to the same tab, so what they answered there is joined to the browser's copy.
-async function loadProgress(guest: boolean): Promise<ProgressFile> {
+async function loadProgress(guest: boolean, userId: string | null): Promise<ProgressFile> {
   const tab = tabProgress()
   if (!guest) {
     // Without a readable session (accounts off, or on the way back from Google) only an unowned copy is safe.
-    const userId = accountsEnabled() ? sessionUserId() : null
     const stored = userId ? await claim(store, userId) : accountsEnabled() ? await unowned(store) : ((await get(KEY)) as ProgressFile | undefined)
-    if (stored?.app === 'repeats' && stored.version === 1) return tab ? mergeProgress(tab, stored) : stored
+    const copy = stored?.app === 'repeats' && stored.version === 1 ? stored : null
+    const file = tab && copy ? mergeProgress(tab, copy) : copy || tab
+    // The tab's answers join the student's copy at once, so a session that turns out to have ended sets them aside too.
+    if (userId && tab && file) await saveProgress(file, false)
+    if (file) return file
   }
   return tab || emptyProgress(new Date().toISOString())
 }
@@ -437,16 +441,17 @@ export async function prepare(boot: Boot): Promise<Ready> {
       ])
     : Promise.resolve()
   const guest = accountsEnabled() && !mayBeSignedIn()
+  const owner = !guest && accountsEnabled() ? sessionUserId() : null
   let progress: ProgressFile
   let saved = true
   try {
-    progress = await loadProgress(guest)
+    progress = await loadProgress(guest, owner)
   } catch {
     progress = emptyProgress(new Date().toISOString())
     saved = false
   }
   await courseLoad
-  return { progress, guest, saved, course, courseFailed }
+  return { progress, guest, owner, saved, course, courseFailed }
 }
 
 function ensure(file: ProgressFile, courseId: string) {
@@ -506,14 +511,20 @@ function choseGuest(): boolean {
 // Google sign-in creates the account on first use, so signing up and signing in are the same step.
 function FirstChoice(props: { onGuest: () => void }) {
   const google = useGoogleSignIn()
+  const [pressed, setPressed] = useState<'up' | 'in'>('in')
+  const start = (button: 'up' | 'in') => {
+    setPressed(button)
+    void google.start()
+  }
+  const label = (button: 'up' | 'in', text: string) => (google.opening && pressed === button ? 'Opening Google…' : text)
   return (
     <>
       <main id="main" class="pg narrow enter" data-ready="first-choice">
         <div class="empty-s first-choice">
           <h1>Welcome to Repeats</h1>
           <div class="acts">
-            <button class="btn btn-p" type="button" disabled={google.opening} onClick={() => void google.start()}>Sign up with Google</button>
-            <button class="btn btn-s" type="button" disabled={google.opening} onClick={() => void google.start()}>{google.opening ? 'Opening Google…' : 'Sign in with Google'}</button>
+            <button class="btn btn-p" type="button" disabled={google.opening} onClick={() => start('up')}>{label('up', 'Sign up with Google')}</button>
+            <button class="btn btn-s" type="button" disabled={google.opening} onClick={() => start('in')}>{label('in', 'Sign in with Google')}</button>
           </div>
           {google.problem && <p class="acct-note" role="alert">{google.problem}</p>}
           <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
@@ -531,8 +542,8 @@ export function App(props: { boot: Boot; ready: Ready }) {
   const [chosen, setChosen] = useState(choseGuest)
   const latest = useRef<ProgressFile>(props.ready.progress)
   const sending = useRef<Promise<void>>(Promise.resolve())
-  // The signed-in student. Work queued for anyone else is dropped.
-  const who = useRef<string | null>(null)
+  // The student whose answers the page holds. Work queued for anyone else is dropped.
+  const who = useRef<string | null>(props.ready.owner)
   // The online row's updated_at as this page last wrote it.
   const seen = useRef<number | null>(null)
   // Counts changes made on this page, and the count the last successful online save covered.
@@ -602,8 +613,11 @@ export function App(props: { boot: Boot; ready: Ready }) {
   }
 
   useEffect(() => {
+    // The stored session is still being read.
+    if (account === undefined) return
     if (!account) {
-      if (!who.current) return
+      // No account is also reported when the library cannot load; the student's session is then still stored.
+      if (!who.current || sessionUserId() === who.current) return
       who.current = null
       // Signing out clears the device copy once it is online, and otherwise sets it aside under its owner,
       // so the next person on a shared computer starts empty either way.
@@ -630,11 +644,12 @@ export function App(props: { boot: Boot; ready: Ready }) {
       .then(async () => {
         const mine = props.ready.saved ? await claim(store, userId) : null
         if (who.current !== userId) return
-        if (mine) await adopt(mergeProgress(latest.current, mine))
+        // Always kept on the device: a guest's answers are only in the tab until then.
+        await adopt(mine ? mergeProgress(latest.current, mine) : latest.current)
       })
       .catch(() => {})
     sendOnline(userId)
-  }, [account?.userId])
+  }, [account && account.userId])
 
   if (accountsEnabled() && props.boot.screen !== 'privacy' && account === null && !chosen && !hasStoredSession()) {
     return (
@@ -1528,32 +1543,42 @@ function acceptedLabel(question: BankQuestion): string {
     .join('; ')
 }
 
-// The picture's space is held from its real size, so the options below never move under a finger.
+// The picture's space is held from its real size, so the options below never move under a finger. A failed
+// picture's box is sized by a blank drawing of the same shape; the slot around both is at least as tall as the
+// message, so a short strip of a picture holds enough room for it too.
 function Figure(props: { src: string; size?: [number, number]; sourceUrl: string }) {
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [width, height] = props.size || []
   if (failed) {
     return (
-      <div class="figure lost" role="alert" style={width ? `width:${width}px;min-height:${height}px` : undefined}>
-        <b>Picture did not load</b>
-        <button class="btn btn-s sm" type="button" data-action="retry-picture" onClick={() => { setAttempt(attempt + 1); setFailed(false) }}>Try again</button>
-        <a class="lk-btn" href={props.sourceUrl} target="_blank" rel="noopener">
-          <Icon name="link" small />
-          Source PDF
-        </a>
+      <div class="fig">
+        <div class="figure lost" role="alert" style={width ? `width:${width}px` : undefined}>
+          {/* 14 is the figure's padding and border, which the picture's width includes. */}
+          {width && <svg width={width - 14} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" />}
+          <div>
+            <b>Picture did not load</b>
+            <button class="btn btn-s sm" type="button" data-action="retry-picture" onClick={() => { setAttempt(attempt + 1); setFailed(false) }}>Try again</button>
+            <a class="lk-btn" href={props.sourceUrl} target="_blank" rel="noopener">
+              <Icon name="link" small />
+              Source PDF
+            </a>
+          </div>
+        </div>
       </div>
     )
   }
   return (
-    <img
-      class="figure"
-      src={`/${props.src}${attempt ? `?retry=${attempt}` : ''}`}
-      width={width}
-      height={height}
-      alt="Figure from the NPTEL assignment"
-      onError={() => setFailed(true)}
-    />
+    <div class="fig">
+      <img
+        class="figure"
+        src={`/${props.src}${attempt ? `?retry=${attempt}` : ''}`}
+        width={width}
+        height={height}
+        alt="Figure from the NPTEL assignment"
+        onError={() => setFailed(true)}
+      />
+    </div>
   )
 }
 
