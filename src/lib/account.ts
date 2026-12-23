@@ -34,15 +34,19 @@ function publish(account: Account | null) {
   for (const listener of listeners) listener(account)
 }
 
-// Supabase keeps its session in localStorage under sb-<project>-auth-token; a sign-in return carries ?code=.
-function mayBeSignedIn(): boolean {
+// Supabase keeps its session in localStorage under sb-<project>-auth-token, also while it cannot refresh it
+// (offline, or the project is paused). A sign-in that was backed out of leaves only a longer key,
+// sb-<project>-auth-token-code-verifier, which is not a session.
+export function hasStoredSession(): boolean {
   try {
-    if (new URLSearchParams(window.location.search).has('code')) return true
-    return Object.keys(window.localStorage).some((key) => /^sb-.+-auth-token/.test(key))
+    return Object.keys(window.localStorage).some((key) => /^sb-.+-auth-token$/.test(key))
   } catch {
     return false
   }
 }
+
+// A sign-in return carries ?code=.
+export const mayBeSignedIn = () => new URLSearchParams(window.location.search).has('code') || hasStoredSession()
 
 let started = false
 export function startAccounts() {

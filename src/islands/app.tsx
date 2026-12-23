@@ -6,12 +6,13 @@ import {
   accountsEnabled,
   fetchOnline,
   fetchStamp,
+  hasStoredSession,
   lastSaveSucceeded,
+  mayBeSignedIn,
   saveOnline,
   setSync,
   signInWithGoogle,
   signOut,
-  startAccounts,
   useAccount,
   useSync,
 } from '../lib/account'
@@ -45,7 +46,7 @@ type CourseFile = {
   verification: string
   questions: BankQuestion[]
 }
-export type Ready = { progress: ProgressFile; saved: boolean; course: CourseFile | null; courseFailed: boolean }
+export type Ready = { progress: ProgressFile; guest: boolean; saved: boolean; course: CourseFile | null; courseFailed: boolean }
 
 const ICON_PATHS = {
   back: 'M15 5l-7 7 7 7',
@@ -307,15 +308,25 @@ function BottomSheet(props: { label: string; onClose: () => void; children: prea
   )
 }
 
-async function loadProgress(): Promise<ProgressFile> {
-  const stored = (await get(KEY)) as ProgressFile | undefined
-  if (stored?.app === 'repeats' && stored.version === 1) return stored
-  return emptyProgress(new Date().toISOString())
+// A guest's progress is kept in the tab's own storage, which ends with the tab. A guest who signs in comes
+// back to the same tab, so what they answered there is joined to the browser's copy.
+async function loadProgress(guest: boolean): Promise<ProgressFile> {
+  const tab = JSON.parse(sessionStorage.getItem(KEY) || 'null') as ProgressFile | null
+  if (!guest) {
+    const stored = (await get(KEY)) as ProgressFile | undefined
+    if (stored?.app === 'repeats' && stored.version === 1) return tab ? mergeProgress(tab, stored) : stored
+  }
+  return tab || emptyProgress(new Date().toISOString())
 }
 
-async function saveProgress(file: ProgressFile): Promise<void> {
+async function saveProgress(file: ProgressFile, guest: boolean): Promise<void> {
   file.updatedAt = new Date().toISOString()
+  if (guest) {
+    sessionStorage.setItem(KEY, JSON.stringify(file))
+    return
+  }
   await set(KEY, file)
+  sessionStorage.removeItem(KEY)
 }
 
 const courseLoads = new Map<string, Promise<CourseFile>>()
@@ -355,16 +366,17 @@ export async function prepare(boot: Boot): Promise<Ready> {
         new Promise((resolve) => setTimeout(resolve, 1500)),
       ])
     : Promise.resolve()
+  const guest = accountsEnabled() && !mayBeSignedIn()
   let progress: ProgressFile
   let saved = true
   try {
-    progress = await loadProgress()
+    progress = await loadProgress(guest)
   } catch {
     progress = emptyProgress(new Date().toISOString())
     saved = false
   }
   await courseLoad
-  return { progress, saved, course, courseFailed }
+  return { progress, guest, saved, course, courseFailed }
 }
 
 function ensure(file: ProgressFile, courseId: string) {
@@ -411,9 +423,43 @@ function isControl(target: EventTarget | null): boolean {
   return Boolean(el?.closest?.('button:not([disabled]), a[href], summary, input, textarea, select'))
 }
 
+const GUEST_KEY = 'repeats-guest'
+
+function choseGuest(): boolean {
+  try {
+    return localStorage.getItem(GUEST_KEY) !== null
+  } catch {
+    return false
+  }
+}
+
+// Google sign-in creates the account on first use, so signing up and signing in are the same step.
+function FirstChoice(props: { onGuest: () => void }) {
+  const [problem, setProblem] = useState<string | null>(null)
+  const google = async () => setProblem(await signInWithGoogle())
+  return (
+    <>
+      <main id="main" class="pg narrow enter" data-ready="first-choice">
+        <div class="empty-s first-choice">
+          <h1>Welcome to Repeats</h1>
+          <div class="acts">
+            <button class="btn btn-p" type="button" onClick={() => void google()}>Sign up with Google</button>
+            <button class="btn btn-s" type="button" onClick={() => void google()}>Sign in with Google</button>
+          </div>
+          {problem && <small class="acct-err" role="alert">{problem}</small>}
+          <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
+          <p id="guest-note">No progress will be saved as a guest. Sign up to save it.</p>
+        </div>
+      </main>
+      <Footer />
+    </>
+  )
+}
+
 export function App(props: { boot: Boot; ready: Ready }) {
   const [progress, setProgress] = useState<ProgressFile>(props.ready.progress)
   const account = useAccount()
+  const [chosen, setChosen] = useState(choseGuest)
   const latest = useRef<ProgressFile>(props.ready.progress)
   const sending = useRef<Promise<void>>(Promise.resolve())
   // The student whose online progress has been merged in. Nothing is written online before that, so a
@@ -423,11 +469,15 @@ export function App(props: { boot: Boot; ready: Ready }) {
   // The online row's updated_at as this page last wrote it.
   const seen = useRef<number | null>(null)
 
+  // A page that opened as a guest's stays one until it signs in itself, so after a sign-in in another tab
+  // it cannot replace that student's copy in this browser.
+  const isGuest = () => accountsEnabled() && !account && (props.ready.guest || !hasStoredSession())
+
   // Take a merged file as the current progress, in the page and in this browser.
   const adopt = async (file: ProgressFile) => {
     latest.current = file
     setProgress({ ...file, courses: { ...file.courses } })
-    if (props.ready.saved) await saveProgress(file)
+    if (props.ready.saved) await saveProgress(file, isGuest())
   }
 
   // Every online save first merges with the online row, so answers another device saved since this
@@ -455,12 +505,10 @@ export function App(props: { boot: Boot; ready: Ready }) {
     latest.current = next
     setProgress({ ...next, courses: { ...next.courses } })
     // A progress file that could not be read is never written back over the stored one.
-    const kept = props.ready.saved ? saveProgress(next) : Promise.resolve()
+    const kept = props.ready.saved ? saveProgress(next, isGuest()) : Promise.resolve()
     if (account && merged.current === account.userId) sendOnline(account.userId)
     return kept
   }
-
-  useEffect(() => startAccounts(), [])
 
   useEffect(() => {
     if (!account) {
@@ -501,6 +549,20 @@ export function App(props: { boot: Boot; ready: Ready }) {
     }
   }, [account?.userId])
 
+  if (accountsEnabled() && account === null && !chosen && !hasStoredSession()) {
+    return (
+      <FirstChoice
+        onGuest={() => {
+          try {
+            localStorage.setItem(GUEST_KEY, '1')
+          } catch {
+            // Storage is blocked: the choice then holds for this page only.
+          }
+          setChosen(true)
+        }}
+      />
+    )
+  }
   const screen = props.boot.screen
   if (screen === 'search') return <Search boot={props.boot} progress={progress} />
   if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
@@ -652,7 +714,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
         <section class={yours.length > 0 ? 'hero two' : 'hero'}>
           <div class="hero-t">
             <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>
-            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free. Sign in only to keep your progress on every device.</p>
+            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free. Sign in to save your progress.</p>
           </div>
           {yours.length > 0 && (
             <div class="enter">

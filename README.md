@@ -85,7 +85,7 @@ npm exec astro preview
 
 `npm run dev` runs `scripts/dev.mjs`: it bundles `src/islands/main.tsx` into `public/build/app.js` with esbuild's own API, keeps rebuilding it on every save, and starts `astro dev` once the first build is done. It works the same on Windows.
 
-A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. Progress stays in the browser unless the student signs in.
+A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. A guest's progress lasts until the tab closes; signing in saves it.
 
 `public/sw.js` only unregisters the offline worker that earlier versions installed and clears its cache.
 
@@ -93,7 +93,7 @@ A first visit loads the page, one stylesheet, one script, two typefaces (text an
 
 ## Student accounts (optional Google sign-in)
 
-Everything works without an account, and progress then stays in the browser only. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, keeping the newer record of each question by `updatedAt` (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signing out clears the browser's copy once it is saved online.
+The first page a student opens asks them to sign up, sign in or continue as a guest; signing up and signing in are the same Google step. The browser remembers a guest, who is not asked again. Everything works for a guest, but nothing is saved: progress sits in the tab's `sessionStorage` and is gone when the tab closes, unless the student signs in from that tab first. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, keeping the newer record of each question by `updatedAt` (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signing out clears the browser's copy once it is saved online.
 
 Setup, once:
 
@@ -102,7 +102,7 @@ Setup, once:
 3. In Supabase, Authentication, URL configuration: set the Site URL to the deployed address and add it as `<address>/**`, and `http://localhost:4321/**`, to the redirect URLs (the wildcard lets a sign-in return to the course page it started from).
 4. Give the build two public values. On Vercel, add `PUBLIC_SUPABASE_URL` (project URL) and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the publishable key, which starts with `sb_publishable_`) to the project's environment variables. For local work put them in a git-ignored `.env.local`. Never use the secret key (the old service key): the site ships only the publishable key, and row-level security is what protects the data.
 
-Without the two Supabase values the build has no sign-in button and the site works from the browser alone. The Supabase library is a separate script, `build/account.js`, which the page loads only for students who sign in, return from signing in or hold a stored session; everyone else downloads nothing extra.
+Without the two Supabase values the build has no first choice and no sign-in button, and progress stays in the browser. The Supabase library is a separate script, `build/account.js`, which the page loads only for students who sign in, return from signing in or hold a stored session; everyone else downloads nothing extra.
 
 The free Supabase plan covers 50,000 monthly active users and 500 MB per project. It pauses a project after one week of low activity: sign-in and online saving stop until someone restores the project from the Supabase dashboard (progress already in the database is kept), and students keep practising from their browser meanwhile. Paid plans never pause.
 

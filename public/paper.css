@@ -1604,6 +1604,7 @@ dialog.sheet-dialog { background: var(--sf); color: var(--ink); border: var(--bw
 .menu-acct { padding: 6px; border-top: 1px solid var(--ln2); margin-top: 4px; }
 .menu-acct .acct { flex-wrap: wrap; }
 .acct-err { color: var(--no); font-weight: 600; font-size: 12px; max-width: 22ch; white-space: normal; }
+.empty-s.first-choice, .first-choice .acts { gap: 16px; }
 .privacy h2 { margin-top: 28px; }
 .privacy p, .privacy li { max-width: 62ch; }
 .privacy ul { padding-left: 20px; }
