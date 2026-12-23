@@ -1482,7 +1482,7 @@
    "id": "q280fbd1d091d721b7965",
    "courseId": "106106127",
    "type": "single",
-   "stem": "Interpret what the following function does.\nstruct Node{\n   int value;\n   Node\\* next;\n}\nvoid dosomethingstruct Node \\*\\*head, int key)\n{\n        struct Node \\*temp=\\*head;\n        struct Node \\*prev;\n        if(temp!=NULL && temp-\\>data==key)\n        {\n                \\*head=temp-\\>next;\n                free(temp);\n        }\n        while(temp!=NULL && temp-\\>data!=key)\n        {\n                prev=temp;\n                temp=temp-\\>next;\n        }\n        if (temp==NULL)\nprintf(\"node is not present in the linked list\"\n        else\n                prev-\\>next=temp-\\>next;\n        free(temp);\n}",
+   "stem": "Interpret what the following function does.\nstruct Node{\n   int value;\n   Node\\* next;\n}\nvoid dosomethingstruct Node \\*\\*head, int key)\n{\n        struct Node \\*temp=\\*head;\n        struct Node \\*prev;\n        if(temp!=NULL && temp-\\>data==key)\n        {\n                \\*head=temp-\\>next;\n                free(temp);\n        }\n        while(temp!=NULL && temp-\\>data!=key)\n        {\n                prev=temp;\n                temp=temp-\\>next;\n        }\n        if (temp==NULL)\n                printf(\"node is not present in the linked list\"\n        else\n                prev-\\>next=temp-\\>next;\n        free(temp);\n}",
    "options": [
     {
      "id": "a",
@@ -1524,7 +1524,7 @@
    "id": "q612d7cb29f2dc4b034c6",
    "courseId": "106106127",
    "type": "single",
-   "stem": "Which of the following is incorrect in context of pointer to structures? Assumption:\ntypedef struct student\n{\n    int rollno;\n    char name\\[20\\];\n}s;\ns \\*st;",
+   "stem": "Which of the following is incorrect in context of pointer to structures? Assumption:\ntypedef struct student\n{\n        int rollno;\n        char name\\[20\\];\n}s;\ns \\*st;",
    "options": [
     {
      "id": "a",
@@ -1566,7 +1566,7 @@
    "id": "qbd03ba1e9436982f02f0",
    "courseId": "106106127",
    "type": "single",
-   "stem": "A node in a linked list is defined as:\ntypedef struct node {\n    int data;\n    struct node\\* next;\n}Node;\nList has elements 4-\\>5-\\>3-\\>2-\\>1-\\>2. The following function is executed.\nint fun(struct Node \\*head, int index) {\n   struct Node\\* current = head;\n    int count=0;\n    while (current !=NULL)\n    { if(count == index)\n            return current-\\>data;\n           count++;\n           current=current-\\>next; } }\nVariable head What is the output of print(head,2)?",
+   "stem": "A node in a linked list is defined as:\ntypedef struct node {\n    int data;\n    struct node\\* next;\n}Node;\nList has elements 4-\\>5-\\>3-\\>2-\\>1-\\>2. The following function is executed.\n int fun(struct Node \\*head, int index) {\n       struct Node\\* current = head;\n        int count=0;\n        while (current !=NULL)\n        { if(count == index)\n                        return current-\\>data;\n                       count++;\n                       current=current-\\>next; } }\nVariable head What is the output of print(head,2)?",
    "options": [
     {
      "id": "a",
@@ -1650,7 +1650,7 @@
    "id": "q51dade43bf3a6ddac5af",
    "courseId": "106106127",
    "type": "single",
-   "stem": "Given two structures a1, a2 as defined below , how will you compare the two structures\nstruct A {\nint a;\n};\nstruct A a1,a2;",
+   "stem": "Given two structures a1, a2 as defined below , how will you compare the two structures\nstruct A {\n int a;\n };\nstruct A a1,a2;",
    "options": [
     {
      "id": "a",

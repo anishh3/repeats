@@ -91,7 +91,8 @@ class CodeInStems(unittest.TestCase):
         return next(q for q in res.candidates if q["runs"][0]["number"] == number)
 
     def test_code_keeps_its_printed_lines_and_indentation(self):
-        # Typed from the printed page, where the lines under each "if" and "else" sit one tab in.
+        # Laid out as the page prints it, the lines under each "if" and "else" one tab in. The space in
+        # 'printf ("' is added by the reader between two text pieces; the page prints none.
         q = self.stem("106106127", "noc18-cs25_Week_01_Assignment_01.pdf", 5)
         self.assertEqual(q["stem"].split("\n"), [
             "Find the output:",
@@ -110,6 +111,19 @@ class CodeInStems(unittest.TestCase):
         ])
         # The id students' saved progress is stored under, from before the lines were kept.
         self.assertEqual(q["id"], "q13f53540a6d9b4cd05a1")
+
+    def test_a_line_inside_a_block_keeps_its_indentation(self):
+        # The page prints this call two tabs in; it has no ";" or brace to show that it is code.
+        lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 4)["stem"].split("\n")
+        at = lines.index("        if (temp==NULL)")
+        self.assertEqual(lines[at + 1:at + 3],
+                         ['                printf("node is not present in the linked list"', "        else"])
+
+    def test_indentation_is_counted_in_the_width_of_the_fonts_own_space(self):
+        # One tab on the page is eight Arial spaces wide. This file maps the space inside a
+        # character range, so a range's last code is not the space.
+        lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 5)["stem"].split("\n")
+        self.assertIn("        int rollno;", lines)
 
     def test_a_wrapped_sentence_stays_on_one_line(self):
         q = self.stem("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 6)

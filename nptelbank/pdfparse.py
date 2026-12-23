@@ -75,7 +75,7 @@ class Row:
 @dataclass
 class RawQuestion:
     number: int
-    stem: list = field(default_factory=list)          # one printed line each
+    stem: list = field(default_factory=list)          # from a PDF, one printed line each
     option_rows: list = field(default_factory=list)  # (y, text)
     answer_rows: list = field(default_factory=list)  # (y, text)
     images: list = field(default_factory=list)       # (pixel hash, RGB image) in the stem
@@ -107,29 +107,8 @@ def to_rgb(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
-def _space_width(font, code: int) -> float:
-    """Advance of one glyph of a PDF font, per unit of font size."""
-    if font["/Subtype"] == "/Type0":
-        font = font["/DescendantFonts"][0].get_object()
-        widths = list(font.get("/W", []))
-        i = 0
-        while i < len(widths):
-            # Either "first [w1 w2 ...]" or "first last w".
-            first, second = widths[i], widths[i + 1].get_object()
-            if isinstance(second, list):
-                if first <= code < first + len(second):
-                    return float(second[code - first]) / 1000
-                i += 2
-            else:
-                if first <= code <= second:
-                    return float(widths[i + 2]) / 1000
-                i += 3
-        return float(font.get("/DW", 1000)) / 1000
-    return float(font["/Widths"][code - font["/FirstChar"]]) / 1000
-
-
 def _printed_lines(page) -> list:
-    """The page's printed lines, top to bottom, as (left to right) glyph runs (x, text, space width).
+    """The page's printed lines, top to bottom, as (left to right) runs (x, text, space width).
 
     x is where the first visible character of a run starts. The text visitor
     reports stale positions, so this can only be read from the drawing operators.
@@ -146,10 +125,14 @@ def _printed_lines(page) -> list:
         if op not in (b"Tj", b"TJ"):
             return
         if name not in fonts:
-            _, _, encoding, to_unicode, font = build_char_map(name, 200.0, page)
-            fonts[name] = encoding, to_unicode, font
-        encoding, to_unicode, font = fonts[name]
-        text, space = "", None
+            # A font named inside a form XObject is not in the page's own list.
+            if name not in page["/Resources"].get("/Font", {}):
+                return
+            _, half_space, encoding, to_unicode, _ = build_char_map(name, 200.0, page)
+            # pypdf gives half the space glyph's width, per 1000 units of font size.
+            fonts[name] = encoding, to_unicode, half_space / 500
+        encoding, to_unicode, space_width = fonts[name]
+        text = ""
         for part in args[0] if op == b"TJ" else [args[0]]:
             if not isinstance(part, (str, bytes)):
                 continue
@@ -158,36 +141,18 @@ def _printed_lines(page) -> list:
                 chars = raw.decode(encoding, "replace")
             else:
                 chars = "".join(encoding.get(b, chr(b)) for b in raw)
-            for c in chars:
-                out = to_unicode.get(c, c)
-                if space is None and out.isspace():
-                    space = ord(c)
-                text += out
+            text += "".join(to_unicode.get(c, c) for c in chars)
         if not text.strip():
             return
         a, b, c, d, e, f = cm
         x, y = tm[4] * a + tm[5] * c + e, tm[4] * b + tm[5] * d + f
-        scale = size * tm[0] * a
-        lead = len(text) - len(text.lstrip())
-        if lead:
-            x += lead * _space_width(font, space) * scale
+        space = space_width * size * tm[0] * a
+        x += (len(text) - len(text.lstrip())) * space
         key = next((k for k in lines if abs(k - y) < 4.5), y)
-        lines.setdefault(key, []).append((x, text, (font, scale)))
+        lines.setdefault(key, []).append((x, text, space))
 
     page.extract_text(visitor_operand_before=on_op)
-    out = []
-    for y in sorted(lines, reverse=True):
-        out.append([(x, t, f) for x, t, f in sorted(lines[y], key=lambda g: g[0])])
-    return out
-
-
-def _font_space(font, scale: float) -> float | None:
-    """Width of the space character in a font, in page units; None when the font maps none."""
-    cmap = font.get("/ToUnicode")
-    if cmap is None:
-        return _space_width(font, 32) * scale
-    found = re.search(rb"<([0-9A-Fa-f]{4})>\s*<0020>", cmap.get_object().get_data())
-    return _space_width(font, int(found.group(1), 16)) * scale if found else None
+    return [sorted(lines[y], key=lambda run: run[0]) for y in sorted(lines, reverse=True)]
 
 
 def _indent(questions: list, pages: list, left: float) -> None:
@@ -208,8 +173,7 @@ def _indent(questions: list, pages: list, left: float) -> None:
                 found.append(None)
                 continue
             at = i + 1
-            _, x, (font, scale) = printed[i]
-            space = _font_space(font, scale)
+            _, x, space = printed[i]
             found.append((x, space) if space else None)
         if not any(found):
             continue
@@ -472,6 +436,8 @@ def join_stem(lines: list) -> str:
     if not any(_CODE_SURE.search(t) for t in bare):
         return _clean(" ".join(bare))
     code = [bool(_CODE_SURE.search(t) or _CODE_ALSO.search(t)) for t in bare]
+    # A line with code above and below it belongs to the block, whatever it looks like.
+    code = [c or (0 < i < len(code) - 1 and code[i - 1] and code[i + 1]) for i, c in enumerate(code)]
     indents = [len(t) - len(t.lstrip()) for t in lines]
     margin = min(n for n, c in zip(indents, code) if c)
     out = ""
