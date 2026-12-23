@@ -100,13 +100,13 @@ Setup, once:
 1. Create a free Supabase project. In the SQL editor run `schema/supabase.sql`: it creates the `progress` table (`user_id`, `data` as the progress JSON, `updated_at`) with row-level security and a grant to signed-in users only (anon is revoked) (new Supabase projects need the explicit grant, or every read and save fails with permission denied), so a signed-in student can read and write only the row whose `user_id` is their own.
 2. In Google Cloud's console create an OAuth client of type Web application. Put Supabase's callback address (shown under Authentication, Providers, Google) in its authorised redirect URIs, then paste the client ID and secret into Supabase's Google provider.
 3. In Supabase, Authentication, URL configuration: set the Site URL to the deployed address and add it as `<address>/**`, and `http://localhost:4321/**`, to the redirect URLs (the wildcard lets a sign-in return to the course page it started from).
-4. Give the build two public values. On Vercel, add `PUBLIC_SUPABASE_URL` (project URL) and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the publishable key, which starts with `sb_publishable_`) to the project's environment variables. For local work put them in a git-ignored `.env.local`. Never use the secret key (the old service key): the site ships only the publishable key, and row-level security is what protects the data. Also set `PUBLIC_CONTACT_EMAIL`, the address students write to for deletion requests; the privacy page shows it, and a build that has the Supabase values but no address fails.
+4. Give the build two public values. On Vercel, add `PUBLIC_SUPABASE_URL` (project URL) and `PUBLIC_SUPABASE_PUBLISHABLE_KEY` (the publishable key, which starts with `sb_publishable_`) to the project's environment variables. For local work put them in a git-ignored `.env.local`. Never use the secret key (the old service key): the site ships only the publishable key, and row-level security is what protects the data.
 
 Without the two Supabase values the build has no sign-in button and the site works from the browser alone. The Supabase library is a separate script, `build/account.js`, which the page loads only for students who sign in, return from signing in or hold a stored session; everyone else downloads nothing extra.
 
 The free Supabase plan covers 50,000 monthly active users and 500 MB per project. It pauses a project after one week of low activity: sign-in and online saving stop until someone restores the project from the Supabase dashboard (progress already in the database is kept), and students keep practising from their browser meanwhile. Paid plans never pause.
 
-The `/privacy` page states what is stored (email, name, progress), where, and how to ask for deletion.
+The `/privacy` page states what is stored (email, name, progress) and where.
 
 ## Deploy on Vercel
 

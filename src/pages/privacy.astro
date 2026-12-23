@@ -1,11 +1,7 @@
 ---
 import Base from '../layouts/Base.astro'
-const contact = import.meta.env.PUBLIC_CONTACT_EMAIL as string | undefined
-const signIn = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY)
-// Students must be told how to have their data deleted, so a build with sign-in refuses to ship without an address.
-if (signIn && !contact) throw new Error('Set PUBLIC_CONTACT_EMAIL: the privacy page needs an address for deletion requests.')
 ---
-<Base title="Privacy · Repeats" boot={{ screen: 'privacy' }} description="What Repeats stores when you sign in with Google, where, and how to have it deleted.">
+<Base title="Privacy · Repeats" boot={{ screen: 'privacy' }} description="What Repeats stores when you sign in with Google, and where.">
   <main id="main" class="pg narrow privacy">
     <h1>Privacy</h1>
     <p class="lede">Repeats works without an account. Signing in with Google is optional and only keeps your progress on every device you use.</p>
@@ -22,11 +18,5 @@ if (signIn && !contact) throw new Error('Set PUBLIC_CONTACT_EMAIL: the privacy p
 
     <h2>Signing out</h2>
     <p>Signing out removes this browser's copy of your progress once it is saved online, so the next person on a shared computer starts empty. Signing back in brings it back.</p>
-
-    <h2>Having your data deleted</h2>
-    {contact && (
-      <p>Write to <a href={`mailto:${contact}`}>{contact}</a> from the Google address you signed in with and ask for deletion. Your account and progress are removed from the database.</p>
-    )}
-    <p>You can also remove Repeats' access in your Google account settings under third-party sign-in.</p>
   </main>
 </Base>
