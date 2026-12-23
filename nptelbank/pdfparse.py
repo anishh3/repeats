@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 
 import pypdf
 from PIL import Image
+from pypdf._cmap import build_char_map
 
 # pypdf logs a warning for every tiny masked bullet image on these pages.
 logging.getLogger("pypdf").setLevel(logging.ERROR)
@@ -74,7 +75,7 @@ class Row:
 @dataclass
 class RawQuestion:
     number: int
-    stem: list = field(default_factory=list)
+    stem: list = field(default_factory=list)          # one printed line each
     option_rows: list = field(default_factory=list)  # (y, text)
     answer_rows: list = field(default_factory=list)  # (y, text)
     images: list = field(default_factory=list)       # (pixel hash, RGB image) in the stem
@@ -104,6 +105,116 @@ def to_rgb(img: Image.Image) -> Image.Image:
         bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
         return Image.alpha_composite(bg, rgba).convert("RGB")
     return img.convert("RGB")
+
+
+def _space_width(font, code: int) -> float:
+    """Advance of one glyph of a PDF font, per unit of font size."""
+    if font["/Subtype"] == "/Type0":
+        font = font["/DescendantFonts"][0].get_object()
+        widths = list(font.get("/W", []))
+        i = 0
+        while i < len(widths):
+            # Either "first [w1 w2 ...]" or "first last w".
+            first, second = widths[i], widths[i + 1].get_object()
+            if isinstance(second, list):
+                if first <= code < first + len(second):
+                    return float(second[code - first]) / 1000
+                i += 2
+            else:
+                if first <= code <= second:
+                    return float(widths[i + 2]) / 1000
+                i += 3
+        return float(font.get("/DW", 1000)) / 1000
+    return float(font["/Widths"][code - font["/FirstChar"]]) / 1000
+
+
+def _printed_lines(page) -> list:
+    """The page's printed lines, top to bottom, as (left to right) glyph runs (x, text, space width).
+
+    x is where the first visible character of a run starts. The text visitor
+    reports stale positions, so this can only be read from the drawing operators.
+    """
+    fonts: dict = {}
+    name, size = None, 0.0
+    lines: dict[float, list] = {}
+
+    def on_op(op, args, cm, tm):
+        nonlocal name, size
+        if op == b"Tf":
+            name, size = str(args[0]), float(args[1])
+            return
+        if op not in (b"Tj", b"TJ"):
+            return
+        if name not in fonts:
+            _, _, encoding, to_unicode, font = build_char_map(name, 200.0, page)
+            fonts[name] = encoding, to_unicode, font
+        encoding, to_unicode, font = fonts[name]
+        text, space = "", None
+        for part in args[0] if op == b"TJ" else [args[0]]:
+            if not isinstance(part, (str, bytes)):
+                continue
+            raw = part.get_original_bytes() if isinstance(part, str) else part
+            if isinstance(encoding, str):
+                chars = raw.decode(encoding, "replace")
+            else:
+                chars = "".join(encoding.get(b, chr(b)) for b in raw)
+            for c in chars:
+                out = to_unicode.get(c, c)
+                if space is None and out.isspace():
+                    space = ord(c)
+                text += out
+        if not text.strip():
+            return
+        a, b, c, d, e, f = cm
+        x, y = tm[4] * a + tm[5] * c + e, tm[4] * b + tm[5] * d + f
+        scale = size * tm[0] * a
+        lead = len(text) - len(text.lstrip())
+        if lead:
+            x += lead * _space_width(font, space) * scale
+        key = next((k for k in lines if abs(k - y) < 4.5), y)
+        lines.setdefault(key, []).append((x, text, (font, scale)))
+
+    page.extract_text(visitor_operand_before=on_op)
+    out = []
+    for y in sorted(lines, reverse=True):
+        out.append([(x, t, f) for x, t, f in sorted(lines[y], key=lambda g: g[0])])
+    return out
+
+
+def _font_space(font, scale: float) -> float | None:
+    """Width of the space character in a font, in page units; None when the font maps none."""
+    cmap = font.get("/ToUnicode")
+    if cmap is None:
+        return _space_width(font, 32) * scale
+    found = re.search(rb"<([0-9A-Fa-f]{4})>\s*<0020>", cmap.get_object().get_data())
+    return _space_width(font, int(found.group(1), 16)) * scale if found else None
+
+
+def _indent(questions: list, pages: list, left: float) -> None:
+    """Put in front of each stem line the spaces that show how far in it was printed."""
+    printed = []
+    for page in pages:
+        for line in _printed_lines(page):
+            runs = [r for r in line if r[0] >= left]
+            if runs:
+                printed.append((_fold("".join(t for _, t, _ in runs)), runs[0][0], runs[0][2]))
+    at = 0
+    for q in questions:
+        found = []
+        for text in q.stem:
+            key = _fold(text)
+            i = next((i for i in range(at, len(printed)) if key and printed[i][0].startswith(key)), None)
+            if i is None:
+                found.append(None)
+                continue
+            at = i + 1
+            _, x, (font, scale) = printed[i]
+            space = _font_space(font, scale)
+            found.append((x, space) if space else None)
+        if not any(found):
+            continue
+        edge = min(f[0] for f in found if f)
+        q.stem = [" " * (round((f[0] - edge) / f[1]) if f else 0) + t for t, f in zip(q.stem, found)]
 
 
 def _collect(reader: pypdf.PdfReader):
@@ -306,6 +417,7 @@ def parse_pdf(data: bytes) -> ParsedPage:
         elif phase == "answers" and not FEEDBACK.match(text):
             cur.answer_rows.append((r.y, text))
     attach_images_before(10**6, 0)
+    _indent(questions, reader.pages, left)
     return ParsedPage(heading, course_title, week, due, urls, questions, [])
 
 
@@ -318,9 +430,10 @@ def _scrub(lines: list) -> list:
     """Drop the search-engine links NPTEL pages attach to some words, and their wrapped tails."""
     out = []
     for t in lines:
+        indent = " " * (len(t) - len(t.lstrip()))
         t = _URL.sub("", t).strip()
         if t and not (_URL_TAIL.match(t) and re.search(r"[=&%/]", t)):
-            out.append(t)
+            out.append(indent + t)
     return out
 
 
@@ -329,15 +442,48 @@ def _split_labelled(lines: list):
     idx = []
     for want in "abcd":
         i = next((k for k in range(idx[-1] + 1 if idx else 0, len(lines))
-                  if (m := _LABEL_AT.match(lines[k])) and m.group(1) == want), None)
+                  if (m := _LABEL_AT.match(lines[k].lstrip())) and m.group(1) == want), None)
         if i is None:
             return None
         idx.append(i)
-    segs = [" ".join(lines[idx[k]:(idx[k + 1] if k < 3 else len(lines))]) for k in range(4)]
+    segs = [_clean(" ".join(lines[idx[k]:(idx[k + 1] if k < 3 else len(lines))])) for k in range(4)]
     return lines[:idx[0]], segs
 
 
+# A stem holds program code only if some line could hardly be English: it ends a
+# statement or opens a block, includes a header, or assigns the result of a call.
+_CODE_SURE = re.compile(r"[;{]$|^#\s*(include|define)\b|^[A-Za-z_][\w.]*\s*(=|<-)\s*[A-Za-z_][\w.]*\(.*\)$")
+# Lines that are code in such a stem but could be data or prose in any other.
+_CODE_ALSO = re.compile(
+    r"^[{}]|\}$"
+    r"|^(if|for|while|switch)\s*\(.*\)$"
+    r"|^else(\s+if\s*\(.*\))?$"
+    r"|^(int|void|char|float|double|long|struct|typedef)\b[^.?:]*[\w)]$"
+    r"|^(case\b.*|default\s*):$"
+    r"|^(break|next|return\b.*)$"
+    r"|^[A-Za-z_][\w.]*\(.*\)$"
+    r"|^[A-Za-z_][\w.\[\]]*\s*(=|<-)\s*\S+$"
+)
+
+
+def join_stem(lines: list) -> str:
+    """Join a stem's printed lines: wrapped sentences with a space, program code line by line."""
+    bare = [_clean(t) for t in lines]
+    if not any(_CODE_SURE.search(t) for t in bare):
+        return _clean(" ".join(bare))
+    code = [bool(_CODE_SURE.search(t) or _CODE_ALSO.search(t)) for t in bare]
+    indents = [len(t) - len(t.lstrip()) for t in lines]
+    margin = min(n for n, c in zip(indents, code) if c)
+    out = ""
+    for i, t in enumerate(bare):
+        if i:
+            out += "\n" if code[i] or code[i - 1] else " "
+        out += " " * (indents[i] - margin) + t if code[i] else t
+    return out
+
+
 def question_parts(q: RawQuestion):
+
     """Return (stem, option texts, answer texts)."""
     stem_lines = _scrub(q.stem)
     options = [t for t in _scrub([t for _, t in q.option_rows])]
@@ -347,7 +493,7 @@ def question_parts(q: RawQuestion):
             stem_lines, options = split
     answers = group_answers([(y, t) for y, t in q.answer_rows if _scrub([t])], options)
     answers = _scrub(answers)
-    return _clean(" ".join(stem_lines)), options, answers
+    return join_stem(stem_lines), options, answers
 
 
 def webp_bytes(img: Image.Image) -> bytes:

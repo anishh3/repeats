@@ -16,7 +16,7 @@ An assignment is imported only after its due date has passed, and programming as
 
 ## Question fields
 
-`id` (hash of the normalised text), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
+`id` (hash of the normalised text), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code keeps its line breaks and indentation), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
 
 A question seen in several runs keeps one record listing every run, so repeats are countable.
 

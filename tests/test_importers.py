@@ -82,6 +82,50 @@ class ArchivePdf(unittest.TestCase):
             importer.import_archive_pdf(b"", "999999999", "noc20-cs35_Week_02_Assignment_01.pdf", REG, AFTER)
 
 
+class CodeInStems(unittest.TestCase):
+    """Intent (the ask): program code in a question keeps its line breaks and indentation,
+    wrapped sentences stay joined, and ids stay the same so saved progress still matches."""
+
+    def stem(self, course_id, name, number):
+        res = importer.import_archive_pdf((FIX / name).read_bytes(), course_id, name, REG, AFTER)
+        return next(q for q in res.candidates if q["runs"][0]["number"] == number)
+
+    def test_code_keeps_its_printed_lines_and_indentation(self):
+        # Typed from the printed page, where the lines under each "if" and "else" sit one tab in.
+        q = self.stem("106106127", "noc18-cs25_Week_01_Assignment_01.pdf", 5)
+        self.assertEqual(q["stem"].split("\n"), [
+            "Find the output:",
+            "#include\\<stdio.h\\>",
+            "void main(){",
+            "  int a,b;",
+            "  a=3;",
+            "  b=3;",
+            "  if(a==b)",
+            '        printf ("a and b are equal");',
+            "  else if(a\\>b)",
+            '        printf ("a is greater than b");',
+            "  else",
+            '        printf ("b is greater than a");',
+            "}",
+        ])
+        # The id students' saved progress is stored under, from before the lines were kept.
+        self.assertEqual(q["id"], "q13f53540a6d9b4cd05a1")
+
+    def test_a_wrapped_sentence_stays_on_one_line(self):
+        q = self.stem("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 6)
+        self.assertTrue(q["stem"].startswith(
+            "What are the colours in the domain of region B after arc consistency has been achieved on "
+            "the corresponding CSP?"), q["stem"])
+        self.assertNotIn("\n", q["stem"])
+
+    def test_a_wrapped_sentence_beside_code_stays_joined(self):
+        # The page wraps the opening sentence after "even(m)", then prints the function.
+        lines = self.stem("106106131", "noc20-cs27_Week_06_Assignment_01.pdf", 3)["stem"].split("\n")
+        self.assertEqual(lines[0], "Consider the following function to traverse a search tree t with integer "
+                                   "values, where even(m) returns True if m is an even number and False otherwise.")
+        self.assertEqual(lines[1:4], ["function strangeOrder(t) {", "  if (t != NIL) {", "    if (even(t.value)){"])
+
+
 class DueDate(unittest.TestCase):
     NAME = "noc20-cs35_Week_02_Assignment_01.pdf"  # due 2020-02-12 23:59 IST
 

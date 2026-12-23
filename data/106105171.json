@@ -604,7 +604,7 @@
    "id": "q9e22951bc2ecf8655404",
    "courseId": "106105171",
    "type": "single",
-   "stem": "Which of the following are incorrect statements? 1) if(a==7) printf(\"IncludeHelp\"); 2) if(7==a) printf(\"IncludeHelp\"); 3) if(a=7) printf(\"IncludeHelp\"); 4) if(7=a) printf(\"IncludeHelp\");",
+   "stem": "Which of the following are incorrect statements?\n1) if(a==7) printf(\"IncludeHelp\");\n2) if(7==a) printf(\"IncludeHelp\");\n3) if(a=7) printf(\"IncludeHelp\");\n4) if(7=a) printf(\"IncludeHelp\");",
    "options": [
     {
      "id": "a",
@@ -1202,7 +1202,7 @@
    "id": "q068e2535cc76da0dd79f",
    "courseId": "106105171",
    "type": "single",
-   "stem": "Consider the following declaration of a two-dimensional array in C: char A\\[100\\]\\[100\\]; Assuming that the main memory is byte-addressable and that the array is stored starting from memory address 0, the address of A\\[40\\]\\[50\\] is",
+   "stem": "Consider the following declaration of a two-dimensional array in C:\nchar A\\[100\\]\\[100\\];\nAssuming that the main memory is byte-addressable and that the array is stored starting from memory address 0, the address of A\\[40\\]\\[50\\] is",
    "options": [
     {
      "id": "a",
