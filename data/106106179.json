@@ -1188,7 +1188,7 @@
    "id": "q7552ab3db3fd9d2ad6c2",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The distance between two vectors say 𝑉1=\\[15162\\]ᵀ and 𝑉2=\\[18161\\]ᵀ is",
+   "stem": "The distance between two vectors say 𝑉1=\\[15 16 2\\]ᵀ and 𝑉2=\\[18 16 1\\]ᵀ is",
    "options": [
     {
      "id": "a",
@@ -3046,19 +3046,19 @@
    "options": [
     {
      "id": "a",
-     "text": "−5 2 \\[ 2 5\\]"
+     "text": "\\[−5 2\n2 5\\]"
     },
     {
      "id": "b",
-     "text": "3 4 \\[8 1\\]"
+     "text": "\\[3 4\n8 1\\]"
     },
     {
      "id": "c",
-     "text": "−5 2 \\[ 2 8\\]"
+     "text": "\\[−5 2\n2 8\\]"
     },
     {
      "id": "d",
-     "text": "−8 3 \\[ 3 8\\]"
+     "text": "\\[−8 3\n3 8\\]"
     }
    ],
    "accepted": [

@@ -49,11 +49,11 @@ _RAISED = dict(zip("0123456789+-−=()n𝑛T𝑇", "⁰¹²³⁴⁵⁶⁷⁸⁹�
 def _raise_powers(pieces: list) -> list:
     """Put each power beside what it is a power of, in Unicode's raised characters.
 
-    Takes pieces as (x, y, font size, printed size, text) and returns them as (x, y, font size, text).
+    Pieces are (x, y, font size, printed size, text).
     On these pages a power is printed at 0.60 to 0.75 of the size of the text it abuts, 0.31 to 0.55
     of that size above its baseline. Question numbers and "1 point" labels are small too, but sit lower.
     """
-    out = [(x, y, fs, text) for x, y, fs, _, text in pieces]
+    out = list(pieces)
     ends = [x + _width(text, size) for x, _, _, size, text in pieces]
     for i, (x, y, fs, size, text) in enumerate(pieces):
         if not text.strip() or not set(text.strip()) <= _RAISED.keys():
@@ -62,7 +62,48 @@ def _raise_powers(pieces: list) -> list:
                  if size < 0.9 * bsize and 0.3 * bsize < y - by < 0.6 * bsize and bx < x < ends[j] + bsize]
         if bases:
             base = max(bases, key=lambda j: pieces[j][0])
-            out[i] = x, pieces[base][1], fs, "".join(_RAISED.get(c, c) for c in text.lstrip())
+            out[i] = x, pieces[base][1], fs, size, "".join(_RAISED.get(c, c) for c in text.lstrip())
+    return out
+
+
+_NUMBER = re.compile(r"[-−]?\d+(\.\d+)?")
+
+
+def _read_matrices(pieces: list) -> list:
+    """Make each vector or matrix one piece, such as "[15 16 2]", with a line break between a matrix's rows.
+
+    Pieces are (x, y, font size, printed size, text). A vector's brackets stand on its own baseline. A
+    matrix's are taller and stand 0.18 to 0.25 of the text size above its lower row, with its upper
+    row 1.23 to 1.29 of that size above them. An index in program code is bracketed like a vector, so
+    only numbers count there. Brackets around three rows are drawn in parts and are not read here.
+    """
+    out = list(pieces)
+    for left in pieces:
+        x, y, fs, size, text = left
+        closing = [p for p in pieces if p[4].strip() == "]" and p[0] > x and abs(p[1] - y) < 1]
+        if text.strip() != "[" or not closing:
+            continue
+        right = min(closing)
+        inside = [p for p in pieces if x < p[0] < right[0] and -0.5 * size < p[1] - y < 1.5 * size]
+        vector = any(abs(p[1] - y) < 1 for p in inside)
+        if vector:
+            inside = [p for p in inside if abs(p[1] - y) < 4.5]
+        lines: dict[float, list] = {}
+        for p in sorted(inside):
+            key = next((k for k in lines if abs(k - p[1]) < 4.5), p[1])
+            lines.setdefault(key, []).append((p[0], p[4]))
+        rows = [join_frags(lines[k], size) for k in sorted(lines, reverse=True)]
+        if not rows or len({len(row.split()) for row in rows}) > 1:
+            continue
+        if vector and not all(_NUMBER.fullmatch(n) for n in rows[0].split()):
+            continue
+        if not vector:
+            # The sentence a matrix stands in runs level with the middle of its rows. A matrix that is an
+            # option has its bracket 1 point right of the question, too little to tell them apart; its
+            # numbers start as far in as other options do.
+            x, y = min(inside)[0], (max(lines) + min(lines)) / 2
+        out = [p for p in out if p not in inside and p != left and p != right]
+        out.append((x, y, fs, size, "[" + "\n".join(rows) + "]"))
     return out
 
 
@@ -71,6 +112,7 @@ def join_frags(frags: list, fs: float) -> str:
 
     Some pages print italic answer text one letter per piece, with the spaces
     as pieces of their own, so joining with a blank would split every word.
+    A line break inside a piece parts two rows of a matrix, so it is kept.
     """
     out = ""
     prev_end = None
@@ -79,7 +121,7 @@ def join_frags(frags: list, fs: float) -> str:
             out += " "
         out += t
         prev_end = x + _width(t, fs)
-    return re.sub(r"\s+", " ", out).strip()
+    return _clean(out)
 
 
 @dataclass
@@ -240,7 +282,7 @@ def _collect(reader: pypdf.PdfReader):
                 # position from before the jump, which is often off the page.
                 text = text.removeprefix(" ")
             if text:
-                pieces.append((*at, fs, fs * scale, text))
+                pieces.append((*at, fs, fs * scale, text.replace("\n", " ")))
 
         def on_op(op, args, cm, tm):
             nonlocal drawn
@@ -259,7 +301,7 @@ def _collect(reader: pypdf.PdfReader):
             if min(abs(w), abs(h)) >= MIN_IMAGE_PX and -h < y < height + abs(h):
                 images.append((pno, y + h, x, im.image))
         lines: dict[float, list] = {}
-        for x, y, fs, text in _raise_powers(pieces):
+        for x, y, fs, _, text in _read_matrices(_raise_powers(pieces)):
             # Print date and title, footer URL and page counter lie in the page margin.
             if y < 30 or y > height - 30:
                 urls.extend(re.findall(r"https?://\S+", text))
@@ -274,7 +316,7 @@ def _collect(reader: pypdf.PdfReader):
 
 
 def _clean(text: str) -> str:
-    return re.sub(r"\s+", " ", text).strip()
+    return re.sub(r"[^\S\n]+", " ", text).strip()
 
 
 def _fold(text: str) -> str:

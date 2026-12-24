@@ -220,13 +220,31 @@ class RaisedDigits(unittest.TestCase):
         read = pdfparse._raise_powers([
             (306.3, 98.8, 16.2, 11.6, "𝐴"), (314.9, 103.1, 11.5, 8.2, "−"), (320.5, 103.1, 11.5, 8.2, "1"),
             (325.2, 98.8, 12.6, 9.0, " exists, then Eigenvalue of ")])
-        self.assertEqual({y for _, y, _, _ in read}, {98.8})
-        self.assertEqual(pdfparse.join_frags([(x, t) for x, _, _, t in read], 16.2), "𝐴⁻¹ exists, then Eigenvalue of")
+        self.assertEqual({y for _, y, _, _, _ in read}, {98.8})
+        self.assertEqual(pdfparse.join_frags([(x, t) for x, _, _, _, t in read], 16.2), "𝐴⁻¹ exists, then Eigenvalue of")
 
     def test_a_lowered_digit_is_not_raised(self):
         # The page prints these two digits below the line.
         q = question("106106179", self.PAGE, 12)
         self.assertTrue(q["stem"].startswith("For any two points 𝑥1 and 𝑥2 in"), q["stem"])
+
+
+class Matrices(unittest.TestCase):
+    """Intent (the ask): the numbers of a printed vector or matrix are shown apart and in their rows."""
+
+    def test_a_vector_keeps_its_numbers_apart(self):
+        q = question("106106179", "noc20-cs28_Week_02_Assignment_02.pdf", 1)
+        self.assertEqual(q["stem"], "The distance between two vectors say 𝑉1=\\[15 16 2\\]ᵀ and 𝑉2=\\[18 16 1\\]ᵀ is")
+        # Students' saved progress is stored under this id, from when the text read [15162] and [18161].
+        self.assertEqual(q["id"], "q7552ab3db3fd9d2ad6c2")
+
+    def test_a_matrix_keeps_its_rows(self):
+        q = question("106106179", "noc20-cs28_Week_05_Assignment_02.pdf", 6)
+        self.assertEqual([o["text"] for o in q["options"]],
+                         ["\\[−5 2\n2 5\\]", "\\[3 4\n8 1\\]", "\\[−5 2\n2 8\\]", "\\[−8 3\n3 8\\]"])
+        self.assertEqual(accepted(q), ["\\[−8 3\n3 8\\]"])
+        # Students' saved progress is stored under this id, from when this option read "−8 3 [ 3 8]".
+        self.assertEqual(q["id"], "q6c2cdadd3c3c45f7dacb")
 
 
 class CutLines(unittest.TestCase):

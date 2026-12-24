@@ -856,6 +856,21 @@ mark {
   /* Program code in a stem is indented with spaces. */
   white-space: pre-wrap;
 }
+.mx {
+  position: relative;
+  display: inline-table;
+  vertical-align: middle;
+  margin: 2px 0;
+  padding: 2px 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+.mx::before, .mx::after { content: ""; position: absolute; top: 0; bottom: 0; width: 6px; border: 2px solid; }
+.mx::before { left: 0; border-right: 0; }
+.mx::after { right: 0; border-left: 0; }
+.mx > span { display: table-row; }
+.mx > span > span { display: table-cell; padding: 0 8px; }
+.ans .mx { margin-left: 4px; }
 .figure {
   display: block;
   max-width: 100%;
