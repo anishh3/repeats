@@ -16,7 +16,7 @@ An assignment is imported only after its due date has passed, and programming as
 
 ## Question fields
 
-`id` (hash of the normalised text the question was first published with), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code imported from a PDF keeps its line breaks and indentation, and a power the PDF prints raised is written in Unicode's raised characters, such as `n²`), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
+`id` (hash of the normalised text the question was first published with), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code imported from a PDF keeps its line breaks and indentation, a power the PDF prints raised is written in Unicode's raised characters, such as `n²`, and a matrix stands in square brackets with one printed row per line, which the site draws between tall brackets), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
 
 A question seen in several runs keeps one record listing every run, so repeats are countable.
 
@@ -72,6 +72,7 @@ Skipped although ranked higher than the last launch course:
 - For Data Science for Engineers and Design and analysis of algorithms, `archive.nptel.ac.in` no longer serves the PDFs; `sourceUrl` still names NPTEL's address and the file is readable only from the Wayback Machine copy. Other courses' links resolve.
 - The archive holds one run per course, so cross-run repeats are not yet present in the data; the merge is tested on a relabelled stand-in.
 - Importing saved HTML is tested only on a hand-written stand-in page.
+- A matrix is read only from a PDF, in square brackets, with two rows. Larger ones and those in round brackets come out as loose numbers and pieces of brackets; no question in the bank has one.
 - Lowered digits read as plain digits (`x1`), and so do raised ones in a saved HTML page.
 - A saved HTML page does not keep program code as printed: a `<pre>` block becomes one line, and lines split by `<br>` lose their indentation.
 

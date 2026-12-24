@@ -28,7 +28,7 @@ import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
 import { weekAnswer, weekQuestions, weeksIn, type BankQuestion, type QuestionRecord } from '../lib/modes'
 import { stillWrong, studyPlan, todayWork, weekNames, type Plan } from '../lib/plan'
-import { fromMarkdown } from '../lib/markdown'
+import { drawMatrices, fromMarkdown } from '../lib/markdown'
 import { highlightParts, searchCourses } from '../lib/search'
 
 const store: Store = { get: (key) => get(key), set: (key, value) => set(key, value), del: (key) => del(key) }
@@ -533,8 +533,8 @@ function HomeToday(props: { courseId: string; progress: ProgressFile }) {
 
 function rich(text: string): string {
   const held = text.replace(/\\`/g, '\u0000')
-  return fromMarkdown(held)
-    .replace(/[&<>]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'))
+  const escaped = fromMarkdown(held).replace(/[&<>]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'))
+  return drawMatrices(escaped)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\n/g, '<br>')
     .replaceAll('\u0000', '`')
@@ -1371,7 +1371,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const question = queue[index]
   const options = question.options
   const correct = checked && isCorrect(question, picked)
-  const acceptedText = acceptedLabel(question)
+  const acceptedHtml = acceptedLabel(question)
   const want = new Set(question.accepted as string[])
   const pct = Math.round(((index + (checked || show ? 1 : 0)) / queue.length) * 100)
   const last = index === queue.length - 1
@@ -1476,7 +1476,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
           {mode === 'recall' && show && (
             <div class="recall">
               <span class="k">Accepted answer</span>
-              <b data-accepted>{acceptedText}</b>
+              <b data-accepted dangerouslySetInnerHTML={{ __html: acceptedHtml }} />
             </div>
           )}
           {(checked || (mode === 'recall' && show)) && (
@@ -1539,7 +1539,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               <span class="rt">
                 <span class="rh">{correct ? 'Right' : 'Not this one'}</span>
                 <span class="ans" data-accepted>
-                  Accepted answer: <b>{acceptedText}</b>
+                  Accepted answer: <b dangerouslySetInnerHTML={{ __html: acceptedHtml }} />
                 </span>
               </span>
             </div>
@@ -1605,10 +1605,10 @@ function modeTitle(mode: string, week?: number): string {
 function acceptedLabel(question: BankQuestion): string {
   if (question.type === 'single' || question.type === 'multiple') {
     const ids = new Set(question.accepted as string[])
-    return question.options.filter((o) => ids.has(o.id)).map((o) => fromMarkdown(o.text)).join('; ')
+    return question.options.filter((o) => ids.has(o.id)).map((o) => rich(o.text)).join('; ')
   }
   return (question.accepted as Array<{ text?: string; value?: number; min?: number; max?: number }>)
-    .map((a) => fromMarkdown(a.text || (a.value !== undefined ? String(a.value) : `${a.min}–${a.max}`)))
+    .map((a) => rich(a.text || (a.value !== undefined ? String(a.value) : `${a.min}–${a.max}`)))
     .join('; ')
 }
 
