@@ -1598,7 +1598,7 @@ function queueFor(course: CourseFile, mode: string, week: number | undefined, pr
 function modeTitle(mode: string, week?: number): string {
   if (mode === 'week') return `Week ${week}`
   if (mode === 'recall') return 'Quick recall'
-  if (mode === 'missed') return 'Questions you got wrong'
+  if (mode === 'missed') return 'Mistakes'
   return 'Practice'
 }
 
