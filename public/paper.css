@@ -1616,6 +1616,17 @@ html:not(.chosen) .guest-bar { display: none; }
 .wl .ans summary { color: var(--ac); font-weight: 700; font-size: 14.5px; min-height: 32px; }
 .wl .ans p { margin: 4px 0 0; }
 .wl-lic { margin: 0; padding: 0 16px 14px; font-size: 13px; color: var(--mu); }
+.week-all { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+@media (min-width: 640px) { .week-all { padding: 0 24px 48px; } }
+@media (min-width: 900px) { .week-all { padding: 0 32px 64px; } }
+.pg.study:has(~ .week-all) { flex: 0 0 auto; padding-bottom: 20px; }
+
+/* Buttons of a page as sent that has waited too long for the app. */
+button[aria-busy="true"] { opacity: 0.45; cursor: progress; }
+/* A returning browser may be part-way through a week: it waits for its own question. */
+html.returning .qcard.as-sent > * { display: none; }
+html.returning .qcard.as-sent::after { content: "Loading questions"; color: var(--tx2); font-size: 14.5px; }
+html.returning .bar:has(~ main .as-sent) .ttl small { visibility: hidden; }
 .privacy h2 { margin-top: 28px; }
 .privacy p, .privacy li { max-width: 62ch; }
 .privacy ul { padding-left: 20px; }

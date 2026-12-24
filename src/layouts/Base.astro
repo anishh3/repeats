@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import { h } from 'preact'
 import { FirstChoiceBox } from '../islands/views'
+import { KEY } from '../lib/local'
 import { toHtml } from '../lib/html'
 
 const { title, boot, description, noindex, labels = [], headSub } = Astro.props
@@ -31,8 +32,10 @@ const asks = signIn && screen !== 'privacy'
 const choice = asks ? toHtml(h(FirstChoiceBox, {})) : ''
 // Runs before the page is drawn: a browser holding a session, or returning from sign-in, never shows guest
 // wording, and the header holds the space the right account control will take. A browser that already chose
-// to be a guest is marked too, so the first-visit box never shows to it.
-const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('signed');if(localStorage.getItem('repeats-guest')!==null)document.documentElement.classList.add('chosen')}catch(e){}`
+// to be a guest is marked too, so the first-visit box never shows to it. A browser that may hold progress is
+// marked as returning, so a week page does not offer it question 1 before the app can find its place. Without
+// sign-in, progress is kept where this script cannot look, so every browser is marked.
+const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('signed');if(localStorage.getItem('repeats-guest')!==null)document.documentElement.classList.add('chosen');if(${!signIn}||document.documentElement.classList.contains('signed')||sessionStorage.getItem('${KEY}')!==null)document.documentElement.classList.add('returning')}catch(e){}`
 ---
 <!doctype html>
 <html lang="en">
@@ -53,7 +56,7 @@ const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorag
     <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={css} />
-    {signIn && <script is:inline set:html={early} />}
+    <script is:inline set:html={early} />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>

@@ -9,7 +9,8 @@ const courses: Course[] = JSON.parse(readFileSync('data/index.json', 'utf8')).co
 // User's ask: Google can read and tell apart every useful page; titles and descriptions name NPTEL, week
 // and course. The wording is the one in the approved plan.
 test('a week page names NPTEL, its week and its course', () => {
-  const sixSigma = courses.find((course) => course.title === 'Six Sigma')!
+  // Six Sigma as the bank held it when the plan was approved; a later run must not change what this checks.
+  const sixSigma = { title: 'Six Sigma', institute: 'IIT Kharagpur', runs: ['noc18-mg14'], questionCount: 95, file: '' }
   assert.deepEqual(weekMeta(sixSigma, 2, 4), {
     title: 'NPTEL Week 2 assignment: Six Sigma',
     description:

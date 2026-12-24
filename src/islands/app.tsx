@@ -383,6 +383,9 @@ async function saveProgress(file: ProgressFile, guest: boolean): Promise<void> {
   sessionStorage.removeItem(KEY)
 }
 
+// How long a page as sent may look ready before the app has started.
+export const HOLD_MS = 1500
+
 const courseLoads = new Map<string, Promise<CourseFile>>()
 
 // One request per course file per page, shared by the first render and the screen that shows it.
@@ -419,7 +422,7 @@ export async function prepare(boot: Boot): Promise<Ready> {
         },
       )
     : Promise.resolve()
-  const courseLoad = written ? loading : Promise.race([loading, new Promise((resolve) => setTimeout(resolve, 1500))])
+  const courseLoad = written ? loading : Promise.race([loading, new Promise((resolve) => setTimeout(resolve, HOLD_MS))])
   const guest = accountsEnabled() && !mayBeSignedIn()
   const owner = !guest && accountsEnabled() ? sessionUserId() : null
   let progress: ProgressFile
@@ -1172,7 +1175,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               </ul>
             )}
           </section>
-          {list}
         </main>
         <div class="dock">
           <div class="in">
@@ -1197,6 +1199,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             </div>
           </div>
         </div>
+        {list}
       </>
     )
   }
@@ -1294,7 +1297,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             <KeysHint recall={mode === 'recall'} options={options.length} multiple={question.type !== 'single'} />
           )}
         </article>
-        {list}
       </main>
 
       {mode === 'recall' && !show && (
@@ -1341,6 +1343,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
           </div>
         </div>
       )}
+      {list}
     </>
   )
 

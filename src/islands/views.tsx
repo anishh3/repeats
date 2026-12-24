@@ -381,7 +381,9 @@ export function KeysHint(props: { recall?: boolean; options: number; multiple?: 
 /** Every question of a week in a closed list, each with its answer behind Show answer. */
 export function WeekList(props: { questions: BankQuestion[]; week: number; imageSizes?: Record<string, [number, number]> }) {
   const n = props.questions.length
+  // Outside main: on wide screens the answer dock follows main, and the result has to stay under its question.
   return (
+    <div class="week-all">
     <details class="wlist">
       <summary>
         <h2>{n === 1 ? 'The 1 question' : `All ${n} questions`} of Week {props.week}</h2>
@@ -404,6 +406,7 @@ export function WeekList(props: { questions: BankQuestion[]; week: number; image
       </ol>
       <p class="wl-lic">Questions are NPTEL's, shared under CC BY-NC-SA 4.0.</p>
     </details>
+    </div>
   )
 }
 
@@ -423,7 +426,7 @@ export function WeekStart(props: {
       </div>
       <main id="main" class="pg narrow study">
         <h1 class="sr-only">Week {week}, {course.title}</h1>
-        <article class="qcard" tabIndex={-1} aria-label={`Question 1 of ${questions.length}`}>
+        <article class="qcard as-sent" tabIndex={-1} aria-label={`Question 1 of ${questions.length}`}>
           <QuestionFace
             question={question}
             options
@@ -433,8 +436,8 @@ export function WeekStart(props: {
           />
           <KeysHint options={question.options.length} multiple={question.type !== 'single'} />
         </article>
-        <WeekList questions={questions} week={week} imageSizes={props.imageSizes} />
       </main>
+      <WeekList questions={questions} week={week} imageSizes={props.imageSizes} />
     </>
   )
 }

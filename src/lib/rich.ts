@@ -1,4 +1,4 @@
-import { drawMatrices, fromMarkdown } from './markdown'
+import { drawMatrices, fromMarkdown } from './markdown.ts'
 import type { BankQuestion } from './modes'
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
