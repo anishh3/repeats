@@ -882,7 +882,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
                   const tried = record ? Object.values(record.questions).filter((item) => item.attempts.length > 0).length : 0
                   const days = record?.examDate ? daysUntil(record.examDate) : null
                   return (
-                    <li>
+                    <li key={course.courseId}>
                       <a class="yc" href={`/c/${course.slug}`} data-course={course.slug}>
                         <span class="badges">
                           <span class="tag ink">{`${tried} of ${course.questionCount} tried`}</span>

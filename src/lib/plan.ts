@@ -15,9 +15,7 @@ export type PlanWeek = { week: number; ids: string[] }
 // day is counted from today (0).
 export type PlanDay = { day: number; weeks: PlanWeek[] }
 export type Plan = {
-  // Days before the exam day, today included.
-  days: number
-  // First day kept for missed questions, counted from today; equal to days when none are kept.
+  // First day kept for missed questions, counted from today; the exam day itself when none are kept.
   reviewFrom: number
   study: PlanDay[]
 }
@@ -56,7 +54,6 @@ function fill(groups: PlanWeek[][], slots: number): PlanWeek[][] {
 }
 
 function keptDays(days: number, weeks: PlanWeek[]): number {
-  if (weeks.length === 0) return Math.min(2, days)
   for (let keep = Math.min(2, days - 1); keep > 0; keep -= 1) {
     if (weeks.length <= days - keep || Math.max(...pack(weeks, days - keep).map(load)) <= FULL_DAY) return keep
   }
@@ -94,8 +91,7 @@ export function studyPlan(
   }
 
   const reviewFrom = days - keptDays(days, weeks)
-  const plan = (study: PlanDay[]): Plan => ({ days, reviewFrom, study })
-  if (weeks.length === 0) return plan([])
+  const plan = (study: PlanDay[]): Plan => ({ reviewFrom, study })
   if (weeks.length > reviewFrom) return plan(pack(weeks, reviewFrom).map((group, day) => ({ day, weeks: group })))
 
   // More days than weeks: one week at a time, evenly apart, counted from the day the last week was finished.

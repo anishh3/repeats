@@ -52,15 +52,25 @@ test('a student who follows the plan finishes every course before the kept days,
       let keptFrom = 0
       const records = follow(questions, days, () => true, (day, plan) => {
         if (day === 0) keptFrom = plan.reviewFrom
-        const share = todays(plan)?.weeks.reduce((n, w) => n + w.ids.length, 0) || 0
-        if (share) lastStudy = day
-        if (days >= 8) assert.ok(share <= 20, `${title}, ${days} days: ${share} questions on one day`)
+        if (todays(plan)) lastStudy = day
       })
       assert.equal(Object.keys(records).length, questions.length, `${title}, ${days} days: not finished`)
       assert.ok(lastStudy < Math.max(keptFrom, 1), `${title}, ${days} days: studied on a kept day`)
-      // From ten days out every course has room to keep the last two days free.
-      if (days >= 10) assert.ok(lastStudy <= days - 3, `${title}, ${days} days: last study day ${lastStudy}`)
     }
+  }
+})
+
+// Intent: the last two days are kept free of new weeks, or one or none if keeping them would put more than 20
+// questions on one day. The counts are the Python course's, so another course's import cannot break them.
+test('the Python course keeps the last two days free unless a day would pass 20 questions', () => {
+  const kept = (days: number) => days - studyPlan(python, {}, examIn(days), at(0))!.reviewFrom
+  assert.deepEqual([6, 7, 8].map(kept), [0, 1, 2])
+  for (let days = 8; days <= 120; days += 1) {
+    follow(python, days, () => true, (day, plan) => {
+      const share = todays(plan)?.weeks.reduce((n, w) => n + w.ids.length, 0) || 0
+      assert.ok(share <= 20, `${days} days: ${share} questions on day ${day}`)
+      if (days >= 10 && share) assert.ok(day <= days - 3, `${days} days: studied on day ${day}`)
+    })
   }
 })
 
