@@ -12,7 +12,7 @@
    "id": "q35095beeaa66d951fe5f",
    "courseId": "106106131",
    "type": "single",
-   "stem": "Suppose f(n) is 2n3+4n+5 and g(n) is 7n5 + 5n3 + 12. Let h(n) be a third, unknown function. Which of the following is not possible.",
+   "stem": "Suppose f(n) is 2n³+4n+5 and g(n) is 7n⁵ + 5n³ + 12. Let h(n) be a third, unknown function. Which of the following is not possible.",
    "options": [
     {
      "id": "a",
@@ -327,11 +327,11 @@
     },
     {
      "id": "c",
-     "text": "O(n2)"
+     "text": "O(n²)"
     },
     {
      "id": "d",
-     "text": "O(n2 + m)"
+     "text": "O(n² + m)"
     }
    ],
    "accepted": [
@@ -1157,11 +1157,11 @@
    "options": [
     {
      "id": "a",
-     "text": "O(n3)"
+     "text": "O(n³)"
     },
     {
      "id": "b",
-     "text": "O(n2)"
+     "text": "O(n²)"
     },
     {
      "id": "c",
@@ -1295,7 +1295,7 @@
     },
     {
      "id": "d",
-     "text": "5y + 3x2 ≥ 33"
+     "text": "5y + 3x² ≥ 33"
     }
    ],
    "accepted": [

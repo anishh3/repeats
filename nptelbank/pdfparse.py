@@ -41,6 +41,31 @@ def _width(text: str, fs: float) -> float:
     return sum(0.28 if c in _NARROW else 0.85 if c in _WIDE else 0.55 for c in text) * fs
 
 
+# The site shows question text as plain text, so a power is written in Unicode's raised characters.
+# text.normalise() folds them to the plain ones, so raising a digit leaves the question's id as it was.
+_RAISED = dict(zip("0123456789+-−=()n𝑛T𝑇", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁻⁼⁽⁾ⁿⁿᵀᵀ"))
+
+
+def _raise_powers(pieces: list) -> list:
+    """Put each power beside what it is a power of, in Unicode's raised characters.
+
+    Takes pieces as (x, y, font size, printed size, text) and returns them as (x, y, font size, text).
+    On these pages a power is printed at 0.60 to 0.75 of the size of the text it abuts, 0.31 to 0.55
+    of that size above its baseline. Question numbers and "1 point" labels are small too, but sit lower.
+    """
+    out = [(x, y, fs, text) for x, y, fs, _, text in pieces]
+    ends = [x + _width(text, size) for x, _, _, size, text in pieces]
+    for i, (x, y, fs, size, text) in enumerate(pieces):
+        if not text.strip() or not set(text.strip()) <= _RAISED.keys():
+            continue
+        bases = [j for j, (bx, by, _, bsize, _) in enumerate(pieces)
+                 if size < 0.9 * bsize and 0.3 * bsize < y - by < 0.6 * bsize and bx < x < ends[j] + bsize]
+        if bases:
+            base = max(bases, key=lambda j: pieces[j][0])
+            out[i] = x, pieces[base][1], fs, "".join(_RAISED.get(c, c) for c in text.lstrip())
+    return out
+
+
 def join_frags(frags: list, fs: float) -> str:
     """Join positioned text pieces, adding a space only where there is a visible gap.
 
@@ -83,6 +108,7 @@ class RawQuestion:
     images: list = field(default_factory=list)       # (pixel hash, RGB image) in the stem
     option_images: int = 0
     stem_x: float | None = None
+    stem_xs: list = field(default_factory=list)      # where each line in stem starts, None for an empty one
 
 
 @dataclass
@@ -113,6 +139,11 @@ def _position(cm, tm) -> tuple:
     """Where text drawn under these two matrices starts, in page points."""
     a, b, c, d, e, f = cm
     return tm[4] * a + tm[5] * c + e, tm[4] * b + tm[5] * d + f
+
+
+def _drawn(cm, tm) -> tuple:
+    """Where text drawn under these two matrices starts, and the scale of its height."""
+    return _position(cm, tm), abs(tm[3] * cm[3])
 
 
 def _printed_lines(page) -> list:
@@ -196,27 +227,27 @@ def _collect(reader: pypdf.PdfReader):
     urls: list[str] = []
     for pno, page in enumerate(reader.pages):
         height = float(page.mediabox.height)
-        frags = []
+        pieces = []
         placements = []
 
-        drawn = None  # where the piece of text now being read began
+        drawn = None  # where the piece of text now being read began, and the scale of its height
 
         def on_text(text, cm, tm, fd, fs):
             nonlocal drawn
-            at, drawn = drawn or _position(cm, tm), None
+            (at, scale), drawn = drawn or _drawn(cm, tm), None
             if at != _position(cm, tm):
                 # After a sideways jump pypdf puts a blank in front of the piece and reports the
                 # position from before the jump, which is often off the page.
                 text = text.removeprefix(" ")
             if text:
-                frags.append((*at, fs, text))
+                pieces.append((*at, fs, fs * scale, text))
 
         def on_op(op, args, cm, tm):
             nonlocal drawn
             if op == b"Do":
                 placements.append((str(args[0]), list(cm)))
             elif op in (b"Tj", b"TJ") and drawn is None:
-                drawn = _position(cm, tm)
+                drawn = _drawn(cm, tm)
 
         page.extract_text(visitor_text=on_text, visitor_operand_before=on_op)
         by_name = {"/" + im.name.rsplit(".", 1)[0]: im for im in page.images}
@@ -228,7 +259,7 @@ def _collect(reader: pypdf.PdfReader):
             if min(abs(w), abs(h)) >= MIN_IMAGE_PX and -h < y < height + abs(h):
                 images.append((pno, y + h, x, im.image))
         lines: dict[float, list] = {}
-        for x, y, fs, text in frags:
+        for x, y, fs, text in _raise_powers(pieces):
             # Print date and title, footer URL and page counter lie in the page margin.
             if y < 30 or y > height - 30:
                 urls.extend(re.findall(r"https?://\S+", text))
@@ -292,7 +323,7 @@ def _number_and_body(row: Row, seq: int):
     for k, (x, t) in enumerate(frags):
         s = t.strip()
         before = next((u.strip() for _, u in reversed(frags[:k]) if u.strip()), "")
-        if s == ")" and before.isdigit():
+        if s == ")" and before.isdecimal():
             number = int(before)
             kept = [(xx, tt) for xx, tt in frags[k + 1:]]
             break
@@ -307,6 +338,21 @@ def _number_and_body(row: Row, seq: int):
         kept = kept[1:]
     stem_x = kept[0][0] if kept else None
     return (number if number is not None else seq), join_frags(kept, row.fs), stem_x
+
+
+def _options_past_wrapped_lines(q: RawQuestion) -> None:
+    """Find the options of a stem whose first line starts as far in as they do.
+
+    The question number pushes that line in, so only the stem's wrapped lines show its indent: the
+    options are the lines after the last wrapped one. Program code is indented too, so this is only
+    for a question that has no options when measured from its first line.
+    """
+    if q.option_rows or len(q.stem) < 2 or _split_labelled(_scrub(q.stem)):
+        return
+    indent = min(q.stem_xs[1:])
+    after = max(i for i, x in enumerate(q.stem_xs) if i and x <= indent + 5) + 1
+    q.option_rows = [(0, t) for t in q.stem[after:]]
+    del q.stem[after:]
 
 
 def parse_pdf(data: bytes) -> ParsedPage:
@@ -381,6 +427,7 @@ def parse_pdf(data: bytes) -> ParsedPage:
             cur = RawQuestion(number)
             cur.stem_x = stem_x
             cur.stem.append(body)
+            cur.stem_xs.append(stem_x)
             questions.append(cur)
             phase = "stem"
             continue
@@ -400,6 +447,7 @@ def parse_pdf(data: bytes) -> ParsedPage:
             else:
                 cur.stem_x = r.x
                 cur.stem.append(text)
+                cur.stem_xs.append(r.x)
                 continue
         if phase in ("stem", "options"):
             if r.x > cur.stem_x + 5:
@@ -411,9 +459,12 @@ def parse_pdf(data: bytes) -> ParsedPage:
                 cur.option_rows[-1] = (r.y, t0 + " " + text)
             else:
                 cur.stem.append(text)
+                cur.stem_xs.append(r.x)
         elif phase == "answers" and not FEEDBACK.match(text):
             cur.answer_rows.append((r.y, text))
     attach_images_before(10**6, 0)
+    for q in questions:
+        _options_past_wrapped_lines(q)
     _indent(questions, reader.pages, left)
     return ParsedPage(heading, course_title, week, due, urls, questions, [])
 

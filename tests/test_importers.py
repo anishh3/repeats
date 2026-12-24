@@ -192,6 +192,43 @@ class WholeStems(unittest.TestCase):
         self.assertEqual((number, stem), (7, "An observers knowledge and preparedness in perception are best"))
 
 
+class RaisedDigits(unittest.TestCase):
+    """Intent (the ask): a digit NPTEL's page prints raised is shown raised, beside what it is a power of."""
+
+    PAGE = "noc20-cs28_Week_04_Assignment_02.pdf"
+
+    def test_powers_are_raised_in_a_stem_and_its_options(self):
+        # The page sets the options' powers so high that, left where they are, they would make a line
+        # of their own above each option: "3 2" over "12𝑥 +6𝑥 +3𝑥=0".
+        q = question("106106179", self.PAGE, 8)
+        self.assertEqual(q["stem"], "If 𝑓(𝑥)=3𝑥⁴+2𝑥³+3𝑥²+3, then the first order necessary condition for either "
+                                    "maxima or minima of 𝑓(𝑥) is")
+        self.assertEqual([o["text"] for o in q["options"]],
+                         ["12𝑥³+6𝑥²+3𝑥=0", "12𝑥³+6𝑥²+6𝑥=0", "3𝑥⁴+2𝑥³+3𝑥²=0", "8𝑥³−18𝑥²−24𝑥=0"])
+        self.assertEqual(accepted(q), ["12𝑥³+6𝑥²+6𝑥=0"])
+        # Students' saved progress is stored under this id, the hash of the text with the powers out of place.
+        self.assertEqual(q["id"], "q219df84926609055861c")
+
+    def test_raising_a_digit_leaves_the_id_as_it_was(self):
+        q = question("106106179", self.PAGE, 9)
+        self.assertIn("𝑓(𝑥)=𝑥³−12𝑥²+48𝑥−64=0", q["stem"])
+        # Students' saved progress is stored under this id, from when the text read 𝑥3−12𝑥2.
+        self.assertEqual(q["id"], "q709ae339c5444bf275fc")
+
+    def test_a_power_printed_in_two_pieces_is_raised_whole(self):
+        # As question 10 of noc20-cs28 week 2, assignment 1 is read: (x, y, font size, printed size, text).
+        read = pdfparse._raise_powers([
+            (306.3, 98.8, 16.2, 11.6, "𝐴"), (314.9, 103.1, 11.5, 8.2, "−"), (320.5, 103.1, 11.5, 8.2, "1"),
+            (325.2, 98.8, 12.6, 9.0, " exists, then Eigenvalue of ")])
+        self.assertEqual({y for _, y, _, _ in read}, {98.8})
+        self.assertEqual(pdfparse.join_frags([(x, t) for x, _, _, t in read], 16.2), "𝐴⁻¹ exists, then Eigenvalue of")
+
+    def test_a_lowered_digit_is_not_raised(self):
+        # The page prints these two digits below the line.
+        q = question("106106179", self.PAGE, 12)
+        self.assertTrue(q["stem"].startswith("For any two points 𝑥1 and 𝑥2 in"), q["stem"])
+
+
 class CutLines(unittest.TestCase):
     """Intent (the ask): an option shows only the words its page prints."""
 

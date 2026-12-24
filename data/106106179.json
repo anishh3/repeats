@@ -894,11 +894,11 @@
    "id": "qf149c1605556943cf0bf",
    "courseId": "106106179",
    "type": "single",
-   "stem": "If Eigenvalue of a matrix A is λ, and 𝐴−1 exists, then Eigenvalue of 𝐴−1 is:",
+   "stem": "If Eigenvalue of a matrix A is λ, and 𝐴⁻¹ exists, then Eigenvalue of 𝐴⁻¹ is:",
    "options": [
     {
      "id": "a",
-     "text": "λ2"
+     "text": "λ²"
     },
     {
      "id": "b",
@@ -910,7 +910,7 @@
     },
     {
      "id": "d",
-     "text": "1/λ2"
+     "text": "1/λ²"
     }
    ],
    "accepted": [
@@ -936,7 +936,7 @@
    "id": "qa80e3b3292f1b2edadda",
    "courseId": "106106179",
    "type": "single",
-   "stem": "If A and B are square matrices of size n\\*n then which of the following statements is true? I. det(A B)= det(A) det (B) II. det(k A)=kn det(A) , where k is constant III. det(A+B)= det(A) +det(B) IV. det(AT)=1/det(A-1)",
+   "stem": "If A and B are square matrices of size n\\*n then which of the following statements is true? I. det(A B)= det(A) det (B) II. det(k A)=kⁿ det(A) , where k is constant III. det(A+B)= det(A) +det(B) IV. det(Aᵀ)=1/det(A⁻¹)",
    "options": [
     {
      "id": "a",
@@ -1188,7 +1188,7 @@
    "id": "q7552ab3db3fd9d2ad6c2",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The distance between two vectors say 𝑉1=\\[15162\\]𝑇 and 𝑉2=\\[18161\\]𝑇 is",
+   "stem": "The distance between two vectors say 𝑉1=\\[15162\\]ᵀ and 𝑉2=\\[18161\\]ᵀ is",
    "options": [
     {
      "id": "a",
@@ -2494,23 +2494,23 @@
    "id": "q219df84926609055861c",
    "courseId": "106106179",
    "type": "single",
-   "stem": "If 𝑓(𝑥)=3𝑥4+2𝑥3+3𝑥2+3, then the first order necessary condition for either maxima or minima of 𝑓(𝑥) is",
+   "stem": "If 𝑓(𝑥)=3𝑥⁴+2𝑥³+3𝑥²+3, then the first order necessary condition for either maxima or minima of 𝑓(𝑥) is",
    "options": [
     {
      "id": "a",
-     "text": "3 2 12𝑥 +6𝑥 +3𝑥=0"
+     "text": "12𝑥³+6𝑥²+3𝑥=0"
     },
     {
      "id": "b",
-     "text": "3 2 12𝑥 +6𝑥 +6𝑥=0"
+     "text": "12𝑥³+6𝑥²+6𝑥=0"
     },
     {
      "id": "c",
-     "text": "4 3 2 3𝑥 +2𝑥 +3𝑥 =0"
+     "text": "3𝑥⁴+2𝑥³+3𝑥²=0"
     },
     {
      "id": "d",
-     "text": "3 2 8𝑥 −18𝑥 −24𝑥=0"
+     "text": "8𝑥³−18𝑥²−24𝑥=0"
     }
    ],
    "accepted": [
@@ -2536,7 +2536,7 @@
    "id": "q709ae339c5444bf275fc",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a function 𝑓(𝑥)=𝑥3−12𝑥2+48𝑥−64=0, which of the following numbers is a stationary point of 𝑓(𝑥)",
+   "stem": "For a function 𝑓(𝑥)=𝑥³−12𝑥²+48𝑥−64=0, which of the following numbers is a stationary point of 𝑓(𝑥)",
    "options": [
     {
      "id": "a",
@@ -2746,7 +2746,7 @@
    "id": "q1bf640de025c89e68467",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a function 𝑓(𝑥)=𝑥4−3𝑥3+𝑥2+23, stationary points which are qualified to be minimizers of 𝑓(𝑥) are",
+   "stem": "For a function 𝑓(𝑥)=𝑥⁴−3𝑥³+𝑥²+23, stationary points which are qualified to be minimizers of 𝑓(𝑥) are",
    "options": [
     {
      "id": "a",
@@ -2788,7 +2788,7 @@
    "id": "q00ce0f7698cfa1ef98b6",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The Eigenvalues of Hessian matrix of 𝑓(𝑥,𝑦)=2𝑥2−𝑥𝑦+𝑦2−3𝑥−𝑦 is",
+   "stem": "The Eigenvalues of Hessian matrix of 𝑓(𝑥,𝑦)=2𝑥²−𝑥𝑦+𝑦²−3𝑥−𝑦 is",
    "options": [
     {
      "id": "a",
@@ -2830,7 +2830,7 @@
    "id": "q1da9d56154ef8ae71f0e",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The function 𝑓(𝑥,𝑦)=2𝑥2−2𝑦2",
+   "stem": "The function 𝑓(𝑥,𝑦)=2𝑥²−2𝑦²",
    "options": [
     {
      "id": "a",
@@ -3000,7 +3000,7 @@
    "id": "q15188ace1b7c0feb75e7",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a function 𝑓(𝑥,𝑦)=−2𝑥2+3𝑥𝑦+3𝑦2+6𝑥−𝑦 the stationary point (𝑥,𝑦) is (Hint: Stationary point is a solution to the first order necessary conditions for maxima or minima of f(x,y))",
+   "stem": "For a function 𝑓(𝑥,𝑦)=−2𝑥²+3𝑥𝑦+3𝑦²+6𝑥−𝑦 the stationary point (𝑥,𝑦) is (Hint: Stationary point is a solution to the first order necessary conditions for maxima or minima of f(x,y))",
    "options": [
     {
      "id": "a",
@@ -3042,7 +3042,7 @@
    "id": "q6c2cdadd3c3c45f7dacb",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The hessian matrix of 𝑓(𝑥,𝑦)=−4𝑥2+3𝑥𝑦+4𝑦2+4𝑥−𝑦",
+   "stem": "The hessian matrix of 𝑓(𝑥,𝑦)=−4𝑥²+3𝑥𝑦+4𝑦²+4𝑥−𝑦",
    "options": [
     {
      "id": "a",
@@ -3126,7 +3126,7 @@
    "id": "qe66276bc31fd4e4d14eb",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The function 𝑓(𝑥,𝑦)=3𝑥3+3𝑥2−3𝑦3+6𝑦2",
+   "stem": "The function 𝑓(𝑥,𝑦)=3𝑥³+3𝑥²−3𝑦³+6𝑦²",
    "options": [
     {
      "id": "a",
@@ -3294,7 +3294,7 @@
    "id": "q36816f381cd5100e6233",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The higher the value of R2 for a model, the observations are more closely grouped around:",
+   "stem": "The higher the value of R² for a model, the observations are more closely grouped around:",
    "options": [
     {
      "id": "a",
@@ -3726,11 +3726,11 @@
     },
     {
      "id": "c",
-     "text": "coefficient of determination(R2) must be equal to 1"
+     "text": "coefficient of determination(R²) must be equal to 1"
     },
     {
      "id": "d",
-     "text": "coefficient of determination(R2) is equal to 0"
+     "text": "coefficient of determination(R²) is equal to 0"
     }
    ],
    "accepted": [
@@ -4344,7 +4344,7 @@
    "id": "q2104691c5edc493e1e55",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The adjusted R2 of model\\_3 is",
+   "stem": "The adjusted R² of model\\_3 is",
    "options": [
     {
      "id": "a",
