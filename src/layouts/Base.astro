@@ -6,7 +6,6 @@ const { title, boot, description } = Astro.props
 const screen = boot?.screen || 'search'
 const courseHref = boot?.slug ? `/c/${boot.slug}` : '/'
 const modeLabel = boot?.mode === 'week' && boot?.week ? `Week ${boot.week}` : 'Practice'
-const current = 'courses'
 
 // The service worker answers /paper.css and /build/app.js from its cache before the network.
 // A content version in the address makes a new deploy fetch them fresh instead of pairing new pages with old styles.
@@ -20,15 +19,10 @@ const js = `/build/app.js?v=${version('public/build/app.js')}`
 const signIn = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY)
 const pageBoot = signIn ? { ...boot, accountJs: `/build/account.js?v=${version('public/build/account.js')}` } : boot
 const logo = 'M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6'
-const icons = {
-  courses: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-  close: 'M6 6l12 12M18 6L6 18',
-}
-const navItems = [
-  { key: 'courses', href: '/', label: 'Courses', icon: icons.courses },
-]
-const menuItems = navItems
+const close = 'M6 6l12 12M18 6L6 18'
+// Runs before the page is drawn: a browser holding a session, or returning from sign-in, never shows guest
+// wording, and the header holds the space the right account control will take.
+const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('signed')}catch(e){}`
 ---
 <!doctype html>
 <html lang="en">
@@ -45,6 +39,7 @@ const menuItems = navItems
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={css} />
+    {signIn && <script is:inline set:html={early} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -53,15 +48,20 @@ const menuItems = navItems
         <header class="bar focus">
           <div class="in">
             <a class="gb icon" href={courseHref} aria-label="Back to the course">
-              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.close} /></svg>
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={close} /></svg>
             </a>
-            <span class="ttl"><span>{modeLabel}</span></span>
+            <span class="ttl two">
+              <span class="t1"><span>{modeLabel}</span></span>
+              {boot?.courseTitle && <span class="t2">{boot.courseTitle}</span>}
+            </span>
             <nav class="nav desk-only" aria-label="Site">
               <a class="gb" href="/">Courses</a>
             </nav>
+            {signIn && <span class="acct-wrap signed-only"><span class="av hold" aria-hidden="true"></span></span>}
           </div>
         </header>
       ) : (
+        <div id="site-head">
         <header class="bar">
           <div class="in">
             <a class="brand" href="/" aria-label="Repeats, all courses">
@@ -75,30 +75,15 @@ const menuItems = navItems
                 <button class="go-s" type="button" disabled>Search</button>
               </div>
             )}
-            <nav class="nav desk-only" aria-label="Site">
-              {navItems.filter((item) => !(screen === 'search' && item.key === current)).map((item) => (
-                <a class="gb" href={item.href} aria-current={item.key === current ? 'page' : undefined}>
-                  <svg class="ic sm" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-            <details class="menu phone-only">
-              <summary class="gb icon" aria-label="Menu">
-                <svg class="ic ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.menu} /></svg>
-                <svg class="ic ic-close" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.close} /></svg>
-              </summary>
-              <nav class="menu-panel" aria-label="Site">
-                {menuItems.map((item) => (
-                  <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
-                    <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={item.icon} /></svg>
-                    {item.label}
-                  </a>
-                ))}
-              </nav>
-            </details>
+            {signIn && (
+              <span class="acct-wrap">
+                <span class="av hold signed-only" aria-hidden="true"></span>
+                <span class="gb acct-in guest-only" aria-hidden="true"><span>Sign in<span class="wide-lb"> with Google</span></span></span>
+              </span>
+            )}
           </div>
         </header>
+        </div>
       )}
       <slot />
       <footer class="foot">
@@ -113,7 +98,7 @@ const menuItems = navItems
               <a href="/privacy">Privacy</a>
             </nav>
           </div>
-          <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads. Sign-in is optional.</p>
+          <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads.<span class="guest-only"> Sign-in is optional.</span></p>
         </div>
       </footer>
     </div>

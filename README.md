@@ -90,11 +90,11 @@ A first visit loads the page, one stylesheet, one script, two typefaces (text an
 
 `public/sw.js` only unregisters the offline worker that earlier versions installed and clears its cache.
 
-`api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says the queue is not set up, and it never writes `data/`.
+`api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says reports are not switched on, and it never writes `data/`.
 
 ## Student accounts (optional Google sign-in)
 
-The first page a student opens asks them to sign up, sign in or continue as a guest; signing up and signing in are the same Google step. The browser remembers a guest, who is not asked again. Everything works for a guest, but nothing is saved: progress sits in the tab's `sessionStorage` and is gone when the tab closes, unless the student signs in from that tab first. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, keeping the newer record of each question by `updatedAt` (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signing out clears the browser's copy once it is saved online.
+The first page a student opens asks them to sign up, sign in or continue as a guest; signing up and signing in are the same Google step. The browser remembers a guest, who is not asked again. Everything works for a guest, but nothing is saved: progress sits in the tab's `sessionStorage` and is gone when the tab closes, unless the student signs in from that tab first. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, question by question: the newer record by `updatedAt` decides it, and the answers of both sides are kept (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signed in, the header of every page and practice screen shows the account picture; its menu holds the name, email, save state and Sign out. Signing out clears the browser's copy once it is saved online. If some answers are not saved yet, it warns first; signing out anyway sets the copy aside on that device under the student's id (`src/lib/local.ts`), where only that student's next sign-in picks it up.
 
 Setup, once:
 

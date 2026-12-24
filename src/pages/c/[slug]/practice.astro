@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro'
-import { courseBySlug, loadCourses } from '../../../lib/catalog'
+import { courseBySlug, imageSizes, loadCourses } from '../../../lib/catalog'
 export function getStaticPaths() {
   return loadCourses().map((course) => ({ params: { slug: course.slug } }))
 }
@@ -8,11 +8,15 @@ const { slug } = Astro.params
 const course = courseBySlug(slug)
 if (!course) throw new Error('missing course')
 ---
-<Base title={`Practice · ${course.title} · Repeats`} boot={{ screen: 'practice', courseId: course.courseId, slug }}>
+<Base
+  title={`Practice · ${course.title} · Repeats`}
+  boot={{ screen: 'practice', courseId: course.courseId, courseTitle: course.title, slug, imageSizes: imageSizes(course.courseId) }}
+>
   <main id="main" class="pg narrow study">
     <section class="phead">
       <h1>Practice</h1>
       <p class="lede">{course.title}</p>
     </section>
+    <div class="loading"><span class="msg" role="status"><span class="spin" aria-hidden="true"></span>Loading questions</span></div>
   </main>
 </Base>

@@ -7,7 +7,7 @@ import type { ProgressFile } from './progress'
 // never pairs with a different account.js.
 type Backend = typeof import('./supabase-backend')
 
-export type Account = { userId: string; firstName: string }
+export type Account = { userId: string; firstName: string; name: string; email: string; picture: string }
 
 let scriptUrl = ''
 let backend: Promise<Backend> | null = null
@@ -31,6 +31,8 @@ let known = false
 function publish(account: Account | null) {
   current = account
   known = true
+  // The server-drawn page and the app both hide guest wording by this class.
+  document.documentElement.classList.toggle('signed', Boolean(account))
   for (const listener of listeners) listener(account)
 }
 
@@ -45,6 +47,56 @@ export function hasStoredSession(): boolean {
   }
 }
 
+// The student the stored session belongs to, readable before the library has loaded and while offline.
+export function sessionUserId(): string | null {
+  try {
+    const key = Object.keys(window.localStorage).find((k) => /^sb-.+-auth-token$/.test(k))
+    return (key && JSON.parse(window.localStorage.getItem(key) || 'null')?.user?.id) || null
+  } catch {
+    return null
+  }
+}
+
+let signInProblem: string | null = null
+const problemListeners = new Set<(problem: string | null) => void>()
+
+function setSignInProblem(problem: string | null) {
+  signInProblem = problem
+  for (const listener of problemListeners) listener(problem)
+}
+
+export function useSignInProblem(): string | null {
+  const [problem, setProblem] = useState(signInProblem)
+  useEffect(() => {
+    problemListeners.add(setProblem)
+    setProblem(signInProblem)
+    return () => {
+      problemListeners.delete(setProblem)
+    }
+  }, [])
+  return problem
+}
+
+const FAILED = 'Google sign-in did not work. You are not signed in. Try again.'
+const CANCELLED = 'Sign-in was cancelled. You are not signed in.'
+
+function cleanAddress(names: string[]) {
+  const url = new URL(window.location.href)
+  for (const name of names) url.searchParams.delete(name)
+  if (new URLSearchParams(url.hash.slice(1)).has('error')) url.hash = ''
+  window.history.replaceState(window.history.state, '', url)
+}
+
+// A return from Google that did not sign in carries error= in the query or the fragment. It is read once
+// and taken out of the address, so a reload or a shared link does not repeat the message.
+function takeReturnError() {
+  const url = new URL(window.location.href)
+  const error = url.searchParams.get('error') || new URLSearchParams(url.hash.slice(1)).get('error')
+  if (!error) return
+  cleanAddress(['error', 'error_code', 'error_description', 'code'])
+  setSignInProblem(error === 'access_denied' ? CANCELLED : FAILED)
+}
+
 // A sign-in return carries ?code=.
 export const mayBeSignedIn = () => new URLSearchParams(window.location.search).has('code') || hasStoredSession()
 
@@ -52,6 +104,8 @@ let started = false
 export function startAccounts() {
   if (!accountsEnabled() || started) return
   started = true
+  takeReturnError()
+  const returning = new URLSearchParams(window.location.search).has('code')
   if (!mayBeSignedIn()) {
     publish(null)
     return
@@ -59,9 +113,16 @@ export function startAccounts() {
   load().then(
     (b) =>
       b.onAccount((next) => {
+        if (returning && !next && !known) {
+          cleanAddress(['code'])
+          setSignInProblem(FAILED)
+        }
         if (next?.userId !== current?.userId || !known) publish(next)
       }),
-    () => publish(null),
+    () => {
+      if (returning) setSignInProblem(FAILED)
+      publish(null)
+    },
   )
 }
 
@@ -79,7 +140,7 @@ export function useAccount(): Account | null | undefined {
   return account
 }
 
-export type SyncState = 'idle' | 'ok' | 'failed'
+export type SyncState = 'idle' | 'saving' | 'ok' | 'failed'
 const syncListeners = new Set<(state: SyncState) => void>()
 let syncState: SyncState = 'idle'
 
@@ -88,7 +149,14 @@ export function setSync(state: SyncState) {
   for (const listener of syncListeners) listener(state)
 }
 
-export const lastSaveSucceeded = () => syncState === 'ok'
+export const syncFailed = () => syncState === 'failed'
+
+// The app owns saving; the account menu asks it to save everything before signing out.
+let saver: (() => Promise<boolean>) | null = null
+export function registerSaver(next: () => Promise<boolean>) {
+  saver = next
+}
+export const saveNow = () => (saver ? saver() : Promise.resolve(false))
 
 export function useSync(): SyncState {
   const [state, setState] = useState<SyncState>(syncState)

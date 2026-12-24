@@ -1,40 +1,36 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { dueQuestions, weekQuestions, type BankQuestion, type QuestionRecord } from './modes.ts'
+import { needsOptions, weekAnswer, weekQuestions, type BankQuestion, type QuestionRecord } from './modes.ts'
 
-// Intent: the captain kept "Continue revising" with how many are due, and week practice. A question is due
-// once its review time has passed; a week holds every question asked in that week.
+// Intent: a week holds every question asked in that week. The questions are real ones from the Python course
+// bank.
 
-function question(id: string, week: number): BankQuestion {
-  return {
-    id,
-    type: 'single',
-    stem: id,
-    options: [{ id: 'a', text: 'a' }],
-    accepted: ['a'],
-    runs: [{ run: 'noc20-cs35', week, number: 1 }],
-    sourceUrl: 'https://archive.nptel.ac.in/example.pdf',
-    images: [],
-    credit: 'NPTEL',
-  }
-}
-
-function record(due: string | null): QuestionRecord {
-  return { updatedAt: '2026-12-13T00:00:00.000Z', missed: 0, attempts: [], fsrs: due ? { due } : null }
-}
-
-test('a question is due once its review time has passed', () => {
-  const now = new Date('2026-12-13T12:00:00.000Z')
-  const questions = [question('q1', 1), question('q2', 1), question('q3', 2), question('q4', 2)]
-  const records = {
-    q1: record('2026-12-13T10:00:00.000Z'),
-    q2: record('2026-12-14T10:00:00.000Z'),
-    q3: record(null),
-  }
-  assert.deepEqual(dueQuestions(questions, records, now).map((q) => q.id), ['q1'])
-})
+const bank: BankQuestion[] = JSON.parse(readFileSync(new URL('../../data/106106182.json', import.meta.url), 'utf8')).questions
+const real = (id: string) => bank.find((q) => q.id === id)!
 
 test('a week holds the questions asked in it', () => {
-  const questions = [question('q1', 1), question('q2', 2), question('q3', 2)]
-  assert.deepEqual(weekQuestions(questions, 2).map((q) => q.id), ['q2', 'q3'])
+  const week = weekQuestions(bank, 2)
+  assert.equal(week.length, 10)
+  assert.ok(week.every((q) => q.runs.some((r) => r.week === 2)))
+})
+
+// Intent: week progress counts only answers given in the week, not Quick recall self-marks.
+test('a Quick recall self-mark is not an answer to the week', () => {
+  const recall = { at: '2026-12-21T10:00:00.000Z', correct: true, mode: 'recall' }
+  const inWeek = { at: '2026-12-20T10:00:00.000Z', correct: false, mode: 'week' }
+  const record = (...attempts: QuestionRecord['attempts']): QuestionRecord => ({ updatedAt: recall.at, missed: 0, attempts, fsrs: null })
+  assert.equal(weekAnswer(record(recall)), undefined)
+  assert.deepEqual(weekAnswer(record(inWeek, recall)), inWeek)
+})
+
+// Intent: Quick recall lists the options under a question whose wording or accepted answer points at them.
+test('options are needed when the stem or the accepted answer points at them', () => {
+  const needs = (id: string) => needsOptions(real(id))
+  // "Which of the following is true?"
+  assert.equal(needs('q069f93aacf861f73d325'), true)
+  // "What does the following code do?", accepted answer "none of the above"
+  assert.equal(needs('q8dc3e00f2b97b7ba6df9'), true)
+  // "What does the following code do?", accepted answer "120"
+  assert.equal(needs('qaf6b5706e48a99728cf2'), false)
 })

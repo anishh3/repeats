@@ -2,28 +2,35 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { del, get, set } from 'idb-keyval'
 import { emptyProgress, type ProgressFile } from '../lib/progress'
 import { mergeProgress } from '../lib/backup'
+import { claim, KEY, release, unowned, type Store } from '../lib/local'
+import { reportResult } from '../lib/report'
 import {
   accountsEnabled,
   fetchOnline,
   fetchStamp,
   hasStoredSession,
-  lastSaveSucceeded,
   mayBeSignedIn,
+  registerSaver,
+  saveNow,
   saveOnline,
+  sessionUserId,
   setSync,
   signInWithGoogle,
   signOut,
+  syncFailed,
   useAccount,
+  useSignInProblem,
   useSync,
+  type Account,
 } from '../lib/account'
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
-import { dueQuestions, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
+import { needsOptions, weekAnswer, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
 import { fromMarkdown } from '../lib/markdown'
 import { highlightParts, searchCourses } from '../lib/search'
 
-const KEY = 'repeats-progress'
+const store: Store = { get: (key) => get(key), set: (key, value) => set(key, value), del: (key) => del(key) }
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
 type IndexCourse = {
@@ -37,7 +44,17 @@ type IndexCourse = {
   verification?: string
   slug?: string
 }
-export type Boot = { screen: string; accountJs?: string; courseId?: string; slug?: string; mode?: string; week?: number; courses?: IndexCourse[] }
+export type Boot = {
+  screen: string
+  accountJs?: string
+  courseId?: string
+  courseTitle?: string
+  imageSizes?: Record<string, [number, number]>
+  slug?: string
+  mode?: string
+  week?: number
+  courses?: IndexCourse[]
+}
 type CourseFile = {
   courseId: string
   title: string
@@ -46,7 +63,8 @@ type CourseFile = {
   verification: string
   questions: BankQuestion[]
 }
-export type Ready = { progress: ProgressFile; guest: boolean; saved: boolean; course: CourseFile | null; courseFailed: boolean }
+// owner is the student whose device copy the page started from.
+export type Ready = { progress: ProgressFile; guest: boolean; owner: string | null; saved: boolean; course: CourseFile | null; courseFailed: boolean }
 
 const ICON_PATHS = {
   back: 'M15 5l-7 7 7 7',
@@ -88,44 +106,17 @@ function Logo() {
   )
 }
 
-type NavKey = 'courses' | ''
-
-const NAV: { key: NavKey; href: string; label: string; icon: IconName }[] = [
-  { key: 'courses', href: '/', label: 'Courses', icon: 'courses' },
-]
-const MENU = NAV
-
-// Signed out: one button. Signed in: the student's first name and Sign out. Hidden until the stored session is read.
-function AccountControl() {
-  const account = useAccount()
+// The signed-in picture button and its menu: name, email, save state and Sign out. It closes on Escape and
+// on a tap outside it.
+function AccountMenu(props: { account: Account }) {
+  const { account } = props
   const sync = useSync()
+  const [busy, setBusy] = useState(false)
+  const [warning, setWarning] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
-  if (!accountsEnabled() || account === undefined) return null
-  const run = async (action: () => Promise<string | null>) => setProblem(await action())
-  if (!account) {
-    return (
-      <span class="acct">
-        <button class="gb acct-in" type="button" onClick={() => void run(signInWithGoogle)}>Sign in with Google</button>
-        {problem && <small class="acct-err" role="alert">{problem}</small>}
-      </span>
-    )
-  }
-  return (
-    <span class="acct">
-      <span class="acct-n" title={sync === 'failed' ? 'Your latest progress could not be saved online yet' : undefined}>
-        {account.firstName}
-        {sync === 'failed' && <small> · not saved online</small>}
-      </span>
-      <button class="gb" type="button" onClick={() => void run(signOut)}>Sign out</button>
-      {problem && <small class="acct-err" role="alert">{problem}</small>}
-    </span>
-  )
-}
-
-// The phone menu is a <details>, so the server-drawn page opens it without JavaScript.
-// Here it also closes on Escape and on a tap outside it.
-function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildren }) {
+  const [noPicture, setNoPicture] = useState(false)
   const menu = useRef<HTMLDetailsElement>(null)
+  const stay = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     const close = (focus: boolean) => {
       const el = menu.current
@@ -146,7 +137,103 @@ function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildr
       document.removeEventListener('pointerdown', onDown)
     }
   }, [])
-  const current = props.current ?? 'courses'
+  useEffect(() => {
+    if (warning) stay.current?.focus()
+  }, [warning])
+  const leave = async () => {
+    setBusy(true)
+    const failed = await signOut()
+    setProblem(failed)
+    setBusy(false)
+  }
+  const ask = async () => {
+    setBusy(true)
+    setProblem(null)
+    if (await saveNow()) return leave()
+    setBusy(false)
+    setWarning(true)
+  }
+  const unsaved = sync === 'failed'
+  return (
+    <details
+      class="acct-m"
+      ref={menu}
+      onToggle={(e) => {
+        if (!e.currentTarget.open) setWarning(false)
+      }}
+    >
+      <summary class={unsaved ? 'av warn' : 'av'} aria-label={`Account: ${account.name}${unsaved ? ', progress not saved online' : ''}`}>
+        {account.picture && !noPicture ? (
+          <img src={account.picture} alt="" referrerpolicy="no-referrer" onError={() => setNoPicture(true)} />
+        ) : (
+          account.firstName.slice(0, 1).toUpperCase()
+        )}
+      </summary>
+      <div class="acct-p">
+        <b>{account.name}</b>
+        <span class="em">{account.email}</span>
+        <span class={unsaved ? 'sv no' : 'sv'} role="status">
+          <Icon name={unsaved ? 'warn' : sync === 'ok' ? 'check' : 'retry'} small />
+          {unsaved ? 'Not saved online yet. It will try again after your next answer.' : sync === 'ok' ? 'Progress saved' : 'Saving your progress…'}
+        </span>
+        {warning ? (
+          <div class="acct-ask" role="alertdialog" aria-label="Sign out with unsaved answers">
+            <p>Some answers are not saved online. If you sign out now, they stay on this device and are saved when you sign in here again.</p>
+            <button class="btn btn-p sm" type="button" ref={stay} disabled={busy} onClick={() => setWarning(false)}>Stay signed in</button>
+            <button class="btn btn-s sm" type="button" data-action="sign-out-anyway" disabled={busy} onClick={() => void leave()}>{busy ? 'Signing out…' : 'Sign out anyway'}</button>
+          </div>
+        ) : (
+          <button class="btn btn-s sm" type="button" data-action="sign-out" disabled={busy} onClick={() => void ask()}>{busy ? 'Signing out…' : 'Sign out'}</button>
+        )}
+        {problem && <small class="acct-err" role="alert">{problem}</small>}
+      </div>
+    </details>
+  )
+}
+
+// Opening Google leaves the page, so the button stays busy; coming back with the Back button frees it.
+function useGoogleSignIn() {
+  const [opening, setOpening] = useState(false)
+  const [problem, setProblem] = useState<string | null>(null)
+  const returned = useSignInProblem()
+  useEffect(() => {
+    const back = () => setOpening(false)
+    window.addEventListener('pageshow', back)
+    return () => window.removeEventListener('pageshow', back)
+  }, [])
+  const start = async () => {
+    setOpening(true)
+    setProblem(null)
+    const failed = await signInWithGoogle()
+    if (failed) {
+      setProblem(failed)
+      setOpening(false)
+    }
+  }
+  return { opening, problem: problem || returned, start }
+}
+
+// Signed out: the Sign in button. Signed in: the account menu. While a stored session is read, its space is held.
+function AccountArea(props: { signedInOnly?: boolean }) {
+  const account = useAccount()
+  const google = useGoogleSignIn()
+  if (!accountsEnabled()) return null
+  if (account) return <span class="acct-wrap"><AccountMenu account={account} /></span>
+  if (account === undefined) return mayBeSignedIn() ? <span class="acct-wrap"><span class="av hold" aria-hidden="true" /></span> : null
+  if (props.signedInOnly) return null
+  return (
+    <>
+      <span class="acct-wrap">
+        <button class="gb acct-in" type="button" disabled={google.opening} onClick={() => void google.start()}>
+          {google.opening ? 'Opening Google…' : <span>Sign in<span class="wide-lb"> with Google</span></span>}
+        </button>
+      </span>
+      {google.problem && <p class="acct-note" role="alert">{google.problem}</p>}
+    </>
+  )
+}
+
+function SiteHeader(props: { children?: preact.ComponentChildren }) {
   return (
     <header class="bar">
       <div class="in">
@@ -155,52 +242,30 @@ function SiteHeader(props: { current?: NavKey; children?: preact.ComponentChildr
           Repeats
         </a>
         {props.children}
-        <nav class="nav desk-only" aria-label="Site">
-          {NAV.filter((item) => !(props.children && item.key === current)).map((item) => (
-            <a class="gb" href={item.href} aria-current={item.key === current ? 'page' : undefined}>
-              <Icon name={item.icon} small />
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <span class="desk-only acct-wrap"><AccountControl /></span>
-        <details class="menu phone-only" ref={menu}>
-          <summary class="gb icon" aria-label="Menu">
-            <Icon name="menu" className="ic-menu" />
-            <Icon name="close" className="ic-close" />
-          </summary>
-          <nav class="menu-panel" aria-label="Site">
-            {MENU.map((item) => (
-              <a href={item.href} aria-current={item.key === current ? 'page' : undefined}>
-                <Icon name={item.icon} />
-                {item.label}
-              </a>
-            ))}
-            <div class="menu-acct"><AccountControl /></div>
-          </nav>
-        </details>
+        <AccountArea />
       </div>
     </header>
   )
 }
 
-function FocusHeader(props: { closeHref: string; closeLabel: string; title: string; sub?: string; children?: preact.ComponentChildren; links?: boolean }) {
+function FocusHeader(props: { closeHref: string; closeLabel: string; title: string; course?: string; sub?: string }) {
   return (
     <header class="bar focus">
       <div class="in">
         <a class="gb icon" href={props.closeHref} aria-label={props.closeLabel}>
           <Icon name="close" />
         </a>
-        <span class="ttl">
-          <span>{props.title}</span>
-          {props.sub && <small>{props.sub}</small>}
+        <span class="ttl two">
+          <span class="t1">
+            <span>{props.title}</span>
+            {props.sub && <small>{props.sub}</small>}
+          </span>
+          {props.course && <span class="t2">{props.course}</span>}
         </span>
-        {props.children}
-        {props.links !== false && (
-          <nav class="nav desk-only" aria-label="Site">
-            <a class="gb" href="/">Courses</a>
-          </nav>
-        )}
+        <nav class="nav desk-only" aria-label="Site">
+          <a class="gb" href="/">Courses</a>
+        </nav>
+        <AccountArea signedInOnly />
       </div>
     </header>
   )
@@ -220,7 +285,7 @@ function Footer() {
             <a href="/privacy">Privacy</a>
           </nav>
         </div>
-        <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads. Sign-in is optional.</p>
+        <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads.<span class="guest-only"> Sign-in is optional.</span></p>
       </div>
     </footer>
   )
@@ -310,13 +375,22 @@ function BottomSheet(props: { label: string; onClose: () => void; children: prea
 
 // A guest's progress is kept in the tab's own storage, which ends with the tab. A guest who signs in comes
 // back to the same tab, so what they answered there is joined to the browser's copy.
-async function loadProgress(guest: boolean): Promise<ProgressFile> {
-  const tab = JSON.parse(sessionStorage.getItem(KEY) || 'null') as ProgressFile | null
+async function loadProgress(guest: boolean, userId: string | null): Promise<ProgressFile> {
+  const tab = tabProgress()
   if (!guest) {
-    const stored = (await get(KEY)) as ProgressFile | undefined
-    if (stored?.app === 'repeats' && stored.version === 1) return tab ? mergeProgress(tab, stored) : stored
+    // Without a readable session (accounts off, or on the way back from Google) only an unowned copy is safe.
+    const stored = userId ? await claim(store, userId) : accountsEnabled() ? await unowned(store) : ((await get(KEY)) as ProgressFile | undefined)
+    const copy = stored?.app === 'repeats' && stored.version === 1 ? stored : null
+    const file = tab && copy ? mergeProgress(tab, copy) : copy || tab
+    // The tab's answers join the student's copy at once, so a session that turns out to have ended sets them aside too.
+    if (userId && tab && file) await saveProgress(file, false)
+    if (file) return file
   }
   return tab || emptyProgress(new Date().toISOString())
+}
+
+function tabProgress(): ProgressFile | null {
+  return JSON.parse(sessionStorage.getItem(KEY) || 'null') as ProgressFile | null
 }
 
 async function saveProgress(file: ProgressFile, guest: boolean): Promise<void> {
@@ -367,16 +441,17 @@ export async function prepare(boot: Boot): Promise<Ready> {
       ])
     : Promise.resolve()
   const guest = accountsEnabled() && !mayBeSignedIn()
+  const owner = !guest && accountsEnabled() ? sessionUserId() : null
   let progress: ProgressFile
   let saved = true
   try {
-    progress = await loadProgress(guest)
+    progress = await loadProgress(guest, owner)
   } catch {
     progress = emptyProgress(new Date().toISOString())
     saved = false
   }
   await courseLoad
-  return { progress, guest, saved, course, courseFailed }
+  return { progress, guest, owner, saved, course, courseFailed }
 }
 
 function ensure(file: ProgressFile, courseId: string) {
@@ -435,18 +510,23 @@ function choseGuest(): boolean {
 
 // Google sign-in creates the account on first use, so signing up and signing in are the same step.
 function FirstChoice(props: { onGuest: () => void }) {
-  const [problem, setProblem] = useState<string | null>(null)
-  const google = async () => setProblem(await signInWithGoogle())
+  const google = useGoogleSignIn()
+  const [pressed, setPressed] = useState<'up' | 'in'>('in')
+  const start = (button: 'up' | 'in') => {
+    setPressed(button)
+    void google.start()
+  }
+  const label = (button: 'up' | 'in', text: string) => (google.opening && pressed === button ? 'Opening Google…' : text)
   return (
     <>
       <main id="main" class="pg narrow enter" data-ready="first-choice">
         <div class="empty-s first-choice">
           <h1>Welcome to Repeats</h1>
           <div class="acts">
-            <button class="btn btn-p" type="button" onClick={() => void google()}>Sign up with Google</button>
-            <button class="btn btn-s" type="button" onClick={() => void google()}>Sign in with Google</button>
+            <button class="btn btn-p" type="button" disabled={google.opening} onClick={() => start('up')}>{label('up', 'Sign up with Google')}</button>
+            <button class="btn btn-s" type="button" disabled={google.opening} onClick={() => start('in')}>{label('in', 'Sign in with Google')}</button>
           </div>
-          {problem && <small class="acct-err" role="alert">{problem}</small>}
+          {google.problem && <p class="acct-note" role="alert">{google.problem}</p>}
           <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
           <p id="guest-note">No progress will be saved as a guest. Sign up to save it.</p>
         </div>
@@ -462,12 +542,13 @@ export function App(props: { boot: Boot; ready: Ready }) {
   const [chosen, setChosen] = useState(choseGuest)
   const latest = useRef<ProgressFile>(props.ready.progress)
   const sending = useRef<Promise<void>>(Promise.resolve())
-  // The student whose online progress has been merged in. Nothing is written online before that, so a
-  // browser that has not yet seen a student's online progress never overwrites it.
-  const merged = useRef<string | null>(null)
-  const wasSignedIn = useRef(false)
+  // The student whose answers the page holds. Work queued for anyone else is dropped.
+  const who = useRef<string | null>(props.ready.owner)
   // The online row's updated_at as this page last wrote it.
   const seen = useRef<number | null>(null)
+  // Counts changes made on this page, and the count the last successful online save covered.
+  const version = useRef(0)
+  const savedVersion = useRef(-1)
 
   // A page that opened as a guest's stays one until it signs in itself, so after a sign-in in another tab
   // it cannot replace that student's copy in this browser.
@@ -480,76 +561,97 @@ export function App(props: { boot: Boot; ready: Ready }) {
     if (props.ready.saved) await saveProgress(file, isGuest())
   }
 
-  // Every online save first merges with the online row, so answers another device saved since this
-  // page last read it are kept instead of replaced.
+  // Every online save first merges with the online row, so answers another device saved since this page
+  // last read it are kept instead of replaced, and nothing is written before the row has been read.
   const sendOnline = (userId: string) => {
-    sending.current = sending.current
-      .then(async () => {
+    sending.current = sending.current.then(async () => {
+      if (who.current !== userId) return
+      // A failure stays marked while the retry runs.
+      if (!syncFailed()) setSync('saving')
+      const covers = version.current
+      try {
         let file = latest.current
         if ((await fetchStamp(userId)) !== seen.current) {
           const online = await fetchOnline(userId)
+          if (who.current !== userId) return
           if (online) {
             file = mergeProgress(latest.current, online)
             await adopt(file)
           }
         }
         seen.current = await saveOnline(userId, file)
-      })
-      .then(
-        () => setSync('ok'),
-        () => setSync('failed'),
-      )
+        savedVersion.current = covers
+        if (who.current === userId) setSync('ok')
+      } catch {
+        if (who.current === userId) setSync('failed')
+      }
+    })
+    return sending.current
   }
 
   const update = (next: ProgressFile) => {
     latest.current = next
+    version.current += 1
     setProgress({ ...next, courses: { ...next.courses } })
     // A progress file that could not be read is never written back over the stored one.
     const kept = props.ready.saved ? saveProgress(next, isGuest()) : Promise.resolve()
-    if (account && merged.current === account.userId) sendOnline(account.userId)
+    if (account) sendOnline(account.userId)
     return kept
   }
 
+  registerSaver(async () => {
+    const userId = who.current
+    if (!userId) return false
+    // A save that never answers must not leave Sign out stuck.
+    await Promise.race([sendOnline(userId), new Promise((resolve) => setTimeout(resolve, 8000))])
+    return savedVersion.current === version.current && !syncFailed()
+  })
+
+  const show = (file: ProgressFile) => {
+    latest.current = file
+    setProgress({ ...file, courses: { ...file.courses } })
+  }
+
   useEffect(() => {
+    // The stored session is still being read.
+    if (account === undefined) return
     if (!account) {
-      merged.current = null
-      // Signing out clears the browser's copy once it is safely online, so the next person on a shared
-      // computer starts empty and cannot merge this student's progress into their own account.
-      if (wasSignedIn.current && props.ready.saved) {
-        wasSignedIn.current = false
-        sending.current.then(async () => {
-          if (!lastSaveSucceeded()) return
-          await del(KEY)
-          const empty = emptyProgress(new Date().toISOString())
-          latest.current = empty
-          setProgress(empty)
+      // No account is also reported when the library cannot load; the student's session is then still stored.
+      if (!who.current || sessionUserId() === who.current) return
+      who.current = null
+      // Signing out clears the device copy once it is online, and otherwise sets it aside under its owner,
+      // so the next person on a shared computer starts empty either way.
+      sending.current = sending.current
+        .then(async () => {
+          if (props.ready.saved) await release(store, savedVersion.current === version.current)
+          sessionStorage.removeItem(KEY)
+          show(emptyProgress(new Date().toISOString()))
+          seen.current = null
+          savedVersion.current = -1
+          setSync('idle')
         })
-      }
+        .catch(() => setSync('idle'))
       return
     }
-    wasSignedIn.current = true
-    let cancelled = false
-    ;(async () => {
-      try {
-        const online = await fetchOnline(account.userId)
-        if (cancelled) return
-        const both = online ? mergeProgress(latest.current, online) : latest.current
-        await adopt(both)
-        seen.current = await saveOnline(account.userId, both)
-        merged.current = account.userId
-        setSync('ok')
-        // Answers given while the merge ran reached only the browser so far.
-        if (latest.current !== both) sendOnline(account.userId)
-      } catch {
-        setSync('failed')
-      }
-    })()
-    return () => {
-      cancelled = true
-    }
-  }, [account?.userId])
+    const { userId } = account
+    // A different student than a moment ago (signed in from another tab): nothing on screen is theirs.
+    if (who.current && who.current !== userId) latest.current = tabProgress() || emptyProgress(new Date().toISOString())
+    who.current = userId
+    seen.current = null
+    savedVersion.current = -1
+    setSync('idle')
+    sending.current = sending.current
+      .then(async () => {
+        const mine = props.ready.saved ? await claim(store, userId) : null
+        if (who.current !== userId) return
+        // Always kept on the device: a guest's answers are only in the tab until then.
+        await adopt(mine ? mergeProgress(latest.current, mine) : latest.current)
+      })
+      .catch(() => {})
+    sendOnline(userId)
+  }, [account && account.userId])
 
-  if (accountsEnabled() && account === null && !chosen && !hasStoredSession()) {
+  if (accountsEnabled() && props.boot.screen !== 'privacy' && account === null && !chosen && !hasStoredSession()) {
     return (
       <FirstChoice
         onGuest={() => {
@@ -564,6 +666,8 @@ export function App(props: { boot: Boot; ready: Ready }) {
     )
   }
   const screen = props.boot.screen
+  // The privacy page's text is server-drawn; only its header is the app's.
+  if (screen === 'privacy') return <SiteHeader />
   if (screen === 'search') return <Search boot={props.boot} progress={progress} />
   if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
   if (screen === 'practice') return <Practice boot={props.boot} ready={props.ready} progress={progress} update={update} />
@@ -573,7 +677,7 @@ export function App(props: { boot: Boot; ready: Ready }) {
 function Missing() {
   return (
     <>
-      <SiteHeader current="" />
+      <SiteHeader />
       <main id="main" class="pg narrow enter">
         <div class="empty-s">
           <span class="em-ic"><Icon name="search" /></span>
@@ -709,12 +813,12 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
   )
   return (
     <>
-      <SiteHeader current="courses">{form}</SiteHeader>
+      <SiteHeader>{form}</SiteHeader>
       <main id="main" class="pg home" data-ready="search">
-        <section class={yours.length > 0 ? 'hero two' : 'hero'}>
+        <section class={`hero${yours.length > 0 ? ' two' : ''}${q ? ' searching' : ''}`}>
           <div class="hero-t">
             <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>
-            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free. Sign in to save your progress.</p>
+            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free.<span class="guest-only"> Sign in to save your progress.</span></p>
           </div>
           {yours.length > 0 && (
             <div class="enter">
@@ -722,16 +826,13 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
               <ul class="mine" aria-labelledby="mine-h">
                 {yours.map((course) => {
                   const record = props.progress.courses[course.courseId]
-                  const due = record
-                    ? Object.values(record.questions).filter((item) => item.fsrs && new Date(item.fsrs.due).getTime() <= Date.now()).length
-                    : 0
                   const tried = record ? Object.values(record.questions).filter((item) => item.attempts.length > 0).length : 0
                   const days = record?.examDate ? daysUntil(record.examDate) : null
                   return (
                     <li>
-                      <a class={due > 0 ? 'yc due' : 'yc'} href={`/c/${course.slug}`} data-course={course.slug}>
+                      <a class="yc" href={`/c/${course.slug}`} data-course={course.slug}>
                         <span class="badges">
-                          <span class="tag ink">{due > 0 ? `${due} due now` : 'Nothing due'}</span>
+                          <span class="tag ink">{`${tried} of ${course.questionCount} tried`}</span>
                           {days !== null && (
                             <span class="tag line">
                               {days > 0 ? `Exam in ${days} ${days === 1 ? 'day' : 'days'}` : days === 0 ? 'Exam today' : `Exam on ${formatDay(record!.examDate!)}`}
@@ -743,7 +844,6 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
                         <span class="foot-r">
                           <span class="bar-t">
                             <span class="meter" aria-hidden="true"><i style={`width:${Math.round((tried / course.questionCount) * 100)}%`} /></span>
-                            <span class="m">{tried} tried</span>
                           </span>
                           <span class="go-l"><span class="go" aria-hidden="true"><Icon name="arrow" small /></span>Revise now</span>
                         </span>
@@ -758,7 +858,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
 
         <section aria-labelledby="all-h">
           <div class="hd rule">
-            <h2 id="all-h">{q ? 'Matching courses' : 'All courses'}</h2>
+            <h2 id="all-h">{q ? 'Matching courses' : yours.length > 0 ? 'More courses' : 'All courses'}</h2>
             <span class="aside" aria-live="polite">[{status}]</span>
           </div>
           {loadError && (
@@ -800,7 +900,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
             </ul>
           )}
           {courses !== null && matched.length > 0 && rest.length === 0 && (
-            <p class="s14 mu">Every match is under Continue revising.</p>
+            <p class="s14 mu">Every match is shown above.</p>
           )}
         </section>
       </main>
@@ -894,6 +994,14 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
   const slug = props.boot.slug
   const examDays = row?.examDate ? daysUntil(row.examDate) : null
   const codes = runCodes(course)
+  const saveExamDate = (value: string | null) => {
+    const next = props.progress
+    const item = ensure(next, course.courseId)
+    item.examDate = value
+    item.dateUpdatedAt = new Date().toISOString()
+    props.update(next)
+    setSheet(false)
+  }
 
   return (
     <>
@@ -914,9 +1022,9 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
             <div class="st">
               <span class="lb">Exam</span>
               <span class="v">
-                {examDays === 0 ? 'Today' : examDays! < 0 ? 'Passed' : `${examDays} ${examDays === 1 ? 'day' : 'days'}`}
+                {examDays === 0 ? 'Today' : examDays! < 0 ? 'Over' : `${examDays} ${examDays === 1 ? 'day' : 'days'} left`}
               </span>
-              <span class="k">until the exam on {formatDay(row.examDate)}</span>
+              <span class="k">{examDays! < 0 ? `It was on ${formatDay(row.examDate)}` : formatDay(row.examDate)}</span>
               <button class="ed" type="button" aria-label="Change exam date" onClick={() => setSheet(true)}>
                 <Icon name="edit" small />
               </button>
@@ -942,7 +1050,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
               <span class="mi"><Icon name="recall" /></span>
               <b>Quick recall</b>
               <span class="d">See a question, recall the answer, check.</span>
-              <span class="chip">{course.questions.length} cards</span>
+              <span class="chip">{RECALL_SET} at a time</span>
             </a>
           </div>
         </section>
@@ -953,15 +1061,26 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
             <span class="aside">Pick a week to practise it</span>
           </div>
           <ul class="weeks">
-            {weeks.map((week) => (
-              <li>
-                <a class="wk none" href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
-                  <span class="l">Week {week}</span>
-                  <span class="p">–</span>
-                  <span class="n">{weekQuestions(course.questions, week).length} questions</span>
-                </a>
-              </li>
-            ))}
+            {weeks.map((week) => {
+              const asked = weekQuestions(course.questions, week)
+              const done = asked.filter((q) => weekAnswer(records[q.id])).length
+              return (
+                <li>
+                  <a class="wk" href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
+                    <span class="l">Week {week}</span>
+                    <span class="n">
+                      {done === asked.length ? (
+                        <><Icon name="check" small /> Done</>
+                      ) : done > 0 ? (
+                        `${done} of ${asked.length} done`
+                      ) : (
+                        `${asked.length} questions`
+                      )}
+                    </span>
+                  </a>
+                </li>
+              )
+            })}
           </ul>
         </section>
         <p class="license">
@@ -979,12 +1098,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
               e.preventDefault()
               const value = new FormData(e.currentTarget).get('exam-date')
               if (typeof value !== 'string' || !value) return
-              const next = props.progress
-              const item = ensure(next, course.courseId)
-              item.examDate = value
-              item.dateUpdatedAt = new Date().toISOString()
-              props.update(next)
-              setSheet(false)
+              saveExamDate(value)
             }}
           >
             <div class="fld">
@@ -995,6 +1109,9 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
               <button class="btn btn-s" type="button" onClick={() => setSheet(false)}>Cancel</button>
               <button class="btn btn-p" type="submit">Save date</button>
             </div>
+            {row?.examDate && (
+              <button class="lk-btn remove-date" type="button" data-action="remove-date" onClick={() => saveExamDate(null)}>Remove date</button>
+            )}
           </form>
         </BottomSheet>
       )}
@@ -1019,12 +1136,31 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const [results, setResults] = useState<Record<string, boolean>>({})
   const keys = useRef<(e: KeyboardEvent) => void>(() => {})
   const nextButton = useRef<HTMLButtonElement>(null)
+  const showButton = useRef<HTMLButtonElement>(null)
+  const knewButton = useRef<HTMLButtonElement>(null)
   const article = useRef<HTMLElement>(null)
   const firstQuestion = useRef(true)
   useEffect(() => {
     if (!course || queue) return
     // Taken once. Rebuilding after an answer drops that question and shows the next one as already checked.
-    setQueue(queueFor(course, mode, week, props.progress))
+    const set = queueFor(course, mode, week, props.progress)
+    setQueue(set)
+    if (set.length === 0) return
+    // A week left part-way reopens at its first question not yet answered; the earlier answers count.
+    if (mode === 'week') {
+      const records = props.progress.courses[course.courseId]?.questions || {}
+      const at = set.findIndex((q) => !weekAnswer(records[q.id]))
+      if (at > 0) {
+        setIndex(at)
+        setResults(Object.fromEntries(set.slice(0, at).map((q) => [q.id, weekAnswer(records[q.id])!.correct])))
+      }
+    }
+    // Practising from a shared link also puts the course under Continue revising.
+    const row = ensure(props.progress, course.courseId)
+    if (!row.openedAt) {
+      row.openedAt = new Date().toISOString()
+      props.update(props.progress)
+    }
   }, [course])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1043,14 +1179,21 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
       return
     }
     window.scrollTo({ top: 0 })
-    article.current?.focus({ preventScroll: true })
+    const target = mode === 'recall' && showButton.current ? showButton.current : article.current
+    target?.focus({ preventScroll: true })
   }, [index, queue])
   useEffect(() => {
     if (checked) nextButton.current?.focus({ preventScroll: true })
   }, [checked])
+  useEffect(() => {
+    if (show) knewButton.current?.focus({ preventScroll: true })
+  }, [show])
   const title = modeTitle(mode, week)
   const courseHref = `/c/${props.boot.slug}`
-  const closeBar = (sub?: string) => <FocusHeader closeHref={courseHref} closeLabel="Back to the course" title={title} sub={sub} />
+  const courseName = course?.title || props.boot.courseTitle
+  const closeBar = (sub?: string) => (
+    <FocusHeader closeHref={courseHref} closeLabel="Back to the course" title={title} course={courseName} sub={sub} />
+  )
   if (failed) {
     return (
       <>
@@ -1099,6 +1242,9 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
     keys.current = () => {}
     const right = queue.filter((q) => results[q.id]).length
     const missed = queue.filter((q) => results[q.id] === false)
+    // A missed question keeps its number in the week, also after Retry the missed.
+    const whole = mode === 'week' && week ? weekQuestions(course.questions, week) : queue
+    const nextWeek = mode === 'week' && week ? weeksIn(course.questions).find((w) => w > week) : undefined
     const restart = (next: BankQuestion[]) => {
       setQueue(next)
       setIndex(0)
@@ -1111,6 +1257,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
       <>
         {closeBar()}
         <main id="main" class="pg narrow study" data-ready="practice" data-summary>
+          <h1 class="sr-only">{title}, {course.title}</h1>
           <section class="score enter">
             <span class="k">{title}, this time</span>
             <div class="big">
@@ -1121,7 +1268,11 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             {missed.length > 0 && (
               <ul class="missed" data-missed>
                 {missed.map((q) => (
-                  <li key={q.id}>{fromMarkdown(q.stem)}</li>
+                  <li key={q.id}>
+                    <span class="mn">{whole.indexOf(q) + 1}</span>
+                    <span class="mt">{fromMarkdown(q.stem)}</span>
+                    {q.images[0] && <img src={`/${q.images[0]}`} alt="Picture in this question" />}
+                  </li>
                 ))}
               </ul>
             )}
@@ -1129,7 +1280,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
         </main>
         <div class="dock">
           <div class="in">
-            <div class="row2">
+            <div class="row2 end">
               {missed.length > 0 && (
                 <button class="btn btn-s" type="button" data-action="retry-missed" onClick={() => restart(missed)}>
                   Retry the {missed.length} missed
@@ -1142,7 +1293,8 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               >
                 {mode === 'recall' ? 'Next 10 questions' : 'Practise again'}
               </button>
-              <a class="btn btn-p" href={courseHref}>Back to the course</a>
+              <a class={nextWeek ? 'btn btn-s' : 'btn btn-p'} href={courseHref}>Back to the course</a>
+              {nextWeek && <a class="btn btn-p" data-action="next-week" href={`${courseHref}/w/${nextWeek}`}>Next: Week {nextWeek}</a>}
             </div>
           </div>
         </div>
@@ -1206,10 +1358,11 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
         <i style={`width:${pct}%`} />
       </div>
       <main id="main" class="pg narrow study" data-ready="practice" data-mode={mode}>
+        <h1 class="sr-only">{title}, {course.title}</h1>
         <article class="qcard enter" key={question.id} ref={article} tabIndex={-1} aria-label={`Question ${index + 1} of ${queue.length}`}>
           <p class="stem" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
           {question.images.map((src) => (
-            <img class="figure" src={`/${src}`} alt="Figure from the NPTEL assignment" />
+            <Figure key={src} src={src} size={props.boot.imageSizes?.[src]} sourceUrl={question.sourceUrl} />
           ))}
           {mode !== 'recall' && (
             <div class="opts" role="group" aria-label="Options">
@@ -1242,6 +1395,16 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             <button class="btn btn-p wide" type="button" disabled={picked.length === 0} onClick={() => grade(true, picked)}>
               Check
             </button>
+          )}
+          {mode === 'recall' && needsOptions(question) && (
+            <ul class="ro" aria-label="Options">
+              {options.map((option, i) => (
+                <li key={option.id}>
+                  <span class="dot" aria-hidden="true">{LETTERS[i]}</span>
+                  <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
+                </li>
+              ))}
+            </ul>
           )}
           {mode === 'recall' && show && (
             <div class="recall">
@@ -1279,7 +1442,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
       {mode === 'recall' && !show && (
         <div class="dock">
           <div class="in">
-            <button class="btn btn-p wide" type="button" onClick={() => setShow(true)}>
+            <button class="btn btn-p wide" type="button" ref={showButton} onClick={() => setShow(true)}>
               Show answer
             </button>
           </div>
@@ -1292,7 +1455,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               <button class="btn btn-s" type="button" onClick={() => grade(false, [])}>
                 I didn't know it
               </button>
-              <button class="btn btn-p" type="button" onClick={() => grade(true, question.accepted as string[])}>
+              <button class="btn btn-p" type="button" ref={knewButton} onClick={() => grade(true, question.accepted as string[])}>
                 I knew it
               </button>
             </div>
@@ -1380,10 +1543,49 @@ function acceptedLabel(question: BankQuestion): string {
     .join('; ')
 }
 
+// The picture's space is held from its real size, so the options below never move under a finger. A failed
+// picture's box is sized by a blank drawing of the same shape; the slot around both is at least as tall as the
+// message, so a short strip of a picture holds enough room for it too.
+function Figure(props: { src: string; size?: [number, number]; sourceUrl: string }) {
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
+  const [width, height] = props.size || []
+  if (failed) {
+    return (
+      <div class="fig">
+        <div class="figure lost" role="alert">
+          {width && <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" />}
+          <div>
+            <b>Picture did not load</b>
+            <button class="btn btn-s sm" type="button" data-action="retry-picture" onClick={() => { setAttempt(attempt + 1); setFailed(false) }}>Try again</button>
+            <a class="lk-btn" href={props.sourceUrl} target="_blank" rel="noopener">
+              <Icon name="link" small />
+              Source PDF
+            </a>
+          </div>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div class="fig">
+      <img
+        class="figure"
+        src={`/${props.src}${attempt ? `?retry=${attempt}` : ''}`}
+        width={width}
+        height={height}
+        alt="Figure from the NPTEL assignment"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  )
+}
+
 function Mistake(props: { courseId: string; question: BankQuestion }) {
   const [open, setOpen] = useState(false)
-  const [sent, setSent] = useState('')
+  const [result, setResult] = useState<{ sent: boolean; text: string } | null>(null)
   const [sending, setSending] = useState(false)
+  if (result?.sent) return <p class="s14 sent" role="status"><Icon name="check" small />{result.text}</p>
   if (!open) {
     return (
       <button class="lk-btn" type="button" onClick={() => setOpen(true)}>
@@ -1411,7 +1613,7 @@ function Mistake(props: { courseId: string; question: BankQuestion }) {
           }),
         }).catch(() => null)
         setSending(false)
-        setSent(response && response.ok ? 'Sent to the review queue.' : 'The review queue is not set up on this copy. The question bank was not changed.')
+        setResult(reportResult(response ? response.status : null))
       }}
     >
       <div class="fld">
@@ -1422,7 +1624,7 @@ function Mistake(props: { courseId: string; question: BankQuestion }) {
         <button class="btn btn-s" type="button" onClick={() => setOpen(false)}>Cancel</button>
         <button class="btn btn-p" type="submit" disabled={sending}>{sending ? 'Sending…' : 'Send report'}</button>
       </div>
-      {sent && <p class="s14 tx2" role="status">{sent}</p>}
+      {result && <p class="s14 tx2" role="status">{result.text}</p>}
     </form>
   )
 }
