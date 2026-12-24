@@ -98,6 +98,16 @@ test('missed days are spread over the days left, with nothing left behind on a p
   ])
 })
 
+test('a missed week is planned again from today when the exam is far off', () => {
+  const records: Records = {}
+  answer(records, idsOf(python, 1), 0)
+  // Week 2 was due about a week later; the student comes back after twenty days.
+  const plan = studyPlan(python, records, examIn(90), at(20))!
+  assert.deepEqual(shape(plan)[0], [0, [2], 10])
+  assert.deepEqual(plan.study.flatMap((d) => d.weeks.map((w) => w.week)), [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])
+  assert.ok(plan.study.every((d) => d.day >= 0 && d.day < plan.reviewFrom))
+})
+
 test('the plan is the same after today’s answers, also when the student works ahead', () => {
   for (const days of [3, 14, 40]) {
     const records: Records = {}
