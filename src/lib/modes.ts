@@ -25,15 +25,9 @@ export function weekQuestions(questions: BankQuestion[], week: number): BankQues
   return questions.filter((q) => q.runs.some((r) => r.week === week))
 }
 
-export function dueQuestions(
-  questions: BankQuestion[],
-  records: Record<string, QuestionRecord | undefined>,
-  now: Date,
-): BankQuestion[] {
-  return questions.filter((q) => {
-    const due = records[q.id]?.fsrs?.due
-    return due !== undefined && new Date(due).getTime() <= now.getTime()
-  })
+// Week progress counts only answers given in a week: a Quick recall self-mark does not start a week.
+export function weekAnswer(record: QuestionRecord | undefined): Attempt | undefined {
+  return record?.attempts.filter((attempt) => attempt.mode === 'week').at(-1)
 }
 
 // Quick recall hides the options, except where the stem's wording or the accepted answer points at them.

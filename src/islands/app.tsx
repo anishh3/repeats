@@ -26,7 +26,7 @@ import {
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
-import { needsOptions, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
+import { needsOptions, weekAnswer, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
 import { fromMarkdown } from '../lib/markdown'
 import { highlightParts, searchCourses } from '../lib/search'
 
@@ -1063,7 +1063,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
           <ul class="weeks">
             {weeks.map((week) => {
               const asked = weekQuestions(course.questions, week)
-              const done = asked.filter((q) => records[q.id]?.attempts.length).length
+              const done = asked.filter((q) => weekAnswer(records[q.id])).length
               return (
                 <li>
                   <a class="wk" href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
@@ -1149,10 +1149,10 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
     // A week left part-way reopens at its first question not yet answered; the earlier answers count.
     if (mode === 'week') {
       const records = props.progress.courses[course.courseId]?.questions || {}
-      const at = set.findIndex((q) => !records[q.id]?.attempts.length)
+      const at = set.findIndex((q) => !weekAnswer(records[q.id]))
       if (at > 0) {
         setIndex(at)
-        setResults(Object.fromEntries(set.slice(0, at).map((q) => [q.id, records[q.id].attempts.at(-1)!.correct])))
+        setResults(Object.fromEntries(set.slice(0, at).map((q) => [q.id, weekAnswer(records[q.id])!.correct])))
       }
     }
     // Practising from a shared link also puts the course under Continue revising.

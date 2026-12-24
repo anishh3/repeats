@@ -42,7 +42,7 @@ What changed for each finding in [UX_AUDIT.md](UX_AUDIT.md). The pages, colours,
 
 ## Two additions
 
-- A week shows "5 of 10 done" or "Done", and reopens at the first question not yet answered.
+- A week shows "5 of 10 done" or "Done", and reopens at the first question not yet answered. Only answers given in the week count; Quick recall self-marks do not.
 - The end of a week offers the next week.
 
 ## Not changed
