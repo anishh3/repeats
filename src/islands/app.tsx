@@ -26,7 +26,7 @@ import {
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
-import { needsOptions, weekAnswer, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
+import { weekAnswer, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
 import { fromMarkdown } from '../lib/markdown'
 import { highlightParts, searchCourses } from '../lib/search'
 
@@ -1396,7 +1396,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               Check
             </button>
           )}
-          {mode === 'recall' && needsOptions(question) && (
+          {mode === 'recall' && (
             <ul class="ro" aria-label="Options">
               {options.map((option, i) => (
                 <li key={option.id}>

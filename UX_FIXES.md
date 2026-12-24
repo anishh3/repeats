@@ -16,7 +16,7 @@ What changed for each finding in [UX_AUDIT.md](UX_AUDIT.md). The pages, colours,
 
 | # | Change |
 |---|---|
-| 3 | Quick recall lists the options under a question whose wording or accepted answer points at them. |
+| 3 | Quick recall lists the options under every question. |
 | 7 | The course name sits under the week or mode, and in the page heading. |
 | 9 | A picture's space is reserved from its real size. One that fails to load offers Try again and the source PDF. |
 | 10 | Each missed question shows its number and picture. |
@@ -54,5 +54,4 @@ What changed for each finding in [UX_AUDIT.md](UX_AUDIT.md). The pages, colours,
 ## Limits
 
 - Sign-in and saving were checked against a local stand-in for the sign-in service, not a real Google account.
-- The rule behind finding 3 also matches "What is the output of the following" questions, so those list their options too.
 - A device copy left by the earlier version has no owner recorded, so the next student to sign in on that device still receives it.

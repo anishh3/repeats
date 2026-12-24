@@ -1,5 +1,3 @@
-import { fromMarkdown } from './markdown.ts'
-
 export type RunRef = { run: string; week: number; number: number }
 export type BankQuestion = {
   id: string
@@ -28,15 +26,6 @@ export function weekQuestions(questions: BankQuestion[], week: number): BankQues
 // Week progress counts only answers given in a week: a Quick recall self-mark does not start a week.
 export function weekAnswer(record: QuestionRecord | undefined): Attempt | undefined {
   return record?.attempts.filter((attempt) => attempt.mode === 'week').at(-1)
-}
-
-// Quick recall hides the options, except where the stem's wording or the accepted answer points at them.
-export function needsOptions(question: BankQuestion): boolean {
-  const accepted = new Set(question.accepted as string[])
-  return (
-    /(which|what)( \w+){0,3} (of|among|from) (the )?(following|these|below)|following (statements?|options?)|of the following (is|are)|(following|below) (is|are) (not )?(true|false|correct|incorrect)/i.test(question.stem) ||
-    question.options.some((o) => accepted.has(o.id) && /^(all|none|both|either|neither)\b/i.test(fromMarkdown(o.text)))
-  )
 }
 
 export function weeksIn(questions: BankQuestion[]): number[] {
