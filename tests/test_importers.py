@@ -192,6 +192,18 @@ class WholeStems(unittest.TestCase):
         self.assertEqual((number, stem), (7, "An observers knowledge and preparedness in perception are best"))
 
 
+class CutLines(unittest.TestCase):
+    """Intent (the ask): an option shows only the words its page prints."""
+
+    def test_a_line_cut_by_a_page_break_is_not_read_into_the_option_above_it(self):
+        # "No, the answer is incorrect." opens the page after this question, and the tops of its
+        # tall letters, "N h ii", are drawn at the foot of the page before, under the last option.
+        q = question("106106182", "noc20-cs35_Week_10_Assignment_01.pdf", 9)
+        self.assertEqual([o["text"] for o in q["options"]], ["True", "False", "None", "Error"])
+        # Students' saved progress is stored under this id, the hash of the text with those letters.
+        self.assertEqual(q["id"], "q30bc0770410894385234")
+
+
 class DueDate(unittest.TestCase):
     NAME = "noc20-cs35_Week_02_Assignment_01.pdf"  # due 2020-02-12 23:59 IST
 
