@@ -1,7 +1,8 @@
 """Validate data/ against the schemas and the rules a schema cannot state.
 
 Run by CI on every change. A question without an accepted answer or an NPTEL
-source is rejected, and so is any id that is not the hash of its own text.
+source is rejected, and so is any id that is not the hash of its own text
+or, for a corrected question, the id kept for that hash in kept_ids.json.
 """
 from __future__ import annotations
 
@@ -42,7 +43,7 @@ def validate_course(doc: dict, label: str, root: Path) -> list[str]:
         seen.add(q["id"])
         hashes = [Path(p).stem for p in q["images"]]
         if q["id"] != question_id(_unmd(q["stem"]), [_unmd(o["text"]) for o in q["options"]], hashes):
-            errors.append(f"{where}: id is not the hash of the question's normalised text")
+            errors.append(f"{where}: id is not the hash of the question's normalised text, nor kept for it in kept_ids.json")
         if q["type"] != "single" or len(q["options"]) != 4:
             errors.append(f"{where}: not NPTEL exam format (one correct answer among exactly 4 options)")
         ids = [o["id"] for o in q["options"]]

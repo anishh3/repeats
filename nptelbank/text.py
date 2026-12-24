@@ -4,8 +4,14 @@ The id of a question is a hash of its normalised text, so the same question
 printed in two runs, with different quote glyphs or spacing, gets one id.
 """
 import hashlib
+import json
 import re
 import unicodedata
+from pathlib import Path
+
+# Students' progress is saved under question ids. A question whose text is corrected after it was
+# published keeps the id it had: this maps the hash of the corrected text to that id.
+KEPT_IDS = json.loads((Path(__file__).parent / "kept_ids.json").read_text(encoding="utf-8"))
 
 _TRANSLATE = str.maketrans({
     "\u2018": "'", "\u2019": "'", "\u201a": "'", "\u201b": "'",
@@ -33,7 +39,8 @@ def question_id(stem: str, option_texts: list[str], image_hashes: list[str]) -> 
         + ["opt:" + o for o in sorted(normalise(t) for t in option_texts)]
         + ["img:" + h for h in sorted(image_hashes)]
     )
-    return "q" + hashlib.sha256(basis.encode("utf-8")).hexdigest()[:20]
+    fresh = "q" + hashlib.sha256(basis.encode("utf-8")).hexdigest()[:20]
+    return KEPT_IDS.get(fresh, fresh)
 
 
 _MD_SPECIAL = re.compile(r"([\\`*_$<>\[\]])")

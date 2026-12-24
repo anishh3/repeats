@@ -673,7 +673,7 @@
      "run": "noc20-cs06",
      "week": 3,
      "assignment": 1,
-     "number": 8,
+     "number": 9,
      "due": "2020-02-19",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_03_Assignment_01.pdf",
      "origin": "archive"
@@ -1076,7 +1076,7 @@
    "id": "q644b8a4c917f32f0c4ba",
    "courseId": "106105171",
    "type": "single",
-   "stem": "An integer array of size 10 is declared in a C program. The memory location of the first byte of the array is 1000. What will be the location of the 7th (integer takes 2 bytes of memory)",
+   "stem": "An integer array of size 10 is declared in a C program. The memory location of the first byte of the array is 1000. What will be the location of the 7th element of the array? (integer takes 2 bytes of memory)",
    "options": [
     {
      "id": "a",
@@ -1145,7 +1145,7 @@
      "run": "noc20-cs06",
      "week": 6,
      "assignment": 1,
-     "number": 5,
+     "number": 6,
      "due": "2020-03-11",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_06_Assignment_01.pdf",
      "origin": "archive"
@@ -1617,7 +1617,7 @@
      "run": "noc20-cs06",
      "week": 8,
      "assignment": 1,
-     "number": 7,
+     "number": 8,
      "due": "2020-03-25",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
      "origin": "archive"
@@ -1661,7 +1661,7 @@
      "run": "noc20-cs06",
      "week": 8,
      "assignment": 1,
-     "number": 8,
+     "number": 9,
      "due": "2020-03-25",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_08_Assignment_01.pdf",
      "origin": "archive"
@@ -1915,7 +1915,7 @@
      "run": "noc20-cs06",
      "week": 10,
      "assignment": 1,
-     "number": 6,
+     "number": 7,
      "due": "2020-04-08",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_10_Assignment_01.pdf",
      "origin": "archive"
@@ -2001,7 +2001,7 @@
      "run": "noc20-cs06",
      "week": 11,
      "assignment": 1,
-     "number": 4,
+     "number": 5,
      "due": "2020-04-15",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
      "origin": "archive"
@@ -2043,7 +2043,7 @@
      "run": "noc20-cs06",
      "week": 11,
      "assignment": 1,
-     "number": 5,
+     "number": 6,
      "due": "2020-04-15",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
      "origin": "archive"
@@ -2087,7 +2087,7 @@
      "run": "noc20-cs06",
      "week": 11,
      "assignment": 1,
-     "number": 6,
+     "number": 7,
      "due": "2020-04-15",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
      "origin": "archive"
@@ -2129,7 +2129,7 @@
      "run": "noc20-cs06",
      "week": 11,
      "assignment": 1,
-     "number": 7,
+     "number": 8,
      "due": "2020-04-15",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
      "origin": "archive"
@@ -2173,7 +2173,7 @@
      "run": "noc20-cs06",
      "week": 11,
      "assignment": 1,
-     "number": 8,
+     "number": 9,
      "due": "2020-04-15",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
      "origin": "archive"
@@ -2217,7 +2217,7 @@
      "run": "noc20-cs06",
      "week": 11,
      "assignment": 1,
-     "number": 9,
+     "number": 10,
      "due": "2020-04-15",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106105171/noc20-cs06_Week_11_Assignment_01.pdf",
      "origin": "archive"

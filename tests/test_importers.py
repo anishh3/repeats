@@ -13,7 +13,7 @@ from pathlib import Path
 import pypdf
 from pypdf.generic import IndirectObject, NameObject
 
-from nptelbank import cdx, importer
+from nptelbank import cdx, importer, pdfparse
 from nptelbank.importer import Refused
 
 FIX = Path(__file__).parent / "fixtures"
@@ -23,6 +23,11 @@ AFTER = datetime(2026, 12, 13, tzinfo=timezone.utc)
 
 def archive(name, now=AFTER):
     return importer.import_archive_pdf((FIX / name).read_bytes(), "106106182", name, REG, now)
+
+
+def question(course_id, name, number, data=None):
+    res = importer.import_archive_pdf(data or (FIX / name).read_bytes(), course_id, name, REG, AFTER)
+    return next(q for q in res.candidates if q["runs"][0]["number"] == number)
 
 
 def accepted(q):
@@ -90,14 +95,10 @@ class CodeInStems(unittest.TestCase):
     """Intent (the ask): program code in a question keeps its line breaks and indentation,
     wrapped sentences stay joined, and ids stay the same so saved progress still matches."""
 
-    def stem(self, course_id, name, number, data=None):
-        res = importer.import_archive_pdf(data or (FIX / name).read_bytes(), course_id, name, REG, AFTER)
-        return next(q for q in res.candidates if q["runs"][0]["number"] == number)
-
     def test_code_keeps_its_printed_lines_and_indentation(self):
         # Laid out as the page prints it, the lines under each "if" and "else" one tab in. The space in
         # 'printf ("' is added by the reader between two text pieces; the page prints none.
-        q = self.stem("106106127", "noc18-cs25_Week_01_Assignment_01.pdf", 5)
+        q = question("106106127", "noc18-cs25_Week_01_Assignment_01.pdf", 5)
         self.assertEqual(q["stem"].split("\n"), [
             "Find the output:",
             "#include\\<stdio.h\\>",
@@ -117,16 +118,16 @@ class CodeInStems(unittest.TestCase):
         self.assertEqual(q["id"], "q13f53540a6d9b4cd05a1")
 
     def test_a_line_inside_a_block_keeps_its_indentation(self):
-        # The page prints this call two tabs in; it has no ";" or brace to show that it is code.
-        lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 4)["stem"].split("\n")
+        # The page prints this call two tabs in.
+        lines = question("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 4)["stem"].split("\n")
         at = lines.index("        if (temp==NULL)")
         self.assertEqual(lines[at + 1:at + 3],
-                         ['                printf("node is not present in the linked list"', "        else"])
+                         ['                printf("node is not present in the linked list");', "        else"])
 
     def test_indentation_is_counted_in_the_width_of_the_fonts_own_space(self):
         # One tab on the page is eight Arial spaces wide. This file maps the space inside a
         # character range, so a range's last code is not the space.
-        lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 5)["stem"].split("\n")
+        lines = question("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 5)["stem"].split("\n")
         self.assertIn("        int rollno;", lines)
 
     def test_a_font_list_stored_as_a_reference_is_read(self):
@@ -139,11 +140,11 @@ class CodeInStems(unittest.TestCase):
                 resources[NameObject("/Font")] = writer._add_object(resources["/Font"])
         saved = io.BytesIO()
         writer.write(saved)
-        lines = self.stem("106106127", name, 5, saved.getvalue())["stem"].split("\n")
+        lines = question("106106127", name, 5, saved.getvalue())["stem"].split("\n")
         self.assertIn("        int rollno;", lines)
 
     def test_a_wrapped_sentence_stays_on_one_line(self):
-        q = self.stem("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 6)
+        q = question("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 7)
         self.assertTrue(q["stem"].startswith(
             "What are the colours in the domain of region B after arc consistency has been achieved on "
             "the corresponding CSP?"), q["stem"])
@@ -151,10 +152,44 @@ class CodeInStems(unittest.TestCase):
 
     def test_a_wrapped_sentence_beside_code_stays_joined(self):
         # The page wraps the opening sentence after "even(m)", then prints the function.
-        lines = self.stem("106106131", "noc20-cs27_Week_06_Assignment_01.pdf", 3)["stem"].split("\n")
+        lines = question("106106131", "noc20-cs27_Week_06_Assignment_01.pdf", 3)["stem"].split("\n")
         self.assertEqual(lines[0], "Consider the following function to traverse a search tree t with integer "
                                    "values, where even(m) returns True if m is an even number and False otherwise.")
         self.assertEqual(lines[1:4], ["function strangeOrder(t) {", "  if (t != NIL) {", "    if (even(t.value)){"])
+
+
+class WholeStems(unittest.TestCase):
+    """Intent (the ask): a stem shows every header name, sentence and punctuation mark its page prints.
+    The page jumps sideways before each of these pieces, which is where they used to get lost."""
+
+    def test_a_header_name_is_read(self):
+        lines = question("106106127", "noc18-cs25_Week_02_Assignment_01.pdf", 5)["stem"].split("\n")
+        self.assertEqual(lines[1], "#include\\<stdio.h\\>")
+
+    def test_punctuation_in_code_is_read(self):
+        lines = question("106106127", "noc18-cs25_Week_02_Assignment_01.pdf", 7)["stem"].split("\n")
+        self.assertIn('printf("size of a is %d", sizeof(++a));', lines)
+        lines = question("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 4)["stem"].split("\n")
+        self.assertIn("void dosomething(struct Node \\*\\*head, int key)", lines)
+
+    def test_a_sentence_printed_in_several_pieces_keeps_its_spaces(self):
+        q = question("106106127", "noc18-cs25_Week_02_Assignment_01.pdf", 8)
+        self.assertEqual(q["stem"], "If two strings are identical, the strcmp() function returns \\_\\_\\_")
+
+    def test_a_corrected_question_keeps_the_id_it_was_published_under(self):
+        # Students' saved progress is stored under this id, the hash of the text before its lost words.
+        q = question("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 6)
+        self.assertEqual(q["stem"].split("\n")[-1], "Variable head stores the pointer to the head of the list. "
+                                                    "What is the output of print(head,2)?")
+        self.assertEqual(q["id"], "qbd03ba1e9436982f02f0")
+
+    def test_a_list_number_beside_the_question_number_is_not_part_of_the_stem(self):
+        # Question 7 of noc18-hs23 week 1, as its first row is read: the page prints "1." over "7)".
+        row = pdfparse.Row(2, 743.1, 16.0, [
+            (154.2, "1."), (160.6, "7"), (163.3, "      "), (165.4, ")"),
+            (172.9, "An observers knowledge and preparedness in perception are best")])
+        number, stem, _ = pdfparse._number_and_body(row, 1)
+        self.assertEqual((number, stem), (7, "An observers knowledge and preparedness in perception are best"))
 
 
 class DueDate(unittest.TestCase):
