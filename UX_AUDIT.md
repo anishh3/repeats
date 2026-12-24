@@ -20,7 +20,7 @@ The Status column says where each finding stands; [UX_FIXES.md](UX_FIXES.md) say
 | 13 | Medium | Home, footer, Privacy | Signed-in students still read "Sign in to save your progress" and "Sign-in is optional". The Privacy header shows no account. | Looks signed out. | Hide those sentences when signed in; same header on Privacy. | Fixed |
 | 14* | Medium | Quick recall, keyboard | After Show answer the focus is lost; 7 Tab presses reach "I knew it". | Unusable by keyboard. | Move focus to "I knew it" after Show answer, and to Show answer on the next card. | Fixed |
 | 15* | Medium | Practice from a direct link | Practising from a shared week link never adds the course to Continue revising. | The course is not there next time. | Set the opened date when a practice set starts. | Fixed |
-| 16 | Medium | About 25 questions, 19 of them in Programming, Data Structures and Algorithms using C | Program code is run together in one paragraph, because the importer joins the PDF's lines. | The code cannot be read. | Keep line breaks and indentation in the importer and import those courses again. Question ids ignore white space, so saved progress stays. | Open: needs a re-import, handled separately |
+| 16 | Medium | About 25 questions, 19 of them in Programming, Data Structures and Algorithms using C | Program code is run together in one paragraph, because the importer joins the PDF's lines. | The code cannot be read. | Keep line breaks and indentation in the importer and import those courses again. Question ids ignore white space, so saved progress stays. | Fixed in a separate change (#10) |
 
 ## 2. Visual inconsistencies
 

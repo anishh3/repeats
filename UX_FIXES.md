@@ -47,7 +47,7 @@ What changed for each finding in [UX_AUDIT.md](UX_AUDIT.md). The pages, colours,
 
 ## Not changed
 
-- Finding 16 (code lines run together) needs the courses imported again and is handled separately.
+- Finding 16 (code lines run together) is not part of these fixes. It was fixed separately, in #10.
 - Finding 27 (heading style differs between pages) is left as it is.
 - The accepted answer is not listed under missed questions.
 
