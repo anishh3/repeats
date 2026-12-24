@@ -1624,8 +1624,10 @@ html:not(.chosen) .guest-bar { display: none; }
 /* Buttons of a page as sent that has waited too long for the app. */
 button[aria-busy="true"] { opacity: 0.45; cursor: progress; }
 /* A returning browser may be part-way through a week: it waits for its own question. */
-html.returning .qcard.as-sent > * { display: none; }
-html.returning .qcard.as-sent::after { content: "Loading questions"; color: var(--tx2); font-size: 14.5px; }
+/* Hidden, not removed: the card keeps its room, so the list under it stays put when the question arrives. */
+html.returning .qcard.as-sent { position: relative; }
+html.returning .qcard.as-sent > * { visibility: hidden; }
+html.returning .qcard.as-sent::after { content: "Loading questions"; position: absolute; top: 0; left: 0; padding: inherit; color: var(--tx2); font-size: 14.5px; }
 html.returning .bar:has(~ main .as-sent) .ttl small { visibility: hidden; }
 .privacy h2 { margin-top: 28px; }
 .privacy p, .privacy li { max-width: 62ch; }
