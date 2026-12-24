@@ -29,6 +29,8 @@ POINTS = re.compile(r"^\d+(\.\d+)?\s+points?$", re.I)
 FEEDBACK = re.compile(r"^(No, the answer is incorrect|Yes, the answer is correct|Partially correct|Score:)", re.I)
 ANCHOR = re.compile(r"^Accepted Answers?:?", re.I)
 MIN_IMAGE_PX = 24
+# Everything but the characters that reach the top of a line.
+_SHORT_LETTERS = re.compile(r"[^A-Z0-9bdfhijkl]")
 
 
 _NARROW = set("iljtf.,:;!'|()[]{} \u2019\u201c\u201d\"")
@@ -267,6 +269,21 @@ def group_answers(rows: list, options: list) -> list:
     return out
 
 
+def _without_cut_lines(rows: list) -> list:
+    """Leave out what a page break leaves behind of a line that opens the next page.
+
+    The lines under a question are set closer together than their letters are tall. When
+    one of them opens a page, the page before also draws the tops of its tall letters at
+    its foot: "N h ii" for "No, the answer is incorrect."
+    """
+    out = []
+    for row, below in zip(rows, rows[1:] + [None]):
+        opens_page = below and below.page > row.page and (FEEDBACK.match(below.text) or ANCHOR.match(below.text))
+        if not (opens_page and re.sub(r"\s", "", row.text) == _SHORT_LETTERS.sub("", below.text)):
+            out.append(row)
+    return out
+
+
 def _number_and_body(row: Row, seq: int):
     """Split the question number ("3)") off the first row of a question."""
     number = None
@@ -319,7 +336,7 @@ def parse_pdf(data: bytes) -> ParsedPage:
             continue
         kept = [(x, t) for x, t in frags if not POINTS.match(t.strip())]
         content.append(Row(r.page, r.y, r.fs, kept, has_points=len(kept) != len(frags)))
-    content = [r for r in content if r.text]
+    content = _without_cut_lines([r for r in content if r.text])
 
     due = None
     # pypdf sometimes splits digits of this bold line ("2020-03-1 1"), so spaces are ignored.
