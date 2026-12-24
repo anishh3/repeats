@@ -16,7 +16,7 @@ An assignment is imported only after its due date has passed, and programming as
 
 ## Question fields
 
-`id` (hash of the normalised text), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code imported from a PDF keeps its line breaks and indentation), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
+`id` (hash of the normalised text the question was first published with), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code imported from a PDF keeps its line breaks and indentation), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
 
 A question seen in several runs keeps one record listing every run, so repeats are countable.
 
@@ -33,6 +33,8 @@ python -W ignore -m unittest discover -s tests -t .
 ```
 
 Add the course to `courses.json` first (with its run codes). Pages whose due date has not passed are refused.
+
+`merge` adds questions and runs; it never rewrites the text of a question already in the bank. When a published question's text is corrected, its id must stay, because students' progress is saved under it: add `"<hash of the corrected text>": "<published id>"` to `nptelbank/kept_ids.json`. `validate` fails on a corrected question that is missing there.
 
 ## Launch set
 

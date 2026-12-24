@@ -12,7 +12,7 @@
    "id": "q35095beeaa66d951fe5f",
    "courseId": "106106131",
    "type": "single",
-   "stem": "Suppose f(n) is 2n3+4n+5 and g(n) is 7n + 5n + 12. Let h(n) be a third, unknown function. Which of the following is not possible.",
+   "stem": "Suppose f(n) is 2n3+4n+5 and g(n) is 7n5 + 5n3 + 12. Let h(n) be a third, unknown function. Which of the following is not possible.",
    "options": [
     {
      "id": "a",
@@ -315,7 +315,7 @@
    "id": "q448538176afb509768c0",
    "courseId": "106106131",
    "type": "single",
-   "stem": "Suppose we have a directed graph G = (V,E) with V = {1,2,…,n} and E is presented as an adjacency list. For each vertex u in V, out(u) is a list \\[v1,v2,…,v\\] such that (u,v) in E for each i in {1,2,…,k. For each u in V, we wish to compute a corresponding list in(u) = \\[v1,v2,…,v\\] such that (v,u) in E for each i in {1,2,…,k'. Let n be the number of vertices in V and m be the number of edges in E. How long would it take to construct the lists in(u), u in V, from the lists out(u), u in V?",
+   "stem": "Suppose we have a directed graph G = (V,E) with V = {1,2,…,n} and E is presented as an adjacency list. For each vertex u in V, out(u) is a list \\[v1,v2,…,vk\\] such that (u,vi) in E for each i in {1,2,…,k. For each u in V, we wish to compute a corresponding list in(u) = \\[v1,v2,…,vk'\\] such that (vi,u) in E for each i in {1,2,…,k'. Let n be the number of vertices in V and m be the number of edges in E. How long would it take to construct the lists in(u), u in V, from the lists out(u), u in V?",
    "options": [
     {
      "id": "a",
@@ -649,23 +649,23 @@
    "id": "qf9ffda28a2142bf5cfc4",
    "courseId": "106106131",
    "type": "single",
-   "stem": "Suppose we run Prim's algorithm and Kruskal's algorithm on a graph G and the two algorithms produce minimum-cost spanning trees TP and T. Which of the following is true?",
+   "stem": "Suppose we run Prim's algorithm and Kruskal's algorithm on a graph G and the two algorithms produce minimum-cost spanning trees TP and TG. Which of the following is true?",
    "options": [
     {
      "id": "a",
-     "text": "TP must be identical to T."
+     "text": "TP must be identical to TG."
     },
     {
      "id": "b",
-     "text": "If TP is different from T, some pair of edges in G have the same weight."
+     "text": "If TP is different from TG, some pair of edges in G have the same weight."
     },
     {
      "id": "c",
-     "text": "If e is a minimum cost edge in G, e belongs to both TP and T."
+     "text": "If e is a minimum cost edge in G, e belongs to both TP and TG."
     },
     {
      "id": "d",
-     "text": "If e is a maximum cost edge in G, e belongs to neither TP nor T."
+     "text": "If e is a maximum cost edge in G, e belongs to neither TP nor TG."
     }
    ],
    "accepted": [
@@ -901,7 +901,7 @@
    "id": "qa35aecc030898134dbb2",
    "courseId": "106106131",
    "type": "single",
-   "stem": "For a pair of nodes v1 and v in a binary search tree, the least common ancestor of v and v is the lowest level node in the tree from where there are paths to both v1 and v. Suppose we implement a binary search tree without a parent pointer in each node. So each node v has an associated value, value(v), and pointers left(v) and right(v) to its left and right children, respectively. What is the worst case complexity of finding the least common ancestor of an arbitrary pair of nodes in a balanced search tree with n nodes?",
+   "stem": "For a pair of nodes v1 and v2 in a binary search tree, the least common ancestor of v1 and v2 is the lowest level node in the tree from where there are paths to both v1 and v2. Suppose we implement a binary search tree without a parent pointer in each node. So each node v has an associated value, value(v), and pointers left(v) and right(v) to its left and right children, respectively. What is the worst case complexity of finding the least common ancestor of an arbitrary pair of nodes in a balanced search tree with n nodes?",
    "options": [
     {
      "id": "a",
@@ -917,7 +917,7 @@
     },
     {
      "id": "d",
-     "text": "O(log n + d), where d = value(v2) - value(v)"
+     "text": "O(log n + d), where d = value(v2) - value(v1)"
     }
    ],
    "accepted": [
@@ -1195,7 +1195,7 @@
    "id": "qa7441805fcfbf79ee869",
    "courseId": "106106131",
    "type": "single",
-   "stem": "Suppose the list of matches to be watched is presented in the form \\[(7,45),(15,31),(35,47),(46,61),(48,60),(57,58),(59,63),(64,70),(71,8 0),(75,90),(81,83),(91,100)\\] where each match Mi is represented by a pair (S,Ti) indicated its starting time and ending time. To be able to watch both Mi and M, for j \\> i, it must be the case that S \\> T. What is the maximum number of matches you can watch in this case?",
+   "stem": "Suppose the list of matches to be watched is presented in the form \\[(7,45),(15,31),(35,47),(46,61),(48,60),(57,58),(59,63),(64,70),(71,8 0),(75,90),(81,83),(91,100)\\] where each match Mi is represented by a pair (Si,Ti) indicated its starting time and ending time. To be able to watch both Mi and Mj, for j \\> i, it must be the case that Sj \\> Ti. What is the maximum number of matches you can watch in this case?",
    "options": [
     {
      "id": "a",

@@ -107,6 +107,12 @@ def to_rgb(img: Image.Image) -> Image.Image:
     return img.convert("RGB")
 
 
+def _position(cm, tm) -> tuple:
+    """Where text drawn under these two matrices starts, in page points."""
+    a, b, c, d, e, f = cm
+    return tm[4] * a + tm[5] * c + e, tm[4] * b + tm[5] * d + f
+
+
 def _printed_lines(page) -> list:
     """The page's printed lines, top to bottom, as (left to right) runs (x, text, space width).
 
@@ -146,9 +152,8 @@ def _printed_lines(page) -> list:
             text += "".join(to_unicode.get(c, c) for c in chars)
         if not text.strip():
             return
-        a, b, c, d, e, f = cm
-        x, y = tm[4] * a + tm[5] * c + e, tm[4] * b + tm[5] * d + f
-        space = space_width * size * tm[0] * a
+        x, y = _position(cm, tm)
+        space = space_width * size * tm[0] * cm[0]
         x += (len(text) - len(text.lstrip())) * space
         key = next((k for k in lines if abs(k - y) < 4.5), y)
         lines.setdefault(key, []).append((x, text, space))
@@ -192,15 +197,24 @@ def _collect(reader: pypdf.PdfReader):
         frags = []
         placements = []
 
+        drawn = None  # where the piece of text now being read began
+
         def on_text(text, cm, tm, fd, fs):
-            if not text:
-                return
-            a, b, c, d, e, f = cm
-            frags.append((tm[4] * a + tm[5] * c + e, tm[4] * b + tm[5] * d + f, fs, text))
+            nonlocal drawn
+            at, drawn = drawn or _position(cm, tm), None
+            if at != _position(cm, tm):
+                # After a sideways jump pypdf puts a blank in front of the piece and reports the
+                # position from before the jump, which is often off the page.
+                text = text.removeprefix(" ")
+            if text:
+                frags.append((*at, fs, text))
 
         def on_op(op, args, cm, tm):
+            nonlocal drawn
             if op == b"Do":
                 placements.append((str(args[0]), list(cm)))
+            elif op in (b"Tj", b"TJ") and drawn is None:
+                drawn = _position(cm, tm)
 
         page.extract_text(visitor_text=on_text, visitor_operand_before=on_op)
         by_name = {"/" + im.name.rsplit(".", 1)[0]: im for im in page.images}
@@ -213,8 +227,8 @@ def _collect(reader: pypdf.PdfReader):
                 images.append((pno, y + h, x, im.image))
         lines: dict[float, list] = {}
         for x, y, fs, text in frags:
-            # Print date, footer URL and page counter lie near the page edge.
-            if y < 30 or y > height - 20:
+            # Print date and title, footer URL and page counter lie in the page margin.
+            if y < 30 or y > height - 30:
                 urls.extend(re.findall(r"https?://\S+", text))
                 continue
             key = next((k for k in lines if abs(k - y) < 4.5), y)
@@ -260,8 +274,9 @@ def _number_and_body(row: Row, seq: int):
     frags = row.frags
     for k, (x, t) in enumerate(frags):
         s = t.strip()
-        if s == ")" and k > 0 and frags[k - 1][1].strip().isdigit():
-            number = int(frags[k - 1][1].strip())
+        before = next((u.strip() for _, u in reversed(frags[:k]) if u.strip()), "")
+        if s == ")" and before.isdigit():
+            number = int(before)
             kept = [(xx, tt) for xx, tt in frags[k + 1:]]
             break
         m = re.match(r"^(\d+)\s*\)\s*(.*)$", s)
@@ -271,8 +286,7 @@ def _number_and_body(row: Row, seq: int):
             break
     else:
         kept = list(frags)
-    kept = [(x, t) for x, t in kept if t.strip()]
-    if kept and kept[0][1].strip() == ")":
+    while kept and kept[0][1].strip() in ("", ")"):
         kept = kept[1:]
     stem_x = kept[0][0] if kept else None
     return (number if number is not None else seq), join_frags(kept, row.fs), stem_x

@@ -1407,7 +1407,7 @@
    "id": "qeecf85690cc7d81332ee",
    "courseId": "110105039",
    "type": "single",
-   "stem": "15 software CD’ s have been selected from a lot with the defect rate = 0.2. What is the",
+   "stem": "15 software CD’ s have been selected from a lot with the defect rate = 0.2. What is the probability that at most 1 item is defective?",
    "options": [
     {
      "id": "a",
@@ -1533,7 +1533,7 @@
    "id": "qc6c1d12a0320cedc4fdb",
    "courseId": "110105039",
    "type": "single",
-   "stem": "In an inspection lengths of randomly selected 8 bars coming from Machine A and Machine A: {71, 73, 70, 69, 72, 68, 69, 71} Machine B: {73, 72, 71, 69, 71, 67, 69, 70} If Machines are supposed to produce bars with the dimension 70. correct option",
+   "stem": "In an inspection lengths of randomly selected 8 bars coming from Machine A and Machine B are as follows Machine A: {71, 73, 70, 69, 72, 68, 69, 71} Machine B: {73, 72, 71, 69, 71, 67, 69, 70} If Machines are supposed to produce bars with the dimension 70. Select the correct option",
    "options": [
     {
      "id": "a",
@@ -1659,7 +1659,7 @@
    "id": "qc6d407aa8c0289f0c537",
    "courseId": "110105039",
    "type": "single",
-   "stem": "25 items are selected from the lot size of 425 items. If the probability of accepting a lot is",
+   "stem": "25 items are selected from the lot size of 425 items. If the probability of accepting a lot is 0.75, Identify average total inspection.",
    "options": [
     {
      "id": "a",
@@ -2293,7 +2293,7 @@
    "options": [
     {
      "id": "a",
-     "text": "Vary factors together in a specific manner"
+     "text": "Vary factors together in a specific manner."
     },
     {
      "id": "b",
@@ -2335,19 +2335,19 @@
    "options": [
     {
      "id": "a",
-     "text": "A drop from 26.3437513 because of change is made from high level to low level ef fect."
+     "text": "A drop from 26.34375 to 13 because of change is made from high level to low level ef fect."
     },
     {
      "id": "b",
-     "text": "A rise from 26.3437513 because of change is made from high level to low level ef fect."
+     "text": "A rise from 26.34375 to 13 because of change is made from high level to low level ef fect."
     },
     {
      "id": "c",
-     "text": "A drop from 26.3437513 because of change is made from low level to high level ef fect."
+     "text": "A drop from 26.34375 to 13 because of change is made from low level to high level ef fect."
     },
     {
      "id": "d",
-     "text": "A rise from 26.3437513 because of change is made from low level to high level ef fect"
+     "text": "A rise from 26.34375 to 13 because of change is made from low level to high level ef fect"
     }
    ],
    "accepted": [
@@ -3173,7 +3173,7 @@
    "id": "qb23c7eb91d9e590b8deb",
    "courseId": "110105039",
    "type": "single",
-   "stem": "Suppose a genetic algorithm uses chromosomes of the form x = abcdef with a fixed length of six genes. Each gene can be any digit between 0 and 9. Let the fitness of individual x be calculated as: 𝑓(𝑥)=4𝑎+3𝑓−(𝑏+𝑐)−2𝑑+5𝑒 Let the initial population consist of four individuals with the following chromosomes: 1=654532 2=239285 3=871201 4=418594 Which gene has the minimum fitness using Genetic Algorithm?",
+   "stem": "Suppose a genetic algorithm uses chromosomes of the form x = abcdef with a fixed length of six genes. Each gene can be any digit between 0 and 9. Let the fitness of individual x be calculated as: 𝑓(𝑥)=4𝑎+3𝑓−(𝑏+𝑐)−2𝑑+5𝑒 Let the initial population consist of four individuals with the following chromosomes: 𝑥1=654532 𝑥2=239285 𝑥3=871201 𝑥4=418594 Which gene has the minimum fitness using Genetic Algorithm?",
    "options": [
     {
      "id": "a",
@@ -3933,7 +3933,7 @@
    "id": "qd8bc3bfe5276059a4075",
    "courseId": "110105039",
    "type": "single",
-   "stem": "Match the following A. TQM promotes B. Kaizen is C. Quality circle can solve problem related to D. Quality circle benefit to",
+   "stem": "Match the following A. TQM promotes 1. Small change B. Kaizen is 2. Continuous improvement C. Quality circle can solve problem related to3. Employee participation D. Quality circle benefit to4. Employee",
    "options": [
     {
      "id": "a",

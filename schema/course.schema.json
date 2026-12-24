@@ -49,7 +49,7 @@
       "additionalProperties": false,
       "required": ["id", "courseId", "type", "stem", "options", "accepted", "runs", "sourceUrl", "images", "topic", "credit"],
       "properties": {
-        "id": {"type": "string", "pattern": "^q[0-9a-f]{20}$", "description": "q + first 20 hex of SHA-256 over the normalised stem, option set and picture hashes."},
+        "id": {"type": "string", "pattern": "^q[0-9a-f]{20}$", "description": "q + first 20 hex of SHA-256 over the normalised stem, option set and picture hashes, as first published; a corrected question keeps its id through nptelbank/kept_ids.json."},
         "courseId": {"type": "string", "pattern": "^[0-9]{9}$"},
         "type": {"enum": ["single", "multiple", "numeric", "fill"]},
         "stem": {"type": "string", "description": "Markdown with KaTeX. May be empty only when images carry the question."},

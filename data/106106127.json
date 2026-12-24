@@ -558,7 +558,7 @@
    "id": "q1cdbbe877e2e0ef636fa",
    "courseId": "106106127",
    "type": "single",
-   "stem": "What is the output of the following code snippet?\n#include\nvoid main()\n{\n        int arr\\[5\\]={1,2,3,4,5};\n        int \\*ptr=arr;\n        printf(\"%d\",\\*ptr);\n}",
+   "stem": "What is the output of the following code snippet?\n#include\\<stdio.h\\>\nvoid main()\n{\n        int arr\\[5\\]={1,2,3,4,5};\n        int \\*ptr=arr;\n        printf(\"%d\",\\*ptr);\n}",
    "options": [
     {
      "id": "a",
@@ -642,7 +642,7 @@
    "id": "qc153feaf17c30901f0b2",
    "courseId": "106106127",
    "type": "single",
-   "stem": "What does the following program print?\nvoid main()\n{\nint a=1;\nprintf(\"size of a is %d\" sizeof(++a));\n}",
+   "stem": "What does the following program print?\nvoid main()\n{\nint a=1;\nprintf(\"size of a is %d\", sizeof(++a));\n}",
    "options": [
     {
      "id": "a",
@@ -684,7 +684,7 @@
    "id": "q01912fbd2c48fdfc2474",
    "courseId": "106106127",
    "type": "single",
-   "stem": "If two strings are identical the strcmpfunction",
+   "stem": "If two strings are identical, the strcmp() function returns \\_\\_\\_",
    "options": [
     {
      "id": "a",
@@ -726,7 +726,7 @@
    "id": "q90121efea04df8673b31",
    "courseId": "106106127",
    "type": "single",
-   "stem": "Statement1:++(\\*ptr) increments the value pointed at by ptr. Statement2: \\*(ptr++) evaluates the value currently pointed at by ptr and increments the value of ptr",
+   "stem": "Statement 1: ++(\\*ptr) increments the value pointed at by ptr. Statement 2: \\*(ptr++) evaluates the value currently pointed at by ptr and increments the value of ptr.",
    "options": [
     {
      "id": "a",
@@ -810,7 +810,7 @@
    "id": "qd70b2073b3f468b34529",
    "courseId": "106106127",
    "type": "single",
-   "stem": "What will be the output of the following program?\n#include\nint demo(int );\nvoid main()\n{\nint i=demo(10);\nprintf(\"%d\",--i);\n}\nint demo(int i)\n{\nreturn i;\n}",
+   "stem": "What will be the output of the following program?\n#include\\<stdio.h\\>\nint demo(int );\nvoid main()\n{\nint i=demo(10);\nprintf(\"%d\",--i);\n}\nint demo(int i)\n{\nreturn i;\n}",
    "options": [
     {
      "id": "a",
@@ -1020,7 +1020,7 @@
    "id": "q68fc95a88f27d594980e",
    "courseId": "106106127",
    "type": "single",
-   "stem": "When is passed as an argument to a function the argument is interpreted as......",
+   "stem": "When an array is passed as an argument to a function, the argument is interpreted as......",
    "options": [
     {
      "id": "a",
@@ -1482,7 +1482,7 @@
    "id": "q280fbd1d091d721b7965",
    "courseId": "106106127",
    "type": "single",
-   "stem": "Interpret what the following function does.\nstruct Node{\n   int value;\n   Node\\* next;\n}\nvoid dosomethingstruct Node \\*\\*head, int key)\n{\n        struct Node \\*temp=\\*head;\n        struct Node \\*prev;\n        if(temp!=NULL && temp-\\>data==key)\n        {\n                \\*head=temp-\\>next;\n                free(temp);\n        }\n        while(temp!=NULL && temp-\\>data!=key)\n        {\n                prev=temp;\n                temp=temp-\\>next;\n        }\n        if (temp==NULL)\n                printf(\"node is not present in the linked list\"\n        else\n                prev-\\>next=temp-\\>next;\n        free(temp);\n}",
+   "stem": "Interpret what the following function does.\nstruct Node{\n   int value;\n   Node\\* next;\n}\nvoid dosomething(struct Node \\*\\*head, int key)\n{\n        struct Node \\*temp=\\*head;\n        struct Node \\*prev;\n        if(temp!=NULL && temp-\\>data==key)\n        {\n                \\*head=temp-\\>next;\n                free(temp);\n        }\n        while(temp!=NULL && temp-\\>data!=key)\n        {\n                prev=temp;\n                temp=temp-\\>next;\n        }\n        if (temp==NULL)\n                printf(\"node is not present in the linked list\");\n        else\n                prev-\\>next=temp-\\>next;\n        free(temp);\n}",
    "options": [
     {
      "id": "a",
@@ -1566,7 +1566,7 @@
    "id": "qbd03ba1e9436982f02f0",
    "courseId": "106106127",
    "type": "single",
-   "stem": "A node in a linked list is defined as:\ntypedef struct node {\n    int data;\n    struct node\\* next;\n}Node;\nList has elements 4-\\>5-\\>3-\\>2-\\>1-\\>2. The following function is executed.\n int fun(struct Node \\*head, int index) {\n       struct Node\\* current = head;\n        int count=0;\n        while (current !=NULL)\n        { if(count == index)\n                        return current-\\>data;\n                       count++;\n                       current=current-\\>next; } }\nVariable head What is the output of print(head,2)?",
+   "stem": "A node in a linked list is defined as:\ntypedef struct node {\n    int data;\n    struct node\\* next;\n}Node;\nList has elements 4-\\>5-\\>3-\\>2-\\>1-\\>2. The following function is executed.\n int fun(struct Node \\*head, int index) {\n       struct Node\\* current = head;\n        int count=0;\n        while (current !=NULL)\n        { if(count == index)\n                        return current-\\>data;\n                       count++;\n                       current=current-\\>next; } }\nVariable head stores the pointer to the head of the list. What is the output of print(head,2)?",
    "options": [
     {
      "id": "a",

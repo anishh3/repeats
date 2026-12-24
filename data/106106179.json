@@ -936,7 +936,7 @@
    "id": "qa80e3b3292f1b2edadda",
    "courseId": "106106179",
    "type": "single",
-   "stem": "If A and B are square matrices of size n\\*n then which of the following statements is true? I. det(A B)= det(A) det (B) II. det(k A)=kn det(A) , where k is constant III. det(A+B)= det(A) +det(B) IV. det(AT)=1/det(A)",
+   "stem": "If A and B are square matrices of size n\\*n then which of the following statements is true? I. det(A B)= det(A) det (B) II. det(k A)=kn det(A) , where k is constant III. det(A+B)= det(A) +det(B) IV. det(AT)=1/det(A-1)",
    "options": [
     {
      "id": "a",
@@ -1146,7 +1146,7 @@
    "id": "qcb7ec3f30e6552896d8d",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a matrix Aif the rank is r and the nullity is given by a, the total number of attributes",
+   "stem": "For a matrix A if the rank is r and the nullity is given by a, the total number of attributes",
    "options": [
     {
      "id": "a",
@@ -1188,7 +1188,7 @@
    "id": "q7552ab3db3fd9d2ad6c2",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The distance between two vectors say 1=\\[15162𝑇 and 2=\\[18161𝑇 is",
+   "stem": "The distance between two vectors say 𝑉1=\\[15162\\]𝑇 and 𝑉2=\\[18161\\]𝑇 is",
    "options": [
     {
      "id": "a",
@@ -1566,7 +1566,7 @@
    "id": "q7599bd66ebafc050a46a",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For normal density function, the area under the probability density curve within 3σlimit is",
+   "stem": "For normal density function, the area under the probability density curve within 3σ limit is",
    "options": [
     {
      "id": "a",
@@ -2282,7 +2282,7 @@
    "id": "q4b29d988bd5cec54dc7a",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Consider 𝑓(𝑥) , if 𝑥 is the decision variable and is a function to be minimized, then the type of optimization problem is",
+   "stem": "Consider 𝑓(𝑥) , if 𝑥 is the decision variable and 𝑓 is a function to be minimized, then the type of optimization problem is",
    "options": [
     {
      "id": "a",
@@ -2452,7 +2452,7 @@
    "id": "q07b36c864a66a2607665",
    "courseId": "106106179",
    "type": "single",
-   "stem": "If 𝑓(𝑥¯) is QUADRATIC function of ¯ and (¯),ℎ(¯) are LINEAR functions of ¯, then the type of optimization problem is",
+   "stem": "If 𝑓(𝑥¯) is QUADRATIC function of 𝑥¯ and 𝑔(𝑥¯),ℎ(𝑥¯) are LINEAR functions of 𝑥¯, then the type of optimization problem is",
    "options": [
     {
      "id": "a",
@@ -2494,23 +2494,23 @@
    "id": "q219df84926609055861c",
    "courseId": "106106179",
    "type": "single",
-   "stem": "If 𝑓(𝑥)=34+2𝑥3+3𝑥2+3, then the first order necessary condition for either maxima or minima of 𝑓(𝑥) is",
+   "stem": "If 𝑓(𝑥)=3𝑥4+2𝑥3+3𝑥2+3, then the first order necessary condition for either maxima or minima of 𝑓(𝑥) is",
    "options": [
     {
      "id": "a",
-     "text": "3 2 12 +6𝑥 +3𝑥=0"
+     "text": "3 2 12𝑥 +6𝑥 +3𝑥=0"
     },
     {
      "id": "b",
-     "text": "3 2 12 +6𝑥 +6𝑥=0"
+     "text": "3 2 12𝑥 +6𝑥 +6𝑥=0"
     },
     {
      "id": "c",
-     "text": "4 3 2 3 +2𝑥 +3𝑥 0"
+     "text": "4 3 2 3𝑥 +2𝑥 +3𝑥 =0"
     },
     {
      "id": "d",
-     "text": "3 2 8 −18𝑥 −24𝑥=0"
+     "text": "3 2 8𝑥 −18𝑥 −24𝑥=0"
     }
    ],
    "accepted": [
@@ -2536,7 +2536,7 @@
    "id": "q709ae339c5444bf275fc",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a function 𝑓(𝑥)= 3 12𝑥2+48𝑥−64=0, which of the following numbers is a stationary point of 𝑓(𝑥)",
+   "stem": "For a function 𝑓(𝑥)=𝑥3−12𝑥2+48𝑥−64=0, which of the following numbers is a stationary point of 𝑓(𝑥)",
    "options": [
     {
      "id": "a",
@@ -2746,7 +2746,7 @@
    "id": "q1bf640de025c89e68467",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a function 𝑓(𝑥)= 4 3𝑥3+𝑥2 23, stationary points which are qualified to be minimizers of 𝑓(𝑥) are",
+   "stem": "For a function 𝑓(𝑥)=𝑥4−3𝑥3+𝑥2+23, stationary points which are qualified to be minimizers of 𝑓(𝑥) are",
    "options": [
     {
      "id": "a",
@@ -2788,7 +2788,7 @@
    "id": "q00ce0f7698cfa1ef98b6",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The Eigenvalues of Hessian matrix of 𝑓(𝑥,𝑦)=22−𝑥𝑦+𝑦2 3𝑥−𝑦 is",
+   "stem": "The Eigenvalues of Hessian matrix of 𝑓(𝑥,𝑦)=2𝑥2−𝑥𝑦+𝑦2−3𝑥−𝑦 is",
    "options": [
     {
      "id": "a",
@@ -2830,7 +2830,7 @@
    "id": "q1da9d56154ef8ae71f0e",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The function 𝑓(𝑥,𝑦)=22−2𝑦2",
+   "stem": "The function 𝑓(𝑥,𝑦)=2𝑥2−2𝑦2",
    "options": [
     {
      "id": "a",
@@ -3000,7 +3000,7 @@
    "id": "q15188ace1b7c0feb75e7",
    "courseId": "106106179",
    "type": "single",
-   "stem": "For a function 𝑓(𝑥,𝑦)=−22+3𝑥𝑦+3𝑦2+6𝑥−𝑦 the stationary point (𝑥,𝑦) is (Hint: Stationary point is a solution to the first order necessary conditions for maxima or minima of f(x,y))",
+   "stem": "For a function 𝑓(𝑥,𝑦)=−2𝑥2+3𝑥𝑦+3𝑦2+6𝑥−𝑦 the stationary point (𝑥,𝑦) is (Hint: Stationary point is a solution to the first order necessary conditions for maxima or minima of f(x,y))",
    "options": [
     {
      "id": "a",
@@ -3042,23 +3042,23 @@
    "id": "q6c2cdadd3c3c45f7dacb",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The hessian matrix of 𝑓(𝑥,𝑦)=−42+3𝑥𝑦+4𝑦2+4𝑥−𝑦",
+   "stem": "The hessian matrix of 𝑓(𝑥,𝑦)=−4𝑥2+3𝑥𝑦+4𝑦2+4𝑥−𝑦",
    "options": [
     {
      "id": "a",
-     "text": "−5 2 \\[ 2 5"
+     "text": "−5 2 \\[ 2 5\\]"
     },
     {
      "id": "b",
-     "text": "3 4 \\[8 1"
+     "text": "3 4 \\[8 1\\]"
     },
     {
      "id": "c",
-     "text": "−5 2 \\[ 2 8"
+     "text": "−5 2 \\[ 2 8\\]"
     },
     {
      "id": "d",
-     "text": "−8 3 \\[ 3 8"
+     "text": "−8 3 \\[ 3 8\\]"
     }
    ],
    "accepted": [
@@ -3126,7 +3126,7 @@
    "id": "qe66276bc31fd4e4d14eb",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The function 𝑓(𝑥,𝑦)=33+3𝑥2−3𝑦3+6𝑦2",
+   "stem": "The function 𝑓(𝑥,𝑦)=3𝑥3+3𝑥2−3𝑦3+6𝑦2",
    "options": [
     {
      "id": "a",
