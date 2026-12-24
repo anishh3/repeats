@@ -52,7 +52,6 @@ import {
   QuestionFace,
   ReadOptions,
   RECALL_SET,
-  WeekList,
   type IndexCourse,
 } from './views'
 
@@ -1088,10 +1087,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const closeBar = (sub?: string) => (
     <FocusHeader closeHref={courseHref} closeLabel="Back to the course" title={title} course={courseName} sub={sub} />
   )
-  // Every question of the week, under whatever the practice above it is showing.
-  const list = course && mode === 'week' && week ? (
-    <WeekList questions={weekQuestions(course.questions, week)} week={week} imageSizes={props.boot.imageSizes} />
-  ) : null
   if (failed) {
     return (
       <>
@@ -1199,7 +1194,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             </div>
           </div>
         </div>
-        {list}
       </>
     )
   }
@@ -1343,7 +1337,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
           </div>
         </div>
       )}
-      {list}
     </>
   )
 

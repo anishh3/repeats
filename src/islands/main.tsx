@@ -20,13 +20,7 @@ if (target) {
     clearTimeout(waiting)
     // Before the first render, so the account is known and the first-visit box does not vanish and come back.
     startAccounts()
-    // A question list or answer opened while waiting stays open, so the page does not jump back.
-    const lists = () => [...target.querySelectorAll<HTMLDetailsElement>('.wlist, .wlist details')]
-    const opened = lists().map((list) => list.open)
     target.replaceChildren()
     render(<App boot={boot} ready={ready} />, target)
-    lists().forEach((list, i) => {
-      if (opened[i]) list.open = true
-    })
   })
 }

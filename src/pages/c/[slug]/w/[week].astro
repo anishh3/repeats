@@ -1,7 +1,7 @@
 ---
 import { h } from 'preact'
 import Base from '../../../../layouts/Base.astro'
-import { WeekStart } from '../../../../islands/views'
+import { WeekList, WeekStart } from '../../../../islands/views'
 import { courseBySlug, courseFile, imageSizes, loadCourses, weeksFor } from '../../../../lib/catalog'
 import { toHtml } from '../../../../lib/html'
 import { weekQuestions } from '../../../../lib/modes'
@@ -27,4 +27,5 @@ const meta = weekMeta(course, Number(week), questions)
   boot={{ screen: 'practice', courseId: course.courseId, courseTitle: course.title, slug, mode: 'week', week: Number(week), imageSizes: sizes }}
 >
   <Fragment set:html={toHtml(h(WeekStart, { course: file, week: Number(week), imageSizes: sizes }))} />
+  <Fragment slot="below" set:html={toHtml(h(WeekList, { questions: weekQuestions(file.questions, Number(week)), week: Number(week), imageSizes: sizes }))} />
 </Base>

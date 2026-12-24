@@ -1619,7 +1619,9 @@ html:not(.chosen) .guest-bar { display: none; }
 .week-all { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
 @media (min-width: 640px) { .week-all { padding: 0 24px 48px; } }
 @media (min-width: 900px) { .week-all { padding: 0 32px 64px; } }
-.pg.study:has(~ .week-all) { flex: 0 0 auto; padding-bottom: 20px; }
+/* The list follows the practice screen, which then takes only its own height. */
+#app:has(+ .week-all) { min-height: 0; }
+#app:has(+ .week-all) .pg.study { flex: 0 0 auto; padding-bottom: 20px; }
 
 /* Buttons of a page as sent that has waited too long for the app. */
 button[aria-busy="true"] { opacity: 0.45; cursor: progress; }

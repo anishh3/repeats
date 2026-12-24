@@ -381,7 +381,8 @@ export function KeysHint(props: { recall?: boolean; options: number; multiple?: 
 /** Every question of a week in a closed list, each with its answer behind Show answer. */
 export function WeekList(props: { questions: BankQuestion[]; week: number; imageSizes?: Record<string, [number, number]> }) {
   const n = props.questions.length
-  // Outside main: on wide screens the answer dock follows main, and the result has to stay under its question.
+  // Drawn after #app, so the app never rebuilds it: redrawing a long week held up slow phones, and an
+  // answer a student has opened stays open.
   return (
     <div class="week-all">
     <details class="wlist">
@@ -437,7 +438,6 @@ export function WeekStart(props: {
           <KeysHint options={question.options.length} multiple={question.type !== 'single'} />
         </article>
       </main>
-      <WeekList questions={questions} week={week} imageSizes={props.imageSizes} />
     </>
   )
 }
