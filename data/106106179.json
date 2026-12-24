@@ -12,7 +12,7 @@
    "id": "qd232a2acac0b52cb6c09",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The value of \"x\" after running the code given below is ----- x=95 if(x\\<90){ x=x^3 }else if(x\\>100){ x= x^5 }else { x= x^2} print(x)",
+   "stem": "The value of \"x\" after running the code given below is -----\nx=95\nif(x\\<90){\n        x=x^3\n}else if(x\\>100){\n        x= x^5\n}else {\n        x= x^2}\nprint(x)",
    "options": [
     {
      "id": "a",
@@ -54,7 +54,7 @@
    "id": "qa338d83c987b6be9f4f6",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The last value of sum and month printed is ----- n=5 sum=0 for(i in 1:11){ sum=sum+(i^3) if (i %% 2 !=0) next print(c(month.abb\\[i+2\\],sum)) }",
+   "stem": "The last value of sum and month printed is -----\nn=5\nsum=0\nfor(i in 1:11){\n        sum=sum+(i^3)\n        if (i %% 2 !=0)\n            next\n        print(c(month.abb\\[i+2\\],sum))\n}",
    "options": [
     {
      "id": "a",
@@ -96,7 +96,7 @@
    "id": "q1d2daeeae2d9cbfe754e",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Number of times the string \"Thank you\" will be printed when the below code is executed is---- n=25 sum=1 for (i in 1:n) { sum=sum\\*n if(sum \\>50) { print(\"Welcome\") } else { print(\"Thank you\") } }",
+   "stem": "Number of times the string \"Thank you\" will be printed when the below code is executed is----\nn=25\nsum=1\nfor (i in 1:n) {\n        sum=sum\\*n\n        if(sum \\>50)\n        {\n                print(\"Welcome\")\n        }\n        else\n        {\n                print(\"Thank you\")\n        }\n}",
    "options": [
     {
      "id": "a",
@@ -138,7 +138,7 @@
    "id": "qc4f937dd30e85dc01d6b",
    "courseId": "106106179",
    "type": "single",
-   "stem": "In the R code given below, the value of \"i” at which the loop breaks is --- n=16 x = seq(1,n,2) for (i in x) { if (i == 5){ print(i) break } }",
+   "stem": "In the R code given below, the value of \"i” at which the loop breaks is ---\nn=16\nx = seq(1,n,2)\nfor (i in x) {\n        if (i == 5){\n                print(i)\n                break\n}\n}",
    "options": [
     {
      "id": "a",
@@ -180,7 +180,7 @@
    "id": "q04338bcc07e1bb3985e1",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The value(s) of \"y\" at the end of the program given below is-- x1=matrix(10:18,3,3) x2=matrix(11:19,3,3) m =cbind(apply(x1,1,min),apply(x2,1,max)) print(m) y =apply(m,2,mean) print(y)",
+   "stem": "The value(s) of \"y\" at the end of the program given below is--\nx1=matrix(10:18,3,3)\nx2=matrix(11:19,3,3)\nm =cbind(apply(x1,1,min),apply(x2,1,max))\nprint(m)\ny =apply(m,2,mean)\nprint(y)",
    "options": [
     {
      "id": "a",
@@ -222,7 +222,7 @@
    "id": "qb64fb6c5b716205fbae3",
    "courseId": "106106179",
    "type": "single",
-   "stem": "What will be the output of the code given below x =c(3:8) y =c(2,4,5) x \\*y",
+   "stem": "What will be the output of the code given below\nx =c(3:8)\ny =c(2,4,5)\nx \\*y",
    "options": [
     {
      "id": "a",
@@ -390,7 +390,7 @@
    "id": "qd2c83500c6ebab7bef35",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Given the following line of code to generate matrix ‘y’, how would you subset the third row? y \\<- matrix(nrow=3, ncol=3, 1:9)",
+   "stem": "Given the following line of code to generate matrix ‘y’, how would you subset the third row?\ny \\<- matrix(nrow=3, ncol=3, 1:9)",
    "options": [
     {
      "id": "a",

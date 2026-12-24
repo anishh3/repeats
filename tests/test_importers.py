@@ -5,9 +5,13 @@ PDF, read with pdftotext -raw, an extraction independent of the importer.
 student-saved-page.html is a hand-written stand-in: a saved assignment page
 needs a signed-in session, so no real one is available.
 """
+import io
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+
+import pypdf
+from pypdf.generic import IndirectObject, NameObject
 
 from nptelbank import cdx, importer
 from nptelbank.importer import Refused
@@ -80,6 +84,77 @@ class ArchivePdf(unittest.TestCase):
     def test_unknown_course_is_refused(self):
         with self.assertRaisesRegex(Refused, "not in courses.json"):
             importer.import_archive_pdf(b"", "999999999", "noc20-cs35_Week_02_Assignment_01.pdf", REG, AFTER)
+
+
+class CodeInStems(unittest.TestCase):
+    """Intent (the ask): program code in a question keeps its line breaks and indentation,
+    wrapped sentences stay joined, and ids stay the same so saved progress still matches."""
+
+    def stem(self, course_id, name, number, data=None):
+        res = importer.import_archive_pdf(data or (FIX / name).read_bytes(), course_id, name, REG, AFTER)
+        return next(q for q in res.candidates if q["runs"][0]["number"] == number)
+
+    def test_code_keeps_its_printed_lines_and_indentation(self):
+        # Laid out as the page prints it, the lines under each "if" and "else" one tab in. The space in
+        # 'printf ("' is added by the reader between two text pieces; the page prints none.
+        q = self.stem("106106127", "noc18-cs25_Week_01_Assignment_01.pdf", 5)
+        self.assertEqual(q["stem"].split("\n"), [
+            "Find the output:",
+            "#include\\<stdio.h\\>",
+            "void main(){",
+            "  int a,b;",
+            "  a=3;",
+            "  b=3;",
+            "  if(a==b)",
+            '        printf ("a and b are equal");',
+            "  else if(a\\>b)",
+            '        printf ("a is greater than b");',
+            "  else",
+            '        printf ("b is greater than a");',
+            "}",
+        ])
+        # The id students' saved progress is stored under, from before the lines were kept.
+        self.assertEqual(q["id"], "q13f53540a6d9b4cd05a1")
+
+    def test_a_line_inside_a_block_keeps_its_indentation(self):
+        # The page prints this call two tabs in; it has no ";" or brace to show that it is code.
+        lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 4)["stem"].split("\n")
+        at = lines.index("        if (temp==NULL)")
+        self.assertEqual(lines[at + 1:at + 3],
+                         ['                printf("node is not present in the linked list"', "        else"])
+
+    def test_indentation_is_counted_in_the_width_of_the_fonts_own_space(self):
+        # One tab on the page is eight Arial spaces wide. This file maps the space inside a
+        # character range, so a range's last code is not the space.
+        lines = self.stem("106106127", "noc18-cs25_Week_05_Assignment_01.pdf", 5)["stem"].split("\n")
+        self.assertIn("        int rollno;", lines)
+
+    def test_a_font_list_stored_as_a_reference_is_read(self):
+        # PDF lets a page point to its font list; the archive's files hold it inline, so this one is re-saved.
+        name = "noc18-cs25_Week_05_Assignment_01.pdf"
+        writer = pypdf.PdfWriter(clone_from=io.BytesIO((FIX / name).read_bytes()))
+        for page in writer.pages:
+            resources = page["/Resources"]
+            if not isinstance(resources.raw_get("/Font"), IndirectObject):
+                resources[NameObject("/Font")] = writer._add_object(resources["/Font"])
+        saved = io.BytesIO()
+        writer.write(saved)
+        lines = self.stem("106106127", name, 5, saved.getvalue())["stem"].split("\n")
+        self.assertIn("        int rollno;", lines)
+
+    def test_a_wrapped_sentence_stays_on_one_line(self):
+        q = self.stem("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 6)
+        self.assertTrue(q["stem"].startswith(
+            "What are the colours in the domain of region B after arc consistency has been achieved on "
+            "the corresponding CSP?"), q["stem"])
+        self.assertNotIn("\n", q["stem"])
+
+    def test_a_wrapped_sentence_beside_code_stays_joined(self):
+        # The page wraps the opening sentence after "even(m)", then prints the function.
+        lines = self.stem("106106131", "noc20-cs27_Week_06_Assignment_01.pdf", 3)["stem"].split("\n")
+        self.assertEqual(lines[0], "Consider the following function to traverse a search tree t with integer "
+                                   "values, where even(m) returns True if m is an even number and False otherwise.")
+        self.assertEqual(lines[1:4], ["function strangeOrder(t) {", "  if (t != NIL) {", "    if (even(t.value)){"])
 
 
 class DueDate(unittest.TestCase):

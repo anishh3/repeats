@@ -54,7 +54,7 @@
    "id": "qfd94edd9dba46db23997",
    "courseId": "106106131",
    "type": "single",
-   "stem": "How many times is the comparison i \\>= n performed in the following program? int i = 200, n = 80; main(){ while (i \\>= n){ i = i-2; n = n+1; } }",
+   "stem": "How many times is the comparison i \\>= n performed in the following program?\nint i = 200, n = 80;\nmain(){\n  while (i \\>= n){\n    i = i-2;\n    n = n+1;\n  }\n}",
    "options": [
     {
      "id": "a",
@@ -985,7 +985,7 @@
    "id": "q4898c84506f9fb7a2422",
    "courseId": "106106131",
    "type": "single",
-   "stem": "Consider the following function to traverse a search tree t with integer values, where even(m) returns True if m is an even number and False otherwise. function strangeOrder(t) { if (t != NIL) { if (even(t.value)){ strangeOrder(t.left); strangeOrder(t.right); print(t.value); }else{ print(t.value); strangeOrder(t.right); strangeOrder(t.left); } } } What is the complexity of this traversal for a binary search tree with n nodes?",
+   "stem": "Consider the following function to traverse a search tree t with integer values, where even(m) returns True if m is an even number and False otherwise.\nfunction strangeOrder(t) {\n  if (t != NIL) {\n    if (even(t.value)){\n      strangeOrder(t.left);\n      strangeOrder(t.right);\n      print(t.value);\n    }else{\n      print(t.value);\n      strangeOrder(t.right);\n      strangeOrder(t.left);\n    }\n  }\n}\nWhat is the complexity of this traversal for a binary search tree with n nodes?",
    "options": [
     {
      "id": "a",

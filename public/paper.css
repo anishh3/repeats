@@ -883,6 +883,8 @@ mark {
   color: var(--tx);
   letter-spacing: 0.002em;
   overflow-wrap: anywhere;
+  /* Program code in a stem is indented with spaces. */
+  white-space: pre-wrap;
 }
 .figure {
   display: block;
