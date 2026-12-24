@@ -7,16 +7,21 @@ function later(a: string | null | undefined, b: string | null | undefined): stri
   return a >= b ? a : b
 }
 
-// On equal times the local record wins, so signing in never discards what this browser just stored.
+// The newer record decides the date, missed count and review time, but the answers of both sides are kept:
+// an older answer given in a week still counts beside a later Quick recall mark. On equal times the local
+// record wins, so signing in never discards what this browser just stored.
 function mergeQuestion(local: QuestionRecord | undefined, online: QuestionRecord | undefined): QuestionRecord | undefined {
   if (!local) return online
   if (!online) return local
-  return local.updatedAt >= online.updatedAt ? local : online
+  const [newer, older] = local.updatedAt >= online.updatedAt ? [local, online] : [online, local]
+  // Both copies still hold the answers they shared before they parted, so each time is taken once.
+  const byTime = new Map([...older.attempts, ...newer.attempts].map((attempt) => [attempt.at, attempt]))
+  const attempts = [...byTime.values()].sort((a, b) => a.at.localeCompare(b.at)).slice(-20)
+  return { ...newer, attempts }
 }
 
 /**
- * Combine this browser's progress with a student's online progress, keeping the newer record of each
- * question by updatedAt. Fields of removed features that either side still carries are kept as they are.
+ * Combine this browser's progress with a student's online progress, question by question. Fields of removed features that either side still carries are kept as they are.
  */
 export function mergeProgress(local: ProgressFile, online: ProgressFile): ProgressFile {
   const courses: Record<string, CourseRecord> = {}
