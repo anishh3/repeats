@@ -1655,3 +1655,11 @@ span.gb.guest-only { visibility: hidden; }
   .bar.focus .in { gap: 6px; }
   .bar .ttl.two .t1 { gap: 6px; }
 }
+
+/* Beside the answer label, an option's text gets as little as 17 px on the narrowest phones and breaks inside words, so there the label sits above it. */
+@media (max-width: 379px) {
+  .opt.ok, .opt.no { display: grid; grid-template-columns: auto 1fr; row-gap: 6px; }
+  .opt.ok .dot, .opt.no .dot { grid-row: 1 / 3; }
+  .opt .tag { grid-area: 1 / 2; justify-self: start; margin-left: 0; }
+  .card .row2 > .btn { padding: 0 8px; }
+}
