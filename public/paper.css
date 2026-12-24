@@ -1669,6 +1669,15 @@ span.gb.guest-only { visibility: hidden; }
   .card .row2 > .btn { padding: 0 8px; }
 }
 
+/* From 380 px up the label stays beside the text unless the option's longest word needs that room; then it sits above, as on narrower phones.
+   The letter box is out of the row so that wrapped text starts beside it, not under it. The text needs break-word: `anywhere` lets it shrink to one letter, and the row would never wrap. */
+@media (min-width: 380px) {
+  .opt.ok, .opt.no { position: relative; flex-flow: row-reverse wrap; row-gap: 6px; padding-left: 58px; }
+  .opt.ok .dot, .opt.no .dot { position: absolute; left: 14px; top: calc(50% - 15px); }
+  .opt .tag { order: -1; margin: 0 auto 0 0; }
+  .opt.ok .txt, .opt.no .txt { flex: 1 1 auto; width: min-content; overflow-wrap: break-word; }
+}
+
 /* Study plan: today's work under the exam date, and each week's day */
 .st.today { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "lb v go" "lb k go"; row-gap: 0; background: var(--lime); }
 .st.today .lb { grid-area: lb; }
