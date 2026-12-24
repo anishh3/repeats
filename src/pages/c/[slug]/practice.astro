@@ -10,6 +10,8 @@ if (!course) throw new Error('missing course')
 ---
 <Base
   title={`Practice · ${course.title} · Repeats`}
+  description={`Practise past NPTEL assignment questions from ${course.title} on Repeats.`}
+  noindex
   boot={{ screen: 'practice', courseId: course.courseId, courseTitle: course.title, slug, imageSizes: imageSizes(course.courseId) }}
 >
   <main id="main" class="pg narrow study">

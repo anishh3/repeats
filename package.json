@@ -6,7 +6,7 @@
     "build:app": "node scripts/build-app.mjs",
     "build": "npm run build:app && astro build",
     "dev": "node scripts/dev.mjs",
-    "test": "node --experimental-strip-types --test src/lib/score.test.ts src/lib/schedule.test.ts src/lib/modes.test.ts src/lib/issue.test.ts src/lib/markdown.test.ts src/lib/search.test.ts src/lib/backup.test.ts src/lib/local.test.ts src/lib/report.test.ts src/lib/plan.test.ts"
+    "test": "node --experimental-strip-types --test src/lib/score.test.ts src/lib/schedule.test.ts src/lib/modes.test.ts src/lib/issue.test.ts src/lib/markdown.test.ts src/lib/search.test.ts src/lib/backup.test.ts src/lib/local.test.ts src/lib/report.test.ts src/lib/plan.test.ts src/lib/html.test.ts src/lib/seo.test.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.121.0",

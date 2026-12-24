@@ -92,6 +92,12 @@ npm exec astro preview
 
 A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. A guest's progress lasts until the tab closes; signing in saves it.
 
+### Search engines
+
+Every page is written at build time with its words in it: the home page links every course, a course page links every week, and a week page holds its first question and a closed list of all the week's questions, each answer behind Show answer. The app draws over that markup when it starts, so both come from the same views (`src/islands/views.tsx`, written out by `src/lib/html.ts`); a change to one of them changes the page as sent and the app together, and a view used at build time cannot use hooks.
+
+Titles, descriptions and the labels for search engines (WebSite, BreadcrumbList) are in `src/lib/seo.ts`. `site` in `astro.config.mjs` and the last line of `public/robots.txt` hold the site's address; change both if it moves. `/sitemap.xml` lists every page but the practice pages, which open empty and carry `noindex`.
+
 ### Exam date and study plan
 
 A student can set an exam date on a course page. While the exam is ahead, the course page shows a Today row under it and each unfinished week carries its day, and the home card of an opened course names today's work (it fetches that course's file after the page is drawn).
@@ -104,7 +110,7 @@ A student can set an exam date on a course page. While the exam is ahead, the co
 
 ## Student accounts (optional Google sign-in)
 
-The first page a student opens asks them to sign up, sign in or continue as a guest; signing up and signing in are the same Google step. The browser remembers a guest, who is not asked again. Everything works for a guest, but nothing is saved: progress sits in the tab's `sessionStorage` and is gone when the tab closes, unless the student signs in from that tab first. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, question by question: the newer record by `updatedAt` decides it, and the answers of both sides are kept (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signed in, the header of every page and practice screen shows the account picture; its menu holds the name, email, save state and Sign out. Signing out clears the browser's copy once it is saved online. If some answers are not saved yet, it warns first; signing out anyway sets the copy aside on that device under the student's id (`src/lib/local.ts`), where only that student's next sign-in picks it up.
+On a first visit every page but Privacy shows a box under its header that asks the student to sign up, sign in or continue as a guest, with the page readable below it; signing up and signing in are the same Google step. The browser remembers a guest, who is not asked again and from then on sees the guest notice on the home page instead. Everything works for a guest, but nothing is saved: progress sits in the tab's `sessionStorage` and is gone when the tab closes, unless the student signs in from that tab first. Signing in with Google saves each student's progress online, one row per user, so it follows them to any device. On sign-in the browser's progress and the online progress are merged, question by question: the newer record by `updatedAt` decides it, and the answers of both sides are kept (`mergeProgress` in `src/lib/backup.ts`); after that the progress is saved online after every answer and exam-date change. Signed in, the header of every page and practice screen shows the account picture; its menu holds the name, email, save state and Sign out. Signing out clears the browser's copy once it is saved online. If some answers are not saved yet, it warns first; signing out anyway sets the copy aside on that device under the student's id (`src/lib/local.ts`), where only that student's next sign-in picks it up.
 
 Setup, once:
 

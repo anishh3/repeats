@@ -1,6 +1,11 @@
 ---
+import { h } from 'preact'
 import Base from '../../../../layouts/Base.astro'
-import { courseBySlug, imageSizes, loadCourses, weeksFor } from '../../../../lib/catalog'
+import { WeekStart } from '../../../../islands/views'
+import { courseBySlug, courseFile, imageSizes, loadCourses, weeksFor } from '../../../../lib/catalog'
+import { toHtml } from '../../../../lib/html'
+import { weekQuestions } from '../../../../lib/modes'
+import { breadcrumbLabel, weekMeta } from '../../../../lib/seo'
 export function getStaticPaths() {
   return loadCourses().flatMap((course) =>
     weeksFor(course.courseId).map((week) => ({ params: { slug: course.slug, week: String(week) } })),
@@ -9,16 +14,17 @@ export function getStaticPaths() {
 const { slug, week } = Astro.params
 const course = courseBySlug(slug)
 if (!course) throw new Error('missing course')
+const file = courseFile(course.courseId)
+const sizes = imageSizes(course.courseId)
+const questions = weekQuestions(file.questions, Number(week)).length
+const meta = weekMeta(course, Number(week), questions)
 ---
 <Base
-  title={`Week ${week} · ${course.title} · Repeats`}
-  boot={{ screen: 'practice', courseId: course.courseId, courseTitle: course.title, slug, mode: 'week', week: Number(week), imageSizes: imageSizes(course.courseId) }}
+  title={meta.title}
+  description={meta.description}
+  labels={[breadcrumbLabel(Astro.site!, [[course.title, `/c/${slug}`], [`Week ${week}`, `/c/${slug}/w/${week}`]])]}
+  headSub={`1 of ${questions}`}
+  boot={{ screen: 'practice', courseId: course.courseId, courseTitle: course.title, slug, mode: 'week', week: Number(week), imageSizes: sizes }}
 >
-  <main id="main" class="pg narrow study">
-    <section class="phead">
-      <h1>Week {week}</h1>
-      <p class="lede">{course.title}</p>
-    </section>
-    <div class="loading"><span class="msg" role="status"><span class="spin" aria-hidden="true"></span>Loading questions</span></div>
-  </main>
+  <Fragment set:html={toHtml(h(WeekStart, { course: file, week: Number(week), imageSizes: sizes }))} />
 </Base>

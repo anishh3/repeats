@@ -1,4 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
+import { createContext } from 'preact'
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import { del, get, set } from 'idb-keyval'
 import { emptyProgress, type ProgressFile } from '../lib/progress'
 import { mergeProgress } from '../lib/backup'
@@ -26,25 +27,37 @@ import {
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
-import { weekAnswer, weekQuestions, weeksIn, type BankQuestion, type QuestionRecord } from '../lib/modes'
+import { weekAnswer, weekQuestions, weeksIn, type BankQuestion, type CourseFile, type QuestionRecord } from '../lib/modes'
 import { stillWrong, studyPlan, todayWork, weekNames, type Plan } from '../lib/plan'
-import { drawMatrices, fromMarkdown } from '../lib/markdown'
-import { highlightParts, searchCourses } from '../lib/search'
+import { fromMarkdown } from '../lib/markdown'
+import { acceptedLabel } from '../lib/rich'
+import { searchCourses } from '../lib/search'
+import {
+  count,
+  CourseBody,
+  CourseGrid,
+  Crumb,
+  dayFromNow,
+  daysUntil,
+  FigureImg,
+  FirstChoiceBox,
+  formatDay,
+  GuestNote,
+  Hero,
+  Hl,
+  Icon,
+  KeysHint,
+  ListHead,
+  Logo,
+  QuestionFace,
+  ReadOptions,
+  RECALL_SET,
+  WeekList,
+  type IndexCourse,
+} from './views'
 
 const store: Store = { get: (key) => get(key), set: (key, value) => set(key, value), del: (key) => del(key) }
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
-type IndexCourse = {
-  courseId: string
-  title: string
-  instructor: string
-  institute: string
-  discipline?: string
-  runs: string[]
-  questionCount: number
-  verification?: string
-  slug?: string
-}
 export type Boot = {
   screen: string
   accountJs?: string
@@ -56,56 +69,8 @@ export type Boot = {
   week?: number
   courses?: IndexCourse[]
 }
-type CourseFile = {
-  courseId: string
-  title: string
-  instructor: string
-  institute: string
-  verification: string
-  questions: BankQuestion[]
-}
 // owner is the student whose device copy the page started from.
 export type Ready = { progress: ProgressFile; guest: boolean; owner: string | null; saved: boolean; course: CourseFile | null; courseFailed: boolean }
-
-const ICON_PATHS = {
-  back: 'M15 5l-7 7 7 7',
-  close: 'M6 6l12 12M18 6L6 18',
-  courses: 'M4 5.5A1.5 1.5 0 0 1 5.5 4H10l2 2h6.5A1.5 1.5 0 0 1 20 7.5v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5z',
-  menu: 'M4 7h16M4 12h16M4 17h16',
-  arrow: 'M5 12h14M13 6l6 6-6 6',
-  edit: 'M4 20l1.2-4.4L16 4.8a2 2 0 0 1 2.8 0l.4.4a2 2 0 0 1 0 2.8L8.4 18.8z',
-  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16.5 16.5L21 21',
-  repeated: 'M6 5v14M10 5v14M14 5v14M18 5v14M3.5 15.5l17-7',
-  recall: 'M4 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM8 2.8h10a2 2 0 0 1 2 2V17',
-  check: 'M5 12.5l4.5 4.5L19 7',
-  warn: 'M12 3l9.5 17h-19zM12 10v4.5M12 17.5v.01',
-  flag: 'M6 21V4h11l-2 4 2 4H6',
-  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20a7.5 7.5 0 0 1 15 0',
-  building: 'M4 20V6l8-3 8 3v14M3 20h18M10 20v-4h4v4M8 9h.01M12 9h.01M16 9h.01M8 13h.01M12 13h.01M16 13h.01',
-  retry: 'M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5',
-  link: 'M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5',
-} as const
-
-type IconName = keyof typeof ICON_PATHS
-
-function Icon(props: { name: IconName; small?: boolean; className?: string }) {
-  const cls = `${props.small ? 'ic sm' : 'ic'}${props.className ? ` ${props.className}` : ''}`
-  return (
-    <svg class={cls} viewBox="0 0 24 24" aria-hidden="true">
-      <path d={ICON_PATHS[props.name]} />
-    </svg>
-  )
-}
-
-function Logo() {
-  return (
-    <span class="logo">
-      <svg viewBox="0 0 20 20" aria-hidden="true">
-        <path d="M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6" />
-      </svg>
-    </span>
-  )
-}
 
 // The signed-in picture button and its menu: name, email, save state and Sign out. It closes on Escape and
 // on a tap outside it.
@@ -218,10 +183,13 @@ function useGoogleSignIn() {
 function AccountArea(props: { signedInOnly?: boolean }) {
   const account = useAccount()
   const google = useGoogleSignIn()
+  const asking = useContext(Ask) !== null
   if (!accountsEnabled()) return null
   if (account) return <span class="acct-wrap"><AccountMenu account={account} /></span>
   if (account === undefined) return mayBeSignedIn() ? <span class="acct-wrap"><span class="av hold" aria-hidden="true" /></span> : null
   if (props.signedInOnly) return null
+  // With the first-visit box up, that box already says what went wrong on a return from Google.
+  const problem = asking ? google.failed : google.problem
   return (
     <>
       <span class="acct-wrap">
@@ -229,13 +197,18 @@ function AccountArea(props: { signedInOnly?: boolean }) {
           {google.opening ? 'Opening Google…' : <span>Sign in<span class="wide-lb"> with Google</span></span>}
         </button>
       </span>
-      {google.problem && <p class="acct-note" role="alert">{google.problem}</p>}
+      {problem && <p class="acct-note" role="alert">{problem}</p>}
     </>
   )
 }
 
+// The first-visit choice while it is being asked; every header draws it under itself.
+const Ask = createContext<preact.ComponentChildren>(null)
+
 function SiteHeader(props: { children?: preact.ComponentChildren }) {
+  const ask = useContext(Ask)
   return (
+    <>
     <header class="bar">
       <div class="in">
         <a class="brand" href="/" aria-label="Repeats, all courses">
@@ -246,6 +219,8 @@ function SiteHeader(props: { children?: preact.ComponentChildren }) {
         <AccountArea />
       </div>
     </header>
+    {ask}
+    </>
   )
 }
 
@@ -253,18 +228,17 @@ function SiteHeader(props: { children?: preact.ComponentChildren }) {
 function GuestBar() {
   const account = useAccount()
   const google = useGoogleSignIn()
-  if (!accountsEnabled() || account !== null || hasStoredSession()) return null
-  return (
-    <p class="guest-bar">
-      No progress will be saved as a guest. <button type="button" disabled={google.opening} onClick={() => void google.start()}>Sign up</button> to save it.
-      {/* The header already shows what went wrong on a return from Google. */}
-      {google.failed && <b role="alert"> {google.failed}</b>}
-    </p>
-  )
+  const asking = useContext(Ask) !== null
+  // While the first-visit box is up it carries the same warning, so this notice waits for the choice.
+  if (!accountsEnabled() || asking || account !== null || hasStoredSession()) return null
+  // The header already shows what went wrong on a return from Google, so only this button's problem shows here.
+  return <GuestNote opening={google.opening} failed={google.failed} onSignUp={() => void google.start()} />
 }
 
 function FocusHeader(props: { closeHref: string; closeLabel: string; title: string; course?: string; sub?: string }) {
+  const ask = useContext(Ask)
   return (
+    <>
     <header class="bar focus">
       <div class="in">
         <a class="gb icon" href={props.closeHref} aria-label={props.closeLabel}>
@@ -283,6 +257,8 @@ function FocusHeader(props: { closeHref: string; closeLabel: string; title: stri
         <AccountArea signedInOnly />
       </div>
     </header>
+    {ask}
+    </>
   )
 }
 
@@ -303,17 +279,6 @@ function Footer() {
         <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads.<span class="guest-only"> Sign-in is optional.</span></p>
       </div>
     </footer>
-  )
-}
-
-function Crumb(props: { href: string; label: string }) {
-  return (
-    <nav class="crumbs" aria-label="Breadcrumb">
-      <a href={props.href}>
-        <Icon name="back" small />
-        {props.label}
-      </a>
-    </nav>
   )
 }
 
@@ -436,25 +401,25 @@ function fetchCourse(courseId: string): Promise<CourseFile> {
 
 /**
  * Read progress and the page's course file before the first render, so the server-drawn page stays
- * on screen until the real one can replace it whole. A slow course file stops holding the page after
- * a second and a half; the screen then shows its own loading state.
+ * on screen until the real one can replace it whole. Course and week pages arrive with their words, so
+ * they wait for the file however long it takes; a loading state would take those words away. Other
+ * pages stop waiting after a second and a half and show that state.
  */
 export async function prepare(boot: Boot): Promise<Ready> {
   let course: CourseFile | null = null
   let courseFailed = false
-  const courseLoad = boot.courseId
-    ? Promise.race([
-        fetchCourse(boot.courseId).then(
-          (file) => {
-            course = file
-          },
-          () => {
-            courseFailed = true
-          },
-        ),
-        new Promise((resolve) => setTimeout(resolve, 1500)),
-      ])
+  const written = boot.screen === 'course' || boot.mode === 'week'
+  const loading = boot.courseId
+    ? fetchCourse(boot.courseId).then(
+        (file) => {
+          course = file
+        },
+        () => {
+          courseFailed = true
+        },
+      )
     : Promise.resolve()
+  const courseLoad = written ? loading : Promise.race([loading, new Promise((resolve) => setTimeout(resolve, 1500))])
   const guest = accountsEnabled() && !mayBeSignedIn()
   const owner = !guest && accountsEnabled() ? sessionUserId() : null
   let progress: ProgressFile
@@ -479,28 +444,6 @@ function ensure(file: ProgressFile, courseId: string) {
     }
   }
   return file.courses[courseId]
-}
-
-function daysUntil(iso: string, now = new Date()): number {
-  const [y, m, d] = iso.split('-').map(Number)
-  const exam = new Date(y, m - 1, d)
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
-  return Math.round((exam.getTime() - today.getTime()) / 86400000)
-}
-
-function formatDay(iso: string): string {
-  const [y, m, d] = iso.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-}
-
-function dayFromNow(days: number): string {
-  const now = new Date()
-  const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days)
-  return at.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
-}
-
-function count(n: number): string {
-  return `${n} ${n === 1 ? 'question' : 'questions'}`
 }
 
 function Today(props: { course: CourseFile; slug?: string; plan: Plan; records: Record<string, QuestionRecord> }) {
@@ -545,15 +488,6 @@ function HomeToday(props: { courseId: string; progress: ProgressFile }) {
   return <span class="now-l">{line}</span>
 }
 
-function rich(text: string): string {
-  const held = text.replace(/\\`/g, '\u0000')
-  const escaped = fromMarkdown(held).replace(/[&<>]/g, (c) => (c === '&' ? '&amp;' : c === '<' ? '&lt;' : '&gt;'))
-  return drawMatrices(escaped)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\n/g, '<br>')
-    .replaceAll('\u0000', '`')
-}
-
 function isTyping(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null
   if (!el || !el.tagName) return false
@@ -583,23 +517,14 @@ function FirstChoice(props: { onGuest: () => void }) {
     setPressed(button)
     void google.start()
   }
-  const label = (button: 'up' | 'in', text: string) => (google.opening && pressed === button ? 'Opening Google…' : text)
   return (
-    <>
-      <main id="main" class="pg narrow enter" data-ready="first-choice">
-        <div class="empty-s first-choice">
-          <h1>Welcome to Repeats</h1>
-          <div class="acts">
-            <button class="btn btn-p" type="button" disabled={google.opening} onClick={() => start('up')}>{label('up', 'Sign up with Google')}</button>
-            <button class="btn btn-s" type="button" disabled={google.opening} onClick={() => start('in')}>{label('in', 'Sign in with Google')}</button>
-          </div>
-          {google.problem && <p class="acct-note" role="alert">{google.problem}</p>}
-          <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
-          <p id="guest-note">No progress will be saved as a guest. Sign up to save it.</p>
-        </div>
-      </main>
-      <Footer />
-    </>
+    <FirstChoiceBox
+      ready
+      opening={google.opening ? pressed : null}
+      problem={google.problem}
+      onStart={start}
+      onGuest={props.onGuest}
+    />
   )
 }
 
@@ -718,27 +643,32 @@ export function App(props: { boot: Boot; ready: Ready }) {
     sendOnline(userId)
   }, [account && account.userId])
 
-  if (accountsEnabled() && props.boot.screen !== 'privacy' && account === null && !chosen && !hasStoredSession()) {
-    return (
-      <FirstChoice
-        onGuest={() => {
-          try {
-            localStorage.setItem(GUEST_KEY, '1')
-          } catch {
-            // Storage is blocked: the choice then holds for this page only.
-          }
-          setChosen(true)
-        }}
-      />
-    )
+  const asking = accountsEnabled() && props.boot.screen !== 'privacy' && account === null && !chosen && !hasStoredSession()
+  const ask = asking ? (
+    <FirstChoice
+      onGuest={() => {
+        try {
+          localStorage.setItem(GUEST_KEY, '1')
+        } catch {
+          // Storage is blocked: the choice then holds for this page only.
+        }
+        // The stylesheet keeps the guest notice hidden until the page has this class.
+        document.documentElement.classList.add('chosen')
+        setChosen(true)
+      }}
+    />
+  ) : null
+  return <Ask.Provider value={ask}>{screenFor()}</Ask.Provider>
+
+  function screenFor() {
+    const screen = props.boot.screen
+    // The privacy page's text is server-drawn; only its header is the app's.
+    if (screen === 'privacy') return <SiteHeader />
+    if (screen === 'search') return <Search boot={props.boot} progress={progress} />
+    if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
+    if (screen === 'practice') return <Practice boot={props.boot} ready={props.ready} progress={progress} update={update} />
+    return <Missing />
   }
-  const screen = props.boot.screen
-  // The privacy page's text is server-drawn; only its header is the app's.
-  if (screen === 'privacy') return <SiteHeader />
-  if (screen === 'search') return <Search boot={props.boot} progress={progress} />
-  if (screen === 'course') return <CourseHome boot={props.boot} ready={props.ready} progress={progress} update={update} />
-  if (screen === 'practice') return <Practice boot={props.boot} ready={props.ready} progress={progress} update={update} />
-  return <Missing />
 }
 
 function Missing() {
@@ -757,29 +687,6 @@ function Missing() {
       </main>
       <Footer />
     </>
-  )
-}
-
-function Hl(props: { text: string; q: string }) {
-  return <>{highlightParts(props.text, props.q).map((part) => (part.hit ? <mark>{part.text}</mark> : part.text))}</>
-}
-
-const TINTS = ['lime', 'yellow', 'purple', 'coral', 'teal']
-
-function CourseCard(props: { course: IndexCourse; q: string; tint: string }) {
-  const { course, q } = props
-  return (
-    <li>
-      <a class={`cc t-${props.tint}`} href={`/c/${course.slug}`} data-course={course.slug}>
-        <b class="cc-t"><Hl text={course.title} q={q} /></b>
-        <span class="cc-tags">
-          <span class="tag tint">{course.questionCount} questions</span>
-          {course.runs.map((run) => <span class="tag ink"><Hl text={run} q={q} /></span>)}
-        </span>
-        <span class="cc-p"><Hl text={course.instructor} q={q} />, <Hl text={course.institute} q={q} /></span>
-        <span class="go" aria-hidden="true"><Icon name="arrow" small /></span>
-      </a>
-    </li>
   )
 }
 
@@ -883,11 +790,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
       <SiteHeader>{form}</SiteHeader>
       <main id="main" class="pg home" data-ready="search">
         <GuestBar />
-        <section class={`hero${yours.length > 0 ? ' two' : ''}${q ? ' searching' : ''}`}>
-          <div class="hero-t">
-            <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>
-            <p class="lede">Past weekly assignment questions with NPTEL's accepted answers. Free.<span class="guest-only"> Sign in to save your progress.</span></p>
-          </div>
+        <Hero two={yours.length > 0} searching={Boolean(q)}>
           {yours.length > 0 && (
             <div class="enter">
               <h2 id="mine-h" class="sr-only">Continue revising</h2>
@@ -923,13 +826,10 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
               </ul>
             </div>
           )}
-        </section>
+        </Hero>
 
         <section aria-labelledby="all-h">
-          <div class="hd rule">
-            <h2 id="all-h">{q ? 'Matching courses' : yours.length > 0 ? 'More courses' : 'All courses'}</h2>
-            <span class="aside" aria-live="polite">[{status}]</span>
-          </div>
+          <ListHead title={q ? 'Matching courses' : yours.length > 0 ? 'More courses' : 'All courses'} status={status} />
           {loadError && (
             <Failed
               title="The course list could not be loaded"
@@ -964,9 +864,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
             </div>
           )}
           {rest.length > 0 && (
-            <ul class="cgrid" id="course-list">
-              {rest.map((course) => <CourseCard course={course} q={q} tint={TINTS[(courses || []).indexOf(course) % TINTS.length]} />)}
-            </ul>
+            <CourseGrid courses={rest} all={courses || []} q={q} />
           )}
           {courses !== null && matched.length > 0 && rest.length === 0 && (
             <p class="s14 mu">Every match is shown above.</p>
@@ -1007,12 +905,6 @@ function useCourse(courseId: string, ready: Ready) {
       setAttempt((n) => n + 1)
     },
   }
-}
-
-function runCodes(course: CourseFile): string[] {
-  const codes = new Set<string>()
-  for (const question of course.questions) for (const run of question.runs) codes.add(run.run)
-  return [...codes].sort()
 }
 
 function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; update: (p: ProgressFile) => void }) {
@@ -1059,13 +951,10 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
   }
   const row = props.progress.courses[course.courseId]
   const records = row?.questions || {}
-  const weeks = weeksIn(course.questions)
   const slug = props.boot.slug
-  const examDays = row?.examDate ? daysUntil(row.examDate) : null
   const plan = row?.examDate ? studyPlan(course.questions, records, row.examDate, new Date()) : null
   // By question, so a week that repeats an earlier week's questions shows the day those are planned.
   const questionDay = new Map((plan?.study || []).flatMap((d) => d.weeks.flatMap((w) => w.ids.map((id) => [id, d.day] as const))))
-  const codes = runCodes(course)
   const saveExamDate = (value: string | null) => {
     const next = props.progress
     const item = ensure(next, course.courseId)
@@ -1079,93 +968,17 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
     <>
       <SiteHeader />
       <main id="main" class="pg" data-ready="course">
-        <section class="phead">
-          <Crumb href="/" label="All courses" />
-          <h1>{course.title}</h1>
-          <div class="meta">
-            <span><Icon name="user" small />{course.instructor}</span>
-            <span><Icon name="building" small />{course.institute}</span>
-            <span class="code">{codes.join(', ')} · ID {course.courseId}</span>
-          </div>
-        </section>
-
-        <section class="top" aria-label="Exam date">
-          {row?.examDate ? (
-            <div class="st">
-              <span class="lb">Exam</span>
-              <span class="v">
-                {examDays === 0 ? 'Today' : examDays! < 0 ? 'Over' : `${examDays} ${examDays === 1 ? 'day' : 'days'} left`}
-              </span>
-              <span class="k">{examDays! < 0 ? `It was on ${formatDay(row.examDate)}` : formatDay(row.examDate)}</span>
-              <button class="ed" type="button" aria-label="Change exam date" onClick={() => setSheet(true)}>
-                <Icon name="edit" small />
-              </button>
-            </div>
-          ) : (
-            <div class="st empty">
-              <span class="lb">Exam</span>
-              <span class="v">When is your exam?</span>
-              <button class="btn btn-s sm set" type="button" onClick={() => setSheet(true)}>
-                Set date
-              </button>
-              <span class="k">Set it to get a plan for each day.</span>
-            </div>
-          )}
+        <CourseBody
+          course={course}
+          slug={slug}
+          records={records}
+          examDate={row?.examDate || null}
+          planned={questionDay}
+          onDate={() => setSheet(true)}
+        >
           {plan && <Today course={course} slug={slug} plan={plan} records={records} />}
           {plan && accountsEnabled() && <p class="s14 tx2 guest-only plan-note">This plan goes when you close the tab. Sign in to keep it.</p>}
-        </section>
-
-        <section aria-labelledby="modes-h">
-          <div class="hd">
-            <h2 id="modes-h">Practise</h2>
-            <span class="aside">{course.questions.length} questions</span>
-          </div>
-          <div class="modes">
-            <a class="md" href={`/c/${slug}/practice?mode=recall`} data-mode="recall">
-              <span class="mi"><Icon name="recall" /></span>
-              <b>Quick recall</b>
-              <span class="d">See a question, recall the answer, check.</span>
-              <span class="chip">{RECALL_SET} at a time</span>
-            </a>
-          </div>
-        </section>
-
-        <section aria-labelledby="weeks-h">
-          <div class="hd">
-            <h2 id="weeks-h">Weeks</h2>
-            <span class="aside">Pick a week to practise it</span>
-          </div>
-          <ul class="weeks">
-            {weeks.map((week) => {
-              const asked = weekQuestions(course.questions, week)
-              const open = asked.filter((q) => !weekAnswer(records[q.id]))
-              const done = asked.length - open.length
-              const days = open.flatMap((q) => questionDay.get(q.id) ?? [])
-              const planned = days.length > 0 ? Math.max(...days) : null
-              return (
-                <li>
-                  <a class="wk" href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
-                    <span class="l">Week {week}</span>
-                    <span class="n">
-                      {done === asked.length ? (
-                        <><Icon name="check" small /> Done</>
-                      ) : done > 0 ? (
-                        `${done} of ${asked.length} done`
-                      ) : (
-                        `${asked.length} questions`
-                      )}
-                    </span>
-                    {planned !== null && <span class={planned === 0 ? 'on now' : 'on'}>{planned === 0 ? 'Today' : dayFromNow(planned)}</span>}
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-        <p class="license">
-          {course.verification === 'hand-checked' ? 'Accepted answers were also checked by a person.' : 'Accepted answers were read from NPTEL’s assignment pages.'}{' '}
-          Questions are NPTEL's, shared under CC BY-NC-SA 4.0.
-        </p>
+        </CourseBody>
       </main>
       <Footer />
 
@@ -1207,33 +1020,32 @@ function modeFrom(boot: Boot): { mode: string; week?: number } {
 function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; update: (p: ProgressFile) => void | Promise<void> }) {
   const { course, failed, retry } = useCourse(props.boot.courseId || '', props.ready)
   const { mode, week } = modeFrom(props.boot)
-  const [index, setIndex] = useState(0)
+  // With the course file already read, the first render shows the question; a loading state in between
+  // would take away the one the page arrived with.
+  const [start] = useState(() => (course ? opening(course, mode, week, props.progress) : null))
+  const [index, setIndex] = useState(start?.index || 0)
   const [picked, setPicked] = useState<string[]>([])
   const [checked, setChecked] = useState(false)
   const [show, setShow] = useState(false)
-  const [queue, setQueue] = useState<BankQuestion[] | null>(null)
-  const [results, setResults] = useState<Record<string, boolean>>({})
+  const [queue, setQueue] = useState<BankQuestion[] | null>(start?.queue || null)
+  const [results, setResults] = useState<Record<string, boolean>>(start?.results || {})
   const keys = useRef<(e: KeyboardEvent) => void>(() => {})
   const nextButton = useRef<HTMLButtonElement>(null)
   const showButton = useRef<HTMLButtonElement>(null)
   const knewButton = useRef<HTMLButtonElement>(null)
   const article = useRef<HTMLElement>(null)
   const firstQuestion = useRef(true)
+  const listed = useRef(false)
   useEffect(() => {
-    if (!course || queue) return
-    // Taken once. Rebuilding after an answer drops that question and shows the next one as already checked.
-    const set = queueFor(course, mode, week, props.progress)
-    setQueue(set)
-    if (set.length === 0) return
-    // A week left part-way reopens at its first question not yet answered; the earlier answers count.
-    if (mode === 'week') {
-      const records = props.progress.courses[course.courseId]?.questions || {}
-      const at = set.findIndex((q) => !weekAnswer(records[q.id]))
-      if (at > 0) {
-        setIndex(at)
-        setResults(Object.fromEntries(set.slice(0, at).map((q) => [q.id, weekAnswer(records[q.id])!.correct])))
-      }
+    if (!course || listed.current) return
+    listed.current = true
+    const first = start || opening(course, mode, week, props.progress)
+    if (!start) {
+      setQueue(first.queue)
+      setIndex(first.index)
+      setResults(first.results)
     }
+    if (first.queue.length === 0) return
     // Practising from a shared link also puts the course under Continue revising.
     const row = ensure(props.progress, course.courseId)
     if (!row.openedAt) {
@@ -1273,6 +1085,10 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const closeBar = (sub?: string) => (
     <FocusHeader closeHref={courseHref} closeLabel="Back to the course" title={title} course={courseName} sub={sub} />
   )
+  // Every question of the week, under whatever the practice above it is showing.
+  const list = course && mode === 'week' && week ? (
+    <WeekList questions={weekQuestions(course.questions, week)} week={week} imageSizes={props.boot.imageSizes} />
+  ) : null
   if (failed) {
     return (
       <>
@@ -1356,6 +1172,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
               </ul>
             )}
           </section>
+          {list}
         </main>
         <div class="dock">
           <div class="in">
@@ -1387,7 +1204,6 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const options = question.options
   const correct = checked && isCorrect(question, picked)
   const acceptedHtml = acceptedLabel(question)
-  const want = new Set(question.accepted as string[])
   const pct = Math.round(((index + (checked || show ? 1 : 0)) / queue.length) * 100)
   const last = index === queue.length - 1
   const nextLabel = last ? 'See how you did' : 'Next question'
@@ -1441,53 +1257,21 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
       </div>
       <main id="main" class="pg narrow study" data-ready="practice" data-mode={mode}>
         <h1 class="sr-only">{title}, {course.title}</h1>
-        <article class="qcard enter" key={question.id} ref={article} tabIndex={-1} aria-label={`Question ${index + 1} of ${queue.length}`}>
-          <p class="stem" dangerouslySetInnerHTML={{ __html: rich(question.stem) }} />
-          {question.images.map((src) => (
-            <Figure key={src} src={src} size={props.boot.imageSizes?.[src]} sourceUrl={question.sourceUrl} />
-          ))}
-          {mode !== 'recall' && (
-            <div class="opts" role="group" aria-label="Options">
-              {options.map((option, i) => {
-                const on = picked.includes(option.id)
-                const isRightOpt = checked && want.has(option.id)
-                const isWrongPick = checked && !want.has(option.id) && on
-                const cls = isRightOpt ? 'opt ok' : isWrongPick ? 'opt no' : on ? 'opt on' : checked ? 'opt dim' : 'opt'
-                return (
-                  <button
-                    class={cls}
-                    type="button"
-                    data-option={option.id}
-                    disabled={checked}
-                    aria-pressed={question.type === 'multiple' ? on : undefined}
-                    onClick={() => choose(option.id)}
-                  >
-                    <span class="dot" aria-hidden="true">
-                      {isRightOpt ? <Icon name="check" /> : isWrongPick ? <Icon name="close" /> : LETTERS[i]}
-                    </span>
-                    <span class="txt" dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
-                    {isRightOpt && <span class="tag">Accepted answer</span>}
-                    {isWrongPick && <span class="tag">Your answer</span>}
-                  </button>
-                )
-              })}
-            </div>
-          )}
+        <article class={mode === 'week' && index === 0 ? 'qcard' : 'qcard enter'} key={question.id} ref={article} tabIndex={-1} aria-label={`Question ${index + 1} of ${queue.length}`}>
+          <QuestionFace
+            question={question}
+            options={mode !== 'recall'}
+            picked={picked}
+            checked={checked}
+            onChoose={choose}
+            figure={(src) => <Figure key={src} src={src} size={props.boot.imageSizes?.[src]} sourceUrl={question.sourceUrl} />}
+          />
           {mode !== 'recall' && question.type !== 'single' && !checked && (
             <button class="btn btn-p wide" type="button" disabled={picked.length === 0} onClick={() => grade(true, picked)}>
               Check
             </button>
           )}
-          {mode === 'recall' && (
-            <ul class="ro" aria-label="Options">
-              {options.map((option, i) => (
-                <li key={option.id}>
-                  <span class="dot" aria-hidden="true">{LETTERS[i]}</span>
-                  <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
-                </li>
-              ))}
-            </ul>
-          )}
+          {mode === 'recall' && <ReadOptions options={question.options} />}
           {mode === 'recall' && show && (
             <div class="recall">
               <span class="k">Accepted answer</span>
@@ -1507,18 +1291,10 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             </div>
           )}
           {!checked && !(mode === 'recall' && show) && (
-            <p class="keys wide-only" aria-hidden="true">
-              {mode === 'recall' ? (
-                <span><kbd>Enter</kbd> show the answer</span>
-              ) : (
-                <>
-                  <span><kbd>A</kbd>–<kbd>{LETTERS[options.length - 1]}</kbd> pick an option</span>
-                  {question.type !== 'single' && <span><kbd>Enter</kbd> check</span>}
-                </>
-              )}
-            </p>
+            <KeysHint recall={mode === 'recall'} options={options.length} multiple={question.type !== 'single'} />
           )}
         </article>
+        {list}
       </main>
 
       {mode === 'recall' && !show && (
@@ -1596,7 +1372,23 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   }
 }
 
-const RECALL_SET = 10
+// Where a set starts. A week left part-way reopens at its first question not yet answered; the earlier
+// answers count.
+function opening(course: CourseFile, mode: string, week: number | undefined, progress: ProgressFile) {
+  // Taken once. Rebuilding after an answer drops that question and shows the next one as already checked.
+  const queue = queueFor(course, mode, week, progress)
+  let index = 0
+  let results: Record<string, boolean> = {}
+  if (mode === 'week') {
+    const records = progress.courses[course.courseId]?.questions || {}
+    const at = queue.findIndex((q) => !weekAnswer(records[q.id]))
+    if (at > 0) {
+      index = at
+      results = Object.fromEntries(queue.slice(0, at).map((q) => [q.id, weekAnswer(records[q.id])!.correct]))
+    }
+  }
+  return { queue, index, results }
+}
 
 function queueFor(course: CourseFile, mode: string, week: number | undefined, progress: ProgressFile): BankQuestion[] {
   if (mode === 'week' && week) return weekQuestions(course.questions, week)
@@ -1615,16 +1407,6 @@ function modeTitle(mode: string, week?: number): string {
   if (mode === 'recall') return 'Quick recall'
   if (mode === 'missed') return 'Mistakes'
   return 'Practice'
-}
-
-function acceptedLabel(question: BankQuestion): string {
-  if (question.type === 'single' || question.type === 'multiple') {
-    const ids = new Set(question.accepted as string[])
-    return question.options.filter((o) => ids.has(o.id)).map((o) => rich(o.text)).join('; ')
-  }
-  return (question.accepted as Array<{ text?: string; value?: number; min?: number; max?: number }>)
-    .map((a) => rich(a.text || (a.value !== undefined ? String(a.value) : `${a.min}–${a.max}`)))
-    .join('; ')
 }
 
 // The picture's space is held from its real size, so the options below never move under a finger. A failed
@@ -1651,18 +1433,7 @@ function Figure(props: { src: string; size?: [number, number]; sourceUrl: string
       </div>
     )
   }
-  return (
-    <div class="fig">
-      <img
-        class="figure"
-        src={`/${props.src}${attempt ? `?retry=${attempt}` : ''}`}
-        width={width}
-        height={height}
-        alt="Figure from the NPTEL assignment"
-        onError={() => setFailed(true)}
-      />
-    </div>
-  )
+  return <FigureImg src={`/${props.src}${attempt ? `?retry=${attempt}` : ''}`} size={props.size} onError={() => setFailed(true)} />
 }
 
 function Mistake(props: { courseId: string; question: BankQuestion }) {

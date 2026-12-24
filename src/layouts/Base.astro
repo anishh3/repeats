@@ -1,8 +1,14 @@
 ---
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
+import { h } from 'preact'
+import { FirstChoiceBox } from '../islands/views'
+import { toHtml } from '../lib/html'
 
-const { title, boot, description } = Astro.props
+const { title, boot, description, noindex, labels = [], headSub } = Astro.props
+// The missing page answers for any address, so it claims none as its own.
+const path = Astro.url.pathname.replace(/(.)\/$/, '$1')
+const canonical = path === '/404' ? null : new URL(path, Astro.site).href
 const screen = boot?.screen || 'search'
 const courseHref = boot?.slug ? `/c/${boot.slug}` : '/'
 const modeLabel = boot?.mode === 'week' && boot?.week ? `Week ${boot.week}` : 'Practice'
@@ -20,9 +26,13 @@ const signIn = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PU
 const pageBoot = signIn ? { ...boot, accountJs: `/build/account.js?v=${version('public/build/account.js')}` } : boot
 const logo = 'M4 3v14M8 3v14M12 3v14M16 3v14M2 13l16-6'
 const close = 'M6 6l12 12M18 6L6 18'
+// The first-visit choice is part of the page as sent, so it takes its space before the app starts.
+const asks = signIn && screen !== 'privacy'
+const choice = asks ? toHtml(h(FirstChoiceBox, {})) : ''
 // Runs before the page is drawn: a browser holding a session, or returning from sign-in, never shows guest
-// wording, and the header holds the space the right account control will take.
-const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('signed')}catch(e){}`
+// wording, and the header holds the space the right account control will take. A browser that already chose
+// to be a guest is marked too, so the first-visit box never shows to it.
+const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorage).some(function(k){return /^sb-.+-auth-token$/.test(k)}))document.documentElement.classList.add('signed');if(localStorage.getItem('repeats-guest')!==null)document.documentElement.classList.add('chosen')}catch(e){}`
 ---
 <!doctype html>
 <html lang="en">
@@ -36,8 +46,12 @@ const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorag
       content={description || 'Practise past NPTEL weekly assignment questions and check them against NPTEL’s accepted answers. Free; sign in with Google to save your progress.'}
     />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {labels.map((label: object) => <script is:inline type="application/ld+json" set:html={JSON.stringify(label).replace(/</g, '\\u003c')} />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={css} />
     {signIn && <script is:inline set:html={early} />}
   </head>
@@ -51,7 +65,7 @@ const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorag
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={close} /></svg>
             </a>
             <span class="ttl two">
-              <span class="t1"><span>{modeLabel}</span></span>
+              <span class="t1"><span>{modeLabel}</span>{headSub && <small>{headSub}</small>}</span>
               {boot?.courseTitle && <span class="t2">{boot.courseTitle}</span>}
             </span>
             <nav class="nav desk-only" aria-label="Site">
@@ -85,7 +99,9 @@ const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorag
         </header>
         </div>
       )}
+      <Fragment set:html={choice} />
       <slot />
+      {screen !== 'practice' && (
       <footer class="foot">
         <div class="in">
           <div class="row">
@@ -101,6 +117,7 @@ const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorag
           <p>Questions are NPTEL's, shared under CC BY-NC-SA 4.0. Repeats asks; it does not teach. Free, no ads.<span class="guest-only"> Sign-in is optional.</span></p>
         </div>
       </footer>
+      )}
     </div>
     <script id="repeats-boot" type="application/json" set:html={JSON.stringify(pageBoot)} />
     <script type="module" src={js}></script>
