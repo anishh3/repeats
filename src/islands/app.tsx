@@ -211,7 +211,7 @@ function useGoogleSignIn() {
       setOpening(false)
     }
   }
-  return { opening, problem: problem || returned, start }
+  return { opening, problem: problem || returned, failed: problem, start }
 }
 
 // Signed out: the Sign in button. Signed in: the account menu. While a stored session is read, its space is held.
@@ -246,6 +246,20 @@ function SiteHeader(props: { children?: preact.ComponentChildren }) {
         <AccountArea />
       </div>
     </header>
+  )
+}
+
+// A stored session that cannot load yet is not a guest's: its answers are still kept in this browser.
+function GuestBar() {
+  const account = useAccount()
+  const google = useGoogleSignIn()
+  if (!accountsEnabled() || account !== null || hasStoredSession()) return null
+  return (
+    <p class="guest-bar">
+      No progress will be saved as a guest. <button type="button" disabled={google.opening} onClick={() => void google.start()}>Sign up</button> to save it.
+      {/* The header already shows what went wrong on a return from Google. */}
+      {google.failed && <b role="alert"> {google.failed}</b>}
+    </p>
   )
 }
 
@@ -868,6 +882,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
     <>
       <SiteHeader>{form}</SiteHeader>
       <main id="main" class="pg home" data-ready="search">
+        <GuestBar />
         <section class={`hero${yours.length > 0 ? ' two' : ''}${q ? ' searching' : ''}`}>
           <div class="hero-t">
             <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>

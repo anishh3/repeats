@@ -5,9 +5,12 @@ const courses = loadCourses()
 const bootCourses = courses.map(({ courseId, title, instructor, institute, discipline, runs, questionCount, slug }) => ({
   courseId, title, instructor, institute, discipline, runs, questionCount, slug,
 }))
+// The app draws this notice for guests; drawing it here too keeps the page from jumping when the app takes over.
+const signIn = Boolean(import.meta.env.PUBLIC_SUPABASE_URL && import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY)
 ---
 <Base title="Repeats · Revise past NPTEL assignment questions" boot={{ screen: 'search', courses: bootCourses }}>
   <main id="main" class="pg home">
+    {signIn && <p class="guest-bar guest-only">No progress will be saved as a guest. <b>Sign up</b> to save it.</p>}
     <section class="hero">
       <div class="hero-t">
         <h1><span class="ln">NPTEL asks</span> <span class="ln"><span class="ul">the same questions</span>.</span> <span class="ln">Revise them first.</span></h1>
