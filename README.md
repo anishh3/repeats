@@ -88,6 +88,12 @@ npm exec astro preview
 
 A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. A guest's progress lasts until the tab closes; signing in saves it.
 
+### Exam date and study plan
+
+A student can set an exam date on a course page. While the exam is ahead, the course page shows a Today row under it and each unfinished week carries its day, and the home card of an opened course names today's work (it fetches that course's file after the page is drawn).
+
+`src/lib/plan.ts` works the plan out on every view from the date and the times of the answers, so nothing new is stored. Unfinished weeks are taken in order: with more weeks than days, neighbouring weeks share days so that the busiest day is as small as possible; with more days than weeks, weeks sit evenly apart, never more than 7 days. The last two days are kept free of new weeks, or one or none if keeping them would put more than 20 questions on one day. Only answers given in a week count, a missed day spreads the weeks left over the days left, and today's answers do not move today's plan. Once every week is done, the row offers the questions whose latest answer was wrong. On exam day and after it there is no plan.
+
 `public/sw.js` only unregisters the offline worker that earlier versions installed and clears its cache.
 
 `api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says reports are not switched on, and it never writes `data/`.

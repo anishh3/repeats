@@ -26,7 +26,8 @@ import {
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
 import { scheduleAnswer } from '../lib/schedule'
-import { weekAnswer, weekQuestions, weeksIn, type BankQuestion } from '../lib/modes'
+import { weekAnswer, weekQuestions, weeksIn, type BankQuestion, type QuestionRecord } from '../lib/modes'
+import { stillWrong, studyPlan, todayWork, weekNames, type Plan } from '../lib/plan'
 import { fromMarkdown } from '../lib/markdown'
 import { highlightParts, searchCourses } from '../lib/search'
 
@@ -478,6 +479,58 @@ function formatDay(iso: string): string {
   return new Date(y, m - 1, d).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
 }
 
+function dayFromNow(days: number): string {
+  const now = new Date()
+  const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + days)
+  return at.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })
+}
+
+function count(n: number): string {
+  return `${n} ${n === 1 ? 'question' : 'questions'}`
+}
+
+function Today(props: { course: CourseFile; slug?: string; plan: Plan; records: Record<string, QuestionRecord> }) {
+  const work = todayWork(props.plan, props.course.questions, props.records)
+  const href = `/c/${props.slug}`
+  const box = (title: string, note: string, link?: { href: string; label: string; main?: boolean }) => (
+    <div class="st today">
+      <span class="lb">Today</span>
+      <span class="v">{title}</span>
+      <span class="k">{note}</span>
+      {link && <a class={`btn ${link.main ? 'btn-p' : 'btn-s'} sm set`} href={link.href}>{link.label}</a>}
+    </div>
+  )
+  if (work.kind === 'study') {
+    const { done, total } = work
+    return box(weekNames(work.weeks), done > 0 ? `${done} of ${total} done` : count(total), { href: `${href}/w/${work.open}`, label: done > 0 ? 'Continue' : 'Start', main: true })
+  }
+  if (work.kind === 'redo') return box(`${count(work.count)} to redo`, 'The ones you got wrong', { href: `${href}/practice?mode=missed`, label: 'Start', main: true })
+  if (work.kind === 'finished') return box('Every week is done', 'Nothing left to redo', { href: `${href}/practice?mode=recall`, label: 'Quick recall' })
+  const next = `Next: ${weekNames(work.next.weeks)}, ${dayFromNow(work.next.day)}`
+  if (work.kind === 'done') return box('Done for today', next)
+  return box('Nothing planned', next, { href: `${href}/w/${work.next.open}`, label: 'Start early' })
+}
+
+// Today's work on a home card. The course file is fetched after the page is drawn, and only for a course
+// with an exam still ahead; if that fails the line is left out.
+function HomeToday(props: { courseId: string; progress: ProgressFile }) {
+  const row = props.progress.courses[props.courseId]
+  const [file, setFile] = useState<CourseFile | null>(null)
+  useEffect(() => {
+    if (row?.examDate && daysUntil(row.examDate) > 0) fetchCourse(props.courseId).then(setFile, () => {})
+  }, [row?.examDate])
+  const plan = file && row?.examDate ? studyPlan(file.questions, row.questions, row.examDate, new Date()) : null
+  if (!file || !plan) return null
+  const work = todayWork(plan, file.questions, row.questions)
+  const line =
+    work.kind === 'study' ? `Today: ${weekNames(work.weeks)}, ${count(work.total - work.done)}`
+    : work.kind === 'done' ? 'Done for today'
+    : work.kind === 'free' ? `Next: ${weekNames(work.next.weeks)}, ${dayFromNow(work.next.day)}`
+    : work.kind === 'redo' ? `Today: ${count(work.count)} to redo`
+    : 'Every week is done'
+  return <span class="now-l">{line}</span>
+}
+
 function rich(text: string): string {
   const held = text.replace(/\\`/g, '\u0000')
   return fromMarkdown(held)
@@ -841,6 +894,7 @@ function Search(props: { boot: Boot; progress: ProgressFile }) {
                         </span>
                         <b><Hl text={course.title} q={q} /></b>
                         <span class="m">{course.institute} · {course.questionCount} questions</span>
+                        <HomeToday courseId={course.courseId} progress={props.progress} />
                         <span class="foot-r">
                           <span class="bar-t">
                             <span class="meter" aria-hidden="true"><i style={`width:${Math.round((tried / course.questionCount) * 100)}%`} /></span>
@@ -993,6 +1047,9 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
   const weeks = weeksIn(course.questions)
   const slug = props.boot.slug
   const examDays = row?.examDate ? daysUntil(row.examDate) : null
+  const plan = row?.examDate ? studyPlan(course.questions, records, row.examDate, new Date()) : null
+  // By question, so a week that repeats an earlier week's questions shows the day those are planned.
+  const questionDay = new Map((plan?.study || []).flatMap((d) => d.weeks.flatMap((w) => w.ids.map((id) => [id, d.day] as const))))
   const codes = runCodes(course)
   const saveExamDate = (value: string | null) => {
     const next = props.progress
@@ -1036,8 +1093,11 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
               <button class="btn btn-s sm set" type="button" onClick={() => setSheet(true)}>
                 Set date
               </button>
+              <span class="k">Set it to get a plan for each day.</span>
             </div>
           )}
+          {plan && <Today course={course} slug={slug} plan={plan} records={records} />}
+          {plan && accountsEnabled() && <p class="s14 tx2 guest-only plan-note">This plan goes when you close the tab. Sign in to keep it.</p>}
         </section>
 
         <section aria-labelledby="modes-h">
@@ -1063,7 +1123,10 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
           <ul class="weeks">
             {weeks.map((week) => {
               const asked = weekQuestions(course.questions, week)
-              const done = asked.filter((q) => weekAnswer(records[q.id])).length
+              const open = asked.filter((q) => !weekAnswer(records[q.id]))
+              const done = asked.length - open.length
+              const days = open.flatMap((q) => questionDay.get(q.id) ?? [])
+              const planned = days.length > 0 ? Math.max(...days) : null
               return (
                 <li>
                   <a class="wk" href={`/c/${slug}/w/${week}`} data-mode="week" data-week={week}>
@@ -1077,6 +1140,7 @@ function CourseHome(props: { boot: Boot; ready: Ready; progress: ProgressFile; u
                         `${asked.length} questions`
                       )}
                     </span>
+                    {planned !== null && <span class={planned === 0 ? 'on now' : 'on'}>{planned === 0 ? 'Today' : dayFromNow(planned)}</span>}
                   </a>
                 </li>
               )
@@ -1286,13 +1350,16 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
                   Retry the {missed.length} missed
                 </button>
               )}
-              <button
-                class="btn btn-s"
-                type="button"
-                onClick={() => restart(mode === 'recall' ? queueFor(course, mode, week, props.progress) : queue)}
-              >
-                {mode === 'recall' ? 'Next 10 questions' : 'Practise again'}
-              </button>
+              {/* Not for the redo set: a right answer takes a question out, so only the missed ones are offered again. */}
+              {mode !== 'missed' && (
+                <button
+                  class="btn btn-s"
+                  type="button"
+                  onClick={() => restart(mode === 'recall' ? queueFor(course, mode, week, props.progress) : queue)}
+                >
+                  {mode === 'recall' ? 'Next 10 questions' : 'Practise again'}
+                </button>
+              )}
               <a class={nextWeek ? 'btn btn-s' : 'btn btn-p'} href={courseHref}>Back to the course</a>
               {nextWeek && <a class="btn btn-p" data-action="next-week" href={`${courseHref}/w/${nextWeek}`}>Next: Week {nextWeek}</a>}
             </div>
@@ -1524,12 +1591,14 @@ function queueFor(course: CourseFile, mode: string, week: number | undefined, pr
     const fresh = course.questions.filter((q) => !records[q.id]?.attempts.some((a) => a.mode === 'recall'))
     return (fresh.length ? fresh : course.questions).slice(0, RECALL_SET)
   }
+  if (mode === 'missed') return stillWrong(course.questions, progress.courses[course.courseId]?.questions || {})
   return []
 }
 
 function modeTitle(mode: string, week?: number): string {
   if (mode === 'week') return `Week ${week}`
   if (mode === 'recall') return 'Quick recall'
+  if (mode === 'missed') return 'Questions you got wrong'
   return 'Practice'
 }
 

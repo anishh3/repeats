@@ -1663,3 +1663,17 @@ span.gb.guest-only { visibility: hidden; }
   .opt .tag { grid-area: 1 / 2; justify-self: start; margin-left: 0; }
   .card .row2 > .btn { padding: 0 8px; }
 }
+
+/* Study plan: today's work under the exam date, and each week's day */
+.st.today { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "lb v go" "lb k go"; row-gap: 0; background: var(--lime); }
+.st.today .lb { grid-area: lb; }
+.st.today .v { grid-area: v; white-space: normal; align-self: end; }
+.st.today .k { grid-area: k; align-self: start; }
+.st.today .set { grid-area: go; }
+.st.empty { flex-wrap: wrap; }
+.st.empty .k { flex-basis: 100%; }
+.plan-note { margin: 2px 0 0; }
+.wk .on { font-family: var(--mono); font-size: 12.5px; font-weight: 700; color: var(--tx2); }
+.wk .on.now { align-self: flex-start; background: var(--lime); border: 2px solid var(--ink); border-radius: 999px; padding: 1px 8px; color: var(--ink); }
+.yc .now-l { font-weight: 800; font-size: 16px; }
+@media (max-width: 359px) { .st.today .btn { padding: 0 10px; font-size: 13px; } }
