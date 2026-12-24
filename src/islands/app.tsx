@@ -1553,9 +1553,8 @@ function Figure(props: { src: string; size?: [number, number]; sourceUrl: string
   if (failed) {
     return (
       <div class="fig">
-        <div class="figure lost" role="alert" style={width ? `width:${width}px` : undefined}>
-          {/* 14 is the figure's padding and border, which the picture's width includes. */}
-          {width && <svg width={width - 14} viewBox={`0 0 ${width} ${height}`} aria-hidden="true" />}
+        <div class="figure lost" role="alert">
+          {width && <svg viewBox={`0 0 ${width} ${height}`} aria-hidden="true" />}
           <div>
             <b>Picture did not load</b>
             <button class="btn btn-s sm" type="button" data-action="retry-picture" onClick={() => { setAttempt(attempt + 1); setFailed(false) }}>Try again</button>

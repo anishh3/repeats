@@ -1460,9 +1460,10 @@ mark { background: var(--yellow); color: var(--ink); box-shadow: none; border-ra
 .stem { color: var(--ink); }
 .figure.lost { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; border-color: var(--ink); background: var(--sf3); text-align: center; }
 .fig { min-height: 88px; }
-.figure.lost { min-width: min(220px, 100%); }
+/* Question pictures are small scans, so they are drawn at the card's width. */
+.fig > img.figure { width: 100%; }
 .figure.lost > * { grid-area: 1 / 1; }
-.figure.lost > svg { max-width: 100%; height: auto; }
+.figure.lost > svg { width: 100%; height: auto; }
 .figure.lost > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; column-gap: 12px; }
 .figure.lost b { flex-basis: 100%; }
 .opt {
