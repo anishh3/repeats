@@ -1619,8 +1619,9 @@ html:not(.chosen) .guest-bar { display: none; }
 .week-all { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
 @media (min-width: 640px) { .week-all { padding: 0 24px 48px; } }
 @media (min-width: 900px) { .week-all { padding: 0 32px 64px; } }
-/* The list follows the practice screen, which then takes only its own height. */
-#app:has(+ .week-all) { min-height: 0; }
+/* The list follows the practice screen, which then takes only its own height. The root must not bound
+   the sticky header, which stays while the list is read. */
+#app:has(+ .week-all) { display: contents; }
 #app:has(+ .week-all) .pg.study { flex: 0 0 auto; padding-bottom: 20px; }
 
 /* Buttons of a page as sent that has waited too long for the app. */

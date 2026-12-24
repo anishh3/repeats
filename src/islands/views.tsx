@@ -411,7 +411,7 @@ export function WeekList(props: { questions: BankQuestion[]; week: number; image
   )
 }
 
-/** A week page below the header, as a first visit sees it: the first question, then the list. */
+/** A week page below the header, as a first visit sees it: the first question. */
 export function WeekStart(props: {
   course: CourseFile
   week: number
