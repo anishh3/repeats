@@ -1102,7 +1102,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/110105039/9fba8b0674897b80.webp"
+   ],
    "topic": "week-04",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1144,7 +1146,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/110105039/109a63fd5219a906.webp"
+   ],
    "topic": "week-04",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1365,7 +1369,7 @@
    "id": "q0ffbb5c1f1553b2870e5",
    "courseId": "110105039",
    "type": "single",
-   "stem": "Find out the value of P/T (Precision/Tolerance) ratio for Operator A",
+   "stem": "From question 5:\nCommon data Question Common data for Questions 5, 6 and 7 Conduct a gage R&R study of the following data,\n\nFind out the value of P/T (Precision/Tolerance) ratio for Operator A",
    "options": [
     {
      "id": "a",
@@ -1399,7 +1403,10 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_05_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/110105039/b8a124580c124eb3.webp",
+    "data/images/110105039/09dd561ef33a1c2f.webp"
+   ],
    "topic": "week-05",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1819,7 +1826,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/110105039/8bc9abf364a4c189.webp"
+   ],
    "topic": "week-07",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -2331,7 +2340,7 @@
    "id": "q49c31537d350ea522996",
    "courseId": "110105039",
    "type": "single",
-   "stem": "What will be the ef fect of low level and high level of part positioning?",
+   "stem": "From question 6:\nAn investigation is consolidate to examine the distortion of shaft bearing in Air conditioner . Two factors were included for finding out the ef fects, i.e. size of the gear (Y1) and the part positioning (Y2). A study of eight gears for each tooth size and part positioning combination is displayed in the following T able. What will be the effect of low level and high level of apparatus size?\n\nWhat will be the ef fect of low level and high level of part positioning?",
    "options": [
     {
      "id": "a",
@@ -2365,7 +2374,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_08_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/110105039/ad0bdf6eef2ba714.webp"
+   ],
    "topic": "week-08",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -2501,7 +2512,7 @@
    "id": "q6e8b95b747daa3e7a9a7",
    "courseId": "110105039",
    "type": "single",
-   "stem": "From the data in question 2, calculate F-statistics",
+   "stem": "From question 2:\nAn experimentation has three treatments and three replications. Treatment sum of squares and error sum of squares be 9630 and 690. Calculate total mean squares.\n\nFrom the data in question 2, calculate F-statistics",
    "options": [
     {
      "id": "a",

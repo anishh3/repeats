@@ -2067,48 +2067,6 @@
    "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qbb94344609e6697e5795",
-   "courseId": "106106127",
-   "type": "single",
-   "stem": "Consider the graph given below: If BFS is started from vertex A, the order in which the vertices are explored is (Assume that the neighbours are explored in the lexicographic order):",
-   "options": [
-    {
-     "id": "a",
-     "text": "ABCDEFG"
-    },
-    {
-     "id": "b",
-     "text": "ABDCEFG"
-    },
-    {
-     "id": "c",
-     "text": "ABCDGEF"
-    },
-    {
-     "id": "d",
-     "text": "ABGDEFC"
-    }
-   ],
-   "accepted": [
-    "c"
-   ],
-   "runs": [
-    {
-     "run": "noc18-cs25",
-     "week": 9,
-     "assignment": 1,
-     "number": 1,
-     "due": "2018-04-11",
-     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
-     "origin": "archive"
-    }
-   ],
-   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
-   "images": [],
-   "topic": "week-09",
-   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
-  },
-  {
    "id": "q5392e0aea5eaa57873fd",
    "courseId": "106106127",
    "type": "single",
@@ -2182,48 +2140,6 @@
      "week": 9,
      "assignment": 1,
      "number": 4,
-     "due": "2018-04-11",
-     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
-     "origin": "archive"
-    }
-   ],
-   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
-   "images": [],
-   "topic": "week-09",
-   "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
-  },
-  {
-   "id": "q5f505344f6e6daccaba0",
-   "courseId": "106106127",
-   "type": "single",
-   "stem": "Identify the correct topological ordering of the vertices of the following directed acyclic graph:",
-   "options": [
-    {
-     "id": "a",
-     "text": "ABCDE"
-    },
-    {
-     "id": "b",
-     "text": "AEBCD"
-    },
-    {
-     "id": "c",
-     "text": "AECBD"
-    },
-    {
-     "id": "d",
-     "text": "AEDBC"
-    }
-   ],
-   "accepted": [
-    "b"
-   ],
-   "runs": [
-    {
-     "run": "noc18-cs25",
-     "week": 9,
-     "assignment": 1,
-     "number": 5,
      "due": "2018-04-11",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106127/noc18-cs25_Week_09_Assignment_01.pdf",
      "origin": "archive"

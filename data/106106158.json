@@ -180,7 +180,7 @@
    "id": "q17cf5591e597490fe7ac",
    "courseId": "106106158",
    "type": "single",
-   "stem": "The value of A is",
+   "stem": "Based on the crypto-arithmetic puzzle given in question 11, answer the following questions up to 14\n\nThe value of A is",
    "options": [
     {
      "id": "a",
@@ -214,7 +214,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106158/2ed0af364e4cf27f.webp"
+   ],
    "topic": "week-01",
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -222,7 +224,7 @@
    "id": "qea913beebf122379fbed",
    "courseId": "106106158",
    "type": "single",
-   "stem": "The value of T must be",
+   "stem": "Based on the crypto-arithmetic puzzle given in question 11, answer the following questions up to 14\n\nThe value of T must be",
    "options": [
     {
      "id": "a",
@@ -256,7 +258,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106158/2ed0af364e4cf27f.webp"
+   ],
    "topic": "week-01",
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -264,7 +268,7 @@
    "id": "q03844d0dc8f0c6ebccb5",
    "courseId": "106106158",
    "type": "single",
-   "stem": "The value of P must be",
+   "stem": "Based on the crypto-arithmetic puzzle given in question 11, answer the following questions up to 14\n\nThe value of P must be",
    "options": [
     {
      "id": "a",
@@ -298,7 +302,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106158/2ed0af364e4cf27f.webp"
+   ],
    "topic": "week-01",
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -348,7 +354,7 @@
    "id": "qc743d44725a7b604f758",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region B after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of B.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nWhat are the colours in the domain of region B after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of B.",
    "options": [
     {
      "id": "a",
@@ -390,7 +396,7 @@
    "id": "qf649cfdab83f95be8e5a",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region C after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nWhat are the colours in the domain of region C after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
    "options": [
     {
      "id": "a",
@@ -432,7 +438,7 @@
    "id": "q23efd205098850c8f96c",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region D after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of D.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nWhat are the colours in the domain of region D after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of D.",
    "options": [
     {
      "id": "a",
@@ -474,7 +480,7 @@
    "id": "q320f785aae6d17c46d87",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region E after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nWhat are the colours in the domain of region E after arc consistency has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
    "options": [
     {
      "id": "a",
@@ -558,7 +564,7 @@
    "id": "q6e165608a29094b3c859",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region C after directional arc consistency (DAC) has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nFor the following questions assume that the ordering on the graph is A, B, C, D, E.\n\nWhat are the colours in the domain of region C after directional arc consistency (DAC) has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
    "options": [
     {
      "id": "a",
@@ -600,7 +606,7 @@
    "id": "qa58e0d18ce4a9da48a71",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region E after directional arc consistency (DAC) has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nFor the following questions assume that the ordering on the graph is A, B, C, D, E.\n\nWhat are the colours in the domain of region E after directional arc consistency (DAC) has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
    "options": [
     {
      "id": "a",
@@ -642,7 +648,7 @@
    "id": "q95b76970804a469a5a24",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region B after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of B.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nFor the following questions assume that the ordering on the graph is A, B, C, D, E.\n\nWhat are the colours in the domain of region B after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of B.",
    "options": [
     {
      "id": "a",
@@ -684,7 +690,7 @@
    "id": "qf157d3a4c8cdcedf6e28",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region C after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nFor the following questions assume that the ordering on the graph is A, B, C, D, E.\n\nWhat are the colours in the domain of region C after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of C.",
    "options": [
     {
      "id": "a",
@@ -726,7 +732,7 @@
    "id": "q285cfd47cc6bf8eac9eb",
    "courseId": "106106158",
    "type": "single",
-   "stem": "What are the colours in the domain of region E after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
+   "stem": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {\\<A,B\\>, \\<B,C\\>, \\<B,D\\>, \\<C,D\\>, \\<D,E\\>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively\n\nFor the following questions assume that the ordering on the graph is A, B, C, D, E.\n\nWhat are the colours in the domain of region E after DPC has been achieved on the corresponding CSP? Mark all colours in the domain of E.",
    "options": [
     {
      "id": "a",

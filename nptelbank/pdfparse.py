@@ -19,6 +19,8 @@ import re
 from dataclasses import dataclass, field
 
 import pypdf
+import pypdfium2
+import pypdfium2.raw as pdfium_c
 from PIL import Image
 from pypdf._cmap import build_char_map
 
@@ -66,7 +68,51 @@ def _raise_powers(pieces: list) -> list:
     return out
 
 
+def _join_subscripts(pieces: list) -> list:
+    """Keep a lowered index on its sentence's line when it hangs low enough to read as a line below.
+
+    It reads as a plain letter: only its place in the line is kept.
+    """
+    out = list(pieces)
+    for i, (x, y, fs, size, text) in enumerate(pieces):
+        bases = [p for p in pieces if size < 0.9 * p[3] and 0.15 * p[3] < p[1] - y < 0.45 * p[3]
+                 and 0 <= p[0] - x < 1.5 * p[3]]  # the sentence resumes just after the index
+        if bases and 0 < len(text.strip()) <= 3:  # an index such as "i+1"
+            out[i] = x, bases[0][1], fs, size, text
+    return out
+
+
 _NUMBER = re.compile(r"[-−]?\d+(\.\d+)?")
+
+
+def _read_tall_matrices(pieces: list) -> list:
+    """Make each matrix of three or more rows one piece, as _read_matrices does for two.
+
+    Its brackets are printed in parts, one glyph each: a top, extensions and a bottom. The
+    sentence it stands in runs level with its middle, so the piece is placed there.
+    """
+    out = list(pieces)
+    for top in (p for p in pieces if p[4].strip() == "⎡"):
+        x, y, fs, size, _ = top
+        bottom = max((p for p in pieces if p[4].strip() == "⎣" and abs(p[0] - x) < 1 and p[1] < y),
+                     key=lambda p: p[1], default=None)
+        right = min((p for p in pieces if p[4].strip() == "⎤" and p[0] > x and abs(p[1] - y) < 1), default=None)
+        if not bottom or not right:
+            continue
+        inside = [p for p in pieces if x < p[0] < right[0] and bottom[1] - 0.5 * size < p[1] < y + 0.5 * size
+                  and p[4].strip() not in ("", "⎢", "⎥")]
+        lines: dict[float, list] = {}
+        for p in sorted(inside):
+            key = next((k for k in lines if abs(k - p[1]) < 4.5), p[1])
+            lines.setdefault(key, []).append((p[0], p[4]))
+        rows = [join_frags(lines[k], size) for k in sorted(lines, reverse=True)]
+        if not rows or len({len(row.split()) for row in rows}) > 1:
+            continue
+        brackets = [p for p in pieces if p[4].strip() in ("⎡", "⎢", "⎣", "⎤", "⎥", "⎦")
+                    and (abs(p[0] - x) < 1 or abs(p[0] - right[0]) < 1) and bottom[1] - 1 < p[1] < y + 1]
+        out = [p for p in out if p not in inside and p not in brackets]
+        out.append((x, (y + bottom[1]) / 2, fs, size, "[" + "\n".join(rows) + "]"))
+    return out
 
 
 def _read_matrices(pieces: list) -> list:
@@ -75,7 +121,7 @@ def _read_matrices(pieces: list) -> list:
     Pieces are (x, y, font size, printed size, text). A vector's brackets stand on its own baseline. A
     matrix's are taller and stand 0.18 to 0.25 of the text size above its lower row, with its upper
     row 1.23 to 1.29 of that size above them. An index in program code is bracketed like a vector, so
-    only numbers count there. Brackets around three rows are drawn in parts and are not read here.
+    only numbers count there. Brackets around three or more rows are read by _read_tall_matrices.
     """
     out = list(pieces)
     for left in pieces:
@@ -151,6 +197,10 @@ class RawQuestion:
     option_images: int = 0
     stem_x: float | None = None
     stem_xs: list = field(default_factory=list)      # where each line in stem starts, None for an empty one
+    # What NPTEL prints above the question number and after the question before: the text, table or
+    # picture that this question, and often the ones after it, are about.
+    lead_rows: list = field(default_factory=list)    # Row
+    lead_images: list = field(default_factory=list)  # (pixel hash, RGB image)
 
 
 @dataclass
@@ -301,7 +351,7 @@ def _collect(reader: pypdf.PdfReader):
             if min(abs(w), abs(h)) >= MIN_IMAGE_PX and -h < y < height + abs(h):
                 images.append((pno, y + h, x, im.image))
         lines: dict[float, list] = {}
-        for x, y, fs, _, text in _read_matrices(_raise_powers(pieces)):
+        for x, y, fs, _, text in _read_matrices(_read_tall_matrices(_join_subscripts(_raise_powers(pieces)))):
             # Print date and title, footer URL and page counter lie in the page margin.
             if y < 30 or y > height - 30:
                 urls.extend(re.findall(r"https?://\S+", text))
@@ -447,17 +497,27 @@ def parse_pdf(data: bytes) -> ParsedPage:
     img_iter = sorted(images, key=lambda t: (t[0], -t[1]))
     ii = 0
 
+    lead: list = []          # rows of the shared text above the next question
+    lead_images: list = []
+
+    def add_image(to, pil):
+        h = pixel_hash(pil)
+        if not to or to[-1][0] != h:
+            to.append((h, to_rgb(pil)))
+
     def attach_images_before(page, y):
         nonlocal ii
         while ii < len(img_iter) and (img_iter[ii][0], -img_iter[ii][1]) < (page, -y):
             _, _, x, pil = img_iter[ii]
             ii += 1
-            if x < left or cur is None:
+            if x < left:
                 continue
-            if phase == "stem":
-                h = pixel_hash(pil)
-                if not cur.images or cur.images[-1][0] != h:
-                    cur.images.append((h, to_rgb(pil)))
+            if lead:
+                add_image(lead_images, pil)
+            elif cur is None:
+                continue
+            elif phase == "stem":
+                add_image(cur.images, pil)
             elif phase == "options":
                 cur.option_images += 1
 
@@ -470,10 +530,21 @@ def parse_pdf(data: bytes) -> ParsedPage:
             cur.stem_x = stem_x
             cur.stem.append(body)
             cur.stem_xs.append(stem_x)
+            cur.lead_rows, cur.lead_images = lead, lead_images
+            lead, lead_images = [], []
             questions.append(cur)
             phase = "stem"
             continue
         if cur is None:
+            # Above the first question NPTEL prints its notices, then whatever the questions share.
+            if _NOTICE_END.search(text):
+                lead = []
+            elif not _NOTICE.match(text):
+                lead.append(r)
+            continue
+        # Answers and feedback start at the margin; text that questions share starts left of it.
+        if lead or (phase in ("answers", "feedback") and r.x < margin - 2):
+            lead.append(r)
             continue
         if ANCHOR.match(text):
             phase = "answers"
@@ -511,6 +582,11 @@ def parse_pdf(data: bytes) -> ParsedPage:
     return ParsedPage(heading, course_title, week, due, urls, questions, [])
 
 
+_NOTICE_END = re.compile(r"submitted this assignment")
+_NOTICE = re.compile(r"^(All questions carry equal weightage|Your final submission)")
+# The link NPTEL prints for a data file, wrapped over as many lines as it needed.
+_DATA_LINK = re.compile(r"https://drive\.google\.com/[^()]*(?=\))")
+_SEARCH_LINK = re.compile(r"\s*\(?https?://(?!drive\.google\.com)[^\s)]*\)?")
 _URL = re.compile(r"\s*\(?https?://\S*\)?")
 _URL_TAIL = re.compile(r"^\S{25,}$")
 _LABEL_AT = re.compile(r"^\(?([a-d])[.)]\s")
@@ -519,12 +595,32 @@ _LABEL_AT = re.compile(r"^\(?([a-d])[.)]\s")
 def _scrub(lines: list) -> list:
     """Drop the search-engine links NPTEL pages attach to some words, and their wrapped tails."""
     out = []
+    in_link = False
     for t in lines:
         indent = " " * (len(t) - len(t.lstrip()))
+        has_link = bool(_URL.search(t))
         t = _URL.sub("", t).strip()
-        if t and not (_URL_TAIL.match(t) and re.search(r"[=&%/]", t)):
+        # A line of code with no spaces looks like a link's tail, so only a line after a link is one.
+        tail = in_link and bool(_URL_TAIL.match(t) and re.search(r"[=&%/]", t))
+        in_link = has_link or tail
+        if t and not tail:
             out.append(indent + t)
     return out
+
+
+def lead_text(rows: list) -> str:
+    """The shared text above a question, with a line break wherever NPTEL starts a new line of its own."""
+    if not rows:
+        return ""
+    ends = [r.frags[-1][0] + _width(r.frags[-1][1], r.fs) for r in rows]
+    full = max(ends)
+    out = rows[0].text
+    for above, r, end in zip(rows, rows[1:], ends):
+        # A wrapped sentence fills its line and goes on at the usual distance below.
+        new = end < 0.6 * full or (r.page == above.page and above.y - r.y > 1.6 * r.fs)
+        out += ("\n" if new else " ") + r.text
+    out = _DATA_LINK.sub(lambda m: re.sub(r"\s+", "", m.group()), out)
+    return "\n".join(t for t in (_clean(_SEARCH_LINK.sub("", line)) for line in out.split("\n")) if t)
 
 
 def _split_labelled(lines: list):
@@ -542,7 +638,9 @@ def _split_labelled(lines: list):
 
 # A stem holds program code only if some line could hardly be English: it ends a
 # statement or opens a block, includes a header, or assigns the result of a call.
-_CODE_SURE = re.compile(r"[;{]$|^#\s*(include|define)\b|^[A-Za-z_][\w.]*\s*(=|<-)\s*[A-Za-z_][\w.]*\(.*\)$")
+# The last branch is a call assigned without a space anywhere, which NPTEL's page cuts off at its edge.
+_CODE_SURE = re.compile(r"[;{]$|^#\s*(include|define)\b|^[A-Za-z_][\w.]*\s*(=|<-)\s*[A-Za-z_][\w.]*\(.*\)$"
+                        r"|^[A-Za-z_][\w.]*=[A-Za-z_][\w.]*\(\S*$")
 # Lines that are code in such a stem but could be data or prose in any other.
 _CODE_ALSO = re.compile(
     r"^[{}]|\}$"
@@ -586,6 +684,25 @@ def question_parts(q: RawQuestion):
     answers = group_answers([(y, t) for y, t in q.answer_rows if _scrub([t])], options)
     answers = _scrub(answers)
     return join_stem(stem_lines), options, answers
+
+
+def region_picture(data: bytes, page: int, top: float, bottom: float) -> tuple:
+    """(pixel hash, picture) of a full-width strip of a printed page's question column, as drawn.
+
+    For a table whose text loses its columns when read. Heights are in page points from the foot.
+    """
+    pdf = pypdfium2.PdfDocument(data)
+    sheet = pdf[page]
+    width, height = sheet.get_size()
+    # The page's floating share buttons stand over the right edge of wide tables.
+    for icon in list(sheet.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_IMAGE])):
+        left, low, right, high = icon.get_bounds()
+        if left > 535 and right - left < 30 and high - low < 30:
+            sheet.remove_obj(icon)
+    sheet.gen_content()
+    img = sheet.render(scale=2, crop=(148, bottom, width - 562, height - top)).to_pil().convert("RGB")
+    pdf.close()
+    return pixel_hash(img), img
 
 
 def webp_bytes(img: Image.Image) -> bytes:
