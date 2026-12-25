@@ -146,10 +146,12 @@ class CodeInStems(unittest.TestCase):
 
     def test_a_wrapped_sentence_stays_on_one_line(self):
         q = question("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 7)
-        self.assertTrue(q["stem"].startswith(
+        story, gap, own = q["stem"].split("\n")  # the map story printed above it, then its own words
+        self.assertTrue(story.startswith("In the following map colouring problem"), story)
+        self.assertEqual(gap, "")
+        self.assertTrue(own.startswith(
             "What are the colours in the domain of region B after arc consistency has been achieved on "
-            "the corresponding CSP?"), q["stem"])
-        self.assertNotIn("\n", q["stem"])
+            "the corresponding CSP?"), own)
 
     def test_a_wrapped_sentence_beside_code_stays_joined(self):
         # The page wraps the opening sentence after "even(m)", then prints the function.
