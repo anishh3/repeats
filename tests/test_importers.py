@@ -195,6 +195,22 @@ class WholeStems(unittest.TestCase):
         self.assertEqual((number, stem), (7, "An observers knowledge and preparedness in perception are best"))
 
 
+class WholeWords(unittest.TestCase):
+    """Intent (the ask): published questions read words whole, such as different and effect, and keep their ids:
+    students' saved progress is stored under the id of the text as first published."""
+
+    def test_a_word_printed_in_parts_is_read_whole(self):
+        q = question("109104093", "noc18-hs23_Week_03_Assignment_01.pdf", 4)
+        self.assertEqual(q["stem"], "What is serial position effect?")
+        self.assertEqual(q["id"], "qd57f41973d25db5d7da5")
+
+    def test_a_word_broken_after_its_hyphen_is_read_whole(self):
+        # The page ends a line at "short-" and starts the next at "term".
+        q = question("109104093", "noc18-hs23_Week_03_Assignment_01.pdf", 3)
+        self.assertEqual(q["stem"], "What is the typical size of a large chunk that can be held in the short-term memory?")
+        self.assertEqual(q["id"], "q6170f1b858f65d5a7994")
+
+
 class CutNumbers(unittest.TestCase):
     """Intent (the ask): a number NPTEL's page breaks across two lines is shown as one number."""
 
@@ -315,9 +331,7 @@ class SharedParts(unittest.TestCase):
         self.assertEqual(q[14]["id"], "qcc0bd33d204bfc0cb193")
 
     def test_a_students_print_is_not_cut_at_the_archived_prints_positions(self):
-        name = "noc18-mg14_Week_04_Assignment_01.pdf"  # the reader splits its footer's address, so it is given
-        res = importer.import_student_file(FIX / name, REG, AFTER, assignment=1,
-                                           source_url=importer.archive_url("110105039", name))
+        res = importer.import_student_file(FIX / "noc18-mg14_Week_04_Assignment_01.pdf", REG, AFTER, assignment=1)
         q = {q["runs"][0]["number"]: q for q in res.candidates}
         self.assertEqual([q[12]["images"], q[14]["images"]], [[], []])
         self.assertEqual(q[14]["id"], "qcc0bd33d204bfc0cb193")  # so a merge finds the published question
@@ -378,7 +392,7 @@ class MissingQuestions(unittest.TestCase):
             '    printf("outside loop");\n}'), loop["stem"])
         self.assertEqual(loop["accepted"], ["a"])
 
-    def test_a_word_the_reader_splits_is_closed_up(self):
+    def test_a_word_nptel_prints_with_a_gap_is_closed_up(self):
         res = self.read("noc20-cs27_Week_07_Assignment_01.pdf", "106106131")
         options = " ".join(o["text"] for o in res.candidates[0]["options"])
         self.assertIn("Next\\[i\\]", options)

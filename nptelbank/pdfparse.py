@@ -251,29 +251,27 @@ def _drawn(cm, tm) -> tuple:
     return _position(cm, tm), abs(tm[3] * cm[3])
 
 
-def _printed_lines(page) -> list:
-    """The page's printed lines, top to bottom, as (left to right) runs (x, text, space width).
+def _string_reader(page):
+    """A function that takes each drawing operator of a page and gives (string drawn, width of a space), or None.
 
-    x is where the first visible character of a run starts. The text visitor
-    reports stale positions, so this can only be read from the drawing operators.
+    The width is in units of the text matrix.
     """
     fonts: dict = {}
     name, size = None, 0.0
-    lines: dict[float, list] = {}
 
-    def on_op(op, args, cm, tm):
+    def read(op, args):
         nonlocal name, size
         if op == b"Tf":
             name, size = str(args[0]), float(args[1])
-            return
+            return None
         if op not in (b"Tj", b"TJ"):
-            return
+            return None
         if name not in fonts:
             # A font named inside a form XObject is not in the page's own list.
             # Indexing follows a list stored as a reference; .get would hand back the reference.
             resources = page["/Resources"]
             if "/Font" not in resources or name not in resources["/Font"]:
-                return
+                return None
             _, half_space, encoding, to_unicode, _ = build_char_map(name, 200.0, page)
             # pypdf gives half the space glyph's width, per 1000 units of font size.
             fonts[name] = encoding, to_unicode, half_space / 500
@@ -288,10 +286,43 @@ def _printed_lines(page) -> list:
             else:
                 chars = "".join(encoding.get(b, chr(b)) for b in raw)
             text += "".join(to_unicode.get(c, c) for c in chars)
+        return text, space_width * size
+
+    return read
+
+
+def _without_added_blanks(text: str, strings: list) -> str:
+    """A piece of text without the blanks pypdf puts between the strings it is drawn as.
+
+    NPTEL's pages end a string inside a word to set its next letter closer, and pypdf takes the move
+    after a long string for a space: "dif ferent". A space of the page's own is a character in a string.
+    A blank before the first string parts two pieces, so it stays.
+    """
+    out = ""
+    for string in strings:
+        blank = " " if text.startswith(" " + string) else ""
+        if not text.startswith(blank + string):
+            break
+        text = text[len(blank + string):]
+        out += string if out else blank + string
+    return out + text
+
+
+def _printed_lines(page) -> list:
+    """The page's printed lines, top to bottom, as (left to right) runs (x, text, space width).
+
+    x is where the first visible character of a run starts. The text visitor
+    reports stale positions, so this can only be read from the drawing operators.
+    """
+    read_string = _string_reader(page)
+    lines: dict[float, list] = {}
+
+    def on_op(op, args, cm, tm):
+        text, space = read_string(op, args) or ("", 0)
         if not text.strip():
             return
         x, y = _position(cm, tm)
-        space = space_width * size * tm[0] * cm[0]
+        space *= tm[0] * cm[0]
         x += (len(text) - len(text.lstrip())) * space
         key = next((k for k in lines if abs(k - y) < 4.5), y)
         lines.setdefault(key, []).append((x, text, space))
@@ -368,10 +399,14 @@ def _collect(reader: pypdf.PdfReader):
         placements = []
 
         drawn = None  # where the piece of text now being read began, and the scale of its height
+        read_string = _string_reader(page)
+        strings: list[str] = []  # what the piece of text now being read is drawn as
 
         def on_text(text, cm, tm, fd, fs):
             nonlocal drawn
             (at, scale), drawn = drawn or _drawn(cm, tm), None
+            text = _without_added_blanks(text, strings)
+            strings.clear()
             if at != _position(cm, tm):
                 # After a sideways jump pypdf puts a blank in front of the piece and reports the
                 # position from before the jump, which is often off the page.
@@ -385,6 +420,8 @@ def _collect(reader: pypdf.PdfReader):
                 placements.append((str(args[0]), list(cm)))
             elif op in (b"Tj", b"TJ") and drawn is None:
                 drawn = _drawn(cm, tm)
+            if string := read_string(op, args):
+                strings.append(string[0])
 
         page.extract_text(visitor_text=on_text, visitor_operand_before=on_op)
         by_name = {"/" + im.name.rsplit(".", 1)[0]: im for im in page.images}
@@ -423,7 +460,7 @@ def _clean(text: str) -> str:
 
 
 def _fold(text: str) -> str:
-    """Comparison key for rejoining wrapped lines; ignores spacing, which answer text garbles."""
+    """Comparison key for rejoining wrapped lines; ignores spacing, which can differ where a line wraps."""
     return re.sub(r"\s+", "", text).casefold()
 
 
@@ -431,7 +468,7 @@ def group_answers(rows: list, options: list) -> list:
     """One answer per printed line, except that consecutive lines are joined when
     together they spell an option: answers sit at one indent, so a wrapped answer
     cannot be told from two answers by position. Spacing is ignored in the
-    comparison because italic answer text is read back letter-spaced."""
+    comparison because a line can wrap inside a run of characters with no space."""
     out = [t for _, t in rows]
     keys = {_fold(o) for o in options}
     i = 0
@@ -540,13 +577,9 @@ def parse_pdf(data: bytes) -> ParsedPage:
     content = _without_cut_lines([r for r in content if r.text])
 
     due = None
-    # pypdf sometimes splits digits of this bold line ("2020-03-1 1"), so spaces are ignored.
-    m = re.search(r"Due on\s+([\d\s-]{8,16}?),?\s+(\d[\d\s]?:[\d\s]{2,3})\s*IST", "\n".join(r.text for r in content))
+    m = re.search(r"Due on\s+(\d{4}-\d{2}-\d{2}),?\s+(\d{1,2}):(\d{2})\s*IST", "\n".join(r.text for r in content))
     if m:
-        date = re.sub(r"\s+", "", m.group(1))
-        hh, mm = re.sub(r"\s+", "", m.group(2)).split(":")
-        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
-            due = f"{date} {int(hh):02d}:{mm}"
+        due = f"{m[1]} {int(m[2]):02d}:{m[3]}"
     week = None
     m = re.search(r"Unit\s+\d+\s*-\s*Week\s+(\d+)", all_text, re.I)
     if m:
@@ -769,13 +802,16 @@ _CODE_ALSO = re.compile(
 # A run of characters with no space in it, such as a list of pairs, is broken wherever its line is full, even
 # inside a number. A full line holds about 70 characters; shorter ones can be a column of separate numbers.
 _CUT_IN_NUMBER = re.compile(r"\S{59,}\d")
+# A word such as "short-term" is also broken after its hyphen. A capital after one can open a new phrase instead.
+_CUT_AT_HYPHEN = re.compile(r"[A-Za-z]-\n[a-z]")
 
 
-def _join_cut_numbers(lines: list) -> list:
-    """Put back together each number that NPTEL's page cuts in two at the end of a full line."""
+def _join_cut_words(lines: list) -> list:
+    """Put back together each number or hyphenated word that NPTEL's page cuts in two at the end of a line."""
     out = lines[:1]
     for above, line in zip(lines, lines[1:]):
-        if _CUT_IN_NUMBER.fullmatch(above.strip()) and line.strip()[:1].isdecimal():
+        number = _CUT_IN_NUMBER.fullmatch(above.strip()) and line.strip()[:1].isdecimal()
+        if number or _CUT_AT_HYPHEN.search(above.strip() + "\n" + line.strip()):
             out[-1] += line.strip()
         else:
             out.append(line)
@@ -784,7 +820,7 @@ def _join_cut_numbers(lines: list) -> list:
 
 def join_stem(lines: list) -> str:
     """Join a stem's printed lines: wrapped sentences with a space, program code line by line."""
-    lines = _join_cut_numbers(lines)
+    lines = _join_cut_words(lines)
     bare = [_clean(t) for t in lines]
     if not any(_CODE_SURE.search(t) for t in bare):
         return _clean(" ".join(bare))
@@ -806,7 +842,7 @@ def _join_option(lines: list) -> str:
     first = _clean(lines[0]) if lines else ""
     if _CODE_SURE.search(first) or _CODE_ALSO.search(first):
         return join_stem(lines)
-    return _clean(" ".join(_clean(t) for t in _join_cut_numbers(lines)))
+    return _clean(" ".join(_clean(t) for t in _join_cut_words(lines)))
 
 
 def question_parts(q: RawQuestion):

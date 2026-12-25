@@ -50,8 +50,7 @@
   "10": "NPTEL's own page has a blank where the program was"
  },
  "noc18-hs23_Week_01_Assignment_01": {
-  "5": [{"drawn": "stem"}],
-  "10": [{"unsplit": "different"}]
+  "5": [{"drawn": "stem"}]
  },
  "noc18-mg14_Week_02_Assignment_01": {
   "2": [{"drawn": "stem"}],
@@ -70,9 +69,6 @@
  "noc18-mg14_Week_05_Assignment_01": {
   "7": [{"picture": [1, 786, 475]}]
  },
- "noc18-mg14_Week_06_Assignment_01": {
-  "2": [{"unsplit": "insufficient"}]
- },
  "noc18-mg14_Week_07_Assignment_01": {
   "1": [{"drawn": "stem"}],
   "2": "NPTEL's own page has a blank where the table was",
@@ -80,7 +76,6 @@
   "4": [{"picture": [1, 757, 514]}]
  },
  "noc18-mg14_Week_08_Assignment_01": {
-  "6": [{"unsplit": "Table"}, {"unsplit": "effect"}],
   "7": [{"question": 6}]
  },
  "noc18-mg14_Week_09_Assignment_01": {
@@ -92,23 +87,9 @@
  "noc20-cs06_Week_04_Assignment_01": {
   "10": [{"drawn": "options"}, {"answer": "d"}]
  },
- "noc20-cs06_Week_06_Assignment_01": {
-  "1": [{"unsplit": "array."}]
- },
- "noc20-cs06_Week_08_Assignment_01": {
-  "3": [{"unsplit": "Two"}]
- },
  "noc20-cs06_Week_09_Assignment_01": {
   "1": [{"drawn": "options"}, {"answer": "d"}],
-  "2": [{"drawn": "options"}, {"answer": "d"}],
-  "8": [{"unsplit": "array."}]
- },
- "noc20-cs06_Week_10_Assignment_01": {
-  "3": [{"unsplit": "efficiency"}]
- },
- "noc20-cs06_Week_12_Assignment_01": {
-  "2": [{"unsplit": "1110011"}],
-  "4": [{"unsplit": "11"}]
+  "2": [{"drawn": "options"}, {"answer": "d"}]
  },
  "noc20-cs27_Week_07_Assignment_01": {
   "1": [{"unsplit": "Next"}],
