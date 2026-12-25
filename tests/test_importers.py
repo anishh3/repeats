@@ -318,6 +318,19 @@ class SharedParts(unittest.TestCase):
         self.assertEqual([s["where"].split()[-1] for s in res.skipped if s["reason"] == blank], ["1", "2", "5"])
 
 
+class LoweredIndexes(unittest.TestCase):
+    """Intent (the ask): only the listed questions change, so a fresh import still gives every other
+    published question. Lifting a lowered index onto its line must not take anything else with it."""
+
+    def test_braces_and_digits_that_hang_low_stay_where_they_are(self):
+        for course_id, name, number, published in [
+            ("106106127", "noc18-cs25_Week_02_Assignment_01.pdf", 4, "q0944978c0dd6bc6568ea"),  # code's "}"
+            ("110105039", "noc18-mg14_Week_06_Assignment_01.pdf", 10, "qb18638d86bc327307947"),  # "2σ", "3σ"
+        ]:
+            with self.subTest(name):
+                self.assertEqual(question(course_id, name, number)["id"], published)
+
+
 class DueDate(unittest.TestCase):
     NAME = "noc20-cs35_Week_02_Assignment_01.pdf"  # due 2020-02-12 23:59 IST
 

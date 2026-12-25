@@ -68,6 +68,11 @@ def _raise_powers(pieces: list) -> list:
     return out
 
 
+# One letter or digit, or one with a step, such as "i+1". Anything longer or other hangs below its
+# neighbours for another reason: a closing brace of code, a piece of a word, a raised power.
+_INDEX = re.compile(r"[A-Za-z0-9]([+−-][0-9])?")
+
+
 def _join_subscripts(pieces: list) -> list:
     """Keep a lowered index on its sentence's line when it hangs low enough to read as a line below.
 
@@ -75,10 +80,14 @@ def _join_subscripts(pieces: list) -> list:
     """
     out = list(pieces)
     for i, (x, y, fs, size, text) in enumerate(pieces):
-        bases = [p for p in pieces if size < 0.9 * p[3] and 0.15 * p[3] < p[1] - y < 0.45 * p[3]
-                 and 0 <= p[0] - x < 1.5 * p[3]]  # the sentence resumes just after the index
-        if bases and 0 < len(text.strip()) <= 3:  # an index such as "i+1"
-            out[i] = x, bases[0][1], fs, size, text
+        if not _INDEX.fullmatch(text.strip()):
+            continue
+        above = [p for p in pieces if size < 0.9 * p[3] and 0.15 * p[3] < p[1] - y < 0.45 * p[3]]
+        # An index has its letter before it and the rest of the sentence just after it. A number that only
+        # starts an answer option, such as the 2 of a "2σ" printed low, has nothing before it.
+        base = next((p for p in above if 0 <= p[0] - x < 1.5 * p[3]), None)
+        if base and any(p[0] < x and abs(p[1] - base[1]) < 0.5 for p in above):
+            out[i] = x, base[1], fs, size, text
     return out
 
 
