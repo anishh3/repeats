@@ -9,7 +9,7 @@
    "institute": "IIT Kharagpur",
    "discipline": "Computer Science",
    "file": "data/106105160.json",
-   "questionCount": 72,
+   "questionCount": 79,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-cs09"
@@ -23,7 +23,7 @@
    "institute": "IIT Kharagpur",
    "discipline": "Computer Science",
    "file": "data/106105171.json",
-   "questionCount": 54,
+   "questionCount": 109,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc20-cs06"
@@ -37,7 +37,7 @@
    "institute": "IIT Madras",
    "discipline": "Computer Science",
    "file": "data/106106127.json",
-   "questionCount": 51,
+   "questionCount": 73,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-cs25"
@@ -51,7 +51,7 @@
    "institute": "Chennai Mathematical Institute",
    "discipline": "Computer Science",
    "file": "data/106106131.json",
-   "questionCount": 33,
+   "questionCount": 40,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc20-cs27"
@@ -65,7 +65,7 @@
    "institute": "IIT Madras",
    "discipline": "Computer Science",
    "file": "data/106106156.json",
-   "questionCount": 42,
+   "questionCount": 45,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-cs03"
@@ -79,7 +79,7 @@
    "institute": "IIT Madras",
    "discipline": "Computer Science",
    "file": "data/106106158.json",
-   "questionCount": 34,
+   "questionCount": 41,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-cs19"
@@ -93,7 +93,7 @@
    "institute": "IIT Madras",
    "discipline": "Computer Science",
    "file": "data/106106179.json",
-   "questionCount": 126,
+   "questionCount": 169,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc20-cs28"
@@ -107,7 +107,7 @@
    "institute": "IIT Ropar",
    "discipline": "Computer Science",
    "file": "data/106106182.json",
-   "questionCount": 100,
+   "questionCount": 119,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc20-cs35"
@@ -121,7 +121,7 @@
    "institute": "IIT Kanpur",
    "discipline": "Humanities and Social Sciences",
    "file": "data/109104093.json",
-   "questionCount": 25,
+   "questionCount": 29,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-hs23"
@@ -135,7 +135,7 @@
    "institute": "IIT Kharagpur",
    "discipline": "Management",
    "file": "data/110105039.json",
-   "questionCount": 95,
+   "questionCount": 118,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-mg14"

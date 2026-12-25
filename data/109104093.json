@@ -177,6 +177,50 @@
    "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q8316464099a9dfe95a2a",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "Hit"
+    },
+    {
+     "id": "b",
+     "text": "Correct Rejection"
+    },
+    {
+     "id": "c",
+     "text": "False Alarm"
+    },
+    {
+     "id": "d",
+     "text": "Miss"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [
+    "data/images/109104093/420fdc62b224dbff.webp"
+   ],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qbc1523815c325c01cbb1",
    "courseId": "109104093",
    "type": "single",
@@ -334,6 +378,48 @@
      "week": 1,
      "assignment": 1,
      "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q96dc54563bb97f1b8932",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "The process of perceiving an object as it is even when the images on retina may be different is called:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Illusion"
+    },
+    {
+     "id": "b",
+     "text": "Hallucination"
+    },
+    {
+     "id": "c",
+     "text": "Delusion"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 1,
+     "assignment": 1,
+     "number": 10,
      "due": "2018-02-21",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_01_Assignment_01.pdf",
      "origin": "archive"
@@ -670,6 +756,48 @@
      "week": 2,
      "assignment": 1,
      "number": 9,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3349c502f54e4ec0557f",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Archimedes “Eureka” experience is best explained by:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Classical Conditioning"
+    },
+    {
+     "id": "b",
+     "text": "Observational Learning"
+    },
+    {
+     "id": "c",
+     "text": "Operant Learning"
+    },
+    {
+     "id": "d",
+     "text": "Insight Learning"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 2,
+     "assignment": 1,
+     "number": 10,
      "due": "2018-02-21",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_02_Assignment_01.pdf",
      "origin": "archive"
@@ -1129,6 +1257,57 @@
      "week": 4,
      "assignment": 1,
      "number": 9,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "Brief Introduction to Psychology, Prof. Braj Bhushan, IIT Kanpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q6ad6fea78d956326d4c7",
+   "courseId": "109104093",
+   "type": "single",
+   "stem": "Which of the following method was used as a measure of retention in classical memory experiments?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Reaction time"
+    },
+    {
+     "id": "b",
+     "text": "Savings method"
+    },
+    {
+     "id": "c",
+     "text": "Pupil Dilation"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-hs23",
+     "week": 3,
+     "assignment": 1,
+     "number": 10,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    },
+    {
+     "run": "noc18-hs23",
+     "week": 4,
+     "assignment": 1,
+     "number": 10,
      "due": "2018-02-28",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/109104093/noc18-hs23_Week_04_Assignment_01.pdf",
      "origin": "archive"

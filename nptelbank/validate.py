@@ -12,7 +12,7 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .text import question_id
+from .text import option_key, question_id
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -42,7 +42,8 @@ def validate_course(doc: dict, label: str, root: Path) -> list[str]:
             errors.append(f"{where}: duplicate id")
         seen.add(q["id"])
         hashes = [Path(p).stem for p in q["images"]]
-        if q["id"] != question_id(_unmd(q["stem"]), [_unmd(o["text"]) for o in q["options"]], hashes):
+        keys = [option_key(_unmd(o["text"]), Path(o["image"]).stem if "image" in o else None) for o in q["options"]]
+        if q["id"] != question_id(_unmd(q["stem"]), keys, hashes):
             errors.append(f"{where}: id is not the hash of the question's normalised text, nor kept for it in kept_ids.json")
         if q["type"] != "single" or len(q["options"]) != 4:
             errors.append(f"{where}: not NPTEL exam format (one correct answer among exactly 4 options)")
@@ -65,7 +66,7 @@ def validate_course(doc: dict, label: str, root: Path) -> list[str]:
                              (doc["institute"], "institute"), ("NPTEL", "NPTEL")):
             if need not in credit:
                 errors.append(f"{where}: credit does not name the {label2}")
-        for p in q["images"]:
+        for p in _pictures(q):
             f = root / p
             if not f.is_file():
                 errors.append(f"{where}: image {p} is missing")
@@ -74,6 +75,10 @@ def validate_course(doc: dict, label: str, root: Path) -> list[str]:
                 if not (head[:4] == b"RIFF" and head[8:12] == b"WEBP"):
                     errors.append(f"{where}: image {p} is not a WebP file")
     return errors
+
+
+def _pictures(q: dict) -> list[str]:
+    return q.get("images", []) + [o["image"] for o in q.get("options", []) if "image" in o]
 
 
 def _unmd(text: str) -> str:
@@ -107,7 +112,7 @@ def validate_data(root: Path = ROOT) -> list[str]:
         if entry["questionCount"] != len(doc["questions"]):
             errors.append(f"data/index.json: {cid} lists {entry['questionCount']} questions, file has {len(doc['questions'])}")
         for q in doc["questions"]:
-            referenced.update(q.get("images", []))
+            referenced.update(_pictures(q))
     images_dir = data / "images"
     if images_dir.is_dir():
         for f in images_dir.rglob("*.webp"):

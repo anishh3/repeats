@@ -17,8 +17,9 @@ from pypdf.errors import PyPdfError
 
 from . import SCHEMA_VERSION
 from .htmlparse import parse_html
-from .pdfparse import ParsedPage, lead_text, parse_pdf, question_parts, region_picture, webp_bytes
-from .text import normalise, question_id, to_markdown
+from .pdfparse import (ParsedPage, drawn_parts, lead_text, parse_pdf, question_parts, region_picture,
+                       stack_pictures, webp_bytes)
+from .text import normalise, option_key, question_id, to_markdown
 
 IST = timezone(timedelta(hours=5, minutes=30))
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,7 +78,9 @@ _LABEL = re.compile(r"^\(?([a-dA-D])[.)]\s+")
 def strip_labels(options: list, answers: list):
     """Remove "a) " style labels some courses print before every option and answer."""
     found = [_LABEL.match(o) for o in options]
-    if all(found) and [m.group(1).lower() for m in found] == list("abcd"[:len(options)]):
+    placed = sum(bool(m) and m.group(1).lower() == want for m, want in zip(found, "abcd"))
+    # NPTEL sometimes mistypes or leaves out one of the four.
+    if len(options) <= 4 and placed >= max(len(options) - 1, 2):
         options = [_LABEL.sub("", o) for o in options]
         answers = [_LABEL.sub("", a) for a in answers]
     return options, answers
@@ -104,8 +107,31 @@ def _match_option(answer: str, options: list):
     return loose[0] if len(loose) == 1 else None
 
 
+def _match_cut(lines: list, options: list):
+    """Index of the one option that accepted-answer lines cut off at the page's edge were cut from, or None."""
+    lines = [_despace(line) for line in lines]
+    if not lines or len(lines[0]) < 40:
+        return None
+    hits = []
+    for i, option in enumerate(map(_despace, options)):
+        at = len(lines[0]) if option.startswith(lines[0]) else -1
+        for line in lines[1:]:
+            found = option.find(line, at) if at >= 0 else -1
+            at = found + len(line) if found >= 0 else -1
+        if at >= 0:
+            hits.append(i)
+    return hits[0] if len(hits) == 1 else None
+
+
 def load_shared() -> dict:
     return json.loads((ROOT / "nptelbank" / "shared.json").read_text(encoding="utf-8"))
+
+
+def unsplit(words: list, text: str) -> str:
+    """Close the gap the PDF reader puts inside a word or number whose letters are printed apart."""
+    for word in words:
+        text = re.sub(r"\s?".join(map(re.escape, word)), lambda _: word, text)
+    return text
 
 
 def add_shared(parts: list, stem: str, images: list, questions: dict, pdf: bytes | None) -> tuple:
@@ -116,6 +142,8 @@ def add_shared(parts: list, stem: str, images: list, questions: dict, pdf: bytes
             texts.append(part["text"])
         elif "picture" in part:
             pictures.append(region_picture(pdf, *part["picture"]))
+        elif {"drawn", "answer", "unsplit"} & part.keys():
+            continue
         elif "above" in part:
             q = questions[part["above"]]
             texts.append(lead_text(q.lead_rows))
@@ -131,7 +159,8 @@ def add_shared(parts: list, stem: str, images: list, questions: dict, pdf: bytes
 def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: int,
           assignment: int | None, source_url: str, origin: str, now: datetime,
           pdf: bytes | None = None) -> Result:
-    if (re.search(r"programming", parsed.heading, re.I) or "progassignment" in source_url
+    # Not the word alone: a quiz can be about Dynamic Programming.
+    if (re.search(r"programming[\s-]*(assignment|task)", parsed.heading, re.I) or "progassignment" in source_url
             or any("progassignment" in u for u in parsed.urls)):
         raise Refused("programming assignment")
     if not parsed.questions:
@@ -152,27 +181,48 @@ def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: i
             res.skipped.append({"where": where, "reason": entry})
             continue
         if origin == "upload":
-            # A strip's position is that of the archived print; a student's print can break its pages elsewhere.
-            entry = [part for part in entry if "picture" not in part]
+            # These were read off the archived print; a student's print can break its pages or order its
+            # options differently.
+            entry = [part for part in entry if not {"picture", "drawn", "answer"} & part.keys()]
         stem, options, answers = question_parts(q)
+        words = [part["unsplit"] for part in entry if "unsplit" in part]
+        stem = unsplit(words, stem)
+        options = [unsplit(words, o) for o in options]
+        answers = [unsplit(words, a) for a in answers]
         options, answers = strip_labels(options, answers)
-        if not answers:
+        drawn = {part["drawn"] for part in entry if "drawn" in part} if q.circles else set()
+        choices = [stack_pictures(group) if group else None for group in q.choice_images]
+        pictured = any(choices)
+        # An answer that is a picture is the option that shows the same one.
+        by_picture = pictured and len(q.answer_images) == 1
+        # An answer that cannot be read as text or matched as a picture is given in shared.json.
+        given = next((part["answer"] for part in entry if "answer" in part), None) if "options" in drawn else None
+        if not answers and not by_picture and not given:
             res.skipped.append({"where": where, "reason": "no accepted answer"})
             continue
         if q.option_images:
             res.skipped.append({"where": where, "reason": "options are pictures"})
             continue
-        if not stem and not q.images:
+        if not stem and not q.images and "stem" not in drawn:
             res.skipped.append({"where": where, "reason": "empty stem"})
             continue
-        if options and all(re.fullmatch(r"[a-dA-D]\s*[.)]?", o.strip()) for o in options):
+        if options and not pictured and "options" not in drawn and all(re.fullmatch(r"[a-dA-D]\s*[.)]?", o.strip()) for o in options):
             res.skipped.append({"where": where, "reason": "options are only letters: the question is a picture"})
             continue
         # The site mirrors the NPTEL exam: one correct answer among four options.
         if len(options) != 4:
             res.skipped.append({"where": where, "reason": f"not exam format: {len(options)} options, 4 required"})
             continue
-        hit = [_match_option(a, options) for a in answers]
+        if given:
+            hit = [ord(given) - 97]
+        elif by_picture:
+            hit = [i for i, c in enumerate(choices) if c and c[0] == q.answer_images[0][0]] or [None]
+        else:
+            hit = [_match_option(a, options) for a in answers]
+            if None in hit:
+                whole = _match_option(" ".join(answers), options)
+                whole = _match_cut(answers, options) if whole is None else whole
+                hit = hit if whole is None else [whole]
         if None in hit or len(set(hit)) != len(hit):
             res.skipped.append({"where": where, "reason": "accepted answer is not one of the options",
                                 "answers": answers})
@@ -180,16 +230,27 @@ def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: i
         if len(hit) != 1:
             res.skipped.append({"where": where, "reason": "not exam format: more than one accepted answer"})
             continue
-        stem, pictures = add_shared(entry, stem, q.images, questions, pdf)
+        own = q.images
+        if "stem" in drawn:
+            stem, own = "", drawn_parts(pdf, q, "stem")
+        if "options" in drawn:
+            options, choices = [""] * len(options), drawn_parts(pdf, q, "options")
+        stem, pictures = add_shared(entry, stem, own, questions, pdf)
         qtype = "single"
-        opts = [{"id": chr(97 + i), "text": to_markdown(o)} for i, o in enumerate(options)]
+        opts, keys = [], []
+        for i, (o, choice) in enumerate(zip(options, choices or [None] * len(options))):
+            opts.append({"id": chr(97 + i), "text": to_markdown(o)})
+            if choice:
+                opts[-1]["image"] = f"data/images/{course_id}/{choice[0]}.webp"
+                res.images[opts[-1]["image"]] = webp_bytes(choice[1])
+            keys.append(option_key(o, choice and choice[0]))
         accepted = [opts[hit[0]]["id"]]
         image_paths = []
         for h, img in pictures:
             rel = f"data/images/{course_id}/{h}.webp"
             res.images[rel] = webp_bytes(img)
             image_paths.append(rel)
-        qid = question_id(stem, options, [Path(p).stem for p in image_paths])
+        qid = question_id(stem, keys, [Path(p).stem for p in image_paths])
         res.candidates.append({
             "id": qid,
             "courseId": course_id,

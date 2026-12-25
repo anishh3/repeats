@@ -7,11 +7,13 @@ only part that matters.
 
 Layout facts it relies on (checked on real archive PDFs):
   * each question starts on a row that also carries a "N point(s)" label;
-  * the stem is at one indent, options are indented further;
+  * each option has a drawn radio circle, which parts the options from the stem and from each other;
+    a page without circles (checkboxes) has its options indented further than the stem;
   * "Accepted Answers:" and the answer lines sit at the page's left text margin.
 """
 from __future__ import annotations
 
+import ctypes
 import hashlib
 import io
 import logging
@@ -21,7 +23,7 @@ from dataclasses import dataclass, field
 import pypdf
 import pypdfium2
 import pypdfium2.raw as pdfium_c
-from PIL import Image
+from PIL import Image, ImageDraw, ImageOps
 from pypdf._cmap import build_char_map
 
 # pypdf logs a warning for every tiny masked bullet image on these pages.
@@ -30,6 +32,8 @@ logging.getLogger("pypdf").setLevel(logging.ERROR)
 POINTS = re.compile(r"^\d+(\.\d+)?\s+points?$", re.I)
 FEEDBACK = re.compile(r"^(No, the answer is incorrect|Yes, the answer is correct|Partially correct|Score:)", re.I)
 ANCHOR = re.compile(r"^Accepted Answers?:?", re.I)
+# What NPTEL prints below the last question; none of it belongs to an answer.
+PAGE_END = re.compile(r"^(Previous Page|Next Page|\W{0,2}2014 NPTEL|A project of|In association with|Funded by|Powered by)")
 MIN_IMAGE_PX = 24
 # Everything but the characters that reach the top of a line.
 _SHORT_LETTERS = re.compile(r"[^A-Z0-9bdfhijkl]")
@@ -178,7 +182,8 @@ class Row:
     y: float
     fs: float
     frags: list  # (x, text), sorted by x
-    has_points: bool = False
+    points: tuple | None = None                  # (x, baseline) of the "1 point" label on this row
+    ys: list = field(default_factory=list)  # each piece's own height: a sidebar line can share the row
 
     @property
     def x(self) -> float:
@@ -196,7 +201,13 @@ class RawQuestion:
     option_rows: list = field(default_factory=list)  # (y, text)
     answer_rows: list = field(default_factory=list)  # (y, text)
     images: list = field(default_factory=list)       # (pixel hash, RGB image) in the stem
-    option_images: int = 0
+    option_images: int = 0                            # pictures among the options of a question with no circles
+    circles: list = field(default_factory=list)       # (page, top, bottom, right) of each option's circle
+    choices: list = field(default_factory=list)       # per circle: the option's printed lines
+    choice_images: list = field(default_factory=list)  # per circle: (pixel hash, RGB image)
+    answer_images: list = field(default_factory=list)  # (pixel hash, RGB image) under "Accepted Answers:"
+    top: tuple | None = None                          # (page, y, x) of the question's first line, then "1 point"'s (x, baseline)
+    end: tuple | None = None                          # (page, y) of the first line below the options
     stem_x: float | None = None
     stem_xs: list = field(default_factory=list)      # where each line in stem starts, None for an empty one
     # What NPTEL prints above the question number and after the question before: the text, table or
@@ -299,20 +310,52 @@ def _indent(questions: list, pages: list, left: float) -> None:
                 printed.append((_fold("".join(t for _, t, _ in runs)), runs[0][0], runs[0][2]))
     at = 0
     for q in questions:
-        found = []
-        for text in q.stem:
-            key = _fold(text)
-            i = next((i for i in range(at, len(printed)) if key and printed[i][0].startswith(key)), None)
-            if i is None:
-                found.append(None)
+        for lines in [q.stem] + q.choices:
+            found = []
+            for text in lines:
+                key = _fold(text)
+                i = next((i for i in range(at, len(printed)) if key and printed[i][0].startswith(key)), None)
+                if i is None:
+                    found.append(None)
+                    continue
+                at = i + 1
+                _, x, space = printed[i]
+                found.append((x, space) if space else None)
+            if not any(found):
                 continue
-            at = i + 1
-            _, x, space = printed[i]
-            found.append((x, space) if space else None)
-        if not any(found):
-            continue
-        edge = min(f[0] for f in found if f)
-        q.stem = [" " * (round((f[0] - edge) / f[1]) if f else 0) + t for t, f in zip(q.stem, found)]
+            edge = min(f[0] for f in found if f)
+            lines[:] = [" " * (round((f[0] - edge) / f[1]) if f else 0) + t for t, f in zip(lines, found)]
+
+
+def _is_circle(path) -> bool:
+    left, low, right, high = path.get_bounds()
+    if not (5 < right - left < 11 and abs((right - left) - (high - low)) < 0.5):
+        return False
+    fill, stroke = ctypes.c_int(), ctypes.c_int()
+    pdfium_c.FPDFPath_GetDrawMode(path.raw, fill, stroke)
+    kinds = [pdfium_c.FPDFPathSegment_GetType(pdfium_c.FPDFPath_GetPathSegment(path.raw, k))
+             for k in range(pdfium_c.FPDFPath_CountSegments(path.raw))]
+    return kinds.count(pdfium_c.FPDF_SEGMENT_BEZIERTO) >= 4 and bool(stroke.value or fill.value)
+
+
+def _radio_circles(data: bytes) -> list:
+    """(page, top, bottom, left, right) of every drawn radio circle, top to bottom.
+
+    A circle is an outline only, as wide as it is high; checkboxes are straight-sided.
+    """
+    out = []
+    pdf = pypdfium2.PdfDocument(data)
+    for pno, page in enumerate(pdf):
+        height = page.get_size()[1]
+        for path in page.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_PATH], max_depth=1):
+            left, low, right, high = path.get_bounds()
+            fill, stroke = ctypes.c_int(), ctypes.c_int()
+            pdfium_c.FPDFPath_GetDrawMode(path.raw, fill, stroke)
+            # Each circle is painted twice more in grey underneath; only its outline counts it once.
+            if stroke.value and not fill.value and 0 < low < height - 20 and _is_circle(path):
+                out.append((pno, high, low, left, right))
+    pdf.close()
+    return sorted(out, key=lambda c: (c[0], -c[1]))
 
 
 def _collect(reader: pypdf.PdfReader):
@@ -350,8 +393,10 @@ def _collect(reader: pypdf.PdfReader):
             if im is None:
                 continue
             w, h, x, y = cm[0], cm[3], cm[4], cm[5]
-            if min(abs(w), abs(h)) >= MIN_IMAGE_PX and -h < y < height + abs(h):
-                images.append((pno, y + h, x, im.image))
+            # One printed line that NPTEL gives as a picture, such as an option, is wide but short.
+            line = abs(w) >= 100 and abs(h) >= 16
+            if (min(abs(w), abs(h)) >= MIN_IMAGE_PX or line) and -h < y < height + abs(h):
+                images.append((pno, y + h, x, y, im.image))
         lines: dict[float, list] = {}
         for x, y, fs, _, text in _read_matrices(_read_tall_matrices(_join_subscripts(_raise_powers(pieces)))):
             # Print date and title, footer URL and page counter lie in the page margin.
@@ -359,12 +404,18 @@ def _collect(reader: pypdf.PdfReader):
                 urls.extend(re.findall(r"https?://\S+", text))
                 continue
             key = next((k for k in lines if abs(k - y) < 4.5), y)
-            lines.setdefault(key, []).append((x, fs, text))
+            lines.setdefault(key, []).append((x, fs, text, y))
         for y, fr in lines.items():
             fr.sort()
-            rows.append(Row(pno, y, max(f for _, f, _ in fr), [(x, t) for x, _, t in fr]))
+            rows.append(Row(pno, y, max(f[1] for f in fr), [(f[0], f[2]) for f in fr], ys=[f[3] for f in fr]))
     rows.sort(key=lambda r: (r.page, -r.y))
     return rows, images, urls
+
+
+def _choice_at(circles: list, page: int, y: float):
+    """Which option a line at this height belongs to: the last whose circle starts above it, else None."""
+    above = [k for k, c in enumerate(circles) if (c[0], -(c[1] + 3)) <= (page, -y)]
+    return above[-1] if above else None
 
 
 def _clean(text: str) -> str:
@@ -441,7 +492,7 @@ def _options_past_wrapped_lines(q: RawQuestion) -> None:
     options are the lines after the last wrapped one. Program code is indented too, so this is only
     for a question that has no options when measured from its first line.
     """
-    if q.option_rows or len(q.stem) < 2 or _split_labelled(_scrub(q.stem)):
+    if q.circles or q.option_rows or len(q.stem) < 2 or _split_labelled(_scrub(q.stem)):
         return
     indent = min(q.stem_xs[1:])
     after = max(i for i, x in enumerate(q.stem_xs) if i and x <= indent + 5) + 1
@@ -453,11 +504,12 @@ def parse_pdf(data: bytes) -> ParsedPage:
     reader = pypdf.PdfReader(io.BytesIO(data))
     rows, images, urls = _collect(reader)
 
-    anchors = [r for r in rows if ANCHOR.match(r.text)]
+    # Found by piece, not by row: on a wide print a sidebar line can share a row with "Accepted Answers:".
+    anchors = sorted(x for r in rows for x, t in r.frags if ANCHOR.match(t.strip()))
     if not anchors:
         title = next((r.text for r in rows if r.page == 0 and r.fs >= 20 and r.x > 140), "")
         return ParsedPage(title, "", None, None, urls, [], [(None, "no 'Accepted Answers:' block on the page")])
-    margin = sorted(r.x for r in anchors)[len(anchors) // 2]
+    margin = anchors[len(anchors) // 2]
     left = margin - 12  # the question number sits just left of the stem
 
     all_text = "\n".join(r.text for r in rows)
@@ -475,7 +527,9 @@ def parse_pdf(data: bytes) -> ParsedPage:
         if not frags:
             continue
         kept = [(x, t) for x, t in frags if not POINTS.match(t.strip())]
-        content.append(Row(r.page, r.y, r.fs, kept, has_points=len(kept) != len(frags)))
+        own = next(y for (x, t), y in zip(r.frags, r.ys) if x >= left)
+        label = next(((x, y) for (x, t), y in zip(r.frags, r.ys) if x >= left and POINTS.match(t.strip())), None)
+        content.append(Row(r.page, r.y, r.fs, kept, points=label, ys=[own]))
     content = _without_cut_lines([r for r in content if r.text])
 
     due = None
@@ -496,7 +550,19 @@ def parse_pdf(data: bytes) -> ParsedPage:
     questions: list[RawQuestion] = []
     cur: RawQuestion | None = None
     phase = "pre"
-    img_iter = sorted(images, key=lambda t: (t[0], -t[1]))
+    # A picture can start a little above its question's number; one that lies mostly below it sorts after it.
+    def order(picture):
+        page, high, x, low, _ = picture
+        under = [r.y for r in content if r.points and r.page == page and (low + high) / 2 < r.y < high and x >= left]
+        return page, -(under[-1] - 0.01 if under else high)
+
+    def repeated(picture):
+        """A picture cut by a page break is also drawn, off the paper, at the foot of the page before."""
+        page, high, _, low, pil = picture
+        return low < 0 and high < 70 and any(p == page + 1 and im.size == pil.size for p, _, _, _, im in images)
+
+    img_iter = sorted((p for p in images if not repeated(p)), key=order)
+    circles = [c for c in _radio_circles(data) if left <= c[3] < left + 80]
     ii = 0
 
     lead: list = []          # rows of the shared text above the next question
@@ -509,8 +575,9 @@ def parse_pdf(data: bytes) -> ParsedPage:
 
     def attach_images_before(page, y):
         nonlocal ii
-        while ii < len(img_iter) and (img_iter[ii][0], -img_iter[ii][1]) < (page, -y):
-            _, _, x, pil = img_iter[ii]
+        while ii < len(img_iter) and order(img_iter[ii]) < (page, -y):
+            page_no, high, x, low, pil = img_iter[ii]
+            _, depth = order(img_iter[ii])
             ii += 1
             if x < left:
                 continue
@@ -518,15 +585,31 @@ def parse_pdf(data: bytes) -> ParsedPage:
                 add_image(lead_images, pil)
             elif cur is None:
                 continue
+            elif phase == "answers":
+                add_image(cur.answer_images, pil)
+            elif phase not in ("stem", "options"):
+                continue
+            elif cur.circles:
+                # A circle stands level with the middle of an option that is a picture.
+                k = next((k for k, c in enumerate(cur.circles)
+                          if c[0] == page_no and low < (c[1] + c[2]) / 2 < high and x >= c[3] - 20), None)
+                if k is None:
+                    k = _choice_at(cur.circles, page_no, -depth)
+                add_image(cur.images if k is None else cur.choice_images[k], pil)
             elif phase == "stem":
                 add_image(cur.images, pil)
-            elif phase == "options":
+            else:
                 cur.option_images += 1
 
     for r in content:
-        attach_images_before(r.page, r.y)
+        # Under shared text, a short picture reaching past the question's number is part of that text.
+        # A tall one is the question itself.
+        short = ii < len(img_iter) and img_iter[ii][1] - img_iter[ii][3] < 80
+        attach_images_before(r.page, r.y - (0.02 if r.points and lead and short else 0))
         text = r.text
-        if r.has_points:
+        if cur is not None and PAGE_END.match(text):
+            break
+        if r.points:
             number, body, stem_x = _number_and_body(r, len(questions) + 1)
             cur = RawQuestion(number)
             cur.stem_x = stem_x
@@ -534,8 +617,17 @@ def parse_pdf(data: bytes) -> ParsedPage:
             cur.stem_xs.append(stem_x)
             cur.lead_rows, cur.lead_images = lead, lead_images
             lead, lead_images = [], []
+            cur.top = (r.page, r.y + r.fs, stem_x, *r.points)
             questions.append(cur)
             phase = "stem"
+            here = (r.page, -r.y)
+            stop = next(((a.page, -a.y) for a in content if (a.page, -a.y) > here
+                         and (a.points or ANCHOR.match(a.text) or FEEDBACK.match(a.text))), (len(reader.pages), 0))
+            mine = [c for c in circles if (r.page, -(r.y + r.fs)) < (c[0], -c[1]) < stop]
+            if len(mine) > 1:
+                cur.circles = [(c[0], c[1], c[2], c[4]) for c in mine]
+                cur.choices = [[] for _ in mine]
+                cur.choice_images = [[] for _ in mine]
             continue
         if cur is None:
             # Above the first question NPTEL prints its notices, then whatever the questions share.
@@ -549,12 +641,15 @@ def parse_pdf(data: bytes) -> ParsedPage:
             lead.append(r)
             continue
         if ANCHOR.match(text):
+            cur.end = cur.end or (r.page, r.y + r.fs)
             phase = "answers"
             continue
         if phase in ("stem", "options") and FEEDBACK.match(text):
+            cur.end = (r.page, r.y + r.fs)
             phase = "feedback"
             continue
-        if phase == "stem" and cur.stem_x is None:
+        beside = cur.circles and _choice_at(cur.circles, r.page, r.ys[0]) is not None
+        if phase == "stem" and cur.stem_x is None and not beside:
             # The stem began on the next row, below the question number.
             if _LABEL_AT.match(text):
                 # No stem text: the question is a picture followed by labelled options.
@@ -564,7 +659,15 @@ def parse_pdf(data: bytes) -> ParsedPage:
                 cur.stem.append(text)
                 cur.stem_xs.append(r.x)
                 continue
-        if phase in ("stem", "options"):
+        if phase in ("stem", "options") and cur.circles:
+            k = _choice_at(cur.circles, r.page, r.ys[0])
+            if k is None:
+                cur.stem.append(text)
+                cur.stem_xs.append(r.x)
+            else:
+                phase = "options"
+                cur.choices[k].append(text)
+        elif phase in ("stem", "options"):
             if r.x > cur.stem_x + 5:
                 phase = "options"
                 cur.option_rows.append((r.y, text))
@@ -695,7 +798,10 @@ def question_parts(q: RawQuestion):
 
     """Return (stem, option texts, answer texts)."""
     stem_lines = _scrub(q.stem)
-    options = [t for t in _scrub([t for _, t in q.option_rows])]
+    if q.circles:
+        options = [join_stem(_scrub(lines)) for lines in q.choices]
+    else:
+        options = _scrub([t for _, t in q.option_rows])
     if not options:
         split = _split_labelled(stem_lines)
         if split:
@@ -703,6 +809,100 @@ def question_parts(q: RawQuestion):
     answers = group_answers([(y, t) for y, t in q.answer_rows if _scrub([t])], options)
     answers = _scrub(answers)
     return join_stem(stem_lines), options, answers
+
+
+def _remove_side_text(sheet) -> None:
+    """Lift the course sidebar and the side panel, both printed over the question column, off a page.
+
+    Their letters are separate objects that run into the column, so they are told apart by their size:
+    a size that starts at the far left and never reaches far into the page, or is found only at the far right.
+    """
+    sizes = {}
+    for text in sheet.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_TEXT]):
+        size = ctypes.c_float()
+        pdfium_c.FPDFTextObj_GetFontSize(text.raw, size)
+        sizes.setdefault(round(size.value, 1), []).append(text)
+    for texts in sizes.values():
+        lefts = [t.get_bounds()[0] for t in texts]
+        if (min(lefts) < 100 and max(lefts) < 215) or min(lefts) >= 540:
+            for text in texts:
+                sheet.remove_obj(text)
+
+
+def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank: list):
+    """Part of a printed page's question column as drawn, cut to its ink, or None when it is empty."""
+    pdf = pypdfium2.PdfDocument(data)
+    sheet = pdf[page]
+    width, height = sheet.get_size()
+    for icon in list(sheet.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_IMAGE])):
+        low_x, low_y, high_x, high_y = icon.get_bounds()
+        if low_x > 535 and high_x - low_x < 30 and high_y - low_y < 30:
+            sheet.remove_obj(icon)
+    # A formula can start under its option's circle, so the circles are lifted out of the picture.
+    for path in list(sheet.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_PATH], max_depth=1)):
+        if _is_circle(path):
+            sheet.remove_obj(path)
+    _remove_side_text(sheet)
+    sheet.gen_content()
+    # A printed line can run to 565. A question that is itself a picture can be wider on both sides.
+    right = 568
+    for picture in sheet.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_IMAGE]):
+        low_x, low_y, high_x, high_y = picture.get_bounds()
+        if high_x - low_x > 30 and low_x >= 140 and low_y < top and high_y > bottom:
+            left, right = min(left, low_x), max(right, high_x)
+    img = sheet.render(scale=2, crop=(left, bottom, width - right, height - top)).to_pil().convert("RGB")
+    pdf.close()
+    for x, high, low in blank:  # the "1 point" label beside a question's first line
+        ImageDraw.Draw(img).rectangle(((x - left) * 2, (top - high) * 2, img.width, (top - low) * 2), fill="white")
+    ink = ImageOps.invert(img.convert("L")).point(lambda v: 255 if v > 24 else 0).getbbox()
+    if not ink:
+        return None
+    return img.crop((max(ink[0] - 8, 0), max(ink[1] - 8, 0), min(ink[2] + 8, img.width), min(ink[3] + 8, img.height)))
+
+
+def drawn_parts(data: bytes, q: RawQuestion, part: str) -> list:
+    """(pixel hash, picture) of a question's stem, or of each of its options, exactly as printed.
+
+    For formulas and tables whose text does not survive reading. A stem may take one strip per page.
+    """
+    def strips(start, stop, left, blank=()) -> list:
+        """The column between two places (page, height), in one strip for each page it runs over."""
+        found = []
+        for page in range(start[0], stop[0] + 1):
+            top = start[1] if page == start[0] else 808
+            bottom = stop[1] if page == stop[0] else 34
+            img = _strip(data, page, left, top, bottom, blank if page == start[0] else []) if top > bottom else None
+            if img is not None:
+                found.append((pixel_hash(img), img))
+        return found
+
+    if part == "stem":
+        page, top, stem_x, label_x, label_y = q.top
+        # The stem's text can start on the row below its number, left of where the circles suggest.
+        stem_x = min((x for x in q.stem_xs if x), default=stem_x or q.circles[0][3] - 9)
+        label = [(label_x - 2, top + 4, label_y - 3)]  # down past the "p" of "point"
+        return strips((page, top + 4), (q.circles[0][0], q.circles[0][1] + 2), stem_x - 2, label)
+    out = []
+    for k, (page, top, _, right) in enumerate(q.circles):
+        below = q.circles[k + 1][:2] if k + 1 < len(q.circles) else q.end
+        found = strips((page, top + 2), (below[0], below[1] + 2), right - 20)
+        if not found:
+            raise ValueError(f"question {q.number}: nothing is drawn beside option {k + 1}")
+        out.append(stack_pictures(found))
+    return out
+
+
+def stack_pictures(pictures: list) -> tuple:
+    """(pixel hash, picture) of one option's pictures, set under each other as they are printed."""
+    if len(pictures) == 1:
+        return pictures[0]
+    images = [img for _, img in pictures]
+    out = Image.new("RGB", (max(i.width for i in images), sum(i.height for i in images)), "white")
+    top = 0
+    for img in images:
+        out.paste(img, (0, top))
+        top += img.height
+    return pixel_hash(out), out
 
 
 def region_picture(data: bytes, page: int, top: float, bottom: float) -> tuple:

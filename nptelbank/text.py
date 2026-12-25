@@ -27,6 +27,11 @@ def normalise(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip().casefold()
 
 
+def option_key(text: str, image_hash: str | None) -> str:
+    """What an option is identified by: its text, and its picture when it has one."""
+    return f"{text} [img:{image_hash}]" if image_hash else text
+
+
 def question_id(stem: str, option_texts: list[str], image_hashes: list[str]) -> str:
     """Stable id: the stem, the options as a set, and the images as a set.
 

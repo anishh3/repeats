@@ -1200,7 +1200,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
   const question = queue[index]
   const options = question.options
   const correct = checked && isCorrect(question, picked)
-  const acceptedHtml = acceptedLabel(question)
+  const acceptedHtml = acceptedLabel(question, props.boot.imageSizes)
   const pct = Math.round(((index + (checked || show ? 1 : 0)) / queue.length) * 100)
   const last = index === queue.length - 1
   const nextLabel = last ? 'See how you did' : 'Next question'
@@ -1262,13 +1262,14 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
             checked={checked}
             onChoose={choose}
             figure={(src) => <Figure key={src} src={src} size={props.boot.imageSizes?.[src]} sourceUrl={question.sourceUrl} />}
+            imageSizes={props.boot.imageSizes}
           />
           {mode !== 'recall' && question.type !== 'single' && !checked && (
             <button class="btn btn-p wide" type="button" disabled={picked.length === 0} onClick={() => grade(true, picked)}>
               Check
             </button>
           )}
-          {mode === 'recall' && <ReadOptions options={question.options} />}
+          {mode === 'recall' && <ReadOptions options={question.options} imageSizes={props.boot.imageSizes} />}
           {mode === 'recall' && show && (
             <div class="recall">
               <span class="k">Accepted answer</span>

@@ -71,7 +71,7 @@ class ArchivePdf(unittest.TestCase):
         # The PDF wraps each of these options over two lines (pdftotext -raw lines 122-129);
         # a split option would leave 5 or 8 options and the question would be dropped.
         res = archive("noc20-cs35_Week_08_Assignment_01.pdf")
-        self.assertEqual(len(res.candidates), 6)
+        self.assertEqual(len(res.candidates), 9)
         wrapped = next(q for q in res.candidates if q["options"][0]["text"].startswith("A person going to the bar"))
         self.assertEqual(wrapped["options"][0]["text"],
                          "A person going to the bar for an year. Daily he guesses a number from 1 to 10. "
@@ -327,6 +327,63 @@ class SharedParts(unittest.TestCase):
         self.assertEqual(sorted(q), [3, 4, 6, 9])
         blank = "NPTEL's own page has a blank where the graph was"
         self.assertEqual([s["where"].split()[-1] for s in res.skipped if s["reason"] == blank], ["1", "2", "5"])
+
+
+class MissingQuestions(unittest.TestCase):
+    """Intent (the ask): every assignment's exam-format questions are present, as NPTEL prints them.
+    Expected values are read off the printed pages."""
+
+    def test_a_quiz_with_programming_in_its_title_is_read(self):
+        # Titled "DynamicProgramming". Its questions 6 and 7 show a blank where NPTEL's graph was.
+        res = self.read("noc18-cs25_Week_07_Assignment_01.pdf", "106106127")
+        self.assertEqual([q["runs"][0]["number"] for q in res.candidates], [1, 2, 3, 4, 5, 8, 9, 10])
+
+    def test_picture_options_are_kept(self):
+        # A quiz of 10, some with code as pictures for options.
+        res = self.read("noc20-cs06_Week_09_Assignment_01.pdf", "106105171")
+        self.assertEqual((len(res.candidates), res.skipped), (10, []))
+        search = res.candidates[5]
+        self.assertEqual(search["stem"], "Select the code snippet which performs unordered linear search iteratively?")
+        # The fourth, "None of the above", is a picture one printed line high.
+        self.assertEqual([o.get("image") in res.images for o in search["options"]], [True] * 4)
+        self.assertEqual(search["accepted"], ["a"])
+
+    def test_formulas_that_do_not_read_as_text_are_kept_as_printed(self):
+        res = self.read("noc20-cs28_Week_02_Assignment_02.pdf", "106106179")
+        by_number = {q["runs"][0]["number"]: q for q in res.candidates}
+        unit = by_number[2]
+        self.assertEqual(len({o.get("image") for o in unit["options"]} & res.images.keys()), 4)
+        self.assertEqual(unit["accepted"], ["d"])
+        sets = by_number[4]
+        self.assertEqual((sets["stem"], len(sets["images"])), ("", 1))
+        self.assertEqual([o["text"] for o in sets["options"]], ["I", "I, II", "I, II , III", "III, IV"])
+        self.assertEqual(sets["accepted"], ["b"])
+
+    def test_a_stem_kept_as_a_picture_ends_where_its_first_line_does(self):
+        res = self.read("noc20-cs28_Week_05_Assignment_02.pdf", "106106179")
+        stem = next(q for q in res.candidates if q["runs"][0]["number"] == 2)["images"][0]
+        # The first line runs from "2)" to "order", 372 points at 2 pixels a point. Cut short it is narrower,
+        # and with a trace of the "1 point" label beside it, wider.
+        width = Image.open(io.BytesIO(res.images[stem])).width
+        self.assertTrue(735 < width < 760, width)
+
+    def test_the_page_footer_is_not_part_of_the_last_answer(self):
+        # Question 10 ends its page. Its stem is a program, indented as printed.
+        res = self.read("noc18-cs25_Week_01_Assignment_01.pdf", "106106131")
+        loop = next(q for q in res.candidates if q["runs"][0]["number"] == 10)
+        self.assertTrue(loop["stem"].endswith(
+            'int main()\n{\n    int i=0;\n    while(i==1){\n        printf("inside loop");\n    }\n'
+            '    printf("outside loop");\n}'), loop["stem"])
+        self.assertEqual(loop["accepted"], ["a"])
+
+    def test_a_word_the_reader_splits_is_closed_up(self):
+        res = self.read("noc20-cs27_Week_07_Assignment_01.pdf", "106106131")
+        options = " ".join(o["text"] for o in res.candidates[0]["options"])
+        self.assertIn("Next\\[i\\]", options)
+        self.assertNotIn("N ext", options)
+
+    def read(self, name, course_id):
+        return importer.import_archive_pdf((FIX / name).read_bytes(), course_id, name, REG, AFTER)
 
 
 class LoweredIndexes(unittest.TestCase):

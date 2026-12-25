@@ -9,6 +9,52 @@
  "verification": "machine-verified",
  "questions": [
   {
+   "id": "q768c1d6e0baa57a119c4",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Recall the programming using scratch. Which of the following set of instructions will not end up getting the sprite (the cat) back at the initial state (both in terms of movement and the angle)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/7ad0b7c6c94675d3.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/11c20da622c03b7a.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/3323ec94e46dc1bd.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/f88f5c5624726795.webp"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q806bc697f3bc776a532f",
    "courseId": "106106182",
    "type": "single",
@@ -225,6 +271,52 @@
    "images": [
     "data/images/106106182/714fc26ea7d59969.webp"
    ],
+   "topic": "week-01",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa582933ec0c92fcba938",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the following represents the code block for a jumping baseball which initially jumps to a height of 200 and then in every subsequent iteration reaches 3/4th of the height in the previous iteration till it comes to rest.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/c6025ef9887f9915.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/dabce32c4a624980.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/b003063e53de950a.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/75b511e3af99b4e7.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 1,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_01_Assignment_01.pdf",
+   "images": [],
    "topic": "week-01",
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -793,6 +885,52 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q0eff3d8185b63f887af5",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the following displays a code which iterates from numbers 1 to 100, displays “fizz” if the number is divisible by a but not b, displays “buzz” if the number is divisible by b but not a and displays “fizzbuzz” if the number is divisible by both a and b. a and b are inputs taken from the user.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/617dd52f6630839a.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/5eb4b8868f2f3dca.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/f44640fdc64451f8.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/3c721f0a7377e838.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 3,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_03_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-03",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q383462adcf00116c26bf",
    "courseId": "106106182",
    "type": "single",
@@ -921,6 +1059,52 @@
    "images": [
     "data/images/106106182/b0f0929e037f20df.webp"
    ],
+   "topic": "week-03",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2647d5d561f0ca610f4e",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the following correctly represents a sum function in Python.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/b98f5d3c57a176c7.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/f5c677fc6f29a7d0.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/8bb259e77deb5758.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/7eea725e93b6b586.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 3,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-19",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_03_Assignment_01.pdf",
+   "images": [],
    "topic": "week-03",
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1232,6 +1416,52 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q55516c85f15ae6990109",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Leap years are the years 1. which divisible by 4 but not divisible by 100, and, those 2. divisible by 400 Which of the following code does not represent a code displaying all the leap years from 1 to 2000.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/5d7a387e7ca0d856.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/27da400f25e3c4c8.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/c9157f26b6cd45d2.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/4bead5c5fa1f04a6.webp"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 4,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q470238649d861c60cbcb",
    "courseId": "106106182",
    "type": "single",
@@ -1272,6 +1502,98 @@
    "images": [
     "data/images/106106182/f547b5ce4e0e0cf0.webp"
    ],
+   "topic": "week-04",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q65281f4344e9bada66a0",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the following code correctly represents how one can display the number of dashes equal to that of the letters in the movie name?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/8ad0972f6c10a28a.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/fbb738a5ceeaaa57.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/ceb47c5fd69c3528.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/dd8bdc91444a3a6e.webp"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 4,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-04",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb697fbe50ecdea48af35",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Given a list of movies, which of the following represents a code which randonly chooses a movie amongst all?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/afba7dc38e5f4749.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/fc3c4fac03014f8a.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/37519afb0fa71d2c.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/dd8bdc91444a3a6e.webp"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 4,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+   "images": [],
    "topic": "week-04",
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1404,6 +1726,52 @@
    "images": [
     "data/images/106106182/eace0531dee72572.webp"
    ],
+   "topic": "week-04",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q49a5b31d124ec47254c4",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Assume a drunkard whose movement is defined on the number line, i.e. he can either move forward or backward. Assume he is standing at a position p. He takes 2 steps forward followed by 4 steps backward. He falls into the pit as soon as he steps on the position zero. Which of the following codes correctly represents his walk? A.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/52427e5a8bb29482.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/45a4de3c89a58495.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/8efcf4f09cfc5803.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/004a60caa29da2ed.webp"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 4,
+     "assignment": 1,
+     "number": 10,
+     "due": "2020-02-26",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_04_Assignment_01.pdf",
+   "images": [],
    "topic": "week-04",
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1980,6 +2348,50 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qed0b5ce897916909a0c5",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "With n as input, the code below computes",
+   "options": [
+    {
+     "id": "a",
+     "text": "−1 × n"
+    },
+    {
+     "id": "b",
+     "text": "−1 + n"
+    },
+    {
+     "id": "c",
+     "text": "(−1)ⁿ"
+    },
+    {
+     "id": "d",
+     "text": "n⁽⁻¹⁾"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 6,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-11",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_06_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/a636020b23f28b80.webp"
+   ],
+   "topic": "week-06",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q500e634e120556a5e86c",
    "courseId": "106106182",
    "type": "single",
@@ -2287,6 +2699,102 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q424b80679febb34dc60f",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Predict the output of the calling function func1() for a given square matrix mx of dimension 70 × 70.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/a126fdef544d955f.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/6a2e5e7f1930f5f2.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/6fc6ee12c5dacde8.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/ad5175f54536fefd.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 7,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/fcdb1b655b392d4c.webp"
+   ],
+   "topic": "week-07",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q3e23d46487e3ba2ffbb6",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Predict the output of the calling function func() for a given square matrix mx of dimension 70 × 70.",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/0b122fe3846ac6d3.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/9e30ad2ccb7331bc.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/6fc6ee12c5dacde8.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/ad5175f54536fefd.webp"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/4df9654832688257.webp"
+   ],
+   "topic": "week-07",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q22a75d738d4da40eb8ca",
    "courseId": "106106182",
    "type": "single",
@@ -2318,6 +2826,52 @@
      "week": 7,
      "assignment": 1,
      "number": 4,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf455fb49e23b80590b2e",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the following codes represent a correct version of a board game where the user has to move from block 1 to block 100? The game initialises only when the user gets a 1 or 6 on the dice and ends once he reaches 100 or gets a number which makes him reach beyond 100 (i.e. the player wins if he is at 99 and gets a 4).",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/7ed9c5b6b72fd3db.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/b555a88813e67302.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/b2f556d2179f4901.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/5b9888b18d8ca00f.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 7,
+     "assignment": 1,
+     "number": 5,
      "due": "2020-03-18",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
      "origin": "archive"
@@ -2461,6 +3015,102 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qd6b3cc999eb2873532e5",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "What is the output of the following code?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/7c4298b7b081ce48.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/f1c30b183795196b.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/318a3eaf29dd212f.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/8dc59cc0d5bc3236.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 7,
+     "assignment": 1,
+     "number": 9,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/5a94e1f2dae58284.webp"
+   ],
+   "topic": "week-07",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc3dc95b33f9275c95003",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "What is the output of the following code?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/8ac94e0245d5e632.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/52aa3af9d351cb99.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/a33ed8f456721452.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/ecc5ac14bce6ba80.webp"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 7,
+     "assignment": 1,
+     "number": 10,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/7c89de74ac055637.webp"
+   ],
+   "topic": "week-07",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q9d7502599d212e22c126",
    "courseId": "106106182",
    "type": "single",
@@ -2586,6 +3236,147 @@
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
    "images": [
     "data/images/106106182/1a94955a08c00258.webp"
+   ],
+   "topic": "week-08",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0b5c60e21f8324ebe5e9",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the scenarios in the options does the following code represent?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Simulates a game play 100 times. In each play, a coin is tossed 100 times and player is given money equal to the number of heads he get. The code displays the average money earned by the player amongst all 100 plays."
+    },
+    {
+     "id": "b",
+     "text": "Simulates a game play 100 times. In each play, a coin is tossed 100 times and player is given money equal to the number of heads he get. The code displays the total money earned by the player amongst all 100 plays."
+    },
+    {
+     "id": "c",
+     "text": "Simulates a game play 100 times. In each play, a coin is tossed 100 times and player is given money equal to the number of heads he get. The code displays the money earned by the player in first play."
+    },
+    {
+     "id": "d",
+     "text": "none of the above"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 8,
+     "assignment": 1,
+     "number": 4,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/b3bb7e31aa498dd0.webp"
+   ],
+   "topic": "week-08",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q55e830ceb4511b4193bc",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the plots in the options is most likely to be generated from the following code?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/863f2c48a0ee14eb.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/4bda21547dc6072e.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/224404d550fd1a35.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/3a091db68b2dfbeb.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 8,
+     "assignment": 1,
+     "number": 5,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/dd62b3bb8440596d.webp",
+    "data/images/106106182/aa4f0b024bbbe72e.webp"
+   ],
+   "topic": "week-08",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q56d13fbd36760d2d5e15",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Which of the plots in the options is most likely to be generated from the following code?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106182/dc7b9a8e332b3059.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106182/25ca878a0a3b69fc.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106182/b8568f77b12ef39d.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106182/e5d44b56aada8bb6.webp"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 8,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-03-25",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/16f558885f4bc37c.webp"
    ],
    "topic": "week-08",
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -3367,6 +4158,94 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_10_Assignment_01.pdf",
    "images": [],
+   "topic": "week-10",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5371539028e21ce86541",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Predict the output",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\[1,4,9\\]"
+    },
+    {
+     "id": "b",
+     "text": "\\[2,4,6\\]"
+    },
+    {
+     "id": "c",
+     "text": "\\[\\[123\\] \\[246\\] \\[369\\]\\]"
+    },
+    {
+     "id": "d",
+     "text": "error"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 10,
+     "assignment": 1,
+     "number": 6,
+     "due": "2020-04-08",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_10_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/0e992804f5d5235f.webp"
+   ],
+   "topic": "week-10",
+   "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8d862ed7f58858afc8d7",
+   "courseId": "106106182",
+   "type": "single",
+   "stem": "Predict the output",
+   "options": [
+    {
+     "id": "a",
+     "text": "\\[1,4,9\\]"
+    },
+    {
+     "id": "b",
+     "text": "\\[2,4,6\\]"
+    },
+    {
+     "id": "c",
+     "text": "\\[\\[123\\] \\[246\\] \\[369\\]\\]"
+    },
+    {
+     "id": "d",
+     "text": "error"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs35",
+     "week": 10,
+     "assignment": 1,
+     "number": 7,
+     "due": "2020-04-08",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106182/noc20-cs35_Week_10_Assignment_01.pdf",
+   "images": [
+    "data/images/106106182/cb9d0073a66f2770.webp"
+   ],
    "topic": "week-10",
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },

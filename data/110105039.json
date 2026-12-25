@@ -351,6 +351,50 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q46a18c1ca69b67f507c3",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "1-c, 2-b, 3-a"
+    },
+    {
+     "id": "b",
+     "text": "1-b, 2-a, 3-c"
+    },
+    {
+     "id": "c",
+     "text": "1-b, 2-c, 3-a"
+    },
+    {
+     "id": "d",
+     "text": "1-c, 2-a, 3-b"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/bece44f4baa19540.webp"
+   ],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qb3fa0981d7bdecb599b5",
    "courseId": "110105039",
    "type": "single",
@@ -435,6 +479,220 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q38170193b27dd2030158",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "13/36"
+    },
+    {
+     "id": "b",
+     "text": "4/9"
+    },
+    {
+     "id": "c",
+     "text": "5/36"
+    },
+    {
+     "id": "d",
+     "text": "5/13"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 5,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/e5c324eeb73e144d.webp"
+   ],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q46daf00a738cd3d09b74",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "A pack contains 4 blue, 2 red and 3 black pens. If 2 pens are drawn at random from the pack, NOT replaced and then another pen is drawn. What is the probability of drawing 2 blue pens and 1 black pen?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/14"
+    },
+    {
+     "id": "b",
+     "text": "2/14"
+    },
+    {
+     "id": "c",
+     "text": "3/14"
+    },
+    {
+     "id": "d",
+     "text": "4/14"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qe10751b030543695e271",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "If a coin is tossed five times then what is the probability that you observe at least one head?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/32"
+    },
+    {
+     "id": "b",
+     "text": "15/32"
+    },
+    {
+     "id": "c",
+     "text": "23/32"
+    },
+    {
+     "id": "d",
+     "text": "31/32"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 8,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qaa29a3d29423abb91715",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.407"
+    },
+    {
+     "id": "b",
+     "text": "0\\.381"
+    },
+    {
+     "id": "c",
+     "text": "0\\.326"
+    },
+    {
+     "id": "d",
+     "text": "0\\.237"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 9,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/3aa77e04d3f4b5d1.webp"
+   ],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q68ea08bc2b832ca84871",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "One card is randomly drawn from a pack of 52 cards. What is the probability that the card drawn is a face card (Jack, Queen or King)?",
+   "options": [
+    {
+     "id": "a",
+     "text": "1/13"
+    },
+    {
+     "id": "b",
+     "text": "2/13"
+    },
+    {
+     "id": "c",
+     "text": "3/13"
+    },
+    {
+     "id": "d",
+     "text": "4/13"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 10,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q12f0310434da738bc6b4",
    "courseId": "110105039",
    "type": "single",
@@ -466,6 +724,136 @@
      "week": 2,
      "assignment": 1,
      "number": 12,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q1dd11b0f01b2c226f2f7",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "At a car park there are 100 vehicles, 60 of which are cars, 30 are vans and the remainder are Lorries. If every vehicle is equally likely to leave, find the probability of car leaving second if either a lorry or van had left first.",
+   "options": [
+    {
+     "id": "a",
+     "text": "3/10"
+    },
+    {
+     "id": "b",
+     "text": "20/33"
+    },
+    {
+     "id": "c",
+     "text": "1/10"
+    },
+    {
+     "id": "d",
+     "text": "3/5"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 13,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qb2e3545c99db9afd0a83",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "What is the formula to find skewness of a distribution?",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/110105039/70028ab547ca8cdf.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/110105039/2e7e4c873503a2f7.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/110105039/3f16414ec8bac0e6.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/110105039/7ba0af1b18840f68.webp"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 14,
+     "due": "2018-02-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q69d327df1a024626b2ec",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "What is the median and mode for the following list of values? 13, 18, 13, 14, 13, 16, 14, 21, 13",
+   "options": [
+    {
+     "id": "a",
+     "text": "14 and 13"
+    },
+    {
+     "id": "b",
+     "text": "15 and 16"
+    },
+    {
+     "id": "c",
+     "text": "14 and 15"
+    },
+    {
+     "id": "d",
+     "text": "13 and 16"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 2,
+     "assignment": 1,
+     "number": 15,
      "due": "2018-02-07",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_02_Assignment_01.pdf",
      "origin": "archive"
@@ -855,6 +1243,50 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qbbff085ffd7cd64f360d",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "1-a, 2-c, 3-d, 4-e, 5-b"
+    },
+    {
+     "id": "b",
+     "text": "1-b, 2-d, 3-a, 4-e, 5-c"
+    },
+    {
+     "id": "c",
+     "text": "1-c, 2-a, 3-b, 4-e, 5-d"
+    },
+    {
+     "id": "d",
+     "text": "1-d, 2-e, 3-c, 4-b, 5-a"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 4,
+     "assignment": 1,
+     "number": 2,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/a35b674893c7f943.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qbeab4c7e1b19f5a58070",
    "courseId": "110105039",
    "type": "single",
@@ -1065,6 +1497,50 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qa7452c2dc28a2d3e8b10",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "21"
+    },
+    {
+     "id": "b",
+     "text": "22"
+    },
+    {
+     "id": "c",
+     "text": "35"
+    },
+    {
+     "id": "d",
+     "text": "42"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 4,
+     "assignment": 1,
+     "number": 11,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/6ae722bf66fb4c85.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q93b7b5b31b246b06df20",
    "courseId": "110105039",
    "type": "single",
@@ -1109,6 +1585,50 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q5ce167d275d883ecdbe8",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "5 and 1"
+    },
+    {
+     "id": "b",
+     "text": "8 and 1"
+    },
+    {
+     "id": "c",
+     "text": "7 and 0.444"
+    },
+    {
+     "id": "d",
+     "text": "6 and 0.111"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 4,
+     "assignment": 1,
+     "number": 13,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/c2c1a156658401fd.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qcc0bd33d204bfc0cb193",
    "courseId": "110105039",
    "type": "single",
@@ -1140,6 +1660,50 @@
      "week": 4,
      "assignment": 1,
      "number": 14,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/109a63fd5219a906.webp"
+   ],
+   "topic": "week-04",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qc59ee4916e3d8e4790ff",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "What is the probability of completing the project on or before 26 weeks using the data given in question number 13?",
+   "options": [
+    {
+     "id": "a",
+     "text": "0\\.92506"
+    },
+    {
+     "id": "b",
+     "text": "0\\.92647"
+    },
+    {
+     "id": "c",
+     "text": "0\\.92785"
+    },
+    {
+     "id": "d",
+     "text": "0\\.92922"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 4,
+     "assignment": 1,
+     "number": 15,
      "due": "2018-02-21",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_04_Assignment_01.pdf",
      "origin": "archive"
@@ -1366,6 +1930,50 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qd9397d571df73e7cdb56",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "2\\.23"
+    },
+    {
+     "id": "b",
+     "text": "3\\.34"
+    },
+    {
+     "id": "c",
+     "text": "2\\.79"
+    },
+    {
+     "id": "d",
+     "text": "4\\.54"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 5,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-02-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_05_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/dcf2f1d4a2ea2173.webp"
+   ],
+   "topic": "week-05",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q0ffbb5c1f1553b2870e5",
    "courseId": "110105039",
    "type": "single",
@@ -1441,6 +2049,48 @@
      "week": 6,
      "assignment": 1,
      "number": 1,
+     "due": "2018-03-07",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd00b5b7d89dee2055e51",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "In a sampling, risk for the producer and consumer is same and that is 0.5. Which one of these statements is correct?",
+   "options": [
+    {
+     "id": "a",
+     "text": "The probability of acceptance at acceptable quality level (AQL) is same as that at rejection quality level (RQL)"
+    },
+    {
+     "id": "b",
+     "text": "The probability of acceptance at acceptable quality level (AQL) is higher than that at rejection quality level (RQL)"
+    },
+    {
+     "id": "c",
+     "text": "The probability of acceptance at acceptable quality level (AQL) is lower than that at rejection quality level (RQL)"
+    },
+    {
+     "id": "d",
+     "text": "Data insufficient"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 6,
+     "assignment": 1,
+     "number": 2,
      "due": "2018-03-07",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_06_Assignment_01.pdf",
      "origin": "archive"
@@ -1785,6 +2435,94 @@
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_06_Assignment_01.pdf",
    "images": [],
    "topic": "week-06",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q621eb0ac203cbbc62f68",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "UCL = 0.1286 and LCL = 0.0624"
+    },
+    {
+     "id": "b",
+     "text": "UCL = 0.1186 and LCL = 0.0614"
+    },
+    {
+     "id": "c",
+     "text": "UCL = 0.0911 and LCL = 0.0866"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 7,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/45d402031e4d4236.webp"
+   ],
+   "topic": "week-07",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qa9a1489cbec5250ca30f",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "Central Line = 3.25 and UCL = 4.68"
+    },
+    {
+     "id": "b",
+     "text": "Central Line = 5.24 and UCL = 12.756"
+    },
+    {
+     "id": "c",
+     "text": "Central Line = 4.71 and UCL = 12.667"
+    },
+    {
+     "id": "d",
+     "text": "Central Line = 4.68 and UCL = 12.046"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 7,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/6512dcf34a2a9655.webp"
+   ],
+   "topic": "week-07",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
@@ -2168,6 +2906,48 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q51e5d623e427c7d188e0",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "What is the roof of the house of quality in QFD indicates?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Relationship Matrix"
+    },
+    {
+     "id": "b",
+     "text": "Co-relationship Matrix"
+    },
+    {
+     "id": "c",
+     "text": "Planning Matrix/ Customer Perception"
+    },
+    {
+     "id": "d",
+     "text": "Target Specification"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 7,
+     "assignment": 1,
+     "number": 15,
+     "due": "2018-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q459274e8dd695e1b020c",
    "courseId": "110105039",
    "type": "single",
@@ -2294,6 +3074,51 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qf15e970b8252299ff9d3",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "When the target performance is best then The S/N Ratio is defined as",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/110105039/62332eb9265f5fa0.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/110105039/6022b2cf19f3e806.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/110105039/cc4ccfffa865c17c.webp"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 8,
+     "assignment": 1,
+     "number": 4,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_08_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-08",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q7bbba46a34b441048fd5",
    "courseId": "110105039",
    "type": "single",
@@ -2332,6 +3157,50 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_08_Assignment_01.pdf",
    "images": [],
+   "topic": "week-08",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0131d46ffb8234866032",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "An investigation is consolidate to examine the distortion of shaft bearing in Air conditioner . Two factors were included for finding out the effects, i.e. size of the gear (Y1) and the part positioning (Y2). A study of eight gears for each tooth size and part positioning combination is displayed in the following Table. What will be the effect of low level and high level of apparatus size?",
+   "options": [
+    {
+     "id": "a",
+     "text": "A rise from 19.125 to 20.21875 because of change is made from high level to low level effect"
+    },
+    {
+     "id": "b",
+     "text": "A drop from 19.125 to 20.21875 because of change is made from high level to low level effect"
+    },
+    {
+     "id": "c",
+     "text": "A drop from 19.125 to 20.21875 because of change is made from low level to high level effect"
+    },
+    {
+     "id": "d",
+     "text": "A rise from 19.125 to 20.21875 because of change is made from low level to high level effect"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 8,
+     "assignment": 1,
+     "number": 6,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_08_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_08_Assignment_01.pdf",
+   "images": [
+    "data/images/110105039/ad0bdf6eef2ba714.webp"
+   ],
    "topic": "week-08",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -2802,6 +3671,48 @@
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q458cd73fc156b806cc19",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "Benchmarking studies look for 1. How are the ‘best’ processes practiced? 2. Results of practices Select correct option",
+   "options": [
+    {
+     "id": "a",
+     "text": "Only 1"
+    },
+    {
+     "id": "b",
+     "text": "Only 2"
+    },
+    {
+     "id": "c",
+     "text": "1 and 2 both"
+    },
+    {
+     "id": "d",
+     "text": "None of these"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 9,
+     "assignment": 1,
+     "number": 15,
+     "due": "2018-03-29",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_09_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_09_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-09",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qf39f02e901e22b7652d5",
    "courseId": "110105039",
    "type": "single",
@@ -2959,6 +3870,48 @@
      "week": 10,
      "assignment": 1,
      "number": 4,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_10_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-10",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qcd67c31bcc7ef6e7b3ea",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "Which of the following is a 4-level array in the Taguchi’s Orthogonal Array Table?",
+   "options": [
+    {
+     "id": "a",
+     "text": "𝐿4(2³)"
+    },
+    {
+     "id": "b",
+     "text": "𝐿27(3¹3)"
+    },
+    {
+     "id": "c",
+     "text": "𝐿25(5⁶)"
+    },
+    {
+     "id": "d",
+     "text": "𝐿16(4⁵)"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 10,
+     "assignment": 1,
+     "number": 5,
      "due": "2018-04-04",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_10_Assignment_01.pdf",
      "origin": "archive"
@@ -3211,6 +4164,48 @@
      "week": 10,
      "assignment": 1,
      "number": 14,
+     "due": "2018-04-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_10_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_10_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-10",
+   "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qfb1211beb160d7ebc8bf",
+   "courseId": "110105039",
+   "type": "single",
+   "stem": "Which of the following is a Noise factor of Taguchi’s robust design?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Operating Temperature"
+    },
+    {
+     "id": "b",
+     "text": "Position of the gas pedal"
+    },
+    {
+     "id": "c",
+     "text": "Dimensions of parts"
+    },
+    {
+     "id": "d",
+     "text": "Deposition time in silicon wafer fabrication"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-mg14",
+     "week": 10,
+     "assignment": 1,
+     "number": 15,
      "due": "2018-04-04",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_10_Assignment_01.pdf",
      "origin": "archive"

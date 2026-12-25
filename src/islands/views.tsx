@@ -1,7 +1,7 @@
 // Views shared by the app and by the pages as sent, so the app draws over the same markup and nothing moves
 // when it starts. No hooks here: the build calls each component as a plain function (lib/html.ts).
 import { weekAnswer, weekQuestions, weeksIn, type BankQuestion, type CourseFile, type QuestionRecord } from '../lib/modes'
-import { acceptedLabel, LETTERS, rich } from '../lib/rich'
+import { acceptedLabel, LETTERS, optionPicture, rich } from '../lib/rich'
 import { highlightParts } from '../lib/search'
 import { courseLine } from '../lib/seo'
 
@@ -294,14 +294,18 @@ export function CourseBody(props: {
 
 type Options = BankQuestion['options']
 
+function optionHtml(option: Options[number], i: number, sizes?: Record<string, [number, number]>): string {
+  return option.image ? optionPicture(option.image, LETTERS[i], sizes?.[option.image]) : rich(option.text)
+}
+
 /** The options as Quick recall and the question list show them: to read, not to press. */
-export function ReadOptions(props: { options: Options }) {
+export function ReadOptions(props: { options: Options; imageSizes?: Record<string, [number, number]> }) {
   return (
     <ul class="ro" aria-label="Options">
       {props.options.map((option, i) => (
         <li key={option.id}>
           <span class="dot" aria-hidden="true">{LETTERS[i]}</span>
-          <span dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
+          <span dangerouslySetInnerHTML={{ __html: optionHtml(option, i, props.imageSizes) }} />
         </li>
       ))}
     </ul>
@@ -321,6 +325,7 @@ export function FigureImg(props: { src: string; size?: [number, number]; onError
 export function QuestionFace(props: {
   question: BankQuestion
   figure: (src: string) => preact.ComponentChildren
+  imageSizes?: Record<string, [number, number]>
   options: boolean
   picked: string[]
   checked: boolean
@@ -351,7 +356,7 @@ export function QuestionFace(props: {
                 <span class="dot" aria-hidden="true">
                   {isRightOpt ? <Icon name="check" /> : isWrongPick ? <Icon name="close" /> : LETTERS[i]}
                 </span>
-                <span class="txt" dangerouslySetInnerHTML={{ __html: rich(option.text) }} />
+                <span class="txt" dangerouslySetInnerHTML={{ __html: optionHtml(option, i, props.imageSizes) }} />
                 {isRightOpt && <span class="tag">Accepted answer</span>}
                 {isWrongPick && <span class="tag">Your answer</span>}
               </button>
@@ -397,10 +402,10 @@ export function WeekList(props: { questions: BankQuestion[]; week: number; image
               const [width, height] = props.imageSizes?.[src] || []
               return <img src={`/${src}`} width={width} height={height} loading="lazy" alt="Figure from the NPTEL assignment" />
             })}
-            <ReadOptions options={question.options} />
+            <ReadOptions options={question.options} imageSizes={props.imageSizes} />
             <details class="ans">
               <summary>Show answer</summary>
-              <p>Accepted answer: <b dangerouslySetInnerHTML={{ __html: acceptedLabel(question) }} /></p>
+              <p>Accepted answer: <b dangerouslySetInnerHTML={{ __html: acceptedLabel(question, props.imageSizes) }} /></p>
             </details>
           </li>
         ))}
@@ -434,6 +439,7 @@ export function WeekStart(props: {
             picked={[]}
             checked={false}
             figure={(src) => <FigureImg src={`/${src}`} size={props.imageSizes[src]} />}
+            imageSizes={props.imageSizes}
           />
           <KeysHint options={question.options.length} multiple={question.type !== 'single'} />
         </article>

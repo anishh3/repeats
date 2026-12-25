@@ -1613,6 +1613,8 @@ html:not(.chosen) .guest-bar { display: none; }
 .wl > li::marker { font-weight: 700; }
 .wl .q { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .wl img { display: block; max-width: 100%; height: auto; margin: 0 0 10px; }
+/* An option picture is black print on white, so it keeps a white ground on the coloured answer states. */
+img.optimg { display: inline-block; vertical-align: middle; max-width: 100%; height: auto; margin: 0; padding: 4px; background: #FFFFFF; border-radius: 4px; }
 .wl .ans { margin-top: 10px; }
 .wl .ans summary { color: var(--ac); font-weight: 700; font-size: 14.5px; min-height: 32px; }
 .wl .ans p { margin: 4px 0 0; }
@@ -1718,6 +1720,7 @@ span.gb.guest-only { visibility: hidden; }
 /* Options under a Quick recall question */
 .ro { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .ro li { display: flex; gap: 10px; align-items: flex-start; overflow-wrap: anywhere; }
+.ro li > span + span { min-width: 0; }
 .ro .dot { flex: none; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 6px; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 13px; }
 
 .sent { display: flex; align-items: center; gap: 6px; font-weight: 700; min-height: 44px; }

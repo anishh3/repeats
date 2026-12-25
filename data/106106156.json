@@ -555,6 +555,50 @@
    "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q9b084e908ffa2f70135a",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "6 7"
+    },
+    {
+     "id": "b",
+     "text": "3 4 5 6 7"
+    },
+    {
+     "id": "c",
+     "text": "1 2 3 4 5 6 7"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 3,
+     "assignment": 1,
+     "number": 10,
+     "due": "2018-03-03",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_03_Assignment_01.pdf",
+   "images": [
+    "data/images/106106156/c7b0d6fe63e3128f.webp"
+   ],
+   "topic": "week-03",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q147f4c9d113d93208aa4",
    "courseId": "106106156",
    "type": "single",
@@ -1101,6 +1145,48 @@
    "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q44b5938bda369cf41186",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "What is the first method called in the lifecycle of a fragment in Android",
+   "options": [
+    {
+     "id": "a",
+     "text": "onStart()"
+    },
+    {
+     "id": "b",
+     "text": "onCreate()"
+    },
+    {
+     "id": "c",
+     "text": "onCreateView()"
+    },
+    {
+     "id": "d",
+     "text": "None of the above"
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 5,
+     "assignment": 1,
+     "number": 10,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "qcdbd0ea5aeda13853b7e",
    "courseId": "106106156",
    "type": "single",
@@ -1636,6 +1722,48 @@
      "week": 7,
      "assignment": 1,
      "number": 9,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Introduction to Modern Application Development, Prof. Gaurav Raina, Tanmai Gopal, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q5cd51dace8f308154025",
+   "courseId": "106106156",
+   "type": "single",
+   "stem": "The “git reset --soft \\<commit\\_id\\>” command:",
+   "options": [
+    {
+     "id": "a",
+     "text": "Removes all commits since \\<commit-id\\> but keeps the changes in files"
+    },
+    {
+     "id": "b",
+     "text": "Removes all commits and files changes since \\<commit-id\\>"
+    },
+    {
+     "id": "c",
+     "text": "Add a commit which undoes all files changes since \\<commit-id\\>"
+    },
+    {
+     "id": "d",
+     "text": "Adds a commit which undoes all files changes made in \\<commit-id\\>"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs03",
+     "week": 7,
+     "assignment": 1,
+     "number": 10,
      "due": "2018-03-28",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106156/noc18-cs03_Week_07_Assignment_01.pdf",
      "origin": "archive"

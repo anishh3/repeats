@@ -16,7 +16,7 @@ An assignment is imported only after its due date has passed, and programming as
 
 ## Question fields
 
-`id` (hash of the normalised text the question was first published with), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code imported from a PDF keeps its line breaks and indentation, a power the PDF prints raised is written in Unicode's raised characters, such as `n²`, and a matrix stands in square brackets with one printed row per line, which the site draws between tall brackets), `options`, `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
+`id` (hash of the normalised text the question was first published with), `courseId`, `type` (`single`, `multiple`, `numeric`, `fill` in the schema; the bank itself holds `single`), `runs` (each: run code such as `noc20-cs35`, week, assignment, number, due date, source URL, origin), `stem` (Markdown with KaTeX; program code imported from a PDF keeps its line breaks and indentation, a power the PDF prints raised is written in Unicode's raised characters, such as `n²`, and a matrix stands in square brackets with one printed row per line, which the site draws between tall brackets), `options` (each `id` and `text`; one NPTEL prints as a picture, or whose formula does not survive reading, also has `image`, and its `text` may then be empty), `accepted`, `sourceUrl`, `images`, `topic`, `credit`.
 
 A question seen in several runs keeps one record listing every run, so repeats are countable.
 
@@ -28,8 +28,11 @@ NPTEL often prints a table, a story or a data description once, above a question
 - `{"question": n}`: question `n`'s stem and pictures, headed "From question n:".
 - `{"picture": [page, top, bottom]}`: a strip of a page as drawn (page counted from 0, heights in points from the foot), for a table whose text loses its columns when read.
 - `{"text": "..."}`: words NPTEL prints only in another assignment.
+- `{"drawn": "stem"}` or `{"drawn": "options"}`: keep that part as a picture of the page, for formulas and tables that do not survive reading.
+- `{"answer": "b"}`: the accepted option of a question with drawn options, read off the page when the answer cannot be matched.
+- `{"unsplit": "word"}`: close the gap the PDF reader leaves inside a word or number.
 
-A string in place of the list leaves the question out and gives the reason. Read the assignment's page before adding an entry: nothing finds these by itself. An import of a saved HTML page, or of an upload that does not name its assignment, adds nothing shared. An upload adds no picture strips, because their positions are those of the archived print.
+A string in place of the list leaves the question out and gives the reason. Read the assignment's page before adding an entry: nothing finds these by itself. An import of a saved HTML page, or of an upload that does not name its assignment, adds nothing shared. An upload adds no picture strips or drawn parts, because their positions are those of the archived print.
 
 A question that needs a data file keeps NPTEL's description and its link to the file, which the site makes clickable. The files are NPTEL's, on Google Drive; the bank holds no copy.
 
@@ -55,16 +58,16 @@ Courses are taken in order of learners enrolled across all runs (the "Enrolled a
 
 | Rank | Course | Id | Enrolled | Questions |
 | --- | --- | --- | --- | --- |
-| 3 | The Joy of Computing using Python | 106106182 | 774,496 | 100 |
-| 4 | Problem Solving through Programming In C | 106105171 | 546,521 | 54 |
-| 5 | Data Science for Engineers | 106106179 | 352,790 | 126 |
-| 6 | Design and analysis of algorithms | 106106131 | 299,285 | 33 |
-| 8 | Introduction to Modern Application Development | 106106156 | 237,463 | 42 |
-| 10 | Programming, Data Structures and Algorithms using C | 106106127 | 110,602 | 51 |
-| 11 | AI: Constraint Satisfaction | 106106158 | 67,033 | 34 |
-| 13 | Brief Introduction to Psychology | 109104093 | 53,900 | 25 |
-| 33 | Wireless Adhoc And Sensor Networks (extra) | 106105160 | 15,505 | 72 |
-| 38 | Six Sigma (extra) | 110105039 | 11,381 | 95 |
+| 3 | The Joy of Computing using Python | 106106182 | 774,496 | 119 |
+| 4 | Problem Solving through Programming In C | 106105171 | 546,521 | 109 |
+| 5 | Data Science for Engineers | 106106179 | 352,790 | 169 |
+| 6 | Design and analysis of algorithms | 106106131 | 299,285 | 40 |
+| 8 | Introduction to Modern Application Development | 106106156 | 237,463 | 45 |
+| 10 | Programming, Data Structures and Algorithms using C | 106106127 | 110,602 | 73 |
+| 11 | AI: Constraint Satisfaction | 106106158 | 67,033 | 41 |
+| 13 | Brief Introduction to Psychology | 109104093 | 53,900 | 29 |
+| 33 | Wireless Adhoc And Sensor Networks (extra) | 106105160 | 15,505 | 79 |
+| 38 | Six Sigma (extra) | 110105039 | 11,381 | 118 |
 
 Eight courses are ranked launch courses. Wireless Adhoc and Six Sigma were imported earlier, before the ranking was complete; they stay as extras.
 
@@ -81,11 +84,11 @@ Skipped although ranked higher than the last launch course:
 ## Limits
 
 - Answers are read from the printed "Accepted Answers:" lines by a program (`verification: machine-verified`); no person has re-checked each one. Conflicting copies of a question are dropped.
-- Questions whose stem or options are pictures only are skipped. Image-only courses (Java gives 1 usable question, C++ none) and courses with non-four-option questions (Chemistry) yield almost nothing.
+- Picture options are read from a PDF page with radio circles; a page without them skips such a question. Courses with non-four-option questions (Chemistry) yield almost nothing. The two tables above were drawn up while picture questions were still skipped.
 - For Data Science for Engineers and Design and analysis of algorithms, `archive.nptel.ac.in` no longer serves the PDFs; `sourceUrl` still names NPTEL's address and the file is readable only from the Wayback Machine copy. Other courses' links resolve.
 - The archive holds one run per course, so cross-run repeats are not yet present in the data; the merge is tested on a relabelled stand-in.
 - Importing saved HTML is tested only on a hand-written stand-in page.
-- A matrix is read only from a PDF, in square brackets. Those in round brackets come out as loose numbers and pieces of brackets; no question in the bank has one.
+- A matrix is read only from a PDF, in square brackets. Those in round brackets come out as loose numbers and pieces of brackets, so such a question is kept as a picture through `shared.json`.
 - Lowered digits read as plain digits (`x1`), and so do raised ones in a saved HTML page.
 - A saved HTML page does not keep program code as printed: a `<pre>` block becomes one line, and lines split by `<br>` lose their indentation.
 

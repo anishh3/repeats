@@ -39,7 +39,9 @@ function webpSize(bytes: Buffer): [number, number] | null {
 // Practice pages carry each picture's size, so its space is held before it arrives.
 export function imageSizes(courseId: string): Record<string, [number, number]> {
   const sizes: Record<string, [number, number]> = {}
-  for (const path of courseFile(courseId).questions.flatMap((question) => question.images)) {
+  const pictures = courseFile(courseId).questions.flatMap((question) =>
+    [...question.images, ...question.options.flatMap((option) => option.image ?? [])])
+  for (const path of pictures) {
     const size = webpSize(readFileSync(path))
     if (size) sizes[path] = size
   }
