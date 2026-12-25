@@ -1,0 +1,25 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { readFileSync } from 'node:fs'
+import { ownWords, rich } from './rich.ts'
+
+// Intent (the ask, and the answer to keep data-file questions with NPTEL's file link): the file opens from
+// the question.
+
+test('the data file address in a stem is a link without the bracket and full stop around it', () => {
+  const course = JSON.parse(readFileSync('data/106106179.json', 'utf8'))
+  const salaries = course.questions.find((q: { stem: string }) => q.stem.includes('Salaries.csv'))
+  const url = 'https://drive.google.com/open?id=1v6FbQfPCADkRIXCdZGmf5ujAxVm4aHV0'
+  const html = rich(salaries.stem)
+  assert.ok(html.includes(`(<a href="${url}" target="_blank" rel="noopener noreferrer">${url}</a>).`), html)
+})
+
+// Intent (the review's finding on the list of missed questions): a row shows the question's own words.
+
+test('a stem with shared text before it is listed by its own words', () => {
+  const course = JSON.parse(readFileSync('data/106106158.json', 'utf8'))
+  const map = course.questions.find((q: { id: string }) => q.id === 'qc743d44725a7b604f758')
+  assert.equal(ownWords(map.stem), 'What are the colours in the domain of region B after arc consistency has been ' +
+    'achieved on the corresponding CSP? Mark all colours in the domain of B.')
+  assert.equal(ownWords('The output of G.out_edges(nodename) is'), 'The output of G.out_edges(nodename) is')
+})

@@ -1480,6 +1480,7 @@ mark { background: var(--yellow); color: var(--ink); box-shadow: none; border-ra
   padding: 22px 20px;
 }
 .stem { color: var(--ink); }
+.stem a, .wl .q a { text-decoration: underline; }
 .figure.lost { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; border-color: var(--ink); background: var(--sf3); text-align: center; }
 .fig { min-height: 88px; }
 /* Question pictures are small scans, so they are drawn at the card's width. */

@@ -1,0 +1,88 @@
+{
+ "noc18-cs19_Week_01_Assignment_01": {
+  "11": [{"above": 11}],
+  "12": [{"above": 11}],
+  "13": [{"above": 11}]
+ },
+ "noc18-cs19_Week_02_Assignment_01": {
+  "7": [{"text": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {<A,B>, <B,C>, <B,D>, <C,D>, <D,E>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively"}],
+  "8": [{"text": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {<A,B>, <B,C>, <B,D>, <C,D>, <D,E>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively"}],
+  "9": [{"text": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {<A,B>, <B,C>, <B,D>, <C,D>, <D,E>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively"}],
+  "10": [{"text": "In the following map colouring problem with five regions A, B, C, D and E, repeated from Assessment 2, the following pairs of regions are adjacent to each other - {<A,B>, <B,C>, <B,D>, <C,D>, <D,E>}. The colours that can be used for each region are as follows DA = {blue, green}, DB = {red, blue, green}, DC = {blue}, DD = {red, blue, green} and DE = {red}. Draw the constraint graph on a piece of paper before answering the following questions. Draw the matching diagram as well, with abbreviations r, b, g for red, blue and green respectively"}]
+ },
+ "noc18-cs19_Week_03_Assignment_01": {
+  "16": [{"above": 4}, {"above": 14}],
+  "18": [{"above": 4}, {"above": 14}],
+  "26": [{"above": 4}, {"above": 14}],
+  "27": [{"above": 4}, {"above": 14}],
+  "29": [{"above": 4}, {"above": 14}]
+ },
+ "noc18-cs25_Week_09_Assignment_01": {
+  "1": "NPTEL's own page has a blank where the graph was",
+  "2": "NPTEL's own page has a blank where the graph was",
+  "5": "NPTEL's own page has a blank where the graph was"
+ },
+ "noc18-mg14_Week_04_Assignment_01": {
+  "12": [{"picture": [2, 284, 118]}],
+  "14": [{"picture": [3, 640, 450]}]
+ },
+ "noc18-mg14_Week_05_Assignment_01": {
+  "7": [{"picture": [1, 786, 475]}]
+ },
+ "noc18-mg14_Week_07_Assignment_01": {
+  "4": [{"picture": [1, 757, 514]}]
+ },
+ "noc18-mg14_Week_08_Assignment_01": {
+  "7": [{"question": 6}]
+ },
+ "noc18-mg14_Week_09_Assignment_01": {
+  "3": [{"question": 2}]
+ },
+ "noc20-cs27_Week_07_Assignment_01": {
+  "3": [{"above": 1}, {"question": 1}],
+  "4": [{"above": 1}, {"question": 1}]
+ },
+ "noc20-cs28_Week_01_Assignment_01": {
+  "12": [{"above": 12}],
+  "13": [{"above": 12}]
+ },
+ "noc20-cs28_Week_03_Assignment_02": {
+  "6": [{"above": 6}],
+  "8": [{"above": 8}],
+  "9": [{"above": 8}],
+  "10": [{"above": 8}],
+  "11": [{"above": 8}],
+  "17": [{"above": 17}],
+  "18": [{"above": 17}],
+  "19": [{"above": 17}],
+  "20": [{"above": 17}]
+ },
+ "noc20-cs28_Week_05_Assignment_02": {
+  "15": [{"above": 13}, {"question": 14}]
+ },
+ "noc20-cs28_Week_06_Assignment_02": {
+  "4": [{"above": 3}],
+  "9": [{"above": 9}],
+  "10": [{"above": 9}],
+  "11": [{"above": 9}],
+  "12": [{"above": 9}]
+ },
+ "noc20-cs28_Week_07_Assignment_02": {
+  "5": [{"above": 1}, {"above": 5}],
+  "6": [{"above": 1}, {"above": 5}],
+  "8": [{"above": 1}, {"above": 5}, {"question": 7}, {"above": 8}],
+  "10": [{"above": 1}, {"above": 5}, {"above": 10}],
+  "11": [{"above": 1}, {"above": 5}, {"above": 10}],
+  "13": [{"above": 1}, {"above": 13}],
+  "14": [{"above": 1}, {"above": 13}],
+  "15": [{"above": 1}, {"above": 13}],
+  "16": [{"above": 1}, {"above": 13}],
+  "17": [{"above": 1}, {"above": 13}],
+  "18": [{"above": 1}, {"above": 13}],
+  "19": [{"above": 1}, {"above": 13}]
+ },
+ "noc20-cs28_Week_08_Assignment_02": {
+  "5": [{"above": 1}, {"above": 5}],
+  "6": [{"above": 1}, {"above": 5}]
+ }
+}

@@ -348,7 +348,7 @@
    "id": "qe899cd114bfe4e2daaa2",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Consider a list defined as below: Choose the correct command to access the element \"R\"",
+   "stem": "Consider a list defined as below:\nmylist=list(\"Ram\",\"Harish\",\"Pradeep\",c(\"Python\",\"Java\",\"R\"),\"25\",\"90\",\"1\nChoose the correct command to access the element \"R\"",
    "options": [
     {
      "id": "a",
@@ -432,7 +432,7 @@
    "id": "qd427bfa34ec6d0acbaed",
    "courseId": "106106179",
    "type": "single",
-   "stem": "What is the output for the command “a\\[2:3\\]”",
+   "stem": "Using the matrix, 𝑎=\\[52 42 53 21 63\n14 26 77 32 12\n13 18 23 28 33\n14 19 24 29 34\n15 20 25 30 35\\] answer the questions from 12 to 16.\n\nWhat is the output for the command “a\\[2:3\\]”",
    "options": [
     {
      "id": "a",
@@ -474,7 +474,7 @@
    "id": "qdf695a29dd8472e49c12",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The expected output when the command “a\\[3,4\\]” is executed is",
+   "stem": "Using the matrix, 𝑎=\\[52 42 53 21 63\n14 26 77 32 12\n13 18 23 28 33\n14 19 24 29 34\n15 20 25 30 35\\] answer the questions from 12 to 16.\n\nThe expected output when the command “a\\[3,4\\]” is executed is",
    "options": [
     {
      "id": "a",
@@ -1608,7 +1608,7 @@
    "id": "qc192942d300f54d51c24",
    "courseId": "106106179",
    "type": "single",
-   "stem": "𝐸(10𝑋+5𝑌)=?",
+   "stem": "X and Y are independent random variables with 𝐸(𝑋)=6,σ²𝑋=3, 𝐸(𝑌)=3 and σ²𝑌=5. Now based on this information\nanswer question 6 and 7\n\n𝐸(10𝑋+5𝑌)=?",
    "options": [
     {
      "id": "a",
@@ -1650,7 +1650,7 @@
    "id": "q55e15143dcc9f4d38102",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Average Salary of the professors is",
+   "stem": "Based on the below information answer questions from 8 to 11.\nRead the dataset Salaries.csv (https://drive.google.com/open?id=1v6FbQfPCADkRIXCdZGmf5ujAxVm4aHV0). The description of the dataset is given below: The 2008-09 nine-month academic salary for Assistant Professors, Associate Professors and Professors in a college in the U.S, the\ndata were collected as part of the on-going effort of the college's administration to monitor salary differences between male and female\nfaculty members.\nA data frame consisting of 397 observations with 6 variables is described below.\n\nAverage Salary of the professors is",
    "options": [
     {
      "id": "a",
@@ -1684,7 +1684,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/35a9db2d166f8989.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1692,7 +1694,7 @@
    "id": "qebc0eb84da4c38a81740",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The highest experience of professor since Ph.D. is:",
+   "stem": "Based on the below information answer questions from 8 to 11.\nRead the dataset Salaries.csv (https://drive.google.com/open?id=1v6FbQfPCADkRIXCdZGmf5ujAxVm4aHV0). The description of the dataset is given below: The 2008-09 nine-month academic salary for Assistant Professors, Associate Professors and Professors in a college in the U.S, the\ndata were collected as part of the on-going effort of the college's administration to monitor salary differences between male and female\nfaculty members.\nA data frame consisting of 397 observations with 6 variables is described below.\n\nThe highest experience of professor since Ph.D. is:",
    "options": [
     {
      "id": "a",
@@ -1726,7 +1728,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/35a9db2d166f8989.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1734,7 +1738,7 @@
    "id": "q10d504170cd490bdf5cc",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The Median of years of service of professors is:",
+   "stem": "Based on the below information answer questions from 8 to 11.\nRead the dataset Salaries.csv (https://drive.google.com/open?id=1v6FbQfPCADkRIXCdZGmf5ujAxVm4aHV0). The description of the dataset is given below: The 2008-09 nine-month academic salary for Assistant Professors, Associate Professors and Professors in a college in the U.S, the\ndata were collected as part of the on-going effort of the college's administration to monitor salary differences between male and female\nfaculty members.\nA data frame consisting of 397 observations with 6 variables is described below.\n\nThe Median of years of service of professors is:",
    "options": [
     {
      "id": "a",
@@ -1768,7 +1772,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/35a9db2d166f8989.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1776,7 +1782,7 @@
    "id": "q285a63e6a5c882a161e9",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Variance of Salary is",
+   "stem": "Based on the below information answer questions from 8 to 11.\nRead the dataset Salaries.csv (https://drive.google.com/open?id=1v6FbQfPCADkRIXCdZGmf5ujAxVm4aHV0). The description of the dataset is given below: The 2008-09 nine-month academic salary for Assistant Professors, Associate Professors and Professors in a college in the U.S, the\ndata were collected as part of the on-going effort of the college's administration to monitor salary differences between male and female\nfaculty members.\nA data frame consisting of 397 observations with 6 variables is described below.\n\nVariance of Salary is",
    "options": [
     {
      "id": "a",
@@ -1810,7 +1816,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/35a9db2d166f8989.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -1988,7 +1996,7 @@
    "id": "q41348489fc8c9b31887d",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The difference in the mean between the population 1930 and 1920 is",
+   "stem": "Based on the below information answer questions from 17 to 20.\nThe bigcity.csv (https://drive.google.com/open?id=1N42-T1kSKtMEBWIEEoiNqTUkEsxnmmqj) file contains a data frame having 49 rows and 2 columns. The population (in 1000's) of 49 U.S. cities for the year\n1920 and 1930 are recorded.\nIn order to assess whether the population of the cities changed significantly, a hypotheses test is conducted to test whether the differences of\nthe mean is equal to zero or not.\n\nThe difference in the mean between the population 1930 and 1920 is",
    "options": [
     {
      "id": "a",
@@ -2022,7 +2030,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/a83a6edb1069a288.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -2030,7 +2040,7 @@
    "id": "q59a7326339f77facb1a9",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The value of the t-statistic for the hypotheses test is",
+   "stem": "Based on the below information answer questions from 17 to 20.\nThe bigcity.csv (https://drive.google.com/open?id=1N42-T1kSKtMEBWIEEoiNqTUkEsxnmmqj) file contains a data frame having 49 rows and 2 columns. The population (in 1000's) of 49 U.S. cities for the year\n1920 and 1930 are recorded.\nIn order to assess whether the population of the cities changed significantly, a hypotheses test is conducted to test whether the differences of\nthe mean is equal to zero or not.\n\nThe value of the t-statistic for the hypotheses test is",
    "options": [
     {
      "id": "a",
@@ -2064,7 +2074,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/a83a6edb1069a288.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -2072,7 +2084,7 @@
    "id": "q42f8e70a309ee5bc74e7",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The degrees of freedom of the t-statistic is",
+   "stem": "Based on the below information answer questions from 17 to 20.\nThe bigcity.csv (https://drive.google.com/open?id=1N42-T1kSKtMEBWIEEoiNqTUkEsxnmmqj) file contains a data frame having 49 rows and 2 columns. The population (in 1000's) of 49 U.S. cities for the year\n1920 and 1930 are recorded.\nIn order to assess whether the population of the cities changed significantly, a hypotheses test is conducted to test whether the differences of\nthe mean is equal to zero or not.\n\nThe degrees of freedom of the t-statistic is",
    "options": [
     {
      "id": "a",
@@ -2106,7 +2118,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/a83a6edb1069a288.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -2114,7 +2128,7 @@
    "id": "qbbb0cee224e2925491e6",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The critical value of the test criterion for a level of significance of 5% is:",
+   "stem": "Based on the below information answer questions from 17 to 20.\nThe bigcity.csv (https://drive.google.com/open?id=1N42-T1kSKtMEBWIEEoiNqTUkEsxnmmqj) file contains a data frame having 49 rows and 2 columns. The population (in 1000's) of 49 U.S. cities for the year\n1920 and 1930 are recorded.\nIn order to assess whether the population of the cities changed significantly, a hypotheses test is conducted to test whether the differences of\nthe mean is equal to zero or not.\n\nThe critical value of the test criterion for a level of significance of 5% is:",
    "options": [
     {
      "id": "a",
@@ -2148,7 +2162,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_03_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/a83a6edb1069a288.webp"
+   ],
    "topic": "week-03",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -3252,7 +3268,7 @@
    "id": "qf435a4248daac7a684f3",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The eigen values obtained in Hessian matrix Q.14 is ( Round off to two decimal places)",
+   "stem": "Answer the questions 13 to 15 using the function given below 𝑓(𝑥1,𝑥2)=30(𝑥2−𝑥1²)²+(1−𝑥1)²\n\nFrom question 14:\nThe Hessian matrix of 𝑓(𝑥1,𝑥2) evaluated at the stationary point obtained in Q.13 is\n\nThe eigen values obtained in Hessian matrix Q.14 is ( Round off to two decimal places)",
    "options": [
     {
      "id": "a",
@@ -3588,7 +3604,7 @@
    "id": "qf1c0ee79d250d563deb4",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Given the following model equation 𝑦=173.48𝑥−3781.98 , the residual error when the price of the product is 62 dollars is given by",
+   "stem": "Based on the information given below answer the questions 3 and 4 The total sales amount (y) and price for each model of toaster(x) was recorded.\n\nGiven the following model equation 𝑦=173.48𝑥−3781.98 , the residual error when the price of the product is 62 dollars is given by",
    "options": [
     {
      "id": "a",
@@ -3622,7 +3638,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/91a68e97cc73bb09.webp"
+   ],
    "topic": "week-06",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -3756,7 +3774,7 @@
    "id": "q65c669c904bb1c34fd71",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Correlation between mpg and weight is (round off to two decimal places)",
+   "stem": "Based on the information given below answer the questions from 9 to 12\nRead the given dataset Auto.csv (https://drive.google.com/open?id=1HDojjo4uJRj6YP054xVmmcbb-TGocaWk) in R studio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the weight of the car .\n\nCorrelation between mpg and weight is (round off to two decimal places)",
    "options": [
     {
      "id": "a",
@@ -3790,7 +3808,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/69039dd28a99ce62.webp"
+   ],
    "topic": "week-06",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -3798,7 +3818,7 @@
    "id": "q9f72ca876c943190c20e",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The linear model for the given data is",
+   "stem": "Based on the information given below answer the questions from 9 to 12\nRead the given dataset Auto.csv (https://drive.google.com/open?id=1HDojjo4uJRj6YP054xVmmcbb-TGocaWk) in R studio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the weight of the car .\n\nThe linear model for the given data is",
    "options": [
     {
      "id": "a",
@@ -3832,7 +3852,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/69039dd28a99ce62.webp"
+   ],
    "topic": "week-06",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -3840,7 +3862,7 @@
    "id": "qbf03629afd2e16876d62",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The second quartile residual value for the linear model built on the Auto.csv data is",
+   "stem": "Based on the information given below answer the questions from 9 to 12\nRead the given dataset Auto.csv (https://drive.google.com/open?id=1HDojjo4uJRj6YP054xVmmcbb-TGocaWk) in R studio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the weight of the car .\n\nThe second quartile residual value for the linear model built on the Auto.csv data is",
    "options": [
     {
      "id": "a",
@@ -3874,7 +3896,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/69039dd28a99ce62.webp"
+   ],
    "topic": "week-06",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -3882,7 +3906,7 @@
    "id": "q2963e2917018906f7fc8",
    "courseId": "106106179",
    "type": "single",
-   "stem": "From the regression model, the proportion of the variability explained in dependent variable by the independent variable is",
+   "stem": "Based on the information given below answer the questions from 9 to 12\nRead the given dataset Auto.csv (https://drive.google.com/open?id=1HDojjo4uJRj6YP054xVmmcbb-TGocaWk) in R studio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the weight of the car .\n\nFrom the regression model, the proportion of the variability explained in dependent variable by the independent variable is",
    "options": [
     {
      "id": "a",
@@ -3916,7 +3940,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_06_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/69039dd28a99ce62.webp"
+   ],
    "topic": "week-06",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4218,7 +4244,7 @@
    "id": "qde50e9a7a622eefb9589",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The intercept of the full model is (rounded off to two decimal places)",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 5 to 7.\nRead the given dataset ‘auto\\_mpg.csv’ in Rstudio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the other attributes.\nBuild the linear regression model ‘model\\_1’ using the above variables\n\nThe intercept of the full model is (rounded off to two decimal places)",
    "options": [
     {
      "id": "a",
@@ -4252,7 +4278,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/0888bab6cf892c1c.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4260,7 +4288,7 @@
    "id": "q1d309c62c6e1b8e15096",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The coefficient of the variable model\\_year is (rounded off to three decimal places)",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 5 to 7.\nRead the given dataset ‘auto\\_mpg.csv’ in Rstudio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the other attributes.\nBuild the linear regression model ‘model\\_1’ using the above variables\n\nThe coefficient of the variable model\\_year is (rounded off to three decimal places)",
    "options": [
     {
      "id": "a",
@@ -4294,7 +4322,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/0888bab6cf892c1c.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4302,7 +4332,7 @@
    "id": "q420b06160ff2708f6f62",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The coefficient of determination for model\\_2 is",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 5 to 7.\nRead the given dataset ‘auto\\_mpg.csv’ in Rstudio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the other attributes.\nBuild the linear regression model ‘model\\_1’ using the above variables\n\nFrom question 7:\nWhich of the following variables are significant at 1% level of significance?\n\nBased on the question 7, answer questions 8 and 9.\nAfter identifying the significant variables from question 7, build the new model ‘model\\_2’ using the same.\n\nThe coefficient of determination for model\\_2 is",
    "options": [
     {
      "id": "a",
@@ -4336,7 +4366,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/0888bab6cf892c1c.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4344,7 +4376,7 @@
    "id": "q2104691c5edc493e1e55",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The adjusted R² of model\\_3 is",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 5 to 7.\nRead the given dataset ‘auto\\_mpg.csv’ in Rstudio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the other attributes.\nBuild the linear regression model ‘model\\_1’ using the above variables\n\nBuild the linear regression model ‘model\\_3’ using all the variables except displacement and acceleration.\nAnswer questions 10 to 11 based on this model.\n\nThe adjusted R² of model\\_3 is",
    "options": [
     {
      "id": "a",
@@ -4378,7 +4410,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/0888bab6cf892c1c.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4386,7 +4420,7 @@
    "id": "q28f46f4a517551e5b780",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The t value corresponding to the coefficient for the variable horsepower is",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 5 to 7.\nRead the given dataset ‘auto\\_mpg.csv’ in Rstudio.\nThe data is about vehicle performance. The objective is to predict the miles per gallon given the other attributes.\nBuild the linear regression model ‘model\\_1’ using the above variables\n\nBuild the linear regression model ‘model\\_3’ using all the variables except displacement and acceleration.\nAnswer questions 10 to 11 based on this model.\n\nThe t value corresponding to the coefficient for the variable horsepower is",
    "options": [
     {
      "id": "a",
@@ -4420,7 +4454,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/0888bab6cf892c1c.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4428,7 +4464,7 @@
    "id": "q54d1b48dd41e60ca5729",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The estimate value of intercept is (rounded off to two decimal places)",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nThe estimate value of intercept is (rounded off to two decimal places)",
    "options": [
     {
      "id": "a",
@@ -4462,7 +4498,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4470,7 +4508,7 @@
    "id": "q8b918bc038d78323acec",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The standard error for the coefficient of variable Pclass is (rounded off to two decimal places)",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nThe standard error for the coefficient of variable Pclass is (rounded off to two decimal places)",
    "options": [
     {
      "id": "a",
@@ -4504,7 +4542,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4512,7 +4552,7 @@
    "id": "q11a798917730a337f232",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The accuracy score of the model is",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nThe accuracy score of the model is",
    "options": [
     {
      "id": "a",
@@ -4546,7 +4586,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4554,7 +4596,7 @@
    "id": "q400d299b842757167137",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Number of misclassified samples are",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nNumber of misclassified samples are",
    "options": [
     {
      "id": "a",
@@ -4588,7 +4630,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4596,7 +4640,7 @@
    "id": "q87588832a62c937c05f7",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The proportion of positive cases that were correctly identified is",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nThe proportion of positive cases that were correctly identified is",
    "options": [
     {
      "id": "a",
@@ -4630,7 +4674,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4638,7 +4684,7 @@
    "id": "qc9c9167e7a2bec529e9b",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Balanced accuracy of the model is (rounded off to three decimal places)",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nBalanced accuracy of the model is (rounded off to three decimal places)",
    "options": [
     {
      "id": "a",
@@ -4672,7 +4718,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -4680,7 +4728,7 @@
    "id": "q8b56f431d5a6ca167d39",
    "courseId": "106106179",
    "type": "single",
-   "stem": "Misclassification rate of the model is",
+   "stem": "Click here (https://drive.google.com/open?id=1zOrZNhZUk1W7az9KSYIw1uSiMmomZJCS) to download the Data sets\n\nBased on the information given below answer the questions from 14 to 20. Given the datasets “Titanic\\_Train.csv” & “Titanic\\_Test.csv\" read them as two separate data frames - Train\\_Data and Test\\_Data.\nThe data provides information on the fate of passengers on the fatal maiden voyage of the ocean liner ‘Titanic’, and the description\nof variables are given below. Build a logistic regression model using the “Train\\_Data” after identifying the output class label. Predict the model on the “Test\\_Data” and answer the questions from 14 to 19.\n\nMisclassification rate of the model is",
    "options": [
     {
      "id": "a",
@@ -4714,7 +4762,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_07_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/de79d20a484a4daa.webp"
+   ],
    "topic": "week-07",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -5058,7 +5108,7 @@
    "id": "q7a670ce228e73c53c3a2",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The within cluster sum of squares is",
+   "stem": "Click here (https://drive.google.com/open?id=18GBZKzwbWTZbmb7K8a2T9dHve0ESDsvc) to download the Data Set\n\nBased on the information given below answer the questions 5 and 6. Read the given dataset “wine.csv” in Rstudio.\nNormalize the data using scale function and build the K-means algorithm with the given conditions: random number generator = 1234\nnumber of clusters = 3\nnstart=25\n\nThe within cluster sum of squares is",
    "options": [
     {
      "id": "a",
@@ -5092,7 +5142,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/c36549f1fd9e75d6.webp"
+   ],
    "topic": "week-08",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
@@ -5100,7 +5152,7 @@
    "id": "qb8cf88c498844ba8008f",
    "courseId": "106106179",
    "type": "single",
-   "stem": "The size of each of the clusters is",
+   "stem": "Click here (https://drive.google.com/open?id=18GBZKzwbWTZbmb7K8a2T9dHve0ESDsvc) to download the Data Set\n\nBased on the information given below answer the questions 5 and 6. Read the given dataset “wine.csv” in Rstudio.\nNormalize the data using scale function and build the K-means algorithm with the given conditions: random number generator = 1234\nnumber of clusters = 3\nnstart=25\n\nThe size of each of the clusters is",
    "options": [
     {
      "id": "a",
@@ -5134,7 +5186,9 @@
     }
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_08_Assignment_02.pdf",
-   "images": [],
+   "images": [
+    "data/images/106106179/c36549f1fd9e75d6.webp"
+   ],
    "topic": "week-08",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },

@@ -37,7 +37,7 @@
    "institute": "IIT Madras",
    "discipline": "Computer Science",
    "file": "data/106106127.json",
-   "questionCount": 53,
+   "questionCount": 51,
    "repeatedQuestionCount": 0,
    "runs": [
     "noc18-cs25"

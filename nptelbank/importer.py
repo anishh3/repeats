@@ -17,7 +17,7 @@ from pypdf.errors import PyPdfError
 
 from . import SCHEMA_VERSION
 from .htmlparse import parse_html
-from .pdfparse import ParsedPage, parse_pdf, question_parts, webp_bytes
+from .pdfparse import ParsedPage, lead_text, parse_pdf, question_parts, region_picture, webp_bytes
 from .text import normalise, question_id, to_markdown
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -104,8 +104,33 @@ def _match_option(answer: str, options: list):
     return loose[0] if len(loose) == 1 else None
 
 
+def load_shared() -> dict:
+    return json.loads((ROOT / "nptelbank" / "shared.json").read_text(encoding="utf-8"))
+
+
+def add_shared(parts: list, stem: str, images: list, questions: dict, pdf: bytes | None) -> tuple:
+    """Put before a question what NPTEL prints for it elsewhere on the page. See shared.json."""
+    texts, pictures = [], []
+    for part in parts:
+        if "text" in part:
+            texts.append(part["text"])
+        elif "picture" in part:
+            pictures.append(region_picture(pdf, *part["picture"]))
+        elif "above" in part:
+            q = questions[part["above"]]
+            texts.append(lead_text(q.lead_rows))
+            pictures += q.lead_images
+        else:
+            q = questions[part["question"]]
+            texts.append(f"From question {q.number}:\n{question_parts(q)[0]}")
+            pictures += q.images
+    pictures = list({h: (h, img) for h, img in pictures + images}.values())
+    return "\n\n".join([t for t in texts if t] + [stem]), pictures
+
+
 def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: int,
-          assignment: int | None, source_url: str, origin: str, now: datetime) -> Result:
+          assignment: int | None, source_url: str, origin: str, now: datetime,
+          pdf: bytes | None = None) -> Result:
     if (re.search(r"programming", parsed.heading, re.I) or "progassignment" in source_url
             or any("progassignment" in u for u in parsed.urls)):
         raise Refused("programming assignment")
@@ -117,8 +142,18 @@ def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: i
 
     res = Result()
     due_date = parsed.due.split()[0]
+    # The HTML reader does not read what a page's questions share, and an upload may not name its assignment.
+    shared = load_shared().get(f"{run}_Week_{week:02d}_Assignment_{assignment or 0:02d}", {}) if pdf else {}
+    questions = {q.number: q for q in parsed.questions}
     for q in parsed.questions:
         where = f"{run} week {week} assignment {assignment} question {q.number}"
+        entry = shared.get(str(q.number), [])
+        if isinstance(entry, str):
+            res.skipped.append({"where": where, "reason": entry})
+            continue
+        if origin == "upload":
+            # A strip's position is that of the archived print; a student's print can break its pages elsewhere.
+            entry = [part for part in entry if "picture" not in part]
         stem, options, answers = question_parts(q)
         options, answers = strip_labels(options, answers)
         if not answers:
@@ -145,11 +180,12 @@ def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: i
         if len(hit) != 1:
             res.skipped.append({"where": where, "reason": "not exam format: more than one accepted answer"})
             continue
+        stem, pictures = add_shared(entry, stem, q.images, questions, pdf)
         qtype = "single"
         opts = [{"id": chr(97 + i), "text": to_markdown(o)} for i, o in enumerate(options)]
         accepted = [opts[hit[0]]["id"]]
         image_paths = []
-        for h, img in q.images:
+        for h, img in pictures:
             rel = f"data/images/{course_id}/{h}.webp"
             res.images[rel] = webp_bytes(img)
             image_paths.append(rel)
@@ -199,7 +235,7 @@ def import_archive_pdf(data: bytes, course_id: str, filename: str, registry: dic
     week = int(m.group("week"))
     return build(parsed, course_id=course_id, course=course, run=run, week=week,
                  assignment=int(m.group("n")), source_url=archive_url(course_id, filename),
-                 origin="archive", now=now)
+                 origin="archive", now=now, pdf=data)
 
 
 def import_student_file(path: Path, registry: dict, now: datetime, *, course_id: str | None = None,
@@ -226,7 +262,8 @@ def import_student_file(path: Path, registry: dict, now: datetime, *, course_id:
     # a week 2 quiz), not within the week, so it is not used.
     n = assignment
     return build(parsed, course_id=cid, course=registry["courses"][cid], run=run, week=parsed.week,
-                 assignment=n, source_url=url, origin="upload", now=now)
+                 assignment=n, source_url=url, origin="upload", now=now,
+                 pdf=raw if path.suffix.lower() == ".pdf" else None)
 
 
 def write_images(res: Result, root: Path) -> None:

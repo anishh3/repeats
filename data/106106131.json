@@ -1111,7 +1111,7 @@
    "id": "q52a4356da748c1fdc3be",
    "courseId": "106106131",
    "type": "single",
-   "stem": "What is a good order to compute Watch\\[i\\] using dynamic programming?",
+   "stem": "Your final exams are over and you are catching up on sports on TV. You have a schedule of interesting matches from all over the world during the next week. You hate to start or stop watching a match midway, so your aim is to watch as many complete matches as possible during the week. Suppose there are n such matches {M1,M2,…,Mn} available during the coming week. The matches are ordered by starting time, so for each i ∈ {1, 2, …, n−1}, Mi starts before Mi+1. However, match Mi may not end before Mi+1 starts, so for each i ∈ {1,2,…,n−1}, Next\\[i\\] is the smallest j \\> i such that Mj starts after Mi finishes.\nGiven the sequence {M1, M2, … , Mn} and the values Next\\[i\\] for each i ∈ {1, 2, …, n−1}, your aim is to compute the maximum number of complete matches that can be watched.\n\nFrom question 1:\nLet Watch\\[i\\] denote the maximum number of complete matches that can be watched among {Mi, Mi+1, …, Mn}. Which of the following is a correct recursive formulation of Watch\\[i\\]?\n\nWhat is a good order to compute Watch\\[i\\] using dynamic programming?",
    "options": [
     {
      "id": "a",
@@ -1153,7 +1153,7 @@
    "id": "qf29669a2e7153d744fff",
    "courseId": "106106131",
    "type": "single",
-   "stem": "How much time will it take to compute Watch\\[1\\] using dynamic programming?",
+   "stem": "Your final exams are over and you are catching up on sports on TV. You have a schedule of interesting matches from all over the world during the next week. You hate to start or stop watching a match midway, so your aim is to watch as many complete matches as possible during the week. Suppose there are n such matches {M1,M2,…,Mn} available during the coming week. The matches are ordered by starting time, so for each i ∈ {1, 2, …, n−1}, Mi starts before Mi+1. However, match Mi may not end before Mi+1 starts, so for each i ∈ {1,2,…,n−1}, Next\\[i\\] is the smallest j \\> i such that Mj starts after Mi finishes.\nGiven the sequence {M1, M2, … , Mn} and the values Next\\[i\\] for each i ∈ {1, 2, …, n−1}, your aim is to compute the maximum number of complete matches that can be watched.\n\nFrom question 1:\nLet Watch\\[i\\] denote the maximum number of complete matches that can be watched among {Mi, Mi+1, …, Mn}. Which of the following is a correct recursive formulation of Watch\\[i\\]?\n\nHow much time will it take to compute Watch\\[1\\] using dynamic programming?",
    "options": [
     {
      "id": "a",
