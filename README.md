@@ -20,6 +20,19 @@ An assignment is imported only after its due date has passed, and programming as
 
 A question seen in several runs keeps one record listing every run, so repeats are countable.
 
+## Text and pictures shared by several questions
+
+NPTEL often prints a table, a story or a data description once, above a question or under an earlier one. Each question that needs it carries its own copy, so it can be answered alone. `nptelbank/shared.json` says, per assignment and question number, what a PDF import puts before the stem, in order:
+
+- `{"above": n}`: the text and pictures printed above question `n`'s number.
+- `{"question": n}`: question `n`'s stem and pictures, headed "From question n:".
+- `{"picture": [page, top, bottom]}`: a strip of a page as drawn (page counted from 0, heights in points from the foot), for a table whose text loses its columns when read.
+- `{"text": "..."}`: words NPTEL prints only in another assignment.
+
+A string in place of the list leaves the question out and gives the reason. Read the assignment's page before adding an entry: nothing finds these by itself. An import of a saved HTML page, or of an upload that does not name its assignment, adds nothing shared.
+
+A question that needs a data file keeps NPTEL's description and its link to the file, which the site makes clickable. The files are NPTEL's, on Google Drive; the bank holds no copy.
+
 ## Adding data
 
 ```
@@ -47,7 +60,7 @@ Courses are taken in order of learners enrolled across all runs (the "Enrolled a
 | 5 | Data Science for Engineers | 106106179 | 352,790 | 126 |
 | 6 | Design and analysis of algorithms | 106106131 | 299,285 | 33 |
 | 8 | Introduction to Modern Application Development | 106106156 | 237,463 | 42 |
-| 10 | Programming, Data Structures and Algorithms using C | 106106127 | 110,602 | 53 |
+| 10 | Programming, Data Structures and Algorithms using C | 106106127 | 110,602 | 51 |
 | 11 | AI: Constraint Satisfaction | 106106158 | 67,033 | 34 |
 | 13 | Brief Introduction to Psychology | 109104093 | 53,900 | 25 |
 | 33 | Wireless Adhoc And Sensor Networks (extra) | 106105160 | 15,505 | 72 |
@@ -72,7 +85,7 @@ Skipped although ranked higher than the last launch course:
 - For Data Science for Engineers and Design and analysis of algorithms, `archive.nptel.ac.in` no longer serves the PDFs; `sourceUrl` still names NPTEL's address and the file is readable only from the Wayback Machine copy. Other courses' links resolve.
 - The archive holds one run per course, so cross-run repeats are not yet present in the data; the merge is tested on a relabelled stand-in.
 - Importing saved HTML is tested only on a hand-written stand-in page.
-- A matrix is read only from a PDF, in square brackets, with two rows. Larger ones and those in round brackets come out as loose numbers and pieces of brackets; no question in the bank has one.
+- A matrix is read only from a PDF, in square brackets. Those in round brackets come out as loose numbers and pieces of brackets; no question in the bank has one.
 - Lowered digits read as plain digits (`x1`), and so do raised ones in a saved HTML page.
 - A saved HTML page does not keep program code as printed: a `<pre>` block becomes one line, and lines split by `<br>` lose their indentation.
 
