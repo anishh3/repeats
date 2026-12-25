@@ -295,11 +295,11 @@ class SharedParts(unittest.TestCase):
 
     def test_a_table_is_shown_as_printed_without_the_share_buttons_over_it(self):
         res, q = self.shown("110105039", "noc18-mg14_Week_04_Assignment_01.pdf")
-        [path] = q[12]["images"]
+        [path] = q[14]["images"]
         table = Image.open(io.BytesIO(res.images[path])).convert("RGB")
         # NPTEL prints the table in black on white. Its share buttons are coloured.
         self.assertEqual([c for _, c in table.getcolors(100000) if max(c) - min(c) > 40], [])
-        self.assertEqual(q[12]["id"], "q93b7b5b31b246b06df20")
+        self.assertEqual(q[14]["id"], "qcc0bd33d204bfc0cb193")
 
     def test_a_question_whose_graph_is_blank_on_nptels_page_is_left_out(self):
         res, q = self.shown("106106127", "noc18-cs25_Week_09_Assignment_01.pdf")
