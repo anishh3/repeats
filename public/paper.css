@@ -1749,6 +1749,8 @@ span.gb.guest-only { visibility: hidden; }
   .opt.ok .dot, .opt.no .dot { position: absolute; left: 14px; top: calc(50% - 15px); }
   .opt .tag { order: -1; margin: 0 auto 0 0; }
   .opt.ok .txt, .opt.no .txt { flex: 1 1 auto; width: min-content; overflow-wrap: break-word; }
+  /* A picture's min-content width is nothing, so it would shrink beside the label instead of wrapping under it. */
+  .opt.ok .txt:has(.optimg), .opt.no .txt:has(.optimg) { width: max-content; }
 }
 
 /* Study plan: today's work under the exam date, and each week's day */
