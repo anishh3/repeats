@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import pypdf
+from PIL import Image
 from pypdf.generic import IndirectObject, NameObject
 
 from nptelbank import cdx, importer, pdfparse
@@ -257,6 +258,54 @@ class CutLines(unittest.TestCase):
         self.assertEqual([o["text"] for o in q["options"]], ["True", "False", "None", "Error"])
         # Students' saved progress is stored under this id, the hash of the text with those letters.
         self.assertEqual(q["id"], "q30bc0770410894385234")
+
+
+class SharedParts(unittest.TestCase):
+    """Intent (the ask): every question shown can be answered from what the page shows, so it carries the
+    text and pictures NPTEL prints for it above or under another question. Each id is the published one, so
+    students' progress stays."""
+
+    def shown(self, course_id, name):
+        res = importer.import_archive_pdf((FIX / name).read_bytes(), course_id, name, REG, AFTER)
+        return res, {q["runs"][0]["number"]: q for q in res.candidates}
+
+    def test_a_matrix_printed_above_one_question_is_given_to_the_questions_about_it(self):
+        _, q = self.shown("106106179", "noc20-cs28_Week_01_Assignment_01.pdf")
+        lead = ["Using the matrix, 𝑎=\\[52 42 53 21 63", "14 26 77 32 12", "13 18 23 28 33", "14 19 24 29 34",
+                "15 20 25 30 35\\] answer the questions from 12 to 16.", ""]
+        self.assertEqual(q[12]["stem"].split("\n"), lead + ["What is the output for the command “a\\[2:3\\]”"])
+        self.assertEqual(q[13]["stem"].split("\n")[:6], lead)
+        self.assertEqual([q[12]["id"], q[13]["id"]], ["qd427bfa34ec6d0acbaed", "qdf695a29dd8472e49c12"])
+
+    def test_a_code_line_cut_at_the_page_edge_is_kept_on_its_own_line(self):
+        _, q = self.shown("106106179", "noc20-cs28_Week_01_Assignment_01.pdf")
+        self.assertEqual(q[9]["stem"].split("\n"), [
+            "Consider a list defined as below:",
+            'mylist=list("Ram","Harish","Pradeep",c("Python","Java","R"),"25","90","1',
+            'Choose the correct command to access the element "R"',
+        ])
+        self.assertEqual(q[9]["id"], "qe899cd114bfe4e2daaa2")
+
+    def test_another_questions_story_is_named_and_keeps_its_lowered_index(self):
+        _, q = self.shown("106106131", "noc20-cs27_Week_07_Assignment_01.pdf")
+        self.assertIn("\n\nFrom question 1:\nLet Watch\\[i\\]", q[3]["stem"])
+        self.assertIn("watched among {Mi, Mi+1, …, Mn}.", q[3]["stem"])
+        self.assertTrue(q[3]["stem"].startswith("Your final exams are over"))
+        self.assertEqual(q[3]["id"], "q52a4356da748c1fdc3be")
+
+    def test_a_table_is_shown_as_printed_without_the_share_buttons_over_it(self):
+        res, q = self.shown("110105039", "noc18-mg14_Week_04_Assignment_01.pdf")
+        [path] = q[12]["images"]
+        table = Image.open(io.BytesIO(res.images[path])).convert("RGB")
+        # NPTEL prints the table in black on white. Its share buttons are coloured.
+        self.assertEqual([c for _, c in table.getcolors(100000) if max(c) - min(c) > 40], [])
+        self.assertEqual(q[12]["id"], "q93b7b5b31b246b06df20")
+
+    def test_a_question_whose_graph_is_blank_on_nptels_page_is_left_out(self):
+        res, q = self.shown("106106127", "noc18-cs25_Week_09_Assignment_01.pdf")
+        self.assertEqual(sorted(q), [3, 4, 6, 9])
+        blank = "NPTEL's own page has a blank where the graph was"
+        self.assertEqual([s["where"].split()[-1] for s in res.skipped if s["reason"] == blank], ["1", "2", "5"])
 
 
 class DueDate(unittest.TestCase):
