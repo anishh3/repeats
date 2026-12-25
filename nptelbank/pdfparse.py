@@ -893,6 +893,8 @@ def _whole_lines(img: Image.Image, top: float, bottom: float):
 def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank: list, number: float | None = None):
     """Part of a printed page's question column as drawn, cut to its ink, or None when it is empty.
 
+    Returns where the picture's left edge stands on the page, in its pixels, and the picture.
+
     Top and bottom say which printed lines belong to it: a line is kept whole when its middle lies between
     them. "number" is the baseline of a line whose question number is left out.
     """
@@ -931,7 +933,9 @@ def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank
     ink = ImageOps.invert(img.convert("L")).point(lambda v: 255 if v > 24 else 0).getbbox()
     if not ink:
         return None
-    return img.crop((max(ink[0] - 8, 0), max(ink[1] - 8, 0), min(ink[2] + 8, img.width), min(ink[3] + 8, img.height)))
+    start = max(ink[0] - 8, 0)
+    img = img.crop((start, max(ink[1] - 8, 0), min(ink[2] + 8, img.width), min(ink[3] + 8, img.height)))
+    return round(left * 2) + start, img
 
 
 def drawn_parts(data: bytes, q: RawQuestion, part: str) -> list:
@@ -946,11 +950,14 @@ def drawn_parts(data: bytes, q: RawQuestion, part: str) -> list:
             top = start[1] if page == start[0] else 808
             bottom = stop[1] if page == stop[0] else 34
             first = page == start[0]
-            img = (_strip(data, page, left, top, bottom, blank if first else [], number if first else None)
+            cut = (_strip(data, page, left, top, bottom, blank if first else [], number if first else None)
                    if top > bottom else None)
-            if img is not None:
-                found.append((pixel_hash(img), img))
-        return found
+            if cut is not None:
+                found.append(cut)
+        # Each strip is cut to its own ink, so a later page's indented lines would otherwise move to the margin.
+        margin = min((x for x, _ in found), default=0)
+        found = [ImageOps.expand(img, border=(x - margin, 0, 0, 0), fill="white") for x, img in found]
+        return [(pixel_hash(img), img) for img in found]
 
     if part == "stem":
         page, top, stem_x, label_x, label_y = q.top

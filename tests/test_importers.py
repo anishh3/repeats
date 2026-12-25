@@ -411,9 +411,19 @@ class MissingQuestions(unittest.TestCase):
     def test_a_drawn_option_keeps_its_last_row(self):
         res = self.read("noc20-cs28_Week_02_Assignment_02.pdf", "106106179")
         unit = next(q for q in res.candidates if q["runs"][0]["number"] == 2)
-        # Four vectors of two rows each, 58 points of print, with a white margin of 8 pixels.
+        # Four vectors of two rows each, 58 pixels of print, with a white margin of 8 pixels.
         for option in unit["options"]:
             self.assertGreaterEqual(Image.open(io.BytesIO(res.images[option["image"]])).height, 73)
+
+    def test_a_drawn_option_keeps_its_indent_over_a_page_break(self):
+        res = self.read("noc20-cs35_Week_04_Assignment_01.pdf", "106106182")
+        sixth = next(q for q in res.candidates if q["runs"][0]["number"] == 6)
+        code = Image.open(io.BytesIO(res.images[sixth["options"][0]["image"]])).convert("L")
+        # The last line, "ch = ...", is on the next page, 40 points in from "movies": 80 pixels.
+        ink = code.point(lambda v: 255 if v < 128 else 0)
+        first = ink.crop((0, 0, code.width, 30)).getbbox()
+        last = ink.crop((0, code.height - 30, code.width, code.height)).getbbox()
+        self.assertTrue(70 < last[0] - first[0] < 90, last[0] - first[0])
 
     def test_a_drawn_stem_leaves_out_the_question_number(self):
         res = self.read("noc20-cs28_Week_02_Assignment_02.pdf", "106106179")

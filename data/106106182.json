@@ -1552,7 +1552,7 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q73505100a6964f6bf5d9",
+   "id": "q22fa037418174472c3b3",
    "courseId": "106106182",
    "type": "single",
    "stem": "Given a list of movies, which of the following represents a code which randonly chooses a movie amongst all?",
@@ -1560,7 +1560,7 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106182/ad453639edc09e8c.webp"
+     "image": "data/images/106106182/bef9a97bebb8a543.webp"
     },
     {
      "id": "b",
@@ -1730,7 +1730,7 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qe8844a1a7b531b45dabd",
+   "id": "q87f2caf3b23aad0563f6",
    "courseId": "106106182",
    "type": "single",
    "stem": "Assume a drunkard whose movement is defined on the number line, i.e. he can either move forward or backward. Assume he is standing at a position p. He takes 2 steps forward followed by 4 steps backward. He falls into the pit as soon as he steps on the position zero. Which of the following codes correctly represents his walk? A.",
@@ -1748,7 +1748,7 @@
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106182/b04d50e2fc756192.webp"
+     "image": "data/images/106106182/20d93682754de19f.webp"
     },
     {
      "id": "d",
