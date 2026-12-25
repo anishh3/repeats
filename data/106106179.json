@@ -933,7 +933,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qc19b5edd2f05b66a61d3",
+   "id": "q8d7a577dfe16042f75de",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -971,7 +971,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
    "images": [
-    "data/images/106106179/67677175df44e57b.webp"
+    "data/images/106106179/cf35c72072631a12.webp"
    ],
    "topic": "week-02",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -1481,7 +1481,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q2d752d6ace751bd559fe",
+   "id": "q1106767c071d65fe18b3",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -1519,7 +1519,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_01.pdf",
    "images": [
-    "data/images/106106179/03b31d0a30409792.webp"
+    "data/images/106106179/ab700d1f9bd099f7.webp"
    ],
    "topic": "week-02",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -1735,7 +1735,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qa6ba96ee3745a1981660",
+   "id": "q7fcba28b8ac723662ee8",
    "courseId": "106106179",
    "type": "single",
    "stem": "The unit vector of a vector \\[5 8\\]ᵀ is",
@@ -1743,22 +1743,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/eefc6d8c09608165.webp"
+     "image": "data/images/106106179/fe623dd17f5e550f.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/c4951a143ab133d7.webp"
+     "image": "data/images/106106179/d2b5095ac232c2d3.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/42750da274e548e0.webp"
+     "image": "data/images/106106179/0e8ca00fce00d21f.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/68392ceb1aa79d52.webp"
+     "image": "data/images/106106179/a65a7d05f20d58a2.webp"
     }
    ],
    "accepted": [
@@ -1823,7 +1823,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q27d145e7d020b8ab9adf",
+   "id": "q30d78187266810e1d587",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -1861,7 +1861,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
    "images": [
-    "data/images/106106179/1ecd342c289d956f.webp"
+    "data/images/106106179/39309080f433a581.webp"
    ],
    "topic": "week-02",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -1909,7 +1909,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q7af70d513a1337a32a9e",
+   "id": "q70a9dcbbd4604ae45b8f",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -1947,7 +1947,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
    "images": [
-    "data/images/106106179/70d38b47fe27e718.webp"
+    "data/images/106106179/8891612d1cfdc5c3.webp"
    ],
    "topic": "week-02",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -2079,7 +2079,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qdbe4b8576b230ccdfa02",
+   "id": "q700e08a0f5dd41b65a92",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -2087,22 +2087,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/5dd6bc4584f6329f.webp"
+     "image": "data/images/106106179/004b03a39978a7d5.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/1c5c4a6fbcd75b95.webp"
+     "image": "data/images/106106179/9ef77c1d526eb87d.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/27ab2950158af6a1.webp"
+     "image": "data/images/106106179/a8164b6b6d32152c.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/d190c6950f1af851.webp"
+     "image": "data/images/106106179/5fa8698e338c0d07.webp"
     }
    ],
    "accepted": [
@@ -2121,13 +2121,13 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_02_Assignment_02.pdf",
    "images": [
-    "data/images/106106179/e23366f884f0086a.webp"
+    "data/images/106106179/7ec47a1f33ec05a6.webp"
    ],
    "topic": "week-02",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qc196640ea84b11eabcec",
+   "id": "qd95e8b741d370f6fc2f9",
    "courseId": "106106179",
    "type": "single",
    "stem": "A and B are two events. The probability that at least one of them occurs is given by",
@@ -2135,22 +2135,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/f520b37e38c0331f.webp"
+     "image": "data/images/106106179/bbccc59056466fea.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/61f76c5e35072ca8.webp"
+     "image": "data/images/106106179/2818b65a9adffb7e.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/e04ea3736a3f7c3c.webp"
+     "image": "data/images/106106179/c23b1c91a264707f.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/c2889547042ffc8d.webp"
+     "image": "data/images/106106179/a0a5eab7fee833b1.webp"
     }
    ],
    "accepted": [
@@ -3241,7 +3241,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q9369f026138c171190a3",
+   "id": "qa940a9224e73f664e993",
    "courseId": "106106179",
    "type": "single",
    "stem": "The optimum for a function 𝑓(𝑥) at 𝑥∗, exists if:",
@@ -3249,22 +3249,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/09f7e3209ecd4a2f.webp"
+     "image": "data/images/106106179/726ecd434c9ebb1c.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/4c1130c9d988e13f.webp"
+     "image": "data/images/106106179/8f761ed864d66a40.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/98e3a79db3ba76a6.webp"
+     "image": "data/images/106106179/47f9fae98e3aba34.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/2171c6f2d0309f18.webp"
+     "image": "data/images/106106179/70308c78aa98a35a.webp"
     }
    ],
    "accepted": [
@@ -3625,7 +3625,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q6bf3d29dce39ea65801e",
+   "id": "qb94ad57fd7d5dd413c9b",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -3633,12 +3633,12 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/13903ac707f8ae1a.webp"
+     "image": "data/images/106106179/42ae6d2f5b6b0f87.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/18cb97893a2bd4ce.webp"
+     "image": "data/images/106106179/9d23fc72ae24b6f8.webp"
     },
     {
      "id": "c",
@@ -3648,7 +3648,7 @@
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/2385c9bdeec817b9.webp"
+     "image": "data/images/106106179/ff00b4baec5f5ab8.webp"
     }
    ],
    "accepted": [
@@ -3667,13 +3667,13 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
    "images": [
-    "data/images/106106179/0af2e4a6f2dbd1cd.webp"
+    "data/images/106106179/17d8102008d1c6cb.webp"
    ],
    "topic": "week-04",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q0b1565d8e75889ce3c80",
+   "id": "qdd44e05d88b51a4f3642",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -3681,22 +3681,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/6f7f1845d50b2649.webp"
+     "image": "data/images/106106179/fc92dee5d042157b.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/c849d43aae8273f5.webp"
+     "image": "data/images/106106179/84deee5956d7039b.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/a2d68d466324f519.webp"
+     "image": "data/images/106106179/8eb3ba9e75b26649.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/fd7fde46f3e8c53d.webp"
+     "image": "data/images/106106179/bd0310d187562f88.webp"
     }
    ],
    "accepted": [
@@ -3715,7 +3715,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_04_Assignment_02.pdf",
    "images": [
-    "data/images/106106179/0bc5fb85bb045795.webp"
+    "data/images/106106179/41bbbb68cccda861.webp"
    ],
    "topic": "week-04",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -4267,7 +4267,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q6bec3a008295225bf8cc",
+   "id": "q5098296002b7d6acaea0",
    "courseId": "106106179",
    "type": "single",
    "stem": "",
@@ -4275,17 +4275,17 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/60d62c7a4588b212.webp"
+     "image": "data/images/106106179/0a0c7d962849b652.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/6462f7e3199b44f8.webp"
+     "image": "data/images/106106179/a069d4592107e69e.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/a79b1aca8a8e42e7.webp"
+     "image": "data/images/106106179/3055fcdcf03b9f53.webp"
     },
     {
      "id": "d",
@@ -4309,7 +4309,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106179/noc20-cs28_Week_05_Assignment_02.pdf",
    "images": [
-    "data/images/106106179/60a3c5e609e502b2.webp"
+    "data/images/106106179/0095ce5f2fdb70b0.webp"
    ],
    "topic": "week-05",
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
@@ -5589,7 +5589,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qed135f6cc5d2c4364db7",
+   "id": "q9d6d441215cb24a22357",
    "courseId": "106106179",
    "type": "single",
    "stem": "In confusion matrix, the misclassification rate is given by",
@@ -5597,22 +5597,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/323dedf073ca881b.webp"
+     "image": "data/images/106106179/be1cc8534600d5f8.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/a297b45b261a5111.webp"
+     "image": "data/images/106106179/60e63fd7430fa855.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/5417db31f3c0f345.webp"
+     "image": "data/images/106106179/8f599a77e201ac81.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/ee6f953ba2d9d29c.webp"
+     "image": "data/images/106106179/75c28ed71c22c59d.webp"
     }
    ],
    "accepted": [
@@ -7097,7 +7097,7 @@
    "credit": "Data Science for Engineers, Prof. Ragunathan Rengasamy, Prof. Shankar Narasimhan, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q123547e3d147239edc31",
+   "id": "q0534c362b93505dcc3a8",
    "courseId": "106106179",
    "type": "single",
    "stem": "The Euclidean distance between the two data points A (-3,3) and B (7,7) is \\_\\_\\_\\_\\_\\_\\_\\_\\_",
@@ -7105,22 +7105,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106179/abb2edf8190d0252.webp"
+     "image": "data/images/106106179/ae6e1aa2039535aa.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106179/3daad62f1a9b2e98.webp"
+     "image": "data/images/106106179/79ecb3044e9214c9.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106179/84078fc877e05960.webp"
+     "image": "data/images/106106179/37b9de7a60cc06c2.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106179/014152f128287f35.webp"
+     "image": "data/images/106106179/028936ab03944022.webp"
     }
    ],
    "accepted": [

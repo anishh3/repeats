@@ -1416,7 +1416,7 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q55516c85f15ae6990109",
+   "id": "q8fde4a9f599eff199c2f",
    "courseId": "106106182",
    "type": "single",
    "stem": "Leap years are the years 1. which divisible by 4 but not divisible by 100, and, those 2. divisible by 400 Which of the following code does not represent a code displaying all the leap years from 1 to 2000.",
@@ -1424,22 +1424,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106182/5d7a387e7ca0d856.webp"
+     "image": "data/images/106106182/8be9ebccf5a63d41.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106182/27da400f25e3c4c8.webp"
+     "image": "data/images/106106182/0f8603d6d40d1807.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106182/c9157f26b6cd45d2.webp"
+     "image": "data/images/106106182/56eef8b001ee973d.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106182/4bead5c5fa1f04a6.webp"
+     "image": "data/images/106106182/009352ec31985512.webp"
     }
    ],
    "accepted": [
@@ -1506,7 +1506,7 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q65281f4344e9bada66a0",
+   "id": "q52ea3215f00cb7251faa",
    "courseId": "106106182",
    "type": "single",
    "stem": "Which of the following code correctly represents how one can display the number of dashes equal to that of the letters in the movie name?",
@@ -1514,22 +1514,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106182/8ad0972f6c10a28a.webp"
+     "image": "data/images/106106182/e72c9efba0c09179.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106182/fbb738a5ceeaaa57.webp"
+     "image": "data/images/106106182/49ff77ea6eaa9332.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106182/ceb47c5fd69c3528.webp"
+     "image": "data/images/106106182/c244a707b05d5787.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106182/dd8bdc91444a3a6e.webp"
+     "image": "data/images/106106182/61df98cdda4c105f.webp"
     }
    ],
    "accepted": [
@@ -1552,7 +1552,7 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qb697fbe50ecdea48af35",
+   "id": "q73505100a6964f6bf5d9",
    "courseId": "106106182",
    "type": "single",
    "stem": "Given a list of movies, which of the following represents a code which randonly chooses a movie amongst all?",
@@ -1560,22 +1560,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106182/afba7dc38e5f4749.webp"
+     "image": "data/images/106106182/ad453639edc09e8c.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106182/fc3c4fac03014f8a.webp"
+     "image": "data/images/106106182/3ed77a78c30bfbc1.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106182/37519afb0fa71d2c.webp"
+     "image": "data/images/106106182/dc242b9d40eedc52.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106182/dd8bdc91444a3a6e.webp"
+     "image": "data/images/106106182/61df98cdda4c105f.webp"
     }
    ],
    "accepted": [
@@ -1730,7 +1730,7 @@
    "credit": "The Joy of Computing using Python, Prof. Sudarshan Iyengar, IIT Ropar. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q49a5b31d124ec47254c4",
+   "id": "qe8844a1a7b531b45dabd",
    "courseId": "106106182",
    "type": "single",
    "stem": "Assume a drunkard whose movement is defined on the number line, i.e. he can either move forward or backward. Assume he is standing at a position p. He takes 2 steps forward followed by 4 steps backward. He falls into the pit as soon as he steps on the position zero. Which of the following codes correctly represents his walk? A.",
@@ -1738,22 +1738,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106182/52427e5a8bb29482.webp"
+     "image": "data/images/106106182/986fa7053e28abed.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106182/45a4de3c89a58495.webp"
+     "image": "data/images/106106182/26f0ad6583927c70.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106182/8efcf4f09cfc5803.webp"
+     "image": "data/images/106106182/b04d50e2fc756192.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106182/004a60caa29da2ed.webp"
+     "image": "data/images/106106182/61df98cdda4c105f.webp"
     }
    ],
    "accepted": [

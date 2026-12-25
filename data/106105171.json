@@ -603,7 +603,7 @@
    "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q3799f3c3055124d865c7",
+   "id": "q990c3e29bbf820c99d8e",
    "courseId": "106105171",
    "type": "single",
    "stem": "If integer needs two bytes of storage, then the minimum value of a signed integer in C would be",
@@ -611,22 +611,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106105171/bb89ac6029e02924.webp"
+     "image": "data/images/106105171/1f67c4b8d683f5ed.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106105171/a1f720ba7f459d9d.webp"
+     "image": "data/images/106105171/73d095c2d4ce4a85.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106105171/16f1d4fbec84583f.webp"
+     "image": "data/images/106105171/93fc7ff4440c85ec.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106105171/925c2557fb2ab0c8.webp"
+     "image": "data/images/106105171/9953686fdbe2ef0a.webp"
     }
    ],
    "accepted": [
@@ -1649,7 +1649,7 @@
    "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q0024b0e1ddf6d7db5e55",
+   "id": "qfcf868d2b3cb7654be8e",
    "courseId": "106105171",
    "type": "single",
    "stem": "",
@@ -1657,22 +1657,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106105171/e07c470d9cfc2ebc.webp"
+     "image": "data/images/106105171/6bcd342d21782083.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106105171/c3db87dea173c153.webp"
+     "image": "data/images/106105171/a6337e3a1cb0ba4c.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106105171/fa1e2e46d189fb9a.webp"
+     "image": "data/images/106105171/3b06174e622a42e3.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106105171/6cd18539ce4569a3.webp"
+     "image": "data/images/106105171/a77f822ebc4fc4ab.webp"
     }
    ],
    "accepted": [
@@ -2135,14 +2135,14 @@
    "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q80ac1601b0110cf897e5",
+   "id": "qc30f52b65cbc0baaeb65",
    "courseId": "106105171",
    "type": "single",
-   "stem": "Which of the following statement(s) is/are correct ?\nint num\\[7\\];",
+   "stem": "Which of the following statement(s) is/are correct ?\nint num\\[7\\];\nnum\\[7\\]=8;",
    "options": [
     {
      "id": "a",
-     "text": "In the first statement 7 specifies a particular element, whereas in the\nsecond statement it specifies a type;"
+     "text": "In the first statement 7 specifies a particular element, whereas in the second statement it specifies a type;"
     },
     {
      "id": "b",
@@ -3171,7 +3171,7 @@
    "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q87b894a108bc186f4b93",
+   "id": "qcebe4702eb01fd4b9295",
    "courseId": "106105171",
    "type": "single",
    "stem": "What is the worst case complexity of selection sort?",
@@ -3189,12 +3189,12 @@
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106105171/552396713d535628.webp"
+     "image": "data/images/106105171/706718927a35d564.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106105171/273f9d68316d1219.webp"
+     "image": "data/images/106105171/106ea4678eb8854a.webp"
     }
    ],
    "accepted": [
@@ -3217,7 +3217,7 @@
    "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "qbf8580c513c8aacca5e8",
+   "id": "q5b3f981a69e8af9b8c04",
    "courseId": "106105171",
    "type": "single",
    "stem": "What is the best case and worst case complexity of ordered linear search?",
@@ -3225,22 +3225,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106105171/156715063e287cea.webp"
+     "image": "data/images/106105171/75db3178eab681d9.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106105171/e36b4a4487557d10.webp"
+     "image": "data/images/106105171/43b57a426cb3335d.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106105171/90f4287b5596f33a.webp"
+     "image": "data/images/106105171/60271ce500c09b0d.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106105171/c49ac315012488cf.webp"
+     "image": "data/images/106105171/aec33216afc5735f.webp"
     }
    ],
    "accepted": [
@@ -3961,7 +3961,7 @@
    "credit": "Problem Solving through Programming In C, Prof. Anupam Basu, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q192b8bbae46c064d734a",
+   "id": "q25c7091ff8adb8e51e92",
    "courseId": "106105171",
    "type": "single",
    "stem": "",
@@ -3979,7 +3979,7 @@
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106105171/726c3a36afcd5d68.webp"
+     "image": "data/images/106105171/925849c9db9878e3.webp"
     },
     {
      "id": "d",

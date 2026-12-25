@@ -1235,7 +1235,7 @@
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q23d56c554dafc24390d8",
+   "id": "q957992a2ca7712f9e099",
    "courseId": "106106158",
    "type": "single",
    "stem": "",
@@ -1243,22 +1243,22 @@
     {
      "id": "a",
      "text": "",
-     "image": "data/images/106106158/d112dbf08abfa6b1.webp"
+     "image": "data/images/106106158/dd95ae45f6ebc425.webp"
     },
     {
      "id": "b",
      "text": "",
-     "image": "data/images/106106158/6c69add331076a7b.webp"
+     "image": "data/images/106106158/d1769065cdeac566.webp"
     },
     {
      "id": "c",
      "text": "",
-     "image": "data/images/106106158/326afb3d96881fa9.webp"
+     "image": "data/images/106106158/ac3a7dbdc5412c9b.webp"
     },
     {
      "id": "d",
      "text": "",
-     "image": "data/images/106106158/7ff56200f9a223cb.webp"
+     "image": "data/images/106106158/6fb850062b7e1f85.webp"
     }
    ],
    "accepted": [
@@ -1277,7 +1277,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
    "images": [
-    "data/images/106106158/8f128a772b960d3d.webp"
+    "data/images/106106158/d065f0e264173c6f.webp"
    ],
    "topic": "week-06",
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."

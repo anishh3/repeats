@@ -460,6 +460,12 @@ def _without_cut_lines(rows: list) -> list:
     return out
 
 
+def _first_ink(x: float, text: str, size: float) -> float:
+    """Where a piece's first visible character stands: NPTEL prints some lines of code with leading blanks."""
+    blanks = len(text) - len(text.lstrip()) if text.strip() else 0
+    return x + blanks * 0.278 * size  # a space in NPTEL's Arial is 0.278 of the type size
+
+
 def _number_and_body(row: Row, seq: int):
     """Split the question number ("3)") off the first row of a question."""
     number = None
@@ -523,13 +529,14 @@ def parse_pdf(data: bytes) -> ParsedPage:
 
     content = []
     for r in rows:
-        frags = [(x, t) for x, t in r.frags if x >= left]
-        if not frags:
+        # A piece already in the column keeps its own position: its blanks are part of the line's layout.
+        inside = [(x if x >= left else at, t, y) for (x, t), y in zip(r.frags, r.ys)
+                  if (at := _first_ink(x, t, r.fs)) >= left]
+        if not inside:
             continue
-        kept = [(x, t) for x, t in frags if not POINTS.match(t.strip())]
-        own = next(y for (x, t), y in zip(r.frags, r.ys) if x >= left)
-        label = next(((x, y) for (x, t), y in zip(r.frags, r.ys) if x >= left and POINTS.match(t.strip())), None)
-        content.append(Row(r.page, r.y, r.fs, kept, points=label, ys=[own]))
+        kept = [(x, t) for x, t, _ in inside if not POINTS.match(t.strip())]
+        label = next(((x, y) for x, t, y in inside if POINTS.match(t.strip())), None)
+        content.append(Row(r.page, r.y, r.fs, kept, points=label, ys=[inside[0][2]]))
     content = _without_cut_lines([r for r in content if r.text])
 
     due = None
@@ -557,9 +564,9 @@ def parse_pdf(data: bytes) -> ParsedPage:
         return page, -(under[-1] - 0.01 if under else high)
 
     def repeated(picture):
-        """A picture cut by a page break is also drawn, off the paper, at the foot of the page before."""
+        """A picture cut by a page break is also drawn in the foot margin of the page before."""
         page, high, _, low, pil = picture
-        return low < 0 and high < 70 and any(p == page + 1 and im.size == pil.size for p, _, _, _, im in images)
+        return low < 34 and high < 70 and any(p == page + 1 and im.size == pil.size for p, _, _, _, im in images)
 
     img_iter = sorted((p for p in images if not repeated(p)), key=order)
     circles = [c for c in _radio_circles(data) if left <= c[3] < left + 80]
@@ -794,12 +801,20 @@ def join_stem(lines: list) -> str:
     return out
 
 
+def _join_option(lines: list) -> str:
+    """Join an option's printed lines. It is code only if it opens as code: prose can end a line with ";"."""
+    first = _clean(lines[0]) if lines else ""
+    if _CODE_SURE.search(first) or _CODE_ALSO.search(first):
+        return join_stem(lines)
+    return _clean(" ".join(_clean(t) for t in _join_cut_numbers(lines)))
+
+
 def question_parts(q: RawQuestion):
 
     """Return (stem, option texts, answer texts)."""
     stem_lines = _scrub(q.stem)
     if q.circles:
-        options = [join_stem(_scrub(lines)) for lines in q.choices]
+        options = [_join_option(_scrub(lines)) for lines in q.choices]
     else:
         options = _scrub([t for _, t in q.option_rows])
     if not options:
@@ -829,8 +844,58 @@ def _remove_side_text(sheet) -> None:
                 sheet.remove_obj(text)
 
 
-def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank: list):
-    """Part of a printed page's question column as drawn, cut to its ink, or None when it is empty."""
+def _remove_number(sheet, textpage, baseline: float) -> None:
+    """Lift the question number off the line with this baseline: its ")" can overlap the first letter."""
+    line = []
+    for text in sheet.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_TEXT]):
+        left, low, _, _ = text.get_bounds()
+        if baseline - 3 < low < baseline + 3:
+            buffer = ctypes.create_string_buffer(400)
+            size = pdfium_c.FPDFTextObj_GetText(text.raw, textpage.raw,
+                                                ctypes.cast(buffer, ctypes.POINTER(pdfium_c.FPDF_WCHAR)), 400)
+            line.append((left, buffer.raw[:max(size - 2, 0)].decode("utf-16-le").strip(), text))
+    number = []
+    for _, word, text in sorted(line, key=lambda piece: piece[0]):
+        number.append(text)
+        if word == ")":
+            for piece in number:
+                sheet.remove_obj(piece)
+            return
+        if not word.isdecimal():
+            return
+
+
+def _whole_lines(img: Image.Image, top: float, bottom: float):
+    """Rows of pixels (first, end) of the printed lines whose middle lies between two rows, or None.
+
+    Lines are told apart by the white between them, so no letter or matrix is cut through.
+    """
+    # Darker than the faint frame around the questions, which would otherwise join every line.
+    dark = img.convert("L").point(lambda v: 255 if v < 195 else 0)
+    lines = []
+    for y in range(dark.height):
+        if not dark.crop((0, y, dark.width, y + 1)).getbbox():
+            continue
+        # A gap this small is inside a line, such as under the dot of an "i".
+        if lines and y - lines[-1][1] <= 3:
+            lines[-1][1] = y + 1
+        else:
+            lines.append([y, y + 1])
+    kept = []
+    for a, b in lines:
+        ink = dark.crop((0, a, dark.width, b)).getbbox()
+        # A speck on its own is dirt in one of NPTEL's pictures, never a printed line.
+        if top <= (a + b) / 2 < bottom and max(b - a, ink[2] - ink[0]) > 6:
+            kept.append((a, b))
+    return (kept[0][0], kept[-1][1]) if kept else None
+
+
+def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank: list, number: float | None = None):
+    """Part of a printed page's question column as drawn, cut to its ink, or None when it is empty.
+
+    Top and bottom say which printed lines belong to it: a line is kept whole when its middle lies between
+    them. "number" is the baseline of a line whose question number is left out.
+    """
     pdf = pypdfium2.PdfDocument(data)
     sheet = pdf[page]
     width, height = sheet.get_size()
@@ -843,6 +908,8 @@ def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank
         if _is_circle(path):
             sheet.remove_obj(path)
     _remove_side_text(sheet)
+    if number is not None:
+        _remove_number(sheet, sheet.get_textpage(), number)
     sheet.gen_content()
     # A printed line can run to 565. A question that is itself a picture can be wider on both sides.
     right = 568
@@ -850,10 +917,17 @@ def _strip(data: bytes, page: int, left: float, top: float, bottom: float, blank
         low_x, low_y, high_x, high_y = picture.get_bounds()
         if high_x - low_x > 30 and low_x >= 140 and low_y < top and high_y > bottom:
             left, right = min(left, low_x), max(right, high_x)
-    img = sheet.render(scale=2, crop=(left, bottom, width - right, height - top)).to_pil().convert("RGB")
+    # A line can reach past either edge, so more is drawn than asked, though not into the page's margins.
+    high_edge, low_edge = max(top, min(top + 40, 808)), min(bottom, max(bottom - 40, 34))
+    img = sheet.render(scale=2, crop=(left, low_edge, width - right, height - high_edge)).to_pil().convert("RGB")
     pdf.close()
     for x, high, low in blank:  # the "1 point" label beside a question's first line
-        ImageDraw.Draw(img).rectangle(((x - left) * 2, (top - high) * 2, img.width, (top - low) * 2), fill="white")
+        ImageDraw.Draw(img).rectangle(((x - left) * 2, (high_edge - high) * 2, img.width, (high_edge - low) * 2),
+                                      fill="white")
+    rows = _whole_lines(img, (high_edge - top) * 2, (high_edge - bottom) * 2)
+    if not rows:
+        return None
+    img = ImageOps.expand(img.crop((0, rows[0], img.width, rows[1])), border=(0, 8), fill="white")
     ink = ImageOps.invert(img.convert("L")).point(lambda v: 255 if v > 24 else 0).getbbox()
     if not ink:
         return None
@@ -865,13 +939,15 @@ def drawn_parts(data: bytes, q: RawQuestion, part: str) -> list:
 
     For formulas and tables whose text does not survive reading. A stem may take one strip per page.
     """
-    def strips(start, stop, left, blank=()) -> list:
+    def strips(start, stop, left, blank=(), number=None) -> list:
         """The column between two places (page, height), in one strip for each page it runs over."""
         found = []
         for page in range(start[0], stop[0] + 1):
             top = start[1] if page == start[0] else 808
             bottom = stop[1] if page == stop[0] else 34
-            img = _strip(data, page, left, top, bottom, blank if page == start[0] else []) if top > bottom else None
+            first = page == start[0]
+            img = (_strip(data, page, left, top, bottom, blank if first else [], number if first else None)
+                   if top > bottom else None)
             if img is not None:
                 found.append((pixel_hash(img), img))
         return found
@@ -881,7 +957,7 @@ def drawn_parts(data: bytes, q: RawQuestion, part: str) -> list:
         # The stem's text can start on the row below its number, left of where the circles suggest.
         stem_x = min((x for x in q.stem_xs if x), default=stem_x or q.circles[0][3] - 9)
         label = [(label_x - 2, top + 4, label_y - 3)]  # down past the "p" of "point"
-        return strips((page, top + 4), (q.circles[0][0], q.circles[0][1] + 2), stem_x - 2, label)
+        return strips((page, top + 4), (q.circles[0][0], q.circles[0][1] + 2), stem_x - 2, label, label_y)
     out = []
     for k, (page, top, _, right) in enumerate(q.circles):
         below = q.circles[k + 1][:2] if k + 1 < len(q.circles) else q.end

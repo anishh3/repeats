@@ -362,10 +362,12 @@ class MissingQuestions(unittest.TestCase):
     def test_a_stem_kept_as_a_picture_ends_where_its_first_line_does(self):
         res = self.read("noc20-cs28_Week_05_Assignment_02.pdf", "106106179")
         stem = next(q for q in res.candidates if q["runs"][0]["number"] == 2)["images"][0]
-        # The first line runs from "2)" to "order", 372 points at 2 pixels a point. Cut short it is narrower,
-        # and with a trace of the "1 point" label beside it, wider.
-        width = Image.open(io.BytesIO(res.images[stem])).width
+        # From the second line's margin to the end of the first line, "order", is 372 points at 2 pixels a point.
+        # Cut short it is narrower, and with a trace of the "1 point" label beside it, wider. Its two lines
+        # are 62 pixels high; with the foot of the line above, more.
+        width, height = Image.open(io.BytesIO(res.images[stem])).size
         self.assertTrue(735 < width < 760, width)
+        self.assertLess(height, 70)
 
     def test_the_page_footer_is_not_part_of_the_last_answer(self):
         # Question 10 ends its page. Its stem is a program, indented as printed.
@@ -381,6 +383,57 @@ class MissingQuestions(unittest.TestCase):
         options = " ".join(o["text"] for o in res.candidates[0]["options"])
         self.assertIn("Next\\[i\\]", options)
         self.assertNotIn("N ext", options)
+
+    def test_a_line_printed_with_leading_blanks_is_read(self):
+        # Question 1's "num[7]=8;" starts left of the column, and its accepted answer runs off the page's edge.
+        first = self.numbered("noc20-cs06_Week_06_Assignment_01.pdf", "106105171")[1]
+        self.assertEqual(first["stem"], "Which of the following statement(s) is/are correct ?\n"
+                                        "int num\\[7\\];\nnum\\[7\\]=8;")
+        self.assertEqual(first["options"][0]["text"], "In the first statement 7 specifies a particular element, "
+                                                      "whereas in the second statement it specifies a type;")
+        self.assertEqual(first["accepted"], ["c"])
+
+    def test_a_mistyped_option_label_is_removed_with_the_others(self):
+        # NPTEL prints question 7's options as a), b), a), d).
+        seventh = self.numbered("noc20-cs06_Week_06_Assignment_01.pdf", "106105171")[7]
+        self.assertEqual([o["text"] for o in seventh["options"]],
+                         ["i=5, j=5, k=2", "i=6, j=5, k=3", "i=6, j=4, k=2", "i=5, j=4, k=2"])
+        self.assertEqual(seventh["accepted"], ["a"])
+
+    def test_a_copy_cut_by_a_page_break_is_not_joined_to_its_option(self):
+        name = "noc20-cs06_Week_11_Assignment_01.pdf"
+        res = self.read(name, "106105171")
+        second = next(q for q in res.candidates if q["runs"][0]["number"] == 2)
+        # One formula is about 60 pixels high; with its neighbour under it, twice that.
+        for option in second["options"]:
+            self.assertLess(Image.open(io.BytesIO(res.images[option["image"]])).height, 70)
+
+    def test_a_drawn_option_keeps_its_last_row(self):
+        res = self.read("noc20-cs28_Week_02_Assignment_02.pdf", "106106179")
+        unit = next(q for q in res.candidates if q["runs"][0]["number"] == 2)
+        # Four vectors of two rows each, 58 points of print, with a white margin of 8 pixels.
+        for option in unit["options"]:
+            self.assertGreaterEqual(Image.open(io.BytesIO(res.images[option["image"]])).height, 73)
+
+    def test_a_drawn_stem_leaves_out_the_question_number(self):
+        res = self.read("noc20-cs28_Week_02_Assignment_02.pdf", "106106179")
+        tenth = next(q for q in res.candidates if q["runs"][0]["number"] == 10)
+        stem = Image.open(io.BytesIO(res.images[tenth["images"][0]])).convert("L")
+        # "If" begins further in than the number "10)" did; the second line starts at the margin, lower down.
+        self.assertGreater(stem.crop((0, 0, 30, 30)).getextrema()[0], 195)  # nothing darker than the page frame
+
+    def test_a_speck_in_nptels_picture_is_not_kept_with_an_option(self):
+        res = self.read("noc18-cs19_Week_06_Assignment_01.pdf", "106106158")
+        third = next(q for q in res.candidates if q["runs"][0]["number"] == 1)["options"][2]
+        # One printed line; the dot below it, at the head of the next line's picture, would add to its height.
+        self.assertLess(Image.open(io.BytesIO(res.images[third["image"]])).height, 40)
+
+    def test_a_question_about_the_job_list_of_the_one_before_shows_it(self):
+        tenth = self.numbered("noc18-cs25_Week_07_Assignment_01.pdf", "106106127")[10]
+        self.assertIn("J1 requires 5 time units", tenth["stem"])
+
+    def numbered(self, name, course_id):
+        return {q["runs"][0]["number"]: q for q in self.read(name, course_id).candidates}
 
     def read(self, name, course_id):
         return importer.import_archive_pdf((FIX / name).read_bytes(), course_id, name, REG, AFTER)

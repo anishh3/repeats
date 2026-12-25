@@ -2613,10 +2613,10 @@
    "credit": "Programming, Data Structures and Algorithms using C, Prof. Hema A Murthy, Prof. Shankar Balachandran, Prof. N. S. Narayanaswamy, Prof. Sudarshan Iyengar, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
-   "id": "q30fab3a536eed165bdb0",
+   "id": "q7c04b0b72615d0037ce5",
    "courseId": "106106127",
    "type": "single",
-   "stem": "What is the average completion time if we make a greedy choice at each step by picking the pending job which requires least time for completion?",
+   "stem": "From question 9:\nSay you are given 5 jobs as follows: J1 requires 5 time units J2 requires 2 time units J3 requires 7 time units J4 requires 1 time units J5 requires 10 time units What is the average completion time if the jobs are scheduled in the increasing order of their ID’s?\n\nWhat is the average completion time if we make a greedy choice at each step by picking the pending job which requires least time for completion?",
    "options": [
     {
      "id": "a",
