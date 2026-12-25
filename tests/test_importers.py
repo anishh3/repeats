@@ -195,6 +195,17 @@ class WholeStems(unittest.TestCase):
         self.assertEqual((number, stem), (7, "An observers knowledge and preparedness in perception are best"))
 
 
+class CutNumbers(unittest.TestCase):
+    """Intent (the ask): a number NPTEL's page breaks across two lines is shown as one number."""
+
+    def test_a_match_time_cut_at_the_end_of_a_full_line_is_one_number(self):
+        # The page prints "(71,8" at the end of one line and "0)," at the start of the next.
+        q = question("106106131", "noc20-cs27_Week_07_Assignment_01.pdf", 5)
+        self.assertIn("(64,70),(71,80),(75,90)", q["stem"])
+        # Students' saved progress is stored under this id, from when the text read (71,8 0).
+        self.assertEqual(q["id"], "qa7441805fcfbf79ee869")
+
+
 class RaisedDigits(unittest.TestCase):
     """Intent (the ask): a digit NPTEL's page prints raised is shown raised, beside what it is a power of."""
 

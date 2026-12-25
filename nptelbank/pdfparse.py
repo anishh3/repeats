@@ -656,8 +656,25 @@ _CODE_ALSO = re.compile(
 )
 
 
+# A run of characters with no space in it, such as a list of pairs, is broken wherever its line is full, even
+# inside a number. A full line holds about 70 characters; shorter ones can be a column of separate numbers.
+_CUT_IN_NUMBER = re.compile(r"\S{59,}\d")
+
+
+def _join_cut_numbers(lines: list) -> list:
+    """Put back together each number that NPTEL's page cuts in two at the end of a full line."""
+    out = lines[:1]
+    for above, line in zip(lines, lines[1:]):
+        if _CUT_IN_NUMBER.fullmatch(above.strip()) and line.strip()[:1].isdecimal():
+            out[-1] += line.strip()
+        else:
+            out.append(line)
+    return out
+
+
 def join_stem(lines: list) -> str:
     """Join a stem's printed lines: wrapped sentences with a space, program code line by line."""
+    lines = _join_cut_numbers(lines)
     bare = [_clean(t) for t in lines]
     if not any(_CODE_SURE.search(t) for t in bare):
         return _clean(" ".join(bare))
