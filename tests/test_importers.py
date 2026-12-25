@@ -304,7 +304,7 @@ class SharedParts(unittest.TestCase):
         self.assertEqual(q[14]["id"], "qcc0bd33d204bfc0cb193")
 
     def test_a_students_print_is_not_cut_at_the_archived_prints_positions(self):
-        name = "noc18-mg14_Week_04_Assignment_01.pdf"  # its footer names no run, so the address is given
+        name = "noc18-mg14_Week_04_Assignment_01.pdf"  # the reader splits its footer's address, so it is given
         res = importer.import_student_file(FIX / name, REG, AFTER, assignment=1,
                                            source_url=importer.archive_url("110105039", name))
         q = {q["runs"][0]["number"]: q for q in res.candidates}
