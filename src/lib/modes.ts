@@ -11,6 +11,16 @@ export type BankQuestion = {
   credit: string
 }
 
+/** A course's data file, as far as the pages read it. */
+export type CourseFile = {
+  courseId: string
+  title: string
+  instructor: string
+  institute: string
+  verification: string
+  questions: BankQuestion[]
+}
+
 export type Attempt = { at: string; correct: boolean; mode: string }
 export type QuestionRecord = {
   updatedAt: string

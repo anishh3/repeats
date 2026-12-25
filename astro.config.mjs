@@ -34,6 +34,8 @@ function bankFiles() {
 }
 
 export default defineConfig({
+  // The one official address: canonical links, the site map and the labels for search engines are built on it.
+  site: 'https://repeats-zbve.vercel.app',
   output: 'static',
   trailingSlash: 'never',
   integrations: [bankFiles()],

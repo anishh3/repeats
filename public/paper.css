@@ -1579,7 +1579,59 @@ dialog.sheet-dialog { background: var(--sf); color: var(--ink); border: var(--bw
 
 .yc .bar-t .meter { flex: none; height: 12px; max-width: none; }
 
-.empty-s.first-choice, .first-choice .acts { gap: 16px; }
+/* The first-visit choice: a box under the header, with the page readable below it. */
+.ask { padding: 14px 12px 0; }
+.ask .in { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px; background: var(--sf); border: var(--bw) solid var(--ink); border-radius: var(--r4); box-shadow: var(--hard); }
+.ask h2 { margin: 0; font-size: 19px; line-height: 1.25; }
+.ask p { margin: 2px 0 0; font-size: 14.5px; color: var(--tx2); }
+.ask .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.ask .acct-note { flex: 1 0 100%; order: 0; color: var(--no); }
+.ask:has(+ .prog) { margin-bottom: 10px; }
+@media (max-width: 640px) {
+  .ask .acts { width: 100%; }
+  .ask .acts .btn { flex: 1 1 40%; padding-left: 8px; padding-right: 8px; }
+  .ask .acts .btn-p { flex-basis: 100%; }
+}
+@media (min-width: 820px) {
+  .ask { padding: 16px 40px 0; }
+  .ask .in { padding: 14px 20px; }
+}
+html.chosen .ask, html.signed .ask { display: none; }
+/* The box carries the guest warning until the choice is made, so the notice waits and the warning shows once. */
+html:not(.chosen) .guest-bar { display: none; }
+
+/* Every question of a week, closed under the practice. */
+.wlist { border: var(--bw) solid var(--ink); border-radius: var(--r3); background: var(--sf); }
+.wlist > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 16px; list-style: none; }
+.wlist > summary::-webkit-details-marker { display: none; }
+.wlist > summary::after { content: "+"; font-size: 22px; font-weight: 700; line-height: 1; }
+.wlist[open] > summary::after { content: "\2212"; }
+.wlist h2 { margin: 0; font-size: 16px; }
+.wl { margin: 0; padding: 0 16px 8px 40px; }
+.wl > li { padding: 14px 0; border-top: 1.5px solid var(--sf3); }
+.wl > li::marker { font-weight: 700; }
+.wl .q { margin: 0 0 10px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wl img { display: block; max-width: 100%; height: auto; margin: 0 0 10px; }
+.wl .ans { margin-top: 10px; }
+.wl .ans summary { color: var(--ac); font-weight: 700; font-size: 14.5px; min-height: 32px; }
+.wl .ans p { margin: 4px 0 0; }
+.wl-lic { margin: 0; padding: 0 16px 14px; font-size: 13px; color: var(--mu); }
+.week-all { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+@media (min-width: 640px) { .week-all { padding: 0 24px 48px; } }
+@media (min-width: 900px) { .week-all { padding: 0 32px 64px; } }
+/* The list follows the practice screen, which then takes only its own height. The root must not bound
+   the sticky header, which stays while the list is read. */
+#app:has(+ .week-all) { display: contents; }
+#app:has(+ .week-all) .pg.study { flex: 0 0 auto; padding-bottom: 20px; }
+
+/* Buttons of a page as sent that has waited too long for the app. */
+button[aria-busy="true"] { opacity: 0.45; cursor: progress; }
+/* A returning browser may be part-way through a week: it waits for its own question. */
+/* Hidden, not removed: the card keeps its room, so the list under it stays put when the question arrives. */
+html.returning .qcard.as-sent { position: relative; }
+html.returning .qcard.as-sent > * { visibility: hidden; }
+html.returning .qcard.as-sent::after { content: "Loading questions"; position: absolute; top: 0; left: 0; padding: inherit; color: var(--tx2); font-size: 14.5px; }
+html.returning .bar:has(~ main .as-sent) .ttl small { visibility: hidden; }
 .privacy h2 { margin-top: 28px; }
 .privacy p, .privacy li { max-width: 62ch; }
 .privacy ul { padding-left: 20px; }
@@ -1591,7 +1643,6 @@ dialog.sheet-dialog { background: var(--sf); color: var(--ink); border: var(--bw
 .gb.acct-in:disabled { cursor: default; }
 .acct-note { order: 5; flex: 1 0 100%; color: var(--no); font-weight: 700; font-size: 14px; line-height: 1.45; }
 .bar .in:has(.acct-note) { flex-wrap: wrap; }
-.first-choice .acct-note { order: 0; flex: none; }
 .acct-err { color: var(--no); font-weight: 600; font-size: 13px; }
 html:not(.signed) .signed-only, html.signed .guest-only { display: none; }
 span.gb.guest-only { visibility: hidden; }
