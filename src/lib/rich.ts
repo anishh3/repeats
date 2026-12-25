@@ -21,10 +21,21 @@ export function rich(text: string): string {
     .replaceAll('\u0000', '`')
 }
 
-export function acceptedLabel(question: BankQuestion): string {
+/** An option NPTEL prints as a picture, drawn at 0.65 of its file size so its print is near the page's text size. */
+export function optionPicture(src: string, letter: string, size?: [number, number]): string {
+  const dims = size ? ` width="${Math.round(size[0] * 0.65)}" height="${Math.round(size[1] * 0.65)}"` : ''
+  return `<img class="optimg" src="/${src}"${dims} loading="lazy" alt="Option ${letter} picture">`
+}
+
+export function acceptedLabel(question: BankQuestion, sizes?: Record<string, [number, number]>): string {
   if (question.type === 'single' || question.type === 'multiple') {
     const ids = new Set(question.accepted as string[])
-    return question.options.filter((o) => ids.has(o.id)).map((o) => rich(o.text)).join('; ')
+    return question.options
+      .flatMap((o, i) => {
+        if (!ids.has(o.id)) return []
+        return o.image ? optionPicture(o.image, LETTERS[i], sizes?.[o.image]) : rich(o.text)
+      })
+      .join('; ')
   }
   return (question.accepted as Array<{ text?: string; value?: number; min?: number; max?: number }>)
     .map((a) => rich(a.text || (a.value !== undefined ? String(a.value) : `${a.min}–${a.max}`)))

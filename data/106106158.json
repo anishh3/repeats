@@ -177,6 +177,48 @@
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "qdd6d43020dd0c8cc5b1d",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Which of the following statements are true regarding soft and hard constraints?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Every soft constraint must necessarily hold, while every hard constraint need not necessarily hold."
+    },
+    {
+     "id": "b",
+     "text": "Every soft constraint and hard constraint must necessarily hold."
+    },
+    {
+     "id": "c",
+     "text": "Every hard constraint must necessarily hold, while every soft constraint need not necessarily hold."
+    },
+    {
+     "id": "d",
+     "text": "It is acceptable for most hard constraints to hold, but the number of hard constraints being satisfied must be more than the number of soft constraints being satisfied."
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 7,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q17cf5591e597490fe7ac",
    "courseId": "106106158",
    "type": "single",
@@ -296,6 +338,50 @@
      "week": 1,
      "assignment": 1,
      "number": 13,
+     "due": "2018-02-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
+   "images": [
+    "data/images/106106158/2ed0af364e4cf27f.webp"
+   ],
+   "topic": "week-01",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q0a5754ef18254ed5cd56",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Based on the crypto-arithmetic puzzle given in question 11, answer the following questions up to 14\n\nThe value of E must be",
+   "options": [
+    {
+     "id": "a",
+     "text": "7"
+    },
+    {
+     "id": "b",
+     "text": "8"
+    },
+    {
+     "id": "c",
+     "text": "9"
+    },
+    {
+     "id": "d",
+     "text": "more than one value is possible"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 1,
+     "assignment": 1,
+     "number": 14,
      "due": "2018-02-21",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_01_Assignment_01.pdf",
      "origin": "archive"
@@ -855,6 +941,48 @@
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q08a7b526ed772e1a3df4",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The Davis-Putnam, Logemann, and Loveland (DPLL) algorithm",
+   "options": [
+    {
+     "id": "a",
+     "text": "is used to solve a class of CSPs known as SAT problems."
+    },
+    {
+     "id": "b",
+     "text": "is a generalized algorithm for solving the Sudoku."
+    },
+    {
+     "id": "c",
+     "text": "is an algorithm to solve the scene labeling problem."
+    },
+    {
+     "id": "d",
+     "text": "none of the above."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q54a30d7baf4a4cf496cd",
    "courseId": "106106158",
    "type": "single",
@@ -1065,6 +1193,138 @@
    "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q34ca24a0765a32adedec",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "Gashnig’s Backjumping –",
+   "options": [
+    {
+     "id": "a",
+     "text": "can jump back more than one step from only a leaf deadend."
+    },
+    {
+     "id": "b",
+     "text": "can jump back more than one step from only an internal deadend."
+    },
+    {
+     "id": "c",
+     "text": "can jump back more than one step both from a leaf and an internal deadend."
+    },
+    {
+     "id": "d",
+     "text": "can jump back more than one step neither from a leaf nor an internal deadend."
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 5,
+     "assignment": 1,
+     "number": 16,
+     "due": "2018-03-14",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q957992a2ca7712f9e099",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "",
+   "options": [
+    {
+     "id": "a",
+     "text": "",
+     "image": "data/images/106106158/dd95ae45f6ebc425.webp"
+    },
+    {
+     "id": "b",
+     "text": "",
+     "image": "data/images/106106158/d1769065cdeac566.webp"
+    },
+    {
+     "id": "c",
+     "text": "",
+     "image": "data/images/106106158/ac3a7dbdc5412c9b.webp"
+    },
+    {
+     "id": "d",
+     "text": "",
+     "image": "data/images/106106158/6fb850062b7e1f85.webp"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 6,
+     "assignment": 1,
+     "number": 1,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
+   "images": [
+    "data/images/106106158/d065f0e264173c6f.webp"
+   ],
+   "topic": "week-06",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q74f153fea4e9efd359ce",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "The induced parent of an internal deadend in Graph Based Backjumping",
+   "options": [
+    {
+     "id": "a",
+     "text": "is the parent of the deadend being considered."
+    },
+    {
+     "id": "b",
+     "text": "is the earliest node that is the parent of the deadend being considered."
+    },
+    {
+     "id": "c",
+     "text": "is the earliest induced ancestor of the node that is earlier that the current deadend."
+    },
+    {
+     "id": "d",
+     "text": "is the latest induced ancestor of the node that is earlier that the current deadend."
+    }
+   ],
+   "accepted": [
+    "d"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 6,
+     "assignment": 1,
+     "number": 3,
+     "due": "2018-03-21",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_06_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-06",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q78d50d1f2a91160ae87d",
    "courseId": "106106158",
    "type": "single",
@@ -1180,6 +1440,48 @@
      "week": 7,
      "assignment": 1,
      "number": 4,
+     "due": "2018-03-28",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "AI: Constraint Satisfaction, Prof. Deepak Khemani, IIT Madras. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf06ea8de7957fef682e6",
+   "courseId": "106106158",
+   "type": "single",
+   "stem": "In model based diagnosis fault modes can be instrumental in",
+   "options": [
+    {
+     "id": "a",
+     "text": "identifying the faulty components"
+    },
+    {
+     "id": "b",
+     "text": "identifying which components can fail"
+    },
+    {
+     "id": "c",
+     "text": "eliminating spurious candidates in diagnosis"
+    },
+    {
+     "id": "d",
+     "text": "explain why a component failed"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc18-cs19",
+     "week": 7,
+     "assignment": 1,
+     "number": 13,
      "due": "2018-03-28",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106158/noc18-cs19_Week_07_Assignment_01.pdf",
      "origin": "archive"

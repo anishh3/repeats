@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { ownWords, rich } from './rich.ts'
+import { acceptedLabel, ownWords, rich } from './rich.ts'
 
 // Intent (the ask, and the answer to keep data-file questions with NPTEL's file link): the file opens from
 // the question.
@@ -22,4 +22,15 @@ test('a stem with shared text before it is listed by its own words', () => {
   assert.equal(ownWords(map.stem), 'What are the colours in the domain of region B after arc consistency has been ' +
     'achieved on the corresponding CSP? Mark all colours in the domain of B.')
   assert.equal(ownWords('The output of G.out_edges(nodename) is'), 'The output of G.out_edges(nodename) is')
+})
+
+// Intent (the answer to the repair question: options can show pictures): the accepted answer of a
+// picture option shows that picture, named by its letter.
+
+test('the accepted answer of a picture option is its picture', () => {
+  const course = JSON.parse(readFileSync('data/106105171.json', 'utf8'))
+  const search = course.questions.find((q: { stem: string }) => q.stem.startsWith('Select the code snippet which performs unordered linear search'))
+  const src = search.options[0].image
+  assert.equal(acceptedLabel(search, { [src]: [600, 400] }),
+    `<img class="optimg" src="/${src}" width="390" height="260" loading="lazy" alt="Option A picture">`)
 })

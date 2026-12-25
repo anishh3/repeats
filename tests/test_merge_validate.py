@@ -51,6 +51,17 @@ class Merge(unittest.TestCase):
         qs, rep = merge.merge_course([], cands)
         self.assertEqual((len(qs), rep["near"], rep["conflicts"]), (len(cands), 0, []))
 
+    def test_questions_whose_option_pictures_differ_stay_separate(self):
+        # STAND-IN second run: one real question, and the same stem over another question's option pictures.
+        name = "noc20-cs06_Week_09_Assignment_01.pdf"
+        cands = importer.import_archive_pdf((FIX / name).read_bytes(), "106105171", name, REG, NOW).candidates
+        search = cands[5]
+        other = relabelled(search)
+        other["options"] = copy.deepcopy(cands[7]["options"])
+        other["id"] = "q" + "0" * 20
+        qs, rep = merge.merge_course([search], [other])
+        self.assertEqual((len(qs), rep["near"], rep["conflicts"]), (2, 0, []))
+
     def test_same_page_by_upload_and_by_archive_is_one_appearance(self):
         archived = real_candidates()
         uploaded = importer.import_student_file(FIX / NAME, REG, NOW).candidates
@@ -125,6 +136,13 @@ class Validation(unittest.TestCase):
     def test_credit_must_name_the_course_instructor_institute_and_nptel(self):
         errs = self.check(lambda q: q.update(credit="Course notes. Source: NPTEL. Licensed CC BY-NC-SA 4.0."))
         self.assertTrue(any("credit does not name the instructor" in e for e in errs))
+
+    def test_missing_option_picture_is_reported(self):
+        doc = json.loads((ROOT / "data" / "106105171.json").read_text(encoding="utf-8"))
+        q = next(q for q in doc["questions"] if "image" in q["options"][0])
+        q["options"][0]["image"] = "data/images/106105171/0000000000000000.webp"
+        errs = validate.validate_course(doc, "x.json", ROOT)
+        self.assertTrue(any("0000000000000000.webp is missing" in e for e in errs), errs)
 
     def test_missing_image_file_is_reported(self):
         doc = real_course_doc()

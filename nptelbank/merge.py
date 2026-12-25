@@ -31,7 +31,7 @@ def _same_entry(a: dict, b: dict) -> bool:
 
 def _answer_texts(q: dict) -> set:
     if q["type"] in ("single", "multiple"):
-        by_id = {o["id"]: o["text"] for o in q["options"]}
+        by_id = {o["id"]: o.get("image") or o["text"] for o in q["options"]}
         return {normalise(by_id[a]) for a in q["accepted"]}
     return {json.dumps(a, sort_keys=True) for a in q["accepted"]}
 
@@ -40,15 +40,22 @@ def _ratio(a: str, b: str) -> float:
     return SequenceMatcher(None, normalise(a), normalise(b), autojunk=False).ratio()
 
 
+def _option_ratio(a: dict, b: dict) -> float:
+    # A picture is the same or not: the paths of two different ones are mostly alike.
+    if "image" in a or "image" in b:
+        return float(a.get("image") == b.get("image"))
+    return _ratio(a["text"], b["text"])
+
+
 def _options_similar(a: dict, b: dict) -> bool:
-    ta = [o["text"] for o in a["options"]]
-    tb = [o["text"] for o in b["options"]]
+    ta = a["options"]
+    tb = b["options"]
     if len(ta) != len(tb):
         return False
     left = list(tb)
     for t in ta:
-        best = max(left, key=lambda u: _ratio(t, u), default=None)
-        if best is None or _ratio(t, best) < OPTION_SIMILARITY:
+        best = max(left, key=lambda u: _option_ratio(t, u), default=None)
+        if best is None or _option_ratio(t, best) < OPTION_SIMILARITY:
             return False
         left.remove(best)
     return True
@@ -65,10 +72,10 @@ def _answers_agree(a: dict, b: dict) -> bool:
     if a["type"] in ("single", "multiple"):
         # Near-duplicate options may be spelt differently, so each accepted
         # option of a is matched to the closest option of b.
-        texts = {o["id"]: o["text"] for o in a["options"]}
+        theirs = {o["id"]: o for o in a["options"]}
         mapped = set()
         for i in a["accepted"]:
-            mapped.add(max(b["options"], key=lambda o: _ratio(o["text"], texts[i]))["id"])
+            mapped.add(max(b["options"], key=lambda o: _option_ratio(o, theirs[i]))["id"])
         return mapped == set(b["accepted"])
     return _answer_texts(a) == _answer_texts(b)
 

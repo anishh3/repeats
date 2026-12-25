@@ -3,7 +3,7 @@ export type BankQuestion = {
   id: string
   type: string
   stem: string
-  options: { id: string; text: string }[]
+  options: { id: string; text: string; image?: string }[]
   accepted: unknown[]
   runs: RunRef[]
   sourceUrl: string

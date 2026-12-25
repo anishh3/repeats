@@ -94,7 +94,7 @@ test('for a student on plan the last week never slips and the kept days never sh
 
 test('the Python course 14 days out is one week a day, then two days free', () => {
   const plan = studyPlan(python, {}, examIn(14), at(0))!
-  assert.deepEqual(shape(plan), [8, 10, 8, 6, 10, 9, 5, 6, 10, 8, 10, 10].map((n, i) => [i, [i + 1], n]))
+  assert.deepEqual(shape(plan), [10, 10, 10, 10, 10, 10, 10, 9, 10, 10, 10, 10].map((n, i) => [i, [i + 1], n]))
   assert.equal(plan.reviewFrom, 12)
 })
 
@@ -104,7 +104,7 @@ test('missed days are spread over the days left, with nothing left behind on a p
     if (day === 4) after = plan
   })
   assert.deepEqual(shape(after!), [
-    [0, [3, 4], 14], [1, [5], 10], [2, [6, 7], 14], [3, [8], 6], [4, [9], 10], [5, [10], 8], [6, [11], 10], [7, [12], 10],
+    [0, [3], 10], [1, [4], 10], [2, [5], 10], [3, [6], 10], [4, [7, 8], 19], [5, [9], 10], [6, [10], 10], [7, [11, 12], 20],
   ])
 })
 
@@ -133,7 +133,7 @@ test('a Quick recall mark does not finish a week', () => {
   const records: Records = {}
   answer(records, idsOf(python, 1), -2, true, 'recall')
   const plan = studyPlan(python, records, examIn(14), at(0))!
-  assert.deepEqual(shape(plan)[0], [0, [1], 8])
+  assert.deepEqual(shape(plan)[0], [0, [1], 10])
 })
 
 test('a question asked in two weeks is planned once, in the earlier one', () => {
@@ -154,9 +154,9 @@ test('there is no plan on exam day or after it', () => {
 test('today’s row follows the student through the day’s share', () => {
   const records: Records = {}
   const work = () => todayWork(studyPlan(python, records, examIn(40), at(0))!, python, records)
-  assert.deepEqual(work(), { kind: 'study', weeks: [1], open: 1, total: 8, done: 0 })
+  assert.deepEqual(work(), { kind: 'study', weeks: [1], open: 1, total: 10, done: 0 })
   answer(records, idsOf(python, 1).slice(0, 3), 0)
-  assert.deepEqual(work(), { kind: 'study', weeks: [1], open: 1, total: 8, done: 3 })
+  assert.deepEqual(work(), { kind: 'study', weeks: [1], open: 1, total: 10, done: 3 })
   answer(records, idsOf(python, 1).slice(3), 0)
   const done = work()
   assert.equal(done.kind, 'done')

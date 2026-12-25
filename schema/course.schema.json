@@ -41,8 +41,10 @@
       "required": ["id", "text"],
       "properties": {
         "id": {"type": "string", "pattern": "^[a-z]$"},
-        "text": {"type": "string", "minLength": 1, "description": "Markdown, KaTeX between $ signs."}
-      }
+        "text": {"type": "string", "description": "Markdown, KaTeX between $ signs. May be empty only when the option is a picture."},
+        "image": {"type": "string", "pattern": "^data/images/[0-9]{9}/[0-9a-f]{16}\\.webp$", "description": "The option as NPTEL printed it."}
+      },
+      "anyOf": [{"required": ["image"]}, {"properties": {"text": {"minLength": 1}}}]
     },
     "question": {
       "type": "object",

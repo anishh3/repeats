@@ -9,6 +9,90 @@
  "verification": "machine-verified",
  "questions": [
   {
+   "id": "qe4eef8026c995188fd86",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "An image processing application begins with two n×n matrices A and B. The first phase of preprocessing the inputs takes O(n²) steps for each of A and B. The second step involves a convolution of A and B to yield a new matrix C in time O(n³). This is followed by an edge detection phase that takes times O(n²) for matrix C. What is the most accurate and concise description of the complexity of the overall algorithm?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n²)"
+    },
+    {
+     "id": "b",
+     "text": "O(n³)"
+    },
+    {
+     "id": "c",
+     "text": "O(n²+n³)"
+    },
+    {
+     "id": "d",
+     "text": "O(n⁵)"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 1,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q4cc045230d595d9bc093",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "We are trying to determine the worst case time complexity of a library function that is provided to us, whose code we cannot read. We test the function by feeding large numbers of random inputs of different sizes. We find that for inputs of size 300 and 3.000, the function always returns well within one second, but for inputs of size 30,000 it sometimes takes about 1 second and for inputs of size 300,000 it sometimes takes 1-2 minutes. What is a reasonable conclusion we can draw about the worst case time complexity of the library function? (You can assume, as usual, that a typical desktop PC performs 10⁹ basic operations per second.)",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(n log n)"
+    },
+    {
+     "id": "b",
+     "text": "O(n²)"
+    },
+    {
+     "id": "c",
+     "text": "O(n³)"
+    },
+    {
+     "id": "d",
+     "text": "O(n³ log n)"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 1,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q35095beeaa66d951fe5f",
    "courseId": "106106131",
    "type": "single",
@@ -82,6 +166,48 @@
      "week": 1,
      "assignment": 1,
      "number": 4,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-01",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qf9a26cf2e84ce826c487",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "If T(n) is O(n² √ n) which of the following is false?",
+   "options": [
+    {
+     "id": "a",
+     "text": "T(n) is O(n² log n)"
+    },
+    {
+     "id": "b",
+     "text": "T(n) is O(n³)"
+    },
+    {
+     "id": "c",
+     "text": "T(n) is O(n³ log n)"
+    },
+    {
+     "id": "d",
+     "text": "T(n) is O(n⁴)"
+    }
+   ],
+   "accepted": [
+    "a"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 1,
+     "assignment": 1,
+     "number": 5,
      "due": "2020-02-12",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_01_Assignment_01.pdf",
      "origin": "archive"
@@ -208,6 +334,48 @@
      "week": 2,
      "assignment": 1,
      "number": 3,
+     "due": "2020-02-12",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-02",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q2e76bc65fe1ef8fb4da8",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Which of the following statements is not true?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Quicksort and merge sort are both examples of divide and conquer algorithms."
+    },
+    {
+     "id": "b",
+     "text": "If we randomly choose a pivot element each time, quicksort will always terminate in time O(n log n)."
+    },
+    {
+     "id": "c",
+     "text": "For every fixed strategy to choose a pivot for quicksort, we can construct a worst case input that requires time O(n²)."
+    },
+    {
+     "id": "d",
+     "text": "If we could find the median in time O(n), quicksort would have worst case complexity O(n log n)."
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 2,
+     "assignment": 1,
+     "number": 4,
      "due": "2020-02-12",
      "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_02_Assignment_01.pdf",
      "origin": "archive"
@@ -730,6 +898,48 @@
    "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
+   "id": "q864e7dde90ade90b707b",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "An image is represented as an N×N array A of pixels. There is a function that transforms the image as follows: The function scans each pixel A\\[i\\]\\[j\\] . Depending on the current value of A\\[i\\]\\[j\\] , some values in row i and column j are updated. It is possible that all values in row i and column j are updated. It is also possible that no values are updated. Updating a pixel takes time O(log N). Each pixel in the image is updated at most once by the function. What is the best upper bound you can estimate for the total time taken across all the updates made by the function?",
+   "options": [
+    {
+     "id": "a",
+     "text": "O(N³ log N)"
+    },
+    {
+     "id": "b",
+     "text": "O(N³)"
+    },
+    {
+     "id": "c",
+     "text": "O(N² log N)"
+    },
+    {
+     "id": "d",
+     "text": "O(N²)"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 5,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-04",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_05_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-05",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
    "id": "q38e8c193c79adbe875b3",
    "courseId": "106106131",
    "type": "single",
@@ -1105,6 +1315,90 @@
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_06_Assignment_01.pdf",
    "images": [],
    "topic": "week-06",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "q8a93ad195ffde9ee2272",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Let Watch\\[i\\] denote the maximum number of complete matches that can be watched among {Mi, Mi+1, …, Mn}. Which of the following is a correct recursive formulation of Watch\\[i\\]?",
+   "options": [
+    {
+     "id": "a",
+     "text": "Watch\\[1\\] = 1 Watch\\[i\\] = max(Watch\\[i − 1\\] + 1, Watch\\[Next\\[i − 1\\]\\]), i ∈ {2, 3, …, n}"
+    },
+    {
+     "id": "b",
+     "text": "Watch\\[n\\] = 1 Watch\\[i\\] = max(1 + Watch\\[Next\\[i\\]\\], Watch\\[i + 1\\]), i ∈ {1, 2, …, n−1}"
+    },
+    {
+     "id": "c",
+     "text": "Watch\\[1\\] = 1 Watch\\[i\\] = max(Watch\\[i − 1\\], 1 + Watch\\[Next\\[i − 1\\]\\]), i ∈ {2, 3, …, n}"
+    },
+    {
+     "id": "d",
+     "text": "Watch\\[n\\] = 1 Watch\\[i\\] = max(Watch\\[Next\\[i\\]\\], 1 + Watch\\[i + 1\\]), i ∈ {1, 2, …, n−1}"
+    }
+   ],
+   "accepted": [
+    "b"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 7,
+     "assignment": 1,
+     "number": 1,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
+   "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
+  },
+  {
+   "id": "qd9bacc4a00e47b6f70de",
+   "courseId": "106106131",
+   "type": "single",
+   "stem": "Your final exams are over and you are catching up on sports on TV. You have a schedule of interesting matches from all over the world during the next week. You hate to start or stop watching a match midway, so your aim is to watch as many complete matches as possible during the week. Suppose there are n such matches {M1,M2,…,Mn} available during the coming week. The matches are ordered by starting time, so for each i ∈ {1, 2, …, n−1}, Mi starts before Mi+1. However, match Mi may not end before Mi+1 starts, so for each i ∈ {1,2,…,n−1}, Next\\[i\\] is the smallest j \\> i such that Mj starts after Mi finishes.\nGiven the sequence {M1, M2, … , Mn} and the values Next\\[i\\] for each i ∈ {1, 2, …, n−1}, your aim is to compute the maximum number of complete matches that can be watched.\n\nFrom question 1:\nLet Watch\\[i\\] denote the maximum number of complete matches that can be watched among {Mi, Mi+1, …, Mn}. Which of the following is a correct recursive formulation of Watch\\[i\\]?\n\nWhat is the size of the memo table for this problem?",
+   "options": [
+    {
+     "id": "a",
+     "text": "n²"
+    },
+    {
+     "id": "b",
+     "text": "n+1"
+    },
+    {
+     "id": "c",
+     "text": "n"
+    },
+    {
+     "id": "d",
+     "text": "n-1"
+    }
+   ],
+   "accepted": [
+    "c"
+   ],
+   "runs": [
+    {
+     "run": "noc20-cs27",
+     "week": 7,
+     "assignment": 1,
+     "number": 2,
+     "due": "2020-03-18",
+     "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+     "origin": "archive"
+    }
+   ],
+   "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/106106131/noc20-cs27_Week_07_Assignment_01.pdf",
+   "images": [],
+   "topic": "week-07",
    "credit": "Design and analysis of algorithms, Prof. Madhavan Mukund, Chennai Mathematical Institute. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."
   },
   {
