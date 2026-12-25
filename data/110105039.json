@@ -1369,7 +1369,7 @@
    "id": "q0ffbb5c1f1553b2870e5",
    "courseId": "110105039",
    "type": "single",
-   "stem": "From question 5:\nCommon data Question Common data for Questions 5, 6 and 7 Conduct a gage R&R study of the following data,\n\nFind out the value of P/T (Precision/Tolerance) ratio for Operator A",
+   "stem": "Find out the value of P/T (Precision/Tolerance) ratio for Operator A",
    "options": [
     {
      "id": "a",
@@ -1404,8 +1404,7 @@
    ],
    "sourceUrl": "https://archive.nptel.ac.in/content/storage2/courses/downloads_new/110105039/noc18-mg14_Week_05_Assignment_01.pdf",
    "images": [
-    "data/images/110105039/b8a124580c124eb3.webp",
-    "data/images/110105039/09dd561ef33a1c2f.webp"
+    "data/images/110105039/b63c91f9b48e4a0d.webp"
    ],
    "topic": "week-05",
    "credit": "Six Sigma, Prof. Tapan P Bagchi and Prof. Jitesh J Thakkar, IIT Kharagpur. Source: NPTEL (nptel.ac.in). Licensed CC BY-NC-SA 4.0."

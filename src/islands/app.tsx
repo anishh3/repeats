@@ -30,7 +30,7 @@ import { scheduleAnswer } from '../lib/schedule'
 import { weekAnswer, weekQuestions, weeksIn, type BankQuestion, type CourseFile, type QuestionRecord } from '../lib/modes'
 import { stillWrong, studyPlan, todayWork, weekNames, type Plan } from '../lib/plan'
 import { fromMarkdown } from '../lib/markdown'
-import { acceptedLabel } from '../lib/rich'
+import { acceptedLabel, ownWords } from '../lib/rich'
 import { searchCourses } from '../lib/search'
 import {
   count,
@@ -1163,7 +1163,7 @@ function Practice(props: { boot: Boot; ready: Ready; progress: ProgressFile; upd
                 {missed.map((q) => (
                   <li key={q.id}>
                     <span class="mn">{whole.indexOf(q) + 1}</span>
-                    <span class="mt">{fromMarkdown(q.stem)}</span>
+                    <span class="mt">{fromMarkdown(ownWords(q.stem))}</span>
                     {q.images[0] && <img src={`/${q.images[0]}`} alt="Picture in this question" />}
                   </li>
                 ))}

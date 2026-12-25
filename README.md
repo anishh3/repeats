@@ -29,7 +29,7 @@ NPTEL often prints a table, a story or a data description once, above a question
 - `{"picture": [page, top, bottom]}`: a strip of a page as drawn (page counted from 0, heights in points from the foot), for a table whose text loses its columns when read.
 - `{"text": "..."}`: words NPTEL prints only in another assignment.
 
-A string in place of the list leaves the question out and gives the reason. Read the assignment's page before adding an entry: nothing finds these by itself. An import of a saved HTML page, or of an upload that does not name its assignment, adds nothing shared.
+A string in place of the list leaves the question out and gives the reason. Read the assignment's page before adding an entry: nothing finds these by itself. An import of a saved HTML page, or of an upload that does not name its assignment, adds nothing shared. An upload adds no picture strips, because their positions are those of the archived print.
 
 A question that needs a data file keeps NPTEL's description and its link to the file, which the site makes clickable. The files are NPTEL's, on Google Drive; the bank holds no copy.
 

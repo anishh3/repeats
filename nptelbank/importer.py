@@ -142,7 +142,7 @@ def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: i
 
     res = Result()
     due_date = parsed.due.split()[0]
-    # A saved HTML page does not show what its questions share, and an upload may not name its assignment.
+    # The HTML reader does not read what a page's questions share, and an upload may not name its assignment.
     shared = load_shared().get(f"{run}_Week_{week:02d}_Assignment_{assignment or 0:02d}", {}) if pdf else {}
     questions = {q.number: q for q in parsed.questions}
     for q in parsed.questions:
@@ -151,6 +151,9 @@ def build(parsed: ParsedPage, *, course_id: str, course: dict, run: str, week: i
         if isinstance(entry, str):
             res.skipped.append({"where": where, "reason": entry})
             continue
+        if origin == "upload":
+            # A strip's position is that of the archived print; a student's print can break its pages elsewhere.
+            entry = [part for part in entry if "picture" not in part]
         stem, options, answers = question_parts(q)
         options, answers = strip_labels(options, answers)
         if not answers:

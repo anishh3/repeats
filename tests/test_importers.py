@@ -146,7 +146,7 @@ class CodeInStems(unittest.TestCase):
 
     def test_a_wrapped_sentence_stays_on_one_line(self):
         q = question("106106158", "noc18-cs19_Week_02_Assignment_01.pdf", 7)
-        story, gap, own = q["stem"].split("\n")  # the map story printed above it, then its own words
+        story, gap, own = q["stem"].split("\n")  # the map story, which only the week 3 file prints, then its own words
         self.assertTrue(story.startswith("In the following map colouring problem"), story)
         self.assertEqual(gap, "")
         self.assertTrue(own.startswith(
@@ -302,6 +302,12 @@ class SharedParts(unittest.TestCase):
         # NPTEL prints the table in black on white. Its share buttons are coloured.
         self.assertEqual([c for _, c in table.getcolors(100000) if max(c) - min(c) > 40], [])
         self.assertEqual(q[14]["id"], "qcc0bd33d204bfc0cb193")
+
+    def test_a_students_print_is_not_cut_at_the_archived_prints_positions(self):
+        res = importer.import_student_file(FIX / "noc18-mg14_Week_04_Assignment_01.pdf", REG, AFTER, assignment=1)
+        q = {q["runs"][0]["number"]: q for q in res.candidates}
+        self.assertEqual([q[12]["images"], q[14]["images"]], [[], []])
+        self.assertEqual(q[14]["id"], "qcc0bd33d204bfc0cb193")  # so a merge finds the published question
 
     def test_a_question_whose_graph_is_blank_on_nptels_page_is_left_out(self):
         res, q = self.shown("106106127", "noc18-cs25_Week_09_Assignment_01.pdf")

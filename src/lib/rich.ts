@@ -3,6 +3,11 @@ import type { BankQuestion } from './modes'
 
 export const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F']
 
+/** A stem's own words: what follows the shared text, each part of which ends in a blank line. */
+export function ownWords(stem: string): string {
+  return stem.split('\n\n').at(-1)!
+}
+
 /** A bank text as safe HTML. */
 export function rich(text: string): string {
   const held = text.replace(/\\`/g, '\u0000')
