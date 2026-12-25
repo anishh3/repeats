@@ -12,7 +12,7 @@
    "id": "q2ff6d28513507d46e450",
    "courseId": "109104093",
    "type": "single",
-   "stem": "Who criticized Psychology’ s focus on behaviour as “Short-sighted”?",
+   "stem": "Who criticized Psychology’s focus on behaviour as “Short-sighted”?",
    "options": [
     {
      "id": "a",
@@ -54,7 +54,7 @@
    "id": "qf6418cabd552459fac80",
    "courseId": "109104093",
    "type": "single",
-   "stem": "Cecil Sumner was awar ded a PhD in P sychology in \\_\\_\\_\\_\\_\\_\\_",
+   "stem": "Cecil Sumner was awarded a PhD in Psychology in \\_\\_\\_\\_\\_\\_\\_",
    "options": [
     {
      "id": "a",
@@ -224,7 +224,7 @@
    "id": "qbc1523815c325c01cbb1",
    "courseId": "109104093",
    "type": "single",
-   "stem": "Who among the following psychologist is most lik ely to testif y in a criminal case?",
+   "stem": "Who among the following psychologist is most likely to testify in a criminal case?",
    "options": [
     {
      "id": "a",
@@ -308,11 +308,11 @@
    "id": "q6181279f5142cd4e240c",
    "courseId": "109104093",
    "type": "single",
-   "stem": "The over estimation of size of a feather -headed line segment in comparison to that of an ar row-headed segment is called:",
+   "stem": "The overestimation of size of a feather-headed line segment in comparison to that of an arrow-headed segment is called:",
    "options": [
     {
      "id": "a",
-     "text": "Muller L yer Illusion"
+     "text": "Muller Lyer Illusion"
     },
     {
      "id": "b",
@@ -324,7 +324,7 @@
     },
     {
      "id": "d",
-     "text": "Pogendorf f Illusion"
+     "text": "Pogendorff Illusion"
     }
    ],
    "accepted": [
@@ -863,7 +863,7 @@
    "id": "q53bd9ed8b2ecc72655d2",
    "courseId": "109104093",
    "type": "single",
-   "stem": "In the study of memory , Limbic system is also called",
+   "stem": "In the study of memory, Limbic system is also called",
    "options": [
     {
      "id": "a",
@@ -914,7 +914,7 @@
    "id": "q6170f1b858f65d5a7994",
    "courseId": "109104093",
    "type": "single",
-   "stem": "What is the typical size of a large chunk that can be held in the short- term memory?",
+   "stem": "What is the typical size of a large chunk that can be held in the short-term memory?",
    "options": [
     {
      "id": "a",
@@ -965,7 +965,7 @@
    "id": "qd57f41973d25db5d7da5",
    "courseId": "109104093",
    "type": "single",
-   "stem": "What is serial position ef fect?",
+   "stem": "What is serial position effect?",
    "options": [
     {
      "id": "a",
@@ -1224,19 +1224,19 @@
    "options": [
     {
      "id": "a",
-     "text": "Primacy Ef fect"
+     "text": "Primacy Effect"
     },
     {
      "id": "b",
-     "text": "Recency Ef fect"
+     "text": "Recency Effect"
     },
     {
      "id": "c",
-     "text": "Von Restorf f Effect"
+     "text": "Von Restorff Effect"
     },
     {
      "id": "d",
-     "text": "Zeigarnik Ef fect"
+     "text": "Zeigarnik Effect"
     }
    ],
    "accepted": [

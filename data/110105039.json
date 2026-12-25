@@ -2021,7 +2021,7 @@
    "id": "qeecf85690cc7d81332ee",
    "courseId": "110105039",
    "type": "single",
-   "stem": "15 software CD’ s have been selected from a lot with the defect rate = 0.2. What is the probability that at most 1 item is defective?",
+   "stem": "15 software CD’s have been selected from a lot with the defect rate = 0.2. What is the probability that at most 1 item is defective?",
    "options": [
     {
      "id": "a",
@@ -2997,19 +2997,19 @@
    "options": [
     {
      "id": "a",
-     "text": "Whenever interactions are found, there must be main ef fects."
+     "text": "Whenever interactions are found, there must be main effects."
     },
     {
      "id": "b",
-     "text": "If there are no main ef fects, there can be no interactions."
+     "text": "If there are no main effects, there can be no interactions."
     },
     {
      "id": "c",
-     "text": "Whenever main ef fects are found, there must be at least one interaction."
+     "text": "Whenever main effects are found, there must be at least one interaction."
     },
     {
      "id": "d",
-     "text": "When both interactions and main ef fects are found, the interactions are interpreted first."
+     "text": "When both interactions and main effects are found, the interactions are interpreted first."
     }
    ],
    "accepted": [
@@ -3134,11 +3134,11 @@
     },
     {
      "id": "c",
-     "text": "OFAT requires more runs for the same precision in ef fect estimation"
+     "text": "OFAT requires more runs for the same precision in effect estimation"
     },
     {
      "id": "d",
-     "text": "OFAT can be more ef fective than fractional factorials under certain conditions"
+     "text": "OFAT can be more effective than fractional factorials under certain conditions"
     }
    ],
    "accepted": [
@@ -3164,7 +3164,7 @@
    "id": "q0131d46ffb8234866032",
    "courseId": "110105039",
    "type": "single",
-   "stem": "An investigation is consolidate to examine the distortion of shaft bearing in Air conditioner . Two factors were included for finding out the effects, i.e. size of the gear (Y1) and the part positioning (Y2). A study of eight gears for each tooth size and part positioning combination is displayed in the following Table. What will be the effect of low level and high level of apparatus size?",
+   "stem": "An investigation is consolidate to examine the distortion of shaft bearing in Air conditioner. Two factors were included for finding out the effects, i.e. size of the gear (Y1) and the part positioning (Y2). A study of eight gears for each tooth size and part positioning combination is displayed in the following Table. What will be the effect of low level and high level of apparatus size?",
    "options": [
     {
      "id": "a",
@@ -3208,23 +3208,23 @@
    "id": "q49c31537d350ea522996",
    "courseId": "110105039",
    "type": "single",
-   "stem": "From question 6:\nAn investigation is consolidate to examine the distortion of shaft bearing in Air conditioner . Two factors were included for finding out the ef fects, i.e. size of the gear (Y1) and the part positioning (Y2). A study of eight gears for each tooth size and part positioning combination is displayed in the following T able. What will be the effect of low level and high level of apparatus size?\n\nWhat will be the ef fect of low level and high level of part positioning?",
+   "stem": "From question 6:\nAn investigation is consolidate to examine the distortion of shaft bearing in Air conditioner. Two factors were included for finding out the effects, i.e. size of the gear (Y1) and the part positioning (Y2). A study of eight gears for each tooth size and part positioning combination is displayed in the following Table. What will be the effect of low level and high level of apparatus size?\n\nWhat will be the effect of low level and high level of part positioning?",
    "options": [
     {
      "id": "a",
-     "text": "A drop from 26.34375 to 13 because of change is made from high level to low level ef fect."
+     "text": "A drop from 26.34375 to 13 because of change is made from high level to low level effect."
     },
     {
      "id": "b",
-     "text": "A rise from 26.34375 to 13 because of change is made from high level to low level ef fect."
+     "text": "A rise from 26.34375 to 13 because of change is made from high level to low level effect."
     },
     {
      "id": "c",
-     "text": "A drop from 26.34375 to 13 because of change is made from low level to high level ef fect."
+     "text": "A drop from 26.34375 to 13 because of change is made from low level to high level effect."
     },
     {
      "id": "d",
-     "text": "A rise from 26.34375 to 13 because of change is made from low level to high level ef fect"
+     "text": "A rise from 26.34375 to 13 because of change is made from low level to high level effect"
     }
    ],
    "accepted": [
@@ -3252,7 +3252,7 @@
    "id": "qe766e80988d016f5a003",
    "courseId": "110105039",
    "type": "single",
-   "stem": "Following table is an example of analysis of Fire lighting coil to determine if it will withstand salt water . Find out which one is the design factor (D) and noise factor (N).",
+   "stem": "Following table is an example of analysis of Fire lighting coil to determine if it will withstand salt water. Find out which one is the design factor (D) and noise factor (N).",
    "options": [
     {
      "id": "a",
@@ -3926,7 +3926,7 @@
    "id": "q08dabe6dd303d2756be9",
    "courseId": "110105039",
    "type": "single",
-   "stem": "For a sample of data given below what will be the SN ratio when response is to be maximized by Taguchi? 2, 5, 7, 1 1, 14, 18, 21, 24, 26, 29, 30, 34, 37",
+   "stem": "For a sample of data given below what will be the SN ratio when response is to be maximized by Taguchi? 2, 5, 7, 11, 14, 18, 21, 24, 26, 29, 30, 34, 37",
    "options": [
     {
      "id": "a",

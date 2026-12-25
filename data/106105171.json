@@ -2306,7 +2306,7 @@
    "id": "q6d11039d7773e493ee00",
    "courseId": "106105171",
    "type": "single",
-   "stem": "Which assignment is not valid for integer arrays in C programming? (arr , arr1 and arr2 are integer arrays)",
+   "stem": "Which assignment is not valid for integer arrays in C programming? (arr, arr1 and arr2 are integer arrays)",
    "options": [
     {
      "id": "a",
@@ -2794,7 +2794,7 @@
     },
     {
      "id": "c",
-     "text": "Telling the compiler , the kind of ar guments used in the function"
+     "text": "Telling the compiler, the kind of arguments used in the function"
     },
     {
      "id": "d",
@@ -3312,7 +3312,7 @@
    "options": [
     {
      "id": "a",
-     "text": "For very lar ge size array"
+     "text": "For very large size array"
     },
     {
      "id": "b",
@@ -4060,7 +4060,7 @@
    "options": [
     {
      "id": "a",
-     "text": "integration is carried out for suf ficiently lar ge range"
+     "text": "integration is carried out for sufficiently large range"
     },
     {
      "id": "b",
@@ -4316,7 +4316,7 @@
    "id": "qec3758f3fa73dba80c78",
    "courseId": "106105171",
    "type": "single",
-   "stem": "Which of the following are themselves a collection of dif ferent data types?",
+   "stem": "Which of the following are themselves a collection of different data types?",
    "options": [
     {
      "id": "a",

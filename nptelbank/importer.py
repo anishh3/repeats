@@ -93,10 +93,9 @@ def _despace(text: str) -> str:
 def _match_option(answer: str, options: list):
     """Index of the option an accepted answer names, or None.
 
-    Italic answers on some pages are printed letter by letter, so the text read
-    back has spaces inside words ("s . u p p e r ( )"). The options are in a
-    plain font and read cleanly, so the answer is matched to an option with all
-    spaces removed, and only when exactly one option fits.
+    An answer can wrap inside a run of characters with no space where its option
+    does not, which leaves a space there. So an answer with no exact match is
+    matched with all spaces removed, and only when exactly one option fits.
     """
     exact = [i for i, o in enumerate(options) if normalise(o) == normalise(answer)]
     if len(exact) == 1:
@@ -128,7 +127,7 @@ def load_shared() -> dict:
 
 
 def unsplit(words: list, text: str) -> str:
-    """Close the gap the PDF reader puts inside a word or number whose letters are printed apart."""
+    """Close the gap NPTEL's own page prints inside a word."""
     for word in words:
         text = re.sub(r"\s?".join(map(re.escape, word)), lambda _: word, text)
     return text

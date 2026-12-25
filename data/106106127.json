@@ -474,7 +474,7 @@
    "id": "q83761ecf8ae2004d59a7",
    "courseId": "106106127",
    "type": "single",
-   "stem": "In an array , elements are always stored in \\_\\_\\_\\_\\_\\_ memory locations.",
+   "stem": "In an array, elements are always stored in \\_\\_\\_\\_\\_\\_ memory locations.",
    "options": [
     {
      "id": "a",
@@ -1234,19 +1234,19 @@
    "options": [
     {
      "id": "a",
-     "text": "Element to be searched is present somewhere in the middle of the array ."
+     "text": "Element to be searched is present somewhere in the middle of the array."
     },
     {
      "id": "b",
-     "text": "Element to be searched is present at 0th index of the array ."
+     "text": "Element to be searched is present at 0th index of the array."
     },
     {
      "id": "c",
-     "text": "Element to be searched is present at the last index of the array ."
+     "text": "Element to be searched is present at the last index of the array."
     },
     {
      "id": "d",
-     "text": "Element to be searched is present at the last index of the array or Element to be searched is not present in the array ."
+     "text": "Element to be searched is present at the last index of the array or Element to be searched is not present in the array."
     }
    ],
    "accepted": [
@@ -1280,7 +1280,7 @@
     },
     {
      "id": "b",
-     "text": "Binary Search doesn't access the data elements in a sequential order ."
+     "text": "Binary Search doesn't access the data elements in a sequential order."
     },
     {
      "id": "c",
@@ -1902,7 +1902,7 @@
    "id": "q51dade43bf3a6ddac5af",
    "courseId": "106106127",
    "type": "single",
-   "stem": "Given two structures a1, a2 as defined below , how will you compare the two structures\nstruct A {\n int a;\n };\nstruct A a1,a2;",
+   "stem": "Given two structures a1, a2 as defined below, how will you compare the two structures\nstruct A {\n int a;\n };\nstruct A a1,a2;",
    "options": [
     {
      "id": "a",

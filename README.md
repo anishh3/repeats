@@ -30,7 +30,7 @@ NPTEL often prints a table, a story or a data description once, above a question
 - `{"text": "..."}`: words NPTEL prints only in another assignment.
 - `{"drawn": "stem"}` or `{"drawn": "options"}`: keep that part as a picture of the page, for formulas and tables that do not survive reading.
 - `{"answer": "b"}`: the accepted option of a question with drawn options, read off the page when the answer cannot be matched.
-- `{"unsplit": "word"}`: close the gap the PDF reader leaves inside a word or number.
+- `{"unsplit": "word"}`: close a gap NPTEL's own page prints inside a word, such as "N ext[i]".
 
 A string in place of the list leaves the question out and gives the reason. Read the assignment's page before adding an entry: nothing finds these by itself. An import of a saved HTML page, or of an upload that does not name its assignment, adds nothing shared. An upload adds no picture strips or drawn parts, because their positions are those of the archived print.
 
