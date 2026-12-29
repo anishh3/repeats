@@ -1028,7 +1028,7 @@
    "id": "qc3ba49edba0c123fe3c0",
    "courseId": "106106158",
    "type": "single",
-   "stem": "In the algorithm Backmarking the parameter",
+   "stem": "In the algorithm Backmarking the parameter lowᵢ",
    "options": [
     {
      "id": "a",
@@ -1036,11 +1036,11 @@
     },
     {
      "id": "b",
-     "text": "is the index of the earliest variable that changed since the last time was assigned."
+     "text": "is the index of the earliest variable that changed since the last time xᵢ was assigned."
     },
     {
      "id": "c",
-     "text": "marks the earliest prior variable whose instantiation conflicted with"
+     "text": "marks the earliest prior variable whose instantiation conflicted with xᵢ = a"
     },
     {
      "id": "d",
