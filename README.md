@@ -85,7 +85,7 @@ Skipped although ranked higher than the last launch course:
 
 - Answers are read from the printed "Accepted Answers:" lines by a program (`verification: machine-verified`); no person has re-checked each one. Conflicting copies of a question are dropped.
 - Picture options are read from a PDF page with radio circles; a page without them skips such a question. Courses with non-four-option questions (Chemistry) yield almost nothing. The two tables above were drawn up while picture questions were still skipped.
-- For Data Science for Engineers and Design and analysis of algorithms, `archive.nptel.ac.in` no longer serves the PDFs; `sourceUrl` still names NPTEL's address and the file is readable only from the Wayback Machine copy. Other courses' links resolve.
+- NPTEL no longer serves the PDFs of Data Science for Engineers and Design and analysis of algorithms, so their `sourceUrl` is the Internet Archive's copy of the older `nptel.ac.in` address, in its `if_` form, which returns the PDF without the archive's toolbar. These links depend on the Internet Archive, which refuses a visitor who opens many in quick succession (HTTP 429). `import-archive` still writes the `archive.nptel.ac.in` address, so a question newly imported for either course needs its link changed the same way.
 - The archive holds one run per course, so cross-run repeats are not yet present in the data; the merge is tested on a relabelled stand-in.
 - Importing saved HTML is tested only on a hand-written stand-in page.
 - A matrix is read only from a PDF, in square brackets. Those in round brackets come out as loose numbers and pieces of brackets, so such a question is kept as a picture through `shared.json`.

@@ -118,6 +118,24 @@ class Validation(unittest.TestCase):
     def test_item_without_a_source_is_rejected(self):
         self.assertTrue(self.check(lambda q: q.pop("sourceUrl")))
 
+    def test_links_of_the_withdrawn_papers_open_the_archived_copy_of_their_own_paper(self):
+        # NPTEL answers 404 for these two courses' papers, and a student's Source PDF link must still open the paper.
+        for course in ("106106179", "106106131"):
+            doc = json.loads((ROOT / "data" / f"{course}.json").read_text(encoding="utf-8"))
+            for q in doc["questions"]:
+                for run in q["runs"]:
+                    paper = f"{run['run']}_Week_{run['week']:02d}_Assignment_{run['assignment']:02d}.pdf"
+                    self.assertRegex(run["sourceUrl"],
+                                     r"^https://web\.archive\.org/web/\d{14}if_/https://nptel\.ac\.in/content/storage2/"
+                                     rf"courses/downloads_new/{course}/{paper}$", q["id"])
+
+    def test_an_archived_copy_of_a_page_outside_nptel_is_not_a_source(self):
+        def elsewhere(q):
+            url = "https://web.archive.org/web/20210415014745if_/https://example.com/paper.pdf"
+            q["sourceUrl"] = q["runs"][0]["sourceUrl"] = url
+        errs = self.check(elsewhere)
+        self.assertTrue(any("sourceUrl" in e for e in errs), errs)
+
     def test_accepted_answer_that_is_not_an_option_is_rejected(self):
         errs = self.check(lambda q: q.update(accepted=["zzz"]))
         self.assertTrue(any("accepted" in e for e in errs))

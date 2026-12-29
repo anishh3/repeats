@@ -33,7 +33,8 @@
     },
     "nptelUrl": {
       "type": "string",
-      "pattern": "^https://([a-z0-9-]+\\.)*(nptel\\.ac\\.in|swayam\\.gov\\.in)/\\S+$"
+      "description": "An NPTEL or SWAYAM address, or the Internet Archive's dated copy of one where NPTEL no longer serves the file.",
+      "pattern": "^https://(web\\.archive\\.org/web/[0-9]{14}if_/https://)?([a-z0-9-]+\\.)*(nptel\\.ac\\.in|swayam\\.gov\\.in)/\\S+$"
     },
     "option": {
       "type": "object",
