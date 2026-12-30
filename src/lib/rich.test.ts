@@ -34,3 +34,16 @@ test('the accepted answer of a picture option is its picture', () => {
   assert.equal(acceptedLabel(search, { [src]: [600, 400] }),
     `<img class="optimg" src="/${src}" width="390" height="260" loading="lazy" alt="Option A picture">`)
 })
+
+// Intent (the ask: the AI question shows the symbols NPTEL's paper prints, readable by a screen reader): each
+// symbol is a subscript in the text of the question and its options.
+
+test("the Backmarking question shows the symbols of NPTEL's paper with i as a subscript", () => {
+  const course = JSON.parse(readFileSync('data/106106158.json', 'utf8'))
+  const question = course.questions.find((q: { id: string }) => q.id === 'qc3ba49edba0c123fe3c0')
+  assert.equal(rich(question.stem), 'In the algorithm Backmarking the parameter low<sub>i</sub>')
+  assert.equal(rich(question.options[1].text),
+    'is the index of the earliest variable that changed since the last time x<sub>i</sub> was assigned.')
+  assert.equal(rich(question.options[2].text),
+    'marks the earliest prior variable whose instantiation conflicted with x<sub>i</sub> = a')
+})
