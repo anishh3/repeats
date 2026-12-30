@@ -1,0 +1,14 @@
+{
+  "name": "repeats-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs",
+    "check": "hyperframes check",
+    "render": "hyperframes render --video-frame-format png --output repeats-demo.mp4"
+  },
+  "devDependencies": {
+    "hyperframes": "0.10.81",
+    "puppeteer-core": "25.19.0"
+  }
+}
