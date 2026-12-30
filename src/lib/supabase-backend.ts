@@ -46,6 +46,12 @@ export async function signInWithGoogle(): Promise<string | null> {
   }
 }
 
+// The token comes from Google's button on this site; Supabase checks it and starts the session.
+export async function signInWithGoogleToken(token: string, nonce: string): Promise<boolean> {
+  const { error } = await supabase().auth.signInWithIdToken({ provider: 'google', token, nonce })
+  return !error
+}
+
 export async function signOut(): Promise<string | null> {
   try {
     const { error } = await supabase().auth.signOut()

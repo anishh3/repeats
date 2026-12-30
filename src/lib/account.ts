@@ -1,5 +1,9 @@
 import { useEffect, useState } from 'preact/hooks'
 import type { ProgressFile } from './progress'
+import { drawGoogleButton, loadGoogle } from './google-button'
+
+// Replaced at build time (see scripts/app-options.mjs). Empty: sign-in leaves the page through Supabase.
+declare const __GOOGLE_CLIENT_ID__: string
 
 // The Supabase library lives in its own script, public/build/account.js, which this page loads only for
 // a student who signs in, comes back from signing in, or still holds a stored session. Everyone else
@@ -31,6 +35,7 @@ let known = false
 function publish(account: Account | null) {
   current = account
   known = true
+  if (account) closeGoogle()
   // The server-drawn page and the app both hide guest wording by this class.
   document.documentElement.classList.toggle('signed', Boolean(account))
   for (const listener of listeners) listener(account)
@@ -100,6 +105,20 @@ function takeReturnError() {
 // A sign-in return carries ?code=.
 export const mayBeSignedIn = () => new URLSearchParams(window.location.search).has('code') || hasStoredSession()
 
+// A page that started as a guest's has not loaded the library, so a sign-in in Google's window begins this.
+let watching = false
+function watch(b: Backend, returning: boolean) {
+  if (watching) return
+  watching = true
+  b.onAccount((next) => {
+    if (returning && !next && !known) {
+      cleanAddress(['code'])
+      setSignInProblem(FAILED)
+    }
+    if (next?.userId !== current?.userId || !known) publish(next)
+  })
+}
+
 let started = false
 export function startAccounts() {
   if (!accountsEnabled() || started) return
@@ -111,14 +130,7 @@ export function startAccounts() {
     return
   }
   load().then(
-    (b) =>
-      b.onAccount((next) => {
-        if (returning && !next && !known) {
-          cleanAddress(['code'])
-          setSignInProblem(FAILED)
-        }
-        if (next?.userId !== current?.userId || !known) publish(next)
-      }),
+    (b) => watch(b, returning),
     () => {
       if (returning) setSignInProblem(FAILED)
       publish(null)
@@ -171,12 +183,79 @@ export function useSync(): SyncState {
 }
 
 // Both return a short message when Supabase or the network refuses, and null when they worked.
-export async function signInWithGoogle(): Promise<string | null> {
+async function signInWithGoogle(): Promise<string | null> {
   try {
     const b = await load()
     return await b.signInWithGoogle()
   } catch {
     return 'Sign-in did not start. Check your connection and try again.'
+  }
+}
+
+// Where Google's button stands now: in the first-visit box, the header or the guest notice.
+export type GooglePlace = 'box' | 'header' | 'note'
+let googlePlace: GooglePlace | null = null
+let presses = 0
+const placeListeners = new Set<(place: GooglePlace | null) => void>()
+
+function setGooglePlace(place: GooglePlace | null) {
+  googlePlace = place
+  for (const listener of placeListeners) listener(place)
+}
+
+export function useGooglePlace(): GooglePlace | null {
+  const [place, setPlace] = useState(googlePlace)
+  useEffect(() => {
+    placeListeners.add(setPlace)
+    setPlace(googlePlace)
+    return () => {
+      placeListeners.delete(setPlace)
+    }
+  }, [])
+  return place
+}
+
+export function closeGoogle() {
+  presses += 1
+  setGooglePlace(null)
+}
+
+// A press on a sign-in button. Google's button is shown at `place`; if it cannot be, the page leaves for
+// Google through Supabase instead, and `leaving` says so.
+export async function openGoogle(place: GooglePlace): Promise<{ leaving?: boolean; problem?: string }> {
+  setSignInProblem(null)
+  closeGoogle()
+  const press = presses
+  if (__GOOGLE_CLIENT_ID__) {
+    try {
+      await Promise.all([loadGoogle(), load()])
+      if (press === presses) setGooglePlace(place)
+      return {}
+    } catch {
+      if (press !== presses) return {}
+    }
+  }
+  const problem = await signInWithGoogle()
+  return problem ? { problem } : { leaving: true }
+}
+
+export async function drawGoogle(box: HTMLElement): Promise<void> {
+  try {
+    await drawGoogleButton(box, __GOOGLE_CLIENT_ID__, async (token, nonce) => {
+      setSignInProblem(null)
+      try {
+        const b = await load()
+        if (await b.signInWithGoogleToken(token, nonce)) return watch(b, false)
+      } catch {
+        // No connection ends in the same message as a refusal.
+      }
+      setSignInProblem(FAILED)
+      // The next try needs its own nonce.
+      if (box.isConnected) void drawGoogle(box)
+    })
+  } catch {
+    closeGoogle()
+    setSignInProblem(FAILED)
   }
 }
 

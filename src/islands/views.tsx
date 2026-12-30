@@ -101,6 +101,7 @@ export function FirstChoiceBox(props: {
   problem?: string | null
   onStart?: (button: 'up' | 'in') => void
   onGuest?: () => void
+  google?: preact.ComponentChildren
 }) {
   const busy = Boolean(props.opening)
   return (
@@ -111,9 +112,13 @@ export function FirstChoiceBox(props: {
           <p id="guest-note">No progress will be saved as a guest. Sign up to save it.</p>
         </div>
         <div class="acts">
-          <button class="btn btn-p" type="button" disabled={busy} onClick={() => props.onStart?.('up')}>{props.opening === 'up' ? 'Opening Google…' : 'Sign up with Google'}</button>
-          <button class="btn btn-s" type="button" disabled={busy} onClick={() => props.onStart?.('in')}>{props.opening === 'in' ? 'Opening Google…' : 'Sign in with Google'}</button>
-          <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
+          {props.google || (
+            <>
+              <button class="btn btn-p" type="button" disabled={busy} onClick={() => props.onStart?.('up')}>{props.opening === 'up' ? 'Opening Google…' : 'Sign up with Google'}</button>
+              <button class="btn btn-s" type="button" disabled={busy} onClick={() => props.onStart?.('in')}>{props.opening === 'in' ? 'Opening Google…' : 'Sign in with Google'}</button>
+              <button class="btn btn-s" type="button" aria-describedby="guest-note" onClick={props.onGuest}>Continue as guest</button>
+            </>
+          )}
         </div>
         {props.problem && <p class="acct-note" role="alert">{props.problem}</p>}
       </div>
@@ -121,7 +126,16 @@ export function FirstChoiceBox(props: {
   )
 }
 
-export function GuestNote(props: { opening?: boolean; failed?: string | null; onSignUp?: () => void }) {
+export function GuestNote(props: { opening?: boolean; failed?: string | null; onSignUp?: () => void; google?: preact.ComponentChildren }) {
+  // A div holds Google's button, which a paragraph cannot.
+  if (props.google) {
+    return (
+      <div class="guest-bar guest-only">
+        No progress will be saved as a guest. Sign up to save it.
+        {props.google}
+      </div>
+    )
+  }
   return (
     <p class="guest-bar guest-only">
       No progress will be saved as a guest. <button type="button" disabled={props.opening} onClick={props.onSignUp}>Sign up</button> to save it.
