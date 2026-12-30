@@ -13,7 +13,8 @@ Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0).
 
 Attribution. Every question carries a "credit" field that names the course,
 its instructor, its institute and NPTEL, and a "sourceUrl" pointing to the
-NPTEL page it was read from. Reuse of a question must keep that credit line.
+NPTEL page it was read from, or to the Internet Archive's copy of that page
+where NPTEL no longer serves it. Reuse of a question must keep that credit line.
 
 Changes. Questions were machine-extracted from NPTEL assignment pages and
 reformatted into JSON and Markdown; wording was not changed. Extraction
