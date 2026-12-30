@@ -182,7 +182,7 @@ export function useSync(): SyncState {
   return state
 }
 
-// Both return a short message when Supabase or the network refuses, and null when they worked.
+// Returns a short message when Supabase or the network refuses, and null when it worked.
 async function signInWithGoogle(): Promise<string | null> {
   try {
     const b = await load()
@@ -232,9 +232,12 @@ export async function openGoogle(place: GooglePlace): Promise<{ leaving?: boolea
       if (press === presses) setGooglePlace(place)
       return {}
     } catch {
-      if (press !== presses) return {}
+      // Today's sign-in, below.
     }
   }
+  // It waits for the library before leaving, and the press can be called off during that wait.
+  await load().catch(() => {})
+  if (press !== presses) return {}
   const problem = await signInWithGoogle()
   return problem ? { problem } : { leaving: true }
 }
@@ -259,6 +262,7 @@ export async function drawGoogle(box: HTMLElement): Promise<void> {
   }
 }
 
+// Returns a short message when Supabase or the network refuses, and null when it worked.
 export async function signOut(): Promise<string | null> {
   try {
     return await (await load()).signOut()

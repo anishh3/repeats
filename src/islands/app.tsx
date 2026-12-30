@@ -673,6 +673,8 @@ export function App(props: { boot: Boot; ready: Ready }) {
   const ask = asking ? (
     <FirstChoice
       onGuest={() => {
+        // A sign-in pressed a moment ago must not still take the new guest to Google.
+        closeGoogle()
         try {
           localStorage.setItem(GUEST_KEY, '1')
         } catch {
