@@ -232,7 +232,7 @@ export async function openGoogle(place: GooglePlace): Promise<{ leaving?: boolea
       if (press === presses) setGooglePlace(place)
       return {}
     } catch {
-      // Today's sign-in, below.
+      // The redirect through Supabase, below, takes over.
     }
   }
   // It waits for the library before leaving, and the press can be called off during that wait.
