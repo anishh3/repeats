@@ -59,4 +59,4 @@ Sign in and Sign up disappear after sign-in; signing out restores the guest page
 
 ## Not checked
 
-A real Google sign-in, real phones, a screen reader, and the live site. Whether mistake reports reach GitHub from the live site: that needs `GITHUB_TOKEN` and `GITHUB_REPO` set where the site is hosted, and only the two Supabase values are known to be set there.
+A real Google sign-in, real phones, a screen reader, and the live site. Whether mistake reports reach GitHub from the live site was not checked; that needs `GITHUB_TOKEN` and `GITHUB_REPO` set where the site is hosted.

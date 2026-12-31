@@ -1496,7 +1496,8 @@ function Mistake(props: { courseId: string; question: BankQuestion }) {
     >
       <div class="fld">
         <label for="note">What is wrong?</label>
-        <textarea id="note" name="note" required />
+        <textarea id="note" name="note" aria-describedby="note-public" required />
+        <p id="note-public" class="s14 tx2">Your note is posted publicly on GitHub, so leave out your name and other personal details.</p>
       </div>
       <div class="row2">
         <button class="btn btn-s" type="button" onClick={() => setOpen(false)}>Cancel</button>
