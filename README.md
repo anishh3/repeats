@@ -122,7 +122,7 @@ A student can set an exam date on a course page. While the exam is ahead, the co
 
 `public/sw.js` only unregisters the offline worker that earlier versions installed and clears its cache.
 
-`api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says reports are not switched on, and it never writes `data/`.
+`api/report.js` opens a review issue when `GITHUB_TOKEN` and `GITHUB_REPO` (as `owner/name`) are set. Without them the form says reports are not switched on, and it never writes `data/`. It refuses a post that does not name the site itself as its origin, and files at most 20 reports in any 24 hours, all students together; past that the form asks the student to try again later. It counts them in the repository's own issue list before each report, so the token must be able to read issues as well as create them.
 
 ## Student accounts (optional Google sign-in)
 
