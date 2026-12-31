@@ -1639,6 +1639,21 @@ html.returning .bar:has(~ main .as-sent) .ttl small { visibility: hidden; }
 .privacy p, .privacy li { max-width: 62ch; }
 .privacy ul { padding-left: 20px; }
 
+/* Google's button, shown after a press, with a way back */
+.gsi { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 4px 12px; max-width: 100%; }
+/* The group only holds focus on its way to Google's button, so it draws no ring of its own. */
+.gsi:focus, .gsi:focus-visible { outline: none; }
+/* Google draws a light frame; the same colour scheme keeps its corners clear. */
+.gsi-slot { width: 240px; max-width: 100%; min-height: 40px; color-scheme: light; }
+.gsi-back { min-height: 44px; padding: 0 8px; border: 0; background: none; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+@media (max-width: 640px) {
+  .ask .acts .gsi { width: 100%; justify-content: center; }
+  .ask .acts .gsi-slot { width: 100%; }
+  .ask .acts .gsi-back { width: 100%; }
+}
+.guest-bar .gsi { justify-content: flex-start; margin-top: 8px; }
+.bar .in:has(.gsi) { flex-wrap: wrap; }
+
 /* Account in the header: the Sign in button, or the picture and its menu */
 .acct-wrap { display: inline-flex; align-items: center; margin-left: auto; flex: none; }
 .gb.acct-in { min-height: 44px; background: var(--yellow); border: var(--bw) solid var(--ink); box-shadow: 2px 2px 0 var(--ink); color: var(--ink); font-weight: 700; }

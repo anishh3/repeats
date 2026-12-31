@@ -7,22 +7,26 @@ import { claim, KEY, release, unowned, type Store } from '../lib/local'
 import { reportResult } from '../lib/report'
 import {
   accountsEnabled,
+  closeGoogle,
+  drawGoogle,
   fetchOnline,
   fetchStamp,
   hasStoredSession,
   mayBeSignedIn,
+  openGoogle,
   registerSaver,
   saveNow,
   saveOnline,
   sessionUserId,
   setSync,
-  signInWithGoogle,
   signOut,
   syncFailed,
   useAccount,
+  useGooglePlace,
   useSignInProblem,
   useSync,
   type Account,
+  type GooglePlace,
 } from '../lib/account'
 import { slugsFor } from '../lib/slug'
 import { isCorrect } from '../lib/score'
@@ -156,8 +160,27 @@ function AccountMenu(props: { account: Account }) {
   )
 }
 
-// Opening Google leaves the page, so the button stays busy; coming back with the Back button frees it.
-function useGoogleSignIn() {
+// Google's button and a way back to the site's own buttons.
+function GoogleChoice() {
+  const box = useRef<HTMLDivElement>(null)
+  const all = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    // The pressed button is gone, so the focus moves here and Tab reaches Google's button next.
+    all.current?.focus()
+    if (box.current) void drawGoogle(box.current)
+  }, [])
+  return (
+    <div class="gsi" ref={all} tabIndex={-1} role="group" aria-label="Sign in with Google">
+      <div class="gsi-slot" ref={box} />
+      <button class="gsi-back" type="button" onClick={closeGoogle}>Back</button>
+    </div>
+  )
+}
+
+// While Google's script loads, or the page leaves for Google, the pressed button stays busy; coming back
+// with the browser's Back button frees it.
+function useGoogleSignIn(place: GooglePlace) {
+  const shown = useGooglePlace() === place
   const [opening, setOpening] = useState(false)
   const [problem, setProblem] = useState<string | null>(null)
   const returned = useSignInProblem()
@@ -169,19 +192,17 @@ function useGoogleSignIn() {
   const start = async () => {
     setOpening(true)
     setProblem(null)
-    const failed = await signInWithGoogle()
-    if (failed) {
-      setProblem(failed)
-      setOpening(false)
-    }
+    const { leaving, problem: failed } = await openGoogle(place)
+    if (failed) setProblem(failed)
+    if (!leaving) setOpening(false)
   }
-  return { opening, problem: problem || returned, failed: problem, start }
+  return { opening, problem: problem || returned, failed: problem, start, choice: shown ? <GoogleChoice /> : null }
 }
 
 // Signed out: the Sign in button. Signed in: the account menu. While a stored session is read, its space is held.
 function AccountArea(props: { signedInOnly?: boolean }) {
   const account = useAccount()
-  const google = useGoogleSignIn()
+  const google = useGoogleSignIn('header')
   const asking = useContext(Ask) !== null
   if (!accountsEnabled()) return null
   if (account) return <span class="acct-wrap"><AccountMenu account={account} /></span>
@@ -192,9 +213,11 @@ function AccountArea(props: { signedInOnly?: boolean }) {
   return (
     <>
       <span class="acct-wrap">
-        <button class="gb acct-in" type="button" disabled={google.opening} onClick={() => void google.start()}>
-          {google.opening ? 'Opening Google…' : <span>Sign in<span class="wide-lb"> with Google</span></span>}
-        </button>
+        {google.choice || (
+          <button class="gb acct-in" type="button" disabled={google.opening} onClick={() => void google.start()}>
+            {google.opening ? 'Opening Google…' : <span>Sign in<span class="wide-lb"> with Google</span></span>}
+          </button>
+        )}
       </span>
       {problem && <p class="acct-note" role="alert">{problem}</p>}
     </>
@@ -226,12 +249,12 @@ function SiteHeader(props: { children?: preact.ComponentChildren }) {
 // A stored session that cannot load yet is not a guest's: its answers are still kept in this browser.
 function GuestBar() {
   const account = useAccount()
-  const google = useGoogleSignIn()
+  const google = useGoogleSignIn('note')
   const asking = useContext(Ask) !== null
   // While the first-visit box is up it carries the same warning, so this notice waits for the choice.
   if (!accountsEnabled() || asking || account !== null || hasStoredSession()) return null
   // The header already shows what went wrong on a return from Google, so only this button's problem shows here.
-  return <GuestNote opening={google.opening} failed={google.failed} onSignUp={() => void google.start()} />
+  return <GuestNote opening={google.opening} failed={google.failed} onSignUp={() => void google.start()} google={google.choice} />
 }
 
 function FocusHeader(props: { closeHref: string; closeLabel: string; title: string; course?: string; sub?: string }) {
@@ -513,7 +536,7 @@ function choseGuest(): boolean {
 
 // Google sign-in creates the account on first use, so signing up and signing in are the same step.
 function FirstChoice(props: { onGuest: () => void }) {
-  const google = useGoogleSignIn()
+  const google = useGoogleSignIn('box')
   const [pressed, setPressed] = useState<'up' | 'in'>('in')
   const start = (button: 'up' | 'in') => {
     setPressed(button)
@@ -526,6 +549,7 @@ function FirstChoice(props: { onGuest: () => void }) {
       problem={google.problem}
       onStart={start}
       onGuest={props.onGuest}
+      google={google.choice}
     />
   )
 }
@@ -649,6 +673,8 @@ export function App(props: { boot: Boot; ready: Ready }) {
   const ask = asking ? (
     <FirstChoice
       onGuest={() => {
+        // A sign-in pressed a moment ago must not still take the new guest to Google.
+        closeGoogle()
         try {
           localStorage.setItem(GUEST_KEY, '1')
         } catch {
