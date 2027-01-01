@@ -57,6 +57,8 @@ const early = `try{if(/[?&]code=/.test(location.search)||Object.keys(localStorag
     <link rel="preload" href="/fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href={css} />
     <script is:inline set:html={early} />
+    {/* Vercel serves this script only on its own deployments of a project with Web Analytics on; the dev server has no such file. */}
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
