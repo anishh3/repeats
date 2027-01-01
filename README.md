@@ -106,7 +106,7 @@ npm exec astro preview
 
 `npm run dev` runs `scripts/dev.mjs`: it bundles `src/islands/main.tsx` into `public/build/app.js` with esbuild's own API, keeps rebuilding it on every save, and starts `astro dev` once the first build is done. It works the same on Windows.
 
-A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. The home page carries its course list inside the page, so search needs no extra request. A guest's progress lasts until the tab closes; signing in saves it.
+A first visit loads the page, one stylesheet, one script, two typefaces (text and code), the icon and, on a course page, one course file. On Vercel it also loads Vercel's analytics script, which sends one page view. The home page carries its course list inside the page, so search needs no extra request. A guest's progress lasts until the tab closes; signing in saves it.
 
 ### Search engines
 
@@ -143,7 +143,7 @@ The `/privacy` page states what is stored (email, name, progress) and where.
 
 ## Deploy on Vercel
 
-The site is hosted on Vercel's Hobby plan and deploys production from `main`. `vercel.json` sets the build: `npm ci`, then `npm run build`, serving `dist/`. Analytics stay off. The address is the free `*.vercel.app` one.
+The site is hosted on Vercel's Hobby plan and deploys production from `main`. `vercel.json` sets the build: `npm ci`, then `npm run build`, serving `dist/`. Vercel Web Analytics is on in the project settings, and every page of a production build loads its script from `/_vercel/insights/script.js` (`src/layouts/Base.astro`). It counts page views only; Vercel serves that address only while Web Analytics is on. The address is the free `*.vercel.app` one.
 
 Caching in `vercel.json`:
 
